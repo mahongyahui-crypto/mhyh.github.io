@@ -5,9 +5,12 @@ import { initExperience } from './modules/experience.js?v=experience-hover-20261
 import { initReveal } from './modules/reveal.js';
 import { analyzeJobDescription } from './modules/job-fit-engine.js?v=match-engine-v3-20261119-1';
 import { trackEvent } from './modules/analytics.js?v=analytics-contract-20261119-1';
+import { initFeaturedWork } from './modules/featured-work.js?v=20261210-v59.49-responsive-adaptive';
+import { chevronIcon, hydrateChevronIcons } from './modules/chevron-icon.js?v=arrow-icons-20261130-1';
 
 const $ = (selector, parent = document) => parent.querySelector(selector);
 const $$ = (selector, parent = document) => [...parent.querySelectorAll(selector)];
+hydrateChevronIcons(document);
 
 
 const jdInput = $('#jdInput');
@@ -619,7 +622,7 @@ function renderTrace(result) {
   resumeTrace.innerHTML = result.requirements.length
     ? result.requirements.map((requirement) => {
       const evidenceMarkup = requirement.evidence?.length
-        ? requirement.evidence.map((record) => `<div class="trace-evidence"><b>${escapeHTML(record.project_name)}</b><span>${escapeHTML(record.personal_role)}。${escapeHTML(record.work_content)}</span>${record.portfolio_status === 'linked' && record.portfolio_reference ? `<button class="evidence-portfolio-trigger" type="button" data-project="${escapeHTML(record.portfolio_reference)}">查看相关作品 ↗</button>` : ''}</div>`).join('')
+        ? requirement.evidence.map((record) => `<div class="trace-evidence"><b>${escapeHTML(record.project_name)}</b><span>${escapeHTML(record.personal_role)}。${escapeHTML(record.work_content)}</span>${record.portfolio_status === 'linked' && record.portfolio_reference ? `<button class="evidence-portfolio-trigger" type="button" data-project="${escapeHTML(record.portfolio_reference)}">查看相关作品 ${chevronIcon('right')}</button>` : ''}</div>`).join('')
         : '<span class="trace-empty">当前没有可直接关联的项目证据；不把未记录视为不具备。</span>';
       const sourceText = requirement.source_text || requirement.source_texts?.[0] || requirement.original_text;
       return `<details class="trace-requirement trace-status-${escapeHTML(requirement.status)}"><summary><span class="trace-requirement-head"><b>${escapeHTML(requirement.normalized_requirement || requirement.original_text)}</b><span>${escapeHTML(requirement.status_label)}${requirement.priority ? ' · 优先条件' : ''}</span></span><small class="trace-source">JD原文：${escapeHTML(sourceText)}</small></summary><div class="trace-requirement-body"><p>${escapeHTML(requirement.explanation)}</p><small>核验口径：${escapeHTML(requirement.verification_criteria)}</small><div class="trace-evidence-list">${evidenceMarkup}</div></div></details>`;
@@ -630,7 +633,7 @@ function renderTrace(result) {
 }
 
 function evidenceCardMarkup(record) {
-  return `<article class="evidence-item"><div class="evidence-item-head"><b>${escapeHTML(record.project_name)}</b><span>${escapeHTML(record.project_status)}</span></div><p>${escapeHTML(record.work_content)}</p><small>${escapeHTML(record.personal_role)}</small>${record.portfolio_status === 'linked' && record.portfolio_reference ? `<button class="evidence-portfolio-trigger" type="button" data-project="${escapeHTML(record.portfolio_reference)}">查看相关作品 ↗</button>` : '<span class="evidence-no-link">作品尚未单独关联</span>'}</article>`;
+  return `<article class="evidence-item"><div class="evidence-item-head"><b>${escapeHTML(record.project_name)}</b><span>${escapeHTML(record.project_status)}</span></div><p>${escapeHTML(record.work_content)}</p><small>${escapeHTML(record.personal_role)}</small>${record.portfolio_status === 'linked' && record.portfolio_reference ? `<button class="evidence-portfolio-trigger" type="button" data-project="${escapeHTML(record.portfolio_reference)}">查看相关作品 ${chevronIcon('right')}</button>` : '<span class="evidence-no-link">作品尚未单独关联</span>'}</article>`;
 }
 
 function renderEvidenceCards(records) {
@@ -905,74 +908,16 @@ analyzeBtn.addEventListener('click', analyzeJD);
 const dialog = $('#projectDialog');
 const closeDialog = $('#closeDialog');
 
-function renderEvidenceVisual(type) {
-  const visuals = {
-    'finance-flow': `
-      <div class="evidence-diagram evidence-finance">
-        <div class="evidence-diagram-head"><div><span>FLOW MAP / 01</span><strong>一条记录，经过哪些节点才算完成？</strong></div><em>交互原型逻辑</em></div>
-        <div class="evidence-flow">
-          <div class="evidence-node"><small>01</small><b>权益记录</b><span>购买 / 变更</span></div><i>→</i>
-          <div class="evidence-node"><small>02</small><b>退款流水</b><span>登记 / 审核</span></div><i>→</i>
-          <div class="evidence-node"><small>03</small><b>财务拆分</b><span>结算 / 均摊</span></div><i>→</i>
-          <div class="evidence-node"><small>04</small><b>审计日志</b><span>可查询 / 可回看</span></div>
-        </div>
-        <div class="evidence-foot"><span>角色：超管 / 财务 / 销售</span><span>状态：待审 · 已确认 · 已终止</span><span>留痕：操作人 · 时间 · 条件</span></div>
-      </div>`,
-    'replenishment-rule': `
-      <div class="evidence-diagram evidence-replenish">
-        <div class="evidence-diagram-head"><div><span>RULE MAP / 02</span><strong>建议补货量不是一个黑盒数字</strong></div><em>PRD 计算口径</em></div>
-        <div class="evidence-formula-grid">
-          <div><small>01</small><b>日均销量</b><strong>周期销量 ÷ 天数</strong></div>
-          <div><small>02</small><b>可销售天数</b><strong>当前库存 ÷ 日均销量</strong></div>
-          <div><small>03</small><b>目标库存</b><strong>日均销量 × 补货天数</strong></div>
-        </div>
-        <div class="evidence-output"><span>系统输出</span><strong>建议补货量 = max(0, ceil(目标库存 − 当前库存))</strong></div>
-        <div class="evidence-foot"><span>输入维度：门店 · 品类 · 品牌 · 型号 · 规格</span><span>权限：管理员配置 · 普通员工查看</span></div>
-      </div>`,
-    'warning-linkage': `
-      <div class="evidence-diagram evidence-warning">
-        <div class="evidence-diagram-head"><div><span>LINKAGE MAP / 03</span><strong>从首页发现异常，到列表继续处理</strong></div><em>跨页面联动</em></div>
-        <div class="evidence-alert-layout">
-          <div class="evidence-alert-stack"><div class="evidence-alert alert-red"><b>库存年龄</b><strong>03</strong><span>需要处理</span></div><div class="evidence-alert alert-amber"><b>未到货</b><strong>08</strong><span>查看明细</span></div><div class="evidence-alert alert-blue"><b>相关列表</b><strong>12</strong><span>进入筛选</span></div></div>
-          <div class="evidence-link-arrow">→</div>
-          <div class="evidence-route"><div class="evidence-route-row"><span>首页卡片</span><b>保留筛选语义</b></div><div class="evidence-route-row"><span>列表页</span><b>继续处理</b></div><div class="evidence-route-row"><span>设置页</span><b>调整阈值</b></div></div>
-        </div>
-        <div class="evidence-state-row"><span>空数据</span><span>接口异常</span><span>权限不足</span><small>三种状态分别反馈</small></div>
-      </div>`
-  };
-  return visuals[type] || '';
-}
-
 function openProjectCase(projectId) {
   const project = CASE_LIBRARY[projectId];
   if (!project) return;
-  $('#dialogKicker').textContent = project.kicker;
+  $('#dialogKicker').textContent = 'PROJECT EVIDENCE';
   $('#dialogIndex').textContent = project.index;
   $('#dialogTitle').textContent = project.title;
   $('#dialogSummary').textContent = project.summary;
   $('#dialogRole').textContent = project.role;
   $('#dialogFocus').textContent = project.focus;
   $('#dialogOutput').textContent = project.output;
-  const visualMarkup = renderEvidenceVisual(project.visualType);
-  $('#dialogVisualWrap').classList.toggle('is-hidden', !visualMarkup);
-  $('#dialogVisual').innerHTML = visualMarkup;
-  const heroImage = $('#dialogHeroImage');
-  heroImage.src = project.heroImage || '';
-  heroImage.alt = project.heroImage ? `${project.title} 代表画面` : '';
-  heroImage.classList.toggle('is-hidden', !project.heroImage);
-  $('.dialog-hero').classList.toggle('no-image', !project.heroImage);
-  $('#dialogContextTitle').textContent = project.contextTitle;
-  $('#dialogContext').textContent = project.context;
-  $('#dialogProblems').innerHTML = project.problems.map((item) => `<li>${item}</li>`).join('');
-  $('#dialogSolution').textContent = project.solution;
-  $('#dialogSolutionList').innerHTML = project.solutionPoints.map((item) => `<li>${item}</li>`).join('');
-  $('#dialogResult').textContent = project.result;
-  $('#dialogTags').innerHTML = project.tags.map((tag) => `<span>${tag}</span>`).join('');
-  $('#dialogEvidence').textContent = project.evidence || '当前案例基于已整理的项目 UI、简历和可见交付内容，线上结果数据待补充。';
-  const gallery = project.gallery || (project.heroImage ? [project.heroImage] : []);
-  const galleryWrap = $('.dialog-gallery-wrap');
-  galleryWrap.classList.toggle('is-hidden', gallery.length === 0);
-  $('#dialogGallery').innerHTML = gallery.map((src, index) => `<figure><img src="${src}" alt="${project.title} 过程画面 ${index + 1}" /><figcaption>${project.index} / 过程画面 ${String(index + 1).padStart(2, '0')}</figcaption></figure>`).join('');
   dialog.showModal();
   $('.case-dialog-scroll').scrollTop = 0;
 }
@@ -1148,6 +1093,7 @@ scheduleActiveNavUpdate();
 
 initHeroLens();
 initExperience();
+initFeaturedWork();
 initReveal();
 if (window.location.hash === '#contact') {
   scrollToContact({ behavior: 'auto', updateHistory: false });

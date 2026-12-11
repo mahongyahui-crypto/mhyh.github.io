@@ -100,7 +100,7 @@ function evidence(record) {
 export const PROJECT_EVIDENCE = Object.freeze([
   evidence({
     project_id: 'project.chaodian-saas', evidence_id: 'evidence.chaodian-saas.ui-flow',
-    project_name: '超掌柜餐饮 SaaS', personal_role: 'UI 设计师；在无专职产品经理的早期阶段参与功能和流程研究',
+    project_name: '餐饮 SaaS 管理系统', personal_role: 'UI 设计师；在无专职产品经理的早期阶段参与功能和流程研究',
     work_content: '参与 PC 管理后台、点餐端、平板端及打印相关界面从 0 到 1 设计；自主研究功能、操作流程和异常场景，输出高保真 UI 并根据汇报反馈迭代。',
     supported_skills: ['UI 设计', '高保真 UI', '业务流程研究', '异常场景梳理', 'SaaS', 'B 端'],
     supported_responsibilities: ['功能研究', '操作流程梳理', '高保真设计', '设计迭代', '汇报沟通'],
@@ -110,7 +110,7 @@ export const PROJECT_EVIDENCE = Object.freeze([
   }),
   evidence({
     project_id: 'project.wanji-enterprise-pc', evidence_id: 'evidence.wanji-enterprise-pc.visual-upgrade',
-    project_name: '万机管家企业版 ERP PC', personal_role: 'UI 设计师；独立主导整套 UI 视觉升级',
+    project_name: '企业级 ERP 视觉升级', personal_role: 'UI 设计师；独立主导整套 UI 视觉升级',
     work_content: '涉及工作台、数据看板、库存列表等核心页面；设计周期约 1 个月，完成设计并交付开发。',
     supported_skills: ['UI 设计', '视觉升级', 'PC 后台', '数据看板', 'ERP', 'B 端'],
     supported_responsibilities: ['独立主导 UI 视觉升级', '核心页面设计', '开发交付'],
@@ -120,7 +120,7 @@ export const PROJECT_EVIDENCE = Object.freeze([
   }),
   evidence({
     project_id: 'project.wanji-store-pc', evidence_id: 'evidence.wanji-store-pc.component-library',
-    project_name: '万机管家门店版 ERP PC', personal_role: 'UI 设计师；参与从 0 到 1 建设并独立搭建 PC 端 UI 组件库',
+    project_name: '门店进销存管理系统', personal_role: 'UI 设计师；参与从 0 到 1 建设并独立搭建 PC 端 UI 组件库',
     work_content: '负责相关 UI 设计和设计规范，与研发共建组件使用机制；开发侧组件使用率约 85%。',
     supported_skills: ['UI 设计', 'PC 后台', '组件库', '设计规范', 'ERP', 'B 端'],
     supported_responsibilities: ['从 0 到 1 设计', '组件库搭建', '设计规范建设', '研发协作'],
@@ -130,7 +130,7 @@ export const PROJECT_EVIDENCE = Object.freeze([
   }),
   evidence({
     project_id: 'project.recycle-order', evidence_id: 'evidence.recycle-order.ui',
-    project_name: '回收接单侠', personal_role: 'UI 设计师；独立负责从 0 到 1 的 UI 设计',
+    project_name: '二手回收交易平台', personal_role: 'UI 设计师；独立负责从 0 到 1 的 UI 设计',
     work_content: '负责回收业务相关页面、状态和交互细节设计，相关功能已上线。',
     supported_skills: ['UI 设计', '移动端设计', '状态设计', '业务流程'],
     supported_responsibilities: ['独立负责从 0 到 1 UI 设计', '状态设计', '上线交付'],
@@ -218,23 +218,23 @@ export const CITY_TERMS = Object.freeze(['成都', '北京', '上海', '深圳',
 export const REQUIRED_SKILL_CATALOG = Object.freeze([
   { label: 'UI / UX 设计', terms: ['ui', 'ux', '用户体验', '界面设计'], evidence: '两段主要正式工作经历均为 UI 设计师', resume: true },
   { label: 'Figma', terms: ['figma'], evidence: '当前资料记录有 Figma 相关使用经历；“熟练”深度仍需逐项核实', resume: true },
-  { label: 'ERP / SaaS / B 端', terms: ['erp', 'saas', 'b端', '企业服务'], evidence: '超掌柜餐饮 SaaS、万机管家企业版与门店版 ERP', resume: true },
+  { label: 'ERP / SaaS / B 端', terms: ['erp', 'saas', 'b端', '企业服务'], evidence: '餐饮 SaaS 管理系统、企业与门店 ERP', resume: true },
   { label: '交互与高保真设计', terms: ['交互设计', '交互', '高保真', '原型'], evidence: '多端业务流程、状态和高保真 UI 设计经历', resume: true },
-  { label: '组件库 / 设计规范', terms: ['组件库', '设计系统', '设计规范', 'design system'], evidence: '万机管家门店版 ERP PC 组件库与规范', resume: true },
+  { label: '组件库 / 设计规范', terms: ['组件库', '设计系统', '设计规范', 'design system'], evidence: '门店进销存管理系统 组件库与规范', resume: true },
   { label: '前端开发', terms: ['javascript', 'typescript', 'react', 'vue', '前端开发'], evidence: '当前已确认履历未记录正式前端开发经历', resume: false }
 ]);
 
 export const EXPERIENCE_CATALOG = Object.freeze([
   { label: '产品 / UI / UX 设计', terms: ['产品设计', 'ui设计', 'ux设计', '设计师'], weight: 1, resume: true, evidence: '两段主要正式工作经历均为 UI 设计师' },
-  { label: 'ERP / SaaS / B 端项目', terms: ['erp', 'saas', 'b端', '企业版', '门店版'], weight: 1, resume: true, evidence: '超掌柜餐饮 SaaS、万机管家企业版与门店版 ERP' },
-  { label: 'App / 移动端项目', terms: ['app', '移动端', '手机端'], weight: 1, resume: true, evidence: '企业版 App、连锁版 App、回收接单侠与私域商城' },
+  { label: 'ERP / SaaS / B 端项目', terms: ['erp', 'saas', 'b端', '企业版', '门店版'], weight: 1, resume: true, evidence: '餐饮 SaaS 管理系统、企业与门店 ERP' },
+  { label: 'App / 移动端项目', terms: ['app', '移动端', '手机端'], weight: 1, resume: true, evidence: '企业版 App、连锁版 App、二手回收交易平台与私域商城' },
   { label: 'PC / 后台项目', terms: ['pc', '后台', '管理系统'], weight: 1, resume: true, evidence: '企业版与门店版 ERP PC、CRM 与 IM 系统' }
 ]);
 
 export const INDUSTRY_CATALOG = Object.freeze([
-  { label: '企业服务 / SaaS / ERP', terms: ['企业服务', 'saas', 'erp', 'crm'], matchScore: 100, resume: true, evidence: '超掌柜餐饮 SaaS、万机管家 ERP、CRM 系统' },
-  { label: '零售 / 门店 / 连锁 / 电商', terms: ['零售', '门店', '连锁', '电商', '商城'], matchScore: 80, resume: true, evidence: '万机管家门店版、连锁版 App、私域商城' },
-  { label: '二手 3C / 回收', terms: ['二手', '3c', '回收', '循环经济'], matchScore: 100, resume: true, evidence: '回收接单侠及门店回收业务' }
+  { label: '企业服务 / SaaS / ERP', terms: ['企业服务', 'saas', 'erp', 'crm'], matchScore: 100, resume: true, evidence: '餐饮 SaaS 管理系统、企业级 ERP、CRM 系统' },
+  { label: '零售 / 门店 / 连锁 / 电商', terms: ['零售', '门店', '连锁', '电商', '商城'], matchScore: 80, resume: true, evidence: '门店进销存管理系统、连锁版 App、私域商城' },
+  { label: '二手 3C / 回收', terms: ['二手', '3c', '回收', '循环经济'], matchScore: 100, resume: true, evidence: '二手回收交易平台及门店回收业务' }
 ]);
 
 export const BONUS_CATALOG = Object.freeze([
