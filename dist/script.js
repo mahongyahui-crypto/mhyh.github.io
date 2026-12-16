@@ -611,7 +611,7 @@ function renderRadar(dimensions) {
   const data = dimensions.map((dimension, index) => radarPoint(cx, cy, radius, index, total, dimension.score ?? 0)).join(' ');
   const dots = dimensions.map((dimension, index) => {
     const point = radarPoint(cx, cy, radius, index, total, dimension.score ?? 0).split(',');
-    return dimension.score === null ? '' : `<circle cx="${point[0]}" cy="${point[1]}" r="3.5" />`;
+    return dimension.score === null ? '' : `<circle cx="${point[0]}" cy="${point[1]}" r="4.2" />`;
   }).join('');
   return `<g class="radar-grid">${grid}</g><g class="radar-axes">${axes}</g><polygon class="radar-data" points="${data}" />${dots}<g class="radar-labels">${labels}</g>`;
 }
@@ -635,14 +635,18 @@ function renderTrace(result) {
     }).join('');
   }
   if (resumeTrace) {
-    resumeTrace.innerHTML = result.requirements.length
-      ? result.requirements.map((requirement) => {
+    const statusOrder = { unmet: 0, pending: 1, supported: 2 };
+    const orderedRequirements = [...result.requirements].sort((a, b) => (statusOrder[a.status] ?? 3) - (statusOrder[b.status] ?? 3));
+    resumeTrace.innerHTML = orderedRequirements.length
+      ? `<div class="trace-requirement-scroll">${orderedRequirements.map((requirement) => {
         const evidenceMarkup = requirement.evidence?.length
-          ? requirement.evidence.map((record) => `<div class="trace-evidence"><b>${escapeHTML(record.project_name)}</b><span>${escapeHTML(record.personal_role)}。${escapeHTML(record.work_content)}</span>${record.portfolio_status === 'linked' && record.portfolio_reference ? `<button class="evidence-portfolio-trigger" type="button" data-project="${escapeHTML(record.portfolio_reference)}">查看相关作品 ${chevronIcon('right')}</button>` : ''}</div>`).join('')
-          : '<span class="trace-empty">当前没有可直接关联的项目证据；不把未记录视为不具备。</span>';
+          ? requirement.evidence.map((record) => `<div class="trace-evidence"><b>${escapeHTML(record.project_name)}</b><span>${escapeHTML(record.work_content)}</span>${record.portfolio_status === 'linked' && record.portfolio_reference ? `<button class="evidence-portfolio-trigger" type="button" data-project="${escapeHTML(record.portfolio_reference)}">查看相关作品 ${chevronIcon('right')}</button>` : ''}</div>`).join('')
+          : '<span class="trace-empty">当前资料未记录直接对应的项目证据。</span>';
+        const titleText = requirement.normalized_requirement || requirement.original_text;
         const sourceText = requirement.source_text || requirement.source_texts?.[0] || requirement.original_text;
-        return `<details class="trace-requirement trace-status-${escapeHTML(requirement.status)}"><summary><span class="trace-requirement-head"><b>${escapeHTML(requirement.normalized_requirement || requirement.original_text)}</b><span>${escapeHTML(requirement.status_label)}${requirement.priority ? ' · 优先条件' : ''}</span></span><small class="trace-source">JD原文：${escapeHTML(sourceText)}</small></summary><div class="trace-requirement-body"><p>${escapeHTML(requirement.explanation)}</p><small>核验口径：${escapeHTML(requirement.verification_criteria)}</small><div class="trace-evidence-list">${evidenceMarkup}</div></div></details>`;
-      }).join('')
+        const showSource = sourceText && normalize(sourceText) !== normalize(titleText);
+        return `<details class="trace-requirement trace-status-${escapeHTML(requirement.status)}"><summary><span class="trace-requirement-head"><b>${escapeHTML(titleText)}</b><span class="trace-status-tag is-${escapeHTML(requirement.status)}">${escapeHTML(requirement.status_label)}${requirement.priority ? ' · 优先' : ''}</span></span></summary><div class="trace-requirement-body">${showSource ? `<small class="trace-source-inline">JD原文：${escapeHTML(sourceText)}</small>` : ''}<p>${escapeHTML(requirement.explanation)}</p><div class="trace-evidence-list">${evidenceMarkup}</div></div></details>`;
+      }).join('')}</div>`
       : '<p class="trace-empty">没有足够的有效 JD 要求可供逐项对照。</p>';
   }
   if (jdTraceCount) jdTraceCount.textContent = `${result.dimensions.length} 项`;

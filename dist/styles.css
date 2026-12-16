@@ -9226,11 +9226,11 @@ html.project-lightbox-open {
 
 .match-result .result-summary.result-summary--compact {
   display: grid;
-  grid-template-columns: minmax(0, 1.35fr) minmax(220px, 280px);
-  gap: clamp(20px, 3.5vw, 48px);
+  grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr);
+  gap: clamp(24px, 4vw, 56px);
   align-items: center;
   margin-top: 16px;
-  padding: 0 0 22px;
+  padding: 0 0 24px;
 }
 
 .match-result .result-risk.result-risk--inline[hidden],
@@ -9301,41 +9301,51 @@ html.project-lightbox-open {
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding-left: clamp(20px, 3vw, 40px);
+  padding-left: clamp(24px, 4vw, 56px);
   border-left: 1px solid var(--line-dark);
   text-align: center;
 }
 
 .match-result .result-radar-compact .result-label {
   margin: 0 0 4px;
-  font-size: 12px;
+  font-size: 13px;
   letter-spacing: .06em;
-  color: #666661;
+  color: #555550;
 }
 
 .match-result .result-radar-compact #radarChart {
   display: block;
-  width: min(100%, 256px);
+  width: min(100%, 340px);
   height: auto;
   margin: 0 auto;
   overflow: visible;
 }
 
+.match-result .result-radar-compact #radarChart .radar-data {
+  fill: rgb(17 17 17 / 9%);
+  stroke: var(--ink);
+  stroke-width: 2.2;
+}
+
+.match-result .result-radar-compact #radarChart circle {
+  fill: var(--ink);
+}
+
 .match-result .result-radar-compact .radar-label-name {
-  fill: #4f4f4a;
-  font-size: 11px;
-  font-weight: 500;
+  fill: #333330;
+  font-size: 12px;
+  font-weight: 600;
 }
 
 .match-result .result-radar-compact .radar-label-score {
   fill: var(--ink);
-  font: 700 11px var(--mono);
+  font: 700 12px var(--mono);
 }
 
 .match-result .result-radar-compact .radar-label-score.is-na {
   fill: #9a9a94;
   font-family: var(--sans);
-  font-size: 10px;
+  font-size: 10.5px;
   font-weight: 400;
 }
 
@@ -9344,7 +9354,7 @@ html.project-lightbox-open {
   color: #858580;
   font-size: 11px;
   line-height: 1.5;
-  max-width: 260px;
+  max-width: 340px;
 }
 
 .match-result .result-hard-gates.is-all-passed {
@@ -9471,6 +9481,83 @@ html.project-lightbox-open {
 
 .match-result .result-trace > details[hidden] {
   display: none;
+}
+
+/* Compact, bounded-height item-by-item trace list. */
+.match-result .trace-requirement-scroll {
+  max-height: 320px;
+  overflow-y: auto;
+  padding-right: 6px;
+}
+
+.match-result .result-trace .trace-requirement > summary {
+  padding: 11px 28px 11px 0;
+}
+
+.match-result .result-trace .trace-requirement:not([open]) > summary::after {
+  content: '+';
+  top: 11px;
+  right: 2px;
+  font-size: 18px;
+}
+
+.match-result .result-trace .trace-requirement[open] > summary::after {
+  content: '−';
+  top: 11px;
+  right: 2px;
+  font-size: 18px;
+}
+
+.match-result .result-trace .trace-requirement-head {
+  align-items: center;
+  gap: 12px;
+}
+
+.match-result .result-trace .trace-requirement-head b {
+  font-size: 14px;
+  font-weight: 550;
+  line-height: 1.45;
+}
+
+.match-result .trace-status-tag {
+  flex: none;
+  padding: 2px 8px;
+  border: 1px solid #d6d6d0;
+  border-radius: 999px;
+  background: #fafaf8;
+  color: #555550;
+  font-size: 11px;
+  line-height: 1.4;
+}
+
+.match-result .trace-status-tag.is-unmet {
+  border-color: #dfbeb9;
+  background: #fdf6f5;
+  color: #8c2f25;
+}
+
+.match-result .trace-status-tag.is-pending {
+  border-color: #dcd6c4;
+  background: #fbf9f2;
+  color: #5d5336;
+}
+
+.match-result .result-trace .trace-requirement-body {
+  padding: 2px 0 12px;
+}
+
+.match-result .result-trace .trace-requirement-body p {
+  margin: 0 0 8px;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.match-result .trace-source-inline {
+  display: block;
+  margin-bottom: 6px;
+  color: #777771;
+  font-size: 12px;
+  line-height: 1.5;
 }
 
 .match-result #evidenceDrawer .evidence-item {
