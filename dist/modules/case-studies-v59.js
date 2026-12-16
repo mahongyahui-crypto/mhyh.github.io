@@ -47,7 +47,7 @@ const waveSvg = $(".wave-progress");
 const waveClip = $("[data-wave-clip]");
 const ambientLight = $(".ambient-light");
 const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
-const compactFlow = matchMedia("(max-width: 980px)");
+const compactFlow = matchMedia("(max-width: 1024px)");
 const finePointer = matchMedia("(hover: hover) and (pointer: fine)");
 
 const STORAGE_KEY = "harper-v59-demo-state";

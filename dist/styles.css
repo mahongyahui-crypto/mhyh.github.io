@@ -9928,6 +9928,77 @@ html.project-lightbox-open {
   }
 }
 
+/* V5.9.76: Tablet & narrow-window (<= 1024px) — move floating side rails into
+   the clean topbar menu so nothing ever overlaps Archive / Experience / Carousel. */
+@media (max-width: 1024px) {
+  .topbar {
+    height: 72px;
+    padding: 0 clamp(16px, 3.5vw, 32px);
+  }
+
+  .topbar .nav-toggle {
+    display: block;
+    position: relative;
+    z-index: 22;
+    margin-left: 14px;
+    flex-shrink: 0;
+  }
+
+  .topbar .nav {
+    display: none;
+    position: fixed;
+    top: 72px;
+    left: 0;
+    right: 0;
+    width: auto;
+    margin-top: 0;
+    padding: 12px clamp(20px, 4vw, 36px) 20px;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 2px;
+    border-radius: 0;
+    border-bottom: 1px solid var(--line-dark);
+    background: rgba(255, 255, 255, .97);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    box-shadow: 0 14px 36px rgb(17 17 17 / 8%);
+    z-index: 70;
+    transform: none;
+  }
+
+  .topbar .nav.is-open {
+    display: flex;
+  }
+
+  .topbar .nav a.nav-link {
+    width: 100%;
+    min-height: 46px;
+    height: auto;
+    padding: 11px 6px;
+    justify-content: flex-start;
+    text-align: left;
+    color: var(--ink);
+  }
+
+  .topbar .nav-contact {
+    display: none !important;
+  }
+
+  .topbar .nav a.nav-contact-mobile-link {
+    display: flex;
+  }
+
+  main > section.section-pad:not(#home):not(.signal-bar),
+  footer.footer.section-pad {
+    padding-left: clamp(20px, 4vw, 40px);
+    padding-right: clamp(20px, 4vw, 40px);
+  }
+
+  #work.featured-work-section.section-pad {
+    padding-inline: clamp(16px, 3.5vw, 32px);
+  }
+}
+
 /* V5.9.75: Mobile responsive integrity — remove legacy 92px left-rail offset on #home,
    keep Hero title within 360px+ viewports, and prevent horizontal page overflow. */
 @media (max-width: 680px) {
@@ -9935,6 +10006,15 @@ html.project-lightbox-open {
   body {
     overflow-x: clip;
     max-width: 100%;
+  }
+
+  .topbar {
+    height: 68px;
+    padding: 0 16px;
+  }
+
+  .topbar .nav {
+    top: 68px;
   }
 
   main > section#home.section-pad {
