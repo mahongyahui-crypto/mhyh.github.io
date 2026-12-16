@@ -128,7 +128,7 @@ function artMarkup(project, usage) {
 function posterMarkup(project, index) {
   const palette = project.palette;
   const cardCopy = project.cardSummary || project.summary;
-  const footLabel = project.detailReady && project.detailHref ? "查看案例详情" : "CASE STUDY · 整理中";
+  const footLabel = project.detailReady && project.detailHref ? "查看完整案例" : "查看项目概览";
   return '<button class="poster" type="button" data-project-index="' + index + '" data-project-id="' + escapeHTML(project.id) + '" data-motif="' + escapeHTML(project.motif) + '" data-slot="hidden" aria-label="' + number(index + 1) + " " + escapeHTML(project.title) + (project.detailReady && project.detailHref ? "，点击进入项目详情" : "，详情内容待补充") + '" tabindex="-1" style="--tone-a:' + palette[0] + ";--tone-b:" + palette[1] + ";--tone-c:" + palette[2] + '">' +
     '<span class="poster-paper" data-motif="' + escapeHTML(project.motif) + '">' +
       '<span class="poster-topline"><span>' + number(index + 1) + '</span><span class="poster-type">' + escapeHTML(project.type) + '</span></span>' +
@@ -155,7 +155,11 @@ function mountProjects() {
 }
 
 function openProjectDetail(project) {
-  if (!project?.detailReady || !project.detailHref) return false;
+  if (!project) return false;
+  if (typeof window.__OPEN_CASE_READER__ === "function") {
+    return window.__OPEN_CASE_READER__(project.id);
+  }
+  if (!project.detailReady || !project.detailHref) return false;
   window.open(project.detailHref, "_blank", "noopener,noreferrer");
   return true;
 }
@@ -398,25 +402,16 @@ function updateArchivePreview() {
   const image = project.image
     ? '<img src="' + escapeHTML(project.image) + '" alt="' + escapeHTML(project.imageAlt || "") + '" loading="lazy">'
     : '<span class="preview-placeholder">CASE STUDY<br>案例整理中</span>';
-  const previewAction = project.detailReady && project.detailHref
-    ? '<span class="preview-cta">查看完整案例 ' + icon("right") + '</span>'
-    : '';
+  const previewAction = '<span class="preview-cta">' + (project.detailReady && project.detailHref ? '查看完整案例 ' : '查看项目概览 ') + icon("right") + '</span>';
   archivePreview.innerHTML = '<div class="preview-image" style="--tone-a:' + project.palette[0] + ';--tone-b:' + project.palette[1] + '">' + image + '</div>' +
     '<div class="preview-meta"><span>FILE / ' + number(archiveSelected + 1) + ' / ' + number(projects.length) + '</span><span>' + escapeHTML(project.type) + '</span></div>' +
     '<h3 class="preview-title">' + escapeHTML(project.title) + '</h3>' +
     '<p class="preview-summary">' + escapeHTML(project.summary) + '</p>' +
     '<div class="preview-foot"><span class="preview-status">' + escapeHTML(project.status) + '</span>' + previewAction + '</div>';
-  if (project.detailReady && project.detailHref) {
-    archivePreview.dataset.previewDetail = "true";
-    archivePreview.setAttribute("role", "link");
-    archivePreview.tabIndex = 0;
-    archivePreview.setAttribute("aria-label", project.title + "，点击进入项目详情");
-  } else {
-    delete archivePreview.dataset.previewDetail;
-    archivePreview.removeAttribute("role");
-    archivePreview.removeAttribute("tabindex");
-    archivePreview.setAttribute("aria-label", "当前项目快速预览");
-  }
+  archivePreview.dataset.previewDetail = "true";
+  archivePreview.setAttribute("role", "button");
+  archivePreview.tabIndex = 0;
+  archivePreview.setAttribute("aria-label", project.title + "，点击打开项目详情");
   saved();
 }
 
@@ -747,8 +742,11 @@ function installCarouselEvents() {
       }
       const index = Number(card.dataset.projectIndex);
       const project = projects[index];
-      if (openProjectDetail(project)) return;
-      if (index !== activeIndex) changeActive(index, "card");
+      if (index !== activeIndex) {
+        changeActive(index, "card");
+        return;
+      }
+      openProjectDetail(project);
     });
   });
   archivePreview.addEventListener("keydown", (event) => {
