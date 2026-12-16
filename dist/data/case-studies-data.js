@@ -61,7 +61,7 @@ export const CASE_RECORDS = [
       },
       {
         id: 'upgrade-modal',
-        src: 'assets/cases/wanji-erp/upgrade-modal.webp',
+        src: 'assets/cases/wanji-erp/upgrade-modal.webp?v=20261216-v59.73',
         alt: '工作台视觉焕新公告弹窗',
         caption: '视觉焕新弹窗：首次进入轻量告知核心变化'
       },
@@ -190,10 +190,10 @@ export const CASE_RECORDS = [
                 badge: '首次进入轻量告知变化',
                 mediaId: 'upgrade-modal',
                 hotspot: {
-                  left: 35.1,
-                  top: 70.4,
-                  width: 29.8,
-                  height: 8.4,
+                  left: 36.0,
+                  top: 61.8,
+                  width: 27.7,
+                  height: 7.1,
                   target: 'guide',
                   tip: '点击「立即体验」'
                 }
