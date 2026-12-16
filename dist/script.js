@@ -594,19 +594,19 @@ function radarPoint(cx, cy, radius, index, total, value = 100) {
 function renderRadar(dimensions) {
   const cx = 150;
   const cy = 150;
-  const radius = 84;
+  const radius = 78;
   const total = dimensions.length;
   const grid = [25, 50, 75, 100].map((level) => `<polygon points="${dimensions.map((_, index) => radarPoint(cx, cy, radius, index, total, level)).join(' ')}" />`).join('');
   const axes = dimensions.map((_, index) => `<line x1="${cx}" y1="${cy}" x2="${radarPoint(cx, cy, radius, index, total).split(',')[0]}" y2="${radarPoint(cx, cy, radius, index, total).split(',')[1]}" />`).join('');
   const labels = dimensions.map((dimension, index) => {
-    const point = radarPoint(cx, cy, radius + 28, index, total).split(',');
+    const point = radarPoint(cx, cy, radius + 34, index, total).split(',');
     const x = Number(point[0]);
     const y = Number(point[1]);
     const anchor = x < cx - 5 ? 'end' : x > cx + 5 ? 'start' : 'middle';
     const isNa = dimension.score === null || typeof dimension.score === 'undefined';
     const scoreText = isNa ? '未提及' : String(dimension.score);
-    const labelY = y < cy - 60 ? y - 6 : y;
-    return `<text x="${x.toFixed(1)}" y="${labelY.toFixed(1)}" text-anchor="${anchor}"><tspan class="radar-label-name">${escapeHTML(dimension.shortLabel || dimension.label)}</tspan><tspan x="${x.toFixed(1)}" dy="14" class="radar-label-score${isNa ? ' is-na' : ''}">${escapeHTML(scoreText)}</tspan></text>`;
+    const labelY = y < cy - 60 ? y - 6 : y > cy + 50 ? y + 4 : y - 4;
+    return `<text x="${x.toFixed(1)}" y="${labelY.toFixed(1)}" text-anchor="${anchor}"><tspan class="radar-label-name">${escapeHTML(dimension.shortLabel || dimension.label)}</tspan><tspan x="${x.toFixed(1)}" dy="15" class="radar-label-score${isNa ? ' is-na' : ''}">${escapeHTML(scoreText)}</tspan></text>`;
   }).join('');
   const data = dimensions.map((dimension, index) => radarPoint(cx, cy, radius, index, total, dimension.score ?? 0)).join(' ');
   const dots = dimensions.map((dimension, index) => {
@@ -627,6 +627,19 @@ function renderDimensionCards(dimensions) {
   }).join('');
 }
 
+let activeTraceRequirements = [];
+
+function renderTraceDetailMarkup(requirement) {
+  if (!requirement) return '<p class="trace-empty">请选择左侧任意一条 JD 要求查看对应证据。</p>';
+  const titleText = requirement.normalized_requirement || requirement.original_text;
+  const sourceText = requirement.source_text || requirement.source_texts?.[0] || requirement.original_text;
+  const showSource = sourceText && normalize(sourceText) !== normalize(titleText);
+  const evidenceMarkup = requirement.evidence?.length
+    ? requirement.evidence.map((record) => `<article class="trace-evidence"><div class="trace-evidence-head"><b>${escapeHTML(record.project_name)}</b>${record.portfolio_status === 'linked' && record.portfolio_reference ? `<button class="evidence-portfolio-trigger" type="button" data-project="${escapeHTML(record.portfolio_reference)}">查看相关作品 ${chevronIcon('right')}</button>` : ''}</div><span>${escapeHTML(record.work_content)}</span></article>`).join('')
+    : '<span class="trace-empty">当前资料未记录直接对应的项目证据。</span>';
+  return `<div class="trace-detail-head"><h4>${escapeHTML(titleText)}</h4><span class="trace-status-tag is-${escapeHTML(requirement.status)}">${escapeHTML(requirement.status_label)}${requirement.priority ? ' · 优先' : ''}</span></div>${showSource ? `<small class="trace-source-inline">JD原文：${escapeHTML(sourceText)}</small>` : ''}<p class="trace-detail-explanation">${escapeHTML(requirement.explanation)}</p><div class="trace-detail-evidence-label">关联经历与项目证据</div><div class="trace-evidence-list">${evidenceMarkup}</div>`;
+}
+
 function renderTrace(result) {
   if (jdTrace) {
     jdTrace.innerHTML = result.dimensions.map((dimension) => {
@@ -636,18 +649,17 @@ function renderTrace(result) {
   }
   if (resumeTrace) {
     const statusOrder = { unmet: 0, pending: 1, supported: 2 };
-    const orderedRequirements = [...result.requirements].sort((a, b) => (statusOrder[a.status] ?? 3) - (statusOrder[b.status] ?? 3));
-    resumeTrace.innerHTML = orderedRequirements.length
-      ? `<div class="trace-requirement-scroll">${orderedRequirements.map((requirement) => {
-        const evidenceMarkup = requirement.evidence?.length
-          ? requirement.evidence.map((record) => `<div class="trace-evidence"><b>${escapeHTML(record.project_name)}</b><span>${escapeHTML(record.work_content)}</span>${record.portfolio_status === 'linked' && record.portfolio_reference ? `<button class="evidence-portfolio-trigger" type="button" data-project="${escapeHTML(record.portfolio_reference)}">查看相关作品 ${chevronIcon('right')}</button>` : ''}</div>`).join('')
-          : '<span class="trace-empty">当前资料未记录直接对应的项目证据。</span>';
+    activeTraceRequirements = [...result.requirements].sort((a, b) => (statusOrder[a.status] ?? 3) - (statusOrder[b.status] ?? 3));
+    if (!activeTraceRequirements.length) {
+      resumeTrace.innerHTML = '<p class="trace-empty">没有足够的有效 JD 要求可供逐项对照。</p>';
+    } else {
+      const listMarkup = activeTraceRequirements.map((requirement, index) => {
         const titleText = requirement.normalized_requirement || requirement.original_text;
-        const sourceText = requirement.source_text || requirement.source_texts?.[0] || requirement.original_text;
-        const showSource = sourceText && normalize(sourceText) !== normalize(titleText);
-        return `<details class="trace-requirement trace-status-${escapeHTML(requirement.status)}"><summary><span class="trace-requirement-head"><b>${escapeHTML(titleText)}</b><span class="trace-status-tag is-${escapeHTML(requirement.status)}">${escapeHTML(requirement.status_label)}${requirement.priority ? ' · 优先' : ''}</span></span></summary><div class="trace-requirement-body">${showSource ? `<small class="trace-source-inline">JD原文：${escapeHTML(sourceText)}</small>` : ''}<p>${escapeHTML(requirement.explanation)}</p><div class="trace-evidence-list">${evidenceMarkup}</div></div></details>`;
-      }).join('')}</div>`
-      : '<p class="trace-empty">没有足够的有效 JD 要求可供逐项对照。</p>';
+        const active = index === 0;
+        return `<button class="trace-split-item${active ? ' is-active' : ''}" type="button" role="option" aria-selected="${active ? 'true' : 'false'}" data-trace-index="${index}"><span class="trace-split-title">${escapeHTML(titleText)}</span><span class="trace-status-tag is-${escapeHTML(requirement.status)}">${escapeHTML(requirement.status_label)}${requirement.priority ? ' · 优先' : ''}</span></button>`;
+      }).join('');
+      resumeTrace.innerHTML = `<div class="trace-split"><div class="trace-split-list" role="listbox" aria-label="JD 逐项要求列表">${listMarkup}</div><div class="trace-split-detail" id="traceSplitDetail" aria-live="polite">${renderTraceDetailMarkup(activeTraceRequirements[0])}</div></div>`;
+    }
   }
   if (jdTraceCount) jdTraceCount.textContent = `${result.dimensions.length} 项`;
   if (resumeTraceCount) resumeTraceCount.textContent = `${result.requirements.length} 条对照`;
@@ -1022,6 +1034,23 @@ evidenceList?.addEventListener('click', (event) => {
 });
 
 resumeTrace?.addEventListener('click', (event) => {
+  const traceItem = event.target.closest('.trace-split-item');
+  if (traceItem) {
+    const index = Number(traceItem.dataset.traceIndex);
+    const requirement = activeTraceRequirements[index];
+    if (!requirement) return;
+    $$('.trace-split-item', resumeTrace).forEach((item) => {
+      const active = item === traceItem;
+      item.classList.toggle('is-active', active);
+      item.setAttribute('aria-selected', active ? 'true' : 'false');
+    });
+    const detail = $('#traceSplitDetail', resumeTrace);
+    if (detail) {
+      detail.innerHTML = renderTraceDetailMarkup(requirement);
+      detail.scrollTop = 0;
+    }
+    return;
+  }
   const trigger = event.target.closest('.evidence-portfolio-trigger');
   if (!trigger) return;
   event.preventDefault();
