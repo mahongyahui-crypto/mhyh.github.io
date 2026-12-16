@@ -71,6 +71,7 @@ let pointerInside = false;
 let keyboardFocusInside = false;
 let dragging = false;
 let dragActive = false;
+let pointerCaptured = false;
 let dragStartX = 0;
 let dragStartY = 0;
 let dragOffset = 0;
@@ -303,9 +304,12 @@ function changeActive(index, source = "manual") {
   }
 }
 
+let currentStageTop = 92;
+
 function readStageTop() {
   const headerHeight = Math.ceil(document.querySelector('.topbar')?.getBoundingClientRect().height || 76);
   const value = headerHeight + 16;
+  currentStageTop = value;
   document.querySelector('[data-featured-work-root]')?.style.setProperty('--case-header-height', `${headerHeight}px`);
   stickyStage.style.top = `${value}px`;
   return value;
@@ -334,6 +338,12 @@ function setScrollGeometry() {
 }
 
 function updateEntrance() {
+  if (!reducedMotion.matches) {
+    const liveSectionTop = section.getBoundingClientRect().top + window.scrollY;
+    scrollStart = Math.max(0, liveSectionTop - currentStageTop);
+    const liveTravel = storyTravelSpacer.getBoundingClientRect().height;
+    if (liveTravel > 1) scrollTravel = liveTravel;
+  }
   const progress = reducedMotion.matches ? 1 : clamp((window.scrollY - scrollStart) / Math.max(1, scrollTravel), 0, 1);
   currentProgress = progress;
   const titleOut = smoothstep((progress - .06) / .42);
@@ -348,10 +358,8 @@ function updateEntrance() {
   stickyStage.style.setProperty("--mask-opacity", String(maskOpacity));
   stickyStage.style.setProperty("--title-shift", titleShift + "px");
   stageContent.style.setProperty("--content-shift", contentShift + "px");
-  // Enable browsing as soon as the stage is visually settled. The remaining
-  // mask fade is imperceptible, but keeping controls inert through it makes
-  // already-visible arrows appear broken on short scroll gestures.
-  const visualSettled = titleOpacity <= .001 && maskOpacity <= .08 && carouselSettle <= .015;
+  // Enable browsing as soon as the title has cleared and cards are visibly unveiled.
+  const visualSettled = titleOpacity <= .02 && maskOpacity <= .25;
   const ready = reducedMotion.matches || visualSettled;
   entryState = ready ? "ready" : progress <= .015 ? "intro" : "transition";
   stickyStage.classList.toggle("is-ready", ready);
@@ -669,12 +677,12 @@ function pointerDown(event) {
   if (event.target.closest(".carousel-arrow, .play-toggle, a")) return;
   dragging = true;
   dragActive = false;
+  pointerCaptured = false;
   lastDragResult = { phase: "down", x: event.clientX, button: event.button };
   dragStartX = event.clientX;
   dragStartY = event.clientY;
   setDragOffset(0);
   resetHoverTarget();
-  carouselWindow.setPointerCapture?.(event.pointerId);
   syncAutoplay();
 }
 
@@ -685,6 +693,10 @@ function pointerMove(event) {
   if (!dragActive && Math.abs(dx) > 8 && Math.abs(dx) > Math.abs(dy) * 1.15) {
     dragActive = true;
     posterTrack.classList.add("is-dragging");
+    try {
+      carouselWindow.setPointerCapture?.(event.pointerId);
+      pointerCaptured = true;
+    } catch (_) {}
   }
   if (dragActive) {
     if (event.cancelable) event.preventDefault();
@@ -701,7 +713,10 @@ function pointerUp(event) {
   dragActive = false;
   posterTrack.classList.remove("is-dragging");
   setDragOffset(0);
-  try { carouselWindow.releasePointerCapture?.(event.pointerId); } catch (_) {}
+  if (pointerCaptured) {
+    pointerCaptured = false;
+    try { carouselWindow.releasePointerCapture?.(event.pointerId); } catch (_) {}
+  }
   if (didDrag) {
     hoverFired = true;
     hoverTriggeredCard = null;
@@ -793,6 +808,13 @@ function installCarouselEvents() {
     userPaused = !userPaused;
     syncAutoplay();
   });
+  const activeTitleEl = $("[data-active-title]");
+  if (activeTitleEl) {
+    activeTitleEl.style.cursor = "pointer";
+    activeTitleEl.addEventListener("click", () => {
+      if (entryIsReady() && projects[activeIndex]) openProjectDetail(projects[activeIndex]);
+    });
+  }
 }
 
 function initializeObservers() {
