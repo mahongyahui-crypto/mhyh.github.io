@@ -17,7 +17,15 @@ export const MATCH_DIMENSIONS = Object.freeze([
   { key: 'constraint', label: '任职条件匹配', shortLabel: '任职条件', weight: MATCH_WEIGHTS.constraint }
 ]);
 
-export const ANALYSIS_AS_OF = '2026-11-20';
+function getTodayISO() {
+  const now = new Date();
+  const year = now.getFullYear();
+  const month = String(now.getMonth() + 1).padStart(2, '0');
+  const day = String(now.getDate()).padStart(2, '0');
+  return `${year}-${month}-${day}`;
+}
+
+export const ANALYSIS_AS_OF = getTodayISO();
 
 export const CAREER_TIMELINE = Object.freeze([
   Object.freeze({ company: '西安腾宇网络科技有限公司', role: 'UI 设计师', start: '2021-06-01', end: '2022-05-31', display: '2021.06—2022.05' }),
@@ -56,6 +64,8 @@ export function getUiExperienceYears(asOf = ANALYSIS_AS_OF) {
 }
 
 const currentUiExperienceMonths = getUiExperienceMonths(ANALYSIS_AS_OF);
+const currentUiFullYears = Math.max(1, Math.floor(currentUiExperienceMonths / 12));
+const currentUiYearsDisplay = `${currentUiFullYears}年+ UI/UX 设计经验`;
 
 export const RESUME_PROFILE = Object.freeze({
   displayName: '马弘雅卉',
@@ -66,20 +76,20 @@ export const RESUME_PROFILE = Object.freeze({
   uiExperienceMonths: currentUiExperienceMonths,
   uiYears: currentUiExperienceMonths / 12,
   years: currentUiExperienceMonths / 12,
-  uiYearsDisplay: '5年+ UI/UX 设计经验',
+  uiYearsDisplay: currentUiYearsDisplay,
   formalProductManagerYears: 0,
   degree: '大专',
   degreeLabel: '全日制大专',
   major: '广告设计与制作',
-  locations: ['成都', '远程'],
+  locations: ['西安', '成都', '远程'],
   employment: '全职',
   salary: null,
   availability: null,
   travel: null,
-  tracks: ['UI 设计', 'UX 设计', 'B 端', 'SaaS', 'ERP', '后台', '企业版', '连锁', '门店', 'CRM', '小程序', '库存', '采购', '销售', '订单', '维修', '回收', '商城'],
+  tracks: ['UI 设计', 'UX 设计', 'B 端', 'SaaS', 'ERP', '后台', '企业版', '连锁', '门店', 'CRM', '小程序', '库存', '采购', '销售', '订单', '维修', '回收', '商城', 'FDE', 'AI Skill', 'Codex', '设计系统', '权限管理', '客服工作台', '以销定采'],
   confirmedFacts: [
     '三段正式工作经历均为 UI 设计师；2021 年 6 月开始计算 UI 设计经验。',
-    '截至 2026 年 11 月，资料口径为 5年+ UI/UX 设计经验，不提前写成 6 年。',
+    `截至 ${ANALYSIS_AS_OF}，资料口径按当前日期动态计算为 ${currentUiYearsDisplay}（约 ${currentUiExperienceMonths} 个月）。`,
     '陕西超掌柜于 2026-07-28 离职，西安腾为于 2026-07-29 入职，不存在两个月职业空档。',
     '可以分析产品设计、功能研究、交互思考、设计规范和真实产品交付，但不换算为正式产品经理任职年限。',
     '项目作品尚未全部上传不影响已确认履历事实的支持程度。'
@@ -90,7 +100,7 @@ const evidenceDefaults = {
   fact_confirmation_status: 'confirmed_by_candidate',
   evidence_source: '本人已确认履历资料',
   visibility: 'public_summary',
-  updated_at: '2026-11-20'
+  updated_at: ANALYSIS_AS_OF
 };
 
 function evidence(record) {
@@ -122,7 +132,7 @@ export const PROJECT_EVIDENCE = Object.freeze([
     project_id: 'project.wanji-store-pc', evidence_id: 'evidence.wanji-store-pc.component-library',
     project_name: '门店进销存管理系统', personal_role: 'UI 设计师；参与从 0 到 1 建设并独立搭建 PC 端 UI 组件库',
     work_content: '负责相关 UI 设计和设计规范，与研发共建组件使用机制；开发侧组件使用率约 85%。',
-    supported_skills: ['UI 设计', 'PC 后台', '组件库', '设计规范', 'ERP', 'B 端'],
+    supported_skills: ['UI 设计', 'PC 后台', '组件库', '设计规范', '设计系统', 'Design System', 'Figma', 'AI Skill', 'ERP', 'B 端'],
     supported_responsibilities: ['从 0 到 1 设计', '组件库搭建', '设计规范建设', '研发协作'],
     industry_terms: ['企业服务', 'ERP', '门店', '零售'], project_terms: ['ERP', 'PC', '后台', '门店', '组件库', '设计规范'],
     project_status: '约 1 个月完成并上线', confirmed_result: '产品约 200 家客户使用；开发侧组件使用率约 85%。该数据为项目事实口径，不等同于个人单独带来的业务增长。',
@@ -162,9 +172,9 @@ export const PROJECT_EVIDENCE = Object.freeze([
     project_id: 'project.erp-iterations', evidence_id: 'evidence.erp-iterations.delivery',
     project_name: 'ERP 日常需求迭代', personal_role: 'UI 设计师；个人独立完成企业版及门店版 ERP 需求设计与交付',
     work_content: '独立完成约 60 项需求设计与交付，参与需求评审、开发验收和用户反馈跟进；部分上线需求获得用户正面反馈。',
-    supported_skills: ['UI 设计', '需求分析', '交互设计', 'ERP', 'B 端', '开发验收', 'AI 辅助原型'],
+    supported_skills: ['UI 设计', '需求分析', '交互设计', 'ERP', 'B 端', '开发验收', 'AI 辅助原型', 'AI 工具', 'AI Skill', 'Codex', 'HTML', 'CSS', '以销定采', '权限管理'],
     supported_responsibilities: ['需求评审', '需求设计', '开发验收', '用户反馈跟进', '设计交付'],
-    industry_terms: ['企业服务', 'ERP', 'B 端', '门店'], project_terms: ['ERP', '企业版', '门店版', '需求迭代'],
+    industry_terms: ['企业服务', 'ERP', 'B 端', '门店'], project_terms: ['ERP', '企业版', '门店版', '需求迭代', '以销定采', '权限管理'],
     project_status: '持续迭代；约 60 项需求完成设计与交付', confirmed_result: '库存批量调价功能有真实用户好评截图；该反馈仅作为已记录的用户反馈证据，不外推为整体业务增长。',
     verification_status: 'user_feedback_screenshot_available', portfolio_status: 'not_uploaded', portfolio_reference: null, work_type: 'confirmed_experience'
   }),
@@ -172,9 +182,9 @@ export const PROJECT_EVIDENCE = Object.freeze([
     project_id: 'project.crm-im', evidence_id: 'evidence.crm-im.product-design',
     project_name: 'CRM 与 IM 客服系统', personal_role: '与另一位同事共同负责产品设计',
     work_content: '两个系统合计约半个多月完成并上线；CRM 主要供内部课程、销售、直播团队使用，IM 客服系统面向平台用户开放。',
-    supported_skills: ['产品设计', 'UI 设计', 'CRM', 'IM', '企业服务'],
+    supported_skills: ['产品设计', 'UI 设计', 'CRM', 'IM', '客服工作台', '企业服务'],
     supported_responsibilities: ['共同负责产品设计', '系统上线交付', '内部业务协作'],
-    industry_terms: ['企业服务', 'CRM', '客服系统'], project_terms: ['CRM', 'IM', '后台', '管理系统'],
+    industry_terms: ['企业服务', 'CRM', '客服系统'], project_terms: ['CRM', 'IM', '客服工作台', '后台', '管理系统'],
     project_status: '已上线；IM 实际使用人数尚未核实', confirmed_result: '完成两个系统的产品设计交付；不将共同负责描述为独立主导。',
     verification_status: 'not_independently_verified', portfolio_status: 'linked', portfolio_reference: 'crmAI', work_type: 'confirmed_experience'
   }),
@@ -202,9 +212,9 @@ export const PROJECT_EVIDENCE = Object.freeze([
     project_id: 'project.client-visits', evidence_id: 'evidence.client-visits.research',
     project_name: '真实客户访谈', personal_role: '参与客户走访与现场沟通',
     work_content: '参与真实客户走访，客户数量尚待完整核对；我方功能介绍不自动解释为用户主动提出的需求。',
-    supported_skills: ['用户访谈', '场景理解', '需求沟通'],
-    supported_responsibilities: ['客户走访', '现场沟通'],
-    industry_terms: ['企业服务', '门店'], project_terms: ['客户访谈', '需求沟通'],
+    supported_skills: ['用户访谈', '客户访谈', 'FDE', '场景理解', '需求挖掘', '需求沟通'],
+    supported_responsibilities: ['客户走访', '一线拜访', '需求挖掘', '现场沟通'],
+    industry_terms: ['企业服务', '门店'], project_terms: ['客户访谈', '需求沟通', 'FDE'],
     project_status: '真实经历已确认；客户数量待核对', confirmed_result: '保留参与客户访谈这一事实，不编造客户数量或主动需求结论。',
     verification_status: 'pending_confirmation', portfolio_status: 'not_uploaded', portfolio_reference: null, work_type: 'confirmed_experience'
   })
@@ -216,7 +226,7 @@ export const CITY_TERMS = Object.freeze(['成都', '北京', '上海', '深圳',
 // Compatibility exports for the existing page shell. The V3 engine does not score these
 // catalogs directly; it uses PROJECT_EVIDENCE and the centralized weights above.
 export const REQUIRED_SKILL_CATALOG = Object.freeze([
-  { label: 'UI / UX 设计', terms: ['ui', 'ux', '用户体验', '界面设计'], evidence: '两段主要正式工作经历均为 UI 设计师', resume: true },
+  { label: 'UI / UX 设计', terms: ['ui', 'ux', '用户体验', '界面设计'], evidence: '三段正式工作经历均为 UI 设计师', resume: true },
   { label: 'Figma', terms: ['figma'], evidence: '当前资料记录有 Figma 相关使用经历；“熟练”深度仍需逐项核实', resume: true },
   { label: 'ERP / SaaS / B 端', terms: ['erp', 'saas', 'b端', '企业服务'], evidence: '餐饮 SaaS 管理系统、企业与门店 ERP', resume: true },
   { label: '交互与高保真设计', terms: ['交互设计', '交互', '高保真', '原型'], evidence: '多端业务流程、状态和高保真 UI 设计经历', resume: true },
@@ -225,7 +235,7 @@ export const REQUIRED_SKILL_CATALOG = Object.freeze([
 ]);
 
 export const EXPERIENCE_CATALOG = Object.freeze([
-  { label: '产品 / UI / UX 设计', terms: ['产品设计', 'ui设计', 'ux设计', '设计师'], weight: 1, resume: true, evidence: '两段主要正式工作经历均为 UI 设计师' },
+  { label: '产品 / UI / UX 设计', terms: ['产品设计', 'ui设计', 'ux设计', '设计师'], weight: 1, resume: true, evidence: '三段正式工作经历均为 UI 设计师' },
   { label: 'ERP / SaaS / B 端项目', terms: ['erp', 'saas', 'b端', '企业版', '门店版'], weight: 1, resume: true, evidence: '餐饮 SaaS 管理系统、企业与门店 ERP' },
   { label: 'App / 移动端项目', terms: ['app', '移动端', '手机端'], weight: 1, resume: true, evidence: '企业版 App、连锁版 App、二手回收交易平台与私域商城' },
   { label: 'PC / 后台项目', terms: ['pc', '后台', '管理系统'], weight: 1, resume: true, evidence: '企业版与门店版 ERP PC、CRM 与 IM 系统' }

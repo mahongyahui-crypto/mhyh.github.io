@@ -1,9 +1,9 @@
 import { CASE_LIBRARY } from './data/projects.js';
-import { BONUS_CATALOG, CITY_TERMS, DEGREE_RANK, EXPERIENCE_CATALOG, INDUSTRY_CATALOG, REQUIRED_SKILL_CATALOG, RESUME_PROFILE, SKILLS } from './data/match-profile.js';
+import { BONUS_CATALOG, CITY_TERMS, DEGREE_RANK, EXPERIENCE_CATALOG, INDUSTRY_CATALOG, REQUIRED_SKILL_CATALOG, RESUME_PROFILE, SKILLS } from './data/match-profile.js?v=20261216-v59.55';
 import { initHeroLens } from './modules/hero-lens.js?v=smooth-flip-20261121-1';
 import { initExperience } from './modules/experience.js?v=experience-hover-20261117-1';
 import { initReveal } from './modules/reveal.js';
-import { analyzeJobDescription } from './modules/job-fit-engine.js?v=match-engine-v3-20261119-1';
+import { analyzeJobDescription } from './modules/job-fit-engine.js?v=20261216-v59.55';
 import { trackEvent } from './modules/analytics.js?v=analytics-contract-20261119-1';
 import { initFeaturedWork } from './modules/featured-work.js?v=20261216-v59.54-cleanup';
 import { chevronIcon, hydrateChevronIcons } from './modules/chevron-icon.js?v=arrow-icons-20261130-1';
@@ -885,7 +885,7 @@ const copyContactValue = async (button, labelNode) => {
     labelNode.textContent = copied ? '已复制' : '复制失败';
     window.setTimeout(() => { labelNode.textContent = button.dataset.copyLabel || '复制联系方式'; }, 1800);
   }
-  showToast(copied ? '联系方式已复制' : '复制失败，请手动选择。');
+  showToast(copied ? (button.dataset.copyToast || '联系方式已复制') : '复制失败，请手动选择。');
 };
 
 contactCopies.forEach((button) => {
@@ -904,6 +904,57 @@ contactQrDialog?.addEventListener('click', (event) => {
 });
 
 analyzeBtn.addEventListener('click', analyzeJD);
+
+const SAMPLE_JDS = Object.freeze({
+  'saas-product': [
+    '岗位职责：',
+    '1. 负责 B 端 SaaS 管理系统与移动端产品的 UI/UX 设计与业务流程梳理；',
+    '2. 参与需求分析、需求评审与开发验收，协同产品与研发推动上线交付；',
+    '3. 维护组件库与设计规范，持续优化工作台与业务异常场景体验。',
+    '任职要求：',
+    '1. 3年以上 UI/UX 设计经验，有 ERP、CRM 或连锁门店类项目经验；',
+    '2. 使用 Figma 完成高保真界面与原型设计；',
+    '3. 工作地点：西安或成都，全职，具备 AI 辅助原型或客户访谈经验优先。'
+  ].join('\n'),
+  'erp-ui': [
+    '岗位职责：',
+    '1. 独立主导企业版 ERP PC 后台视觉升级与数据看板界面设计；',
+    '2. 搭建并维护跨端组件库与设计规范，配合研发完成开发验收；',
+    '3. 参与小程序与 App 核心业务模块的迭代交付。',
+    '任职要求：',
+    '1. 5年以上 UI 设计经验，熟悉企业服务与 B 端后台系统；',
+    '2. 熟练使用 Figma 搭建设计系统，了解 AI Skill 协作流程优先；',
+    '3. 工作地点：西安 / 成都，全职。'
+  ].join('\n'),
+  'game-3d': [
+    '岗位职责：',
+    '1. 负责游戏角色建模、场景贴图与 3D 渲染表现；',
+    '2. 使用 Blender 与 Three.js 完成三维交互动效落地。',
+    '任职要求：',
+    '1. 本科及以上学历，5年以上游戏原画或 3D 建模经验；',
+    '2. 具备独立团队管理与带人经验，工作地点：上海。'
+  ].join('\n')
+});
+
+const sampleJdButtons = $$('[data-sample-jd]');
+const clearActiveSampleChips = () => {
+  sampleJdButtons.forEach((chip) => {
+    chip.classList.remove('is-active');
+    chip.setAttribute('aria-pressed', 'false');
+  });
+};
+sampleJdButtons.forEach((chip) => {
+  chip.addEventListener('click', () => {
+    const sample = SAMPLE_JDS[chip.dataset.sampleJd];
+    if (!sample) return;
+    jdInput.value = sample;
+    clearActiveSampleChips();
+    chip.classList.add('is-active');
+    chip.setAttribute('aria-pressed', 'true');
+    analyzeJD();
+  });
+});
+jdInput.addEventListener('input', clearActiveSampleChips);
 
 const dialog = $('#projectDialog');
 const closeDialog = $('#closeDialog');

@@ -10,7 +10,7 @@ import {
   MATCH_WEIGHTS,
   PROJECT_EVIDENCE,
   RESUME_PROFILE
-} from '../data/match-profile.js';
+} from '../data/match-profile.js?v=20261216-v59.55';
 
 const STATUS_LABELS = Object.freeze({
   supported: '有资料支持',
@@ -20,17 +20,17 @@ const STATUS_LABELS = Object.freeze({
 
 const PROFESSIONAL_TERMS = Object.freeze([
   'ui', 'ux', '用户体验', '界面设计', '视觉设计', 'figma', 'sketch', 'adobe xd',
-  '交互设计', '交互', '高保真', '原型', '组件库', '设计系统', '设计规范', 'tokens',
-  '数据看板', '数据可视化', 'ai辅助', 'ai工具', '前端开发', 'javascript', 'typescript', 'react', 'vue',
+  '交互设计', '交互', '高保真', '原型', '组件库', '设计系统', '设计规范', 'design system', 'tokens',
+  '数据看板', '数据可视化', 'ai辅助', 'ai工具', 'ai skill', 'codex', 'fde', 'html', 'css', '前端开发', 'javascript', 'typescript', 'react', 'vue',
   'blender', 'three.js', '3d', '三维', '建模', '角色建模', '贴图', '游戏原画', '原画',
   '用户研究', 'a/b测试', 'ab测试', 'ab test', 'java', 'spring boot', 'mysql', 'sql', 'python', 'node.js', '后端开发'
 ]);
 const PROJECT_TERMS = Object.freeze([
   'erp', 'saas', 'b端', '企业版', '门店版', '后台', '管理系统', 'pc', 'app', '移动端',
-  '小程序', '商城', 'crm', 'im', '回收', '连锁', '库存', '订单', '工作台'
+  '小程序', '商城', 'crm', 'im', '客服工作台', '回收', '连锁', '库存', '以销定采', '权限管理', '订单', '工作台'
 ]);
 const RESPONSIBILITY_TERMS = Object.freeze([
-  '需求分析', '需求评审', '用户研究', '用户访谈', '业务流程', '流程梳理', '信息架构',
+  '需求分析', '需求挖掘', '需求评审', '用户研究', '用户访谈', '客户访谈', '一线拜访', '业务流程', '流程梳理', '信息架构',
   '开发沟通', '研发沟通', '开发验收', '验收', '交付', '上线', '协作', '负责', '主导',
   '设计规范', '组件库', '异常场景', '迭代', '产品设计', '产品经理', '团队管理', '带人'
 ]);
@@ -40,7 +40,8 @@ const INDUSTRY_TERMS = Object.freeze([
 ]);
 const GENERIC_REQUIREMENT_TERMS = new Set(['负责', '主导', '设计师', '设计', '工作', '经验', '要求']);
 const SPECIFIC_RESPONSIBILITY_TERMS = Object.freeze(RESPONSIBILITY_TERMS.filter((term) => !GENERIC_REQUIREMENT_TERMS.has(term)));
-const CONSTRAINT_RE = /学历|本科|大专|硕士|博士|年(?:相关)?(?:工作)?经验|年以上|年限|\d+(?:\.\d+)?\s*年[^，,；;。！？!?]{0,20}(?:经验|任职|工作)|全职|兼职|实习|远程|remote|居家办公|工作地点|出差|驻场|外派|到岗|入职|薪资|薪酬|月薪|年薪|产品经理经验/i;
+const LOCATION_RE = /西安|成都|北京|上海|深圳|广州|杭州|重庆|武汉|南京|苏州|远程|remote|工作地点|居家办公/i;
+const CONSTRAINT_RE = /学历|本科|大专|硕士|博士|年(?:相关)?(?:工作)?经验|年以上|年限|\d+(?:\.\d+)?\s*年[^，,；;。！？!?]{0,20}(?:经验|任职|工作)|全职|兼职|实习|西安|成都|北京|上海|深圳|广州|杭州|重庆|武汉|南京|苏州|远程|remote|居家办公|工作地点|出差|驻场|外派|到岗|入职|薪资|薪酬|月薪|年薪|产品经理经验/i;
 const PRIORITY_RE = /优先|加分|更佳|最好|可选|优先考虑/i;
 const HARD_RE = /必须|必备|硬性|强制|不可缺少|全日制本科及以上|本科及以上|至少|不少于/i;
 const QUALIFIER_RE = /熟练|精通|高级|专家|深入|独立主导|独立负责|主导|完整负责|全流程/i;
@@ -328,7 +329,7 @@ function evidenceRecord(id, projectName, content, extra = {}) {
     portfolio_status: 'not_applicable',
     portfolio_reference: null,
     visibility: 'public_summary',
-    updated_at: '2026-11-19',
+    updated_at: ANALYSIS_AS_OF,
     ...extra
   };
 }
@@ -339,7 +340,7 @@ function profileEvidenceFor(requirement) {
   if (/产品经理经验|产品经理/.test(text)) return [evidenceRecord('formal-product-manager', '正式岗位经历', `正式岗位均为 ${RESUME_PROFILE.formalRoles.join('、')}；正式产品经理任职年限为 ${RESUME_PROFILE.formalProductManagerYears} 年。`, { supported_responsibilities: ['正式岗位核验'] })];
   if (extractYears(text) && isUiExperienceContext(text)) return [evidenceRecord('ui-years', '职业经历概览', `${RESUME_PROFILE.uiYearsDisplay}（起点 ${RESUME_PROFILE.uiStartDate}，按 ${RESUME_PROFILE.analysisDate} 计算）`, { supported_skills: ['UI 设计经验'] })];
   if (/全职|兼职|实习/.test(text)) return [evidenceRecord('employment', '求职方向', `当前求职方向：${RESUME_PROFILE.employment}`, { supported_responsibilities: ['合作形式'] })];
-  if (/成都|远程|remote|工作地点|居家办公/i.test(text)) return [evidenceRecord('location', '求职地点意向', `资料记录：${RESUME_PROFILE.locations.join(' / ')}`, { supported_responsibilities: ['地点条件'] })];
+  if (LOCATION_RE.test(text)) return [evidenceRecord('location', '求职地点意向', `资料记录：${RESUME_PROFILE.locations.join(' / ')}`, { supported_responsibilities: ['地点条件'] })];
   if (/出差|驻场|外派|到岗|入职|薪资|薪酬/.test(text)) return [evidenceRecord('unstructured-constraint', '资料库待确认信息', '当前资料库未结构化记录该任职条件。')];
   return [];
 }
@@ -386,7 +387,7 @@ function evaluateConstraint(requirement) {
   if (/产品经理经验|产品经理/.test(text)) {
     const years = extractYears(text) || 1;
     const supported = RESUME_PROFILE.formalProductManagerYears >= years;
-    return statusResult(requirement, supported ? 'supported' : 'unmet', supported ? `正式产品经理任职年限达到 ${years} 年。` : `两段正式岗位均为 UI 设计师，正式产品经理任职年限为 ${RESUME_PROFILE.formalProductManagerYears} 年；不能用 UI 设计经历替代。`, profileEvidence);
+    return statusResult(requirement, supported ? 'supported' : 'unmet', supported ? `正式产品经理任职年限达到 ${years} 年。` : `三段正式岗位均为 UI 设计师，正式产品经理任职年限为 ${RESUME_PROFILE.formalProductManagerYears} 年；不能用 UI 设计经历替代。`, profileEvidence);
   }
   const years = extractYears(text);
   if (years) {
@@ -403,7 +404,7 @@ function evaluateConstraint(requirement) {
   }
   if (/全职/.test(text)) return statusResult(requirement, RESUME_PROFILE.employment === '全职' ? 'supported' : 'pending', `资料记录的求职方向为${RESUME_PROFILE.employment}。`, profileEvidence);
   if (/兼职|实习/.test(text)) return statusResult(requirement, 'pending', '当前资料记录的求职方向为全职，是否接受该合作形式需要直接确认。', profileEvidence);
-  if (/成都|远程|remote|工作地点|居家办公/i.test(text)) {
+  if (LOCATION_RE.test(text)) {
     const supported = RESUME_PROFILE.locations.some((location) => hasAny(text, [location]));
     return statusResult(requirement, supported ? 'supported' : 'pending', supported ? `资料记录的地点意向包含${RESUME_PROFILE.locations.join(' / ')}。` : `JD 地点未与资料记录的${RESUME_PROFILE.locations.join(' / ')}直接重合，需要确认。`, profileEvidence);
   }
