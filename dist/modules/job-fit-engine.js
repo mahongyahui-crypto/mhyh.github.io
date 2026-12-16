@@ -361,9 +361,12 @@ function matchingProjects(requirement) {
 
 function strongEvidenceIsPresent(requirement, records) {
   const text = requirement.original_text;
-  if (/熟练|精通|高级|专家|深入/.test(text)) return false;
+  if (/精通|高级|专家|深入/.test(text)) return false;
+  if (/熟练/.test(text)) {
+    return records.length >= 2 || records.some((record) => /独立主导|独立负责|独立搭建|主导|从\s*0\s*到\s*1|已上线|交付|使用率/.test(`${record.personal_role} ${record.work_content} ${record.project_status}`));
+  }
   if (/独立主导|独立负责|主导|完整负责|全流程/.test(text)) {
-    return records.some((record) => /独立主导|独立负责|主导|完整负责|全流程/.test(`${record.personal_role} ${record.supported_responsibilities.join(' ')}`));
+    return records.some((record) => /独立主导|独立负责|独立搭建|主导|完整负责|全流程/.test(`${record.personal_role} ${record.supported_responsibilities.join(' ')}`));
   }
   return true;
 }

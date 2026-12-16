@@ -3,7 +3,7 @@ import { BONUS_CATALOG, CITY_TERMS, DEGREE_RANK, EXPERIENCE_CATALOG, INDUSTRY_CA
 import { initHeroLens } from './modules/hero-lens.js?v=smooth-flip-20261121-1';
 import { initExperience } from './modules/experience.js?v=experience-hover-20261117-1';
 import { initReveal } from './modules/reveal.js';
-import { analyzeJobDescription } from './modules/job-fit-engine.js?v=20261216-v59.58';
+import { analyzeJobDescription } from './modules/job-fit-engine.js?v=20261216-v59.62';
 import { trackEvent } from './modules/analytics.js?v=analytics-contract-20261119-1';
 import { initFeaturedWork } from './modules/featured-work.js?v=20261216-v59.54-cleanup';
 import { chevronIcon, hydrateChevronIcons } from './modules/chevron-icon.js?v=arrow-icons-20261130-1';
