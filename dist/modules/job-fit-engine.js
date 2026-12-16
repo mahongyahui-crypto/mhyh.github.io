@@ -230,18 +230,21 @@ function canonicalKey(text, dimension) {
 }
 
 function requirementLabel(text, dimension) {
+  const cleaned = String(text || '')
+    .replace(/^\s*(?:\d+[.、)）]|[•·\-—*])\s*/, '')
+    .trim();
   if (dimension === 'constraint') {
-    if (/本科|大专|硕士|博士/.test(text)) return `学历条件：${text}`;
-    if (/产品经理经验/.test(text)) return `正式产品经理经验：${text}`;
-    if (extractYears(text)) return `相关经验：${text}`;
-    if (/地点|成都|北京|上海|深圳|广州|杭州|远程|remote|居家办公/i.test(text)) return `工作地点：${text}`;
-    if (/全职|兼职|实习/.test(text)) return `合作形式：${text}`;
-    if (/出差|驻场|外派/.test(text)) return `出差 / 驻场：${text}`;
-    if (/到岗|入职/.test(text)) return `到岗时间：${text}`;
-    if (/薪资|薪酬|月薪|年薪/.test(text)) return `薪资条件：${text}`;
+    if (/本科|大专|硕士|博士/.test(cleaned)) return `学历条件：${cleaned.replace(/^学历(?:要求|条件)?[:：\s]*/, '')}`;
+    if (/产品经理经验/.test(cleaned)) return `正式产品经理经验：${cleaned}`;
+    if (extractYears(cleaned)) return `相关经验：${cleaned.replace(/^(?:工作|相关)?经验(?:要求)?[:：\s]*/, '')}`;
+    if (LOCATION_RE.test(cleaned)) return `工作地点：${cleaned.replace(/^(?:工作)?地点[:：\s]*/, '')}`;
+    if (/全职|兼职|实习/.test(cleaned)) return `合作形式：${cleaned.replace(/^(?:工作|合作)(?:形式|性质)[:：\s]*/, '')}`;
+    if (/出差|驻场|外派/.test(cleaned)) return `出差 / 驻场：${cleaned}`;
+    if (/到岗|入职/.test(cleaned)) return `到岗时间：${cleaned}`;
+    if (/薪资|薪酬|月薪|年薪/.test(cleaned)) return `薪资条件：${cleaned}`;
   }
-  if (dimension === 'industry') return `行业 / 赛道：${text}`;
-  return text.length > 90 ? `${text.slice(0, 87)}…` : text;
+  if (dimension === 'industry') return `行业 / 赛道：${cleaned}`;
+  return cleaned.length > 90 ? `${cleaned.slice(0, 87)}…` : cleaned;
 }
 
 function searchTerms(text, dimension) {

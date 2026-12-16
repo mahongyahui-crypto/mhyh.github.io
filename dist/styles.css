@@ -9233,9 +9233,10 @@ html.project-lightbox-open {
   padding: 0 0 22px;
 }
 
+.match-result .result-risk.result-risk--inline[hidden],
 .match-result .result-risk[hidden],
 .match-result .result-tip[hidden] {
-  display: none;
+  display: none !important;
 }
 
 .match-result .result-summary-left {
@@ -9314,17 +9315,36 @@ html.project-lightbox-open {
 
 .match-result .result-radar-compact #radarChart {
   display: block;
-  width: min(100%, 228px);
+  width: min(100%, 256px);
   height: auto;
   margin: 0 auto;
   overflow: visible;
 }
 
-.match-result .result-radar-compact .radar-note {
-  margin: 4px 0 0;
-  color: #777771;
+.match-result .result-radar-compact .radar-label-name {
+  fill: #4f4f4a;
   font-size: 11px;
-  line-height: 1.45;
+  font-weight: 500;
+}
+
+.match-result .result-radar-compact .radar-label-score {
+  fill: var(--ink);
+  font: 700 11px var(--mono);
+}
+
+.match-result .result-radar-compact .radar-label-score.is-na {
+  fill: #9a9a94;
+  font-family: var(--sans);
+  font-size: 10px;
+  font-weight: 400;
+}
+
+.match-result .result-radar-compact .radar-note {
+  margin: 6px 0 0;
+  color: #858580;
+  font-size: 11px;
+  line-height: 1.5;
+  max-width: 260px;
 }
 
 .match-result .result-hard-gates.is-all-passed {

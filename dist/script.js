@@ -3,7 +3,7 @@ import { BONUS_CATALOG, CITY_TERMS, DEGREE_RANK, EXPERIENCE_CATALOG, INDUSTRY_CA
 import { initHeroLens } from './modules/hero-lens.js?v=smooth-flip-20261121-1';
 import { initExperience } from './modules/experience.js?v=experience-hover-20261117-1';
 import { initReveal } from './modules/reveal.js';
-import { analyzeJobDescription } from './modules/job-fit-engine.js?v=20261216-v59.55';
+import { analyzeJobDescription } from './modules/job-fit-engine.js?v=20261216-v59.58';
 import { trackEvent } from './modules/analytics.js?v=analytics-contract-20261119-1';
 import { initFeaturedWork } from './modules/featured-work.js?v=20261216-v59.54-cleanup';
 import { chevronIcon, hydrateChevronIcons } from './modules/chevron-icon.js?v=arrow-icons-20261130-1';
@@ -594,14 +594,19 @@ function radarPoint(cx, cy, radius, index, total, value = 100) {
 function renderRadar(dimensions) {
   const cx = 150;
   const cy = 150;
-  const radius = 92;
+  const radius = 84;
   const total = dimensions.length;
   const grid = [25, 50, 75, 100].map((level) => `<polygon points="${dimensions.map((_, index) => radarPoint(cx, cy, radius, index, total, level)).join(' ')}" />`).join('');
   const axes = dimensions.map((_, index) => `<line x1="${cx}" y1="${cy}" x2="${radarPoint(cx, cy, radius, index, total).split(',')[0]}" y2="${radarPoint(cx, cy, radius, index, total).split(',')[1]}" />`).join('');
   const labels = dimensions.map((dimension, index) => {
-    const point = radarPoint(cx, cy, radius + 24, index, total).split(',');
-    const anchor = Number(point[0]) < cx - 5 ? 'end' : Number(point[0]) > cx + 5 ? 'start' : 'middle';
-    return `<text x="${point[0]}" y="${point[1]}" text-anchor="${anchor}">${escapeHTML(dimension.shortLabel || dimension.label)}</text>`;
+    const point = radarPoint(cx, cy, radius + 28, index, total).split(',');
+    const x = Number(point[0]);
+    const y = Number(point[1]);
+    const anchor = x < cx - 5 ? 'end' : x > cx + 5 ? 'start' : 'middle';
+    const isNa = dimension.score === null || typeof dimension.score === 'undefined';
+    const scoreText = isNa ? '未提及' : String(dimension.score);
+    const labelY = y < cy - 60 ? y - 6 : y;
+    return `<text x="${x.toFixed(1)}" y="${labelY.toFixed(1)}" text-anchor="${anchor}"><tspan class="radar-label-name">${escapeHTML(dimension.shortLabel || dimension.label)}</tspan><tspan x="${x.toFixed(1)}" dy="14" class="radar-label-score${isNa ? ' is-na' : ''}">${escapeHTML(scoreText)}</tspan></text>`;
   }).join('');
   const data = dimensions.map((dimension, index) => radarPoint(cx, cy, radius, index, total, dimension.score ?? 0)).join(' ');
   const dots = dimensions.map((dimension, index) => {
@@ -623,21 +628,25 @@ function renderDimensionCards(dimensions) {
 }
 
 function renderTrace(result) {
-  jdTrace.innerHTML = result.dimensions.map((dimension) => {
-    const score = dimension.score === null ? '不适用' : `${dimension.score} / 100`;
-    return `<div class="trace-row"><b>${escapeHTML(dimension.label)}</b><span><strong>${score}</strong> · 有效权重 ${dimension.applicable ? `${dimension.weight}%（按适用维度归一化）` : '不参与'}<br />${escapeHTML(dimension.jd)}</span></div>`;
-  }).join('');
-  resumeTrace.innerHTML = result.requirements.length
-    ? result.requirements.map((requirement) => {
-      const evidenceMarkup = requirement.evidence?.length
-        ? requirement.evidence.map((record) => `<div class="trace-evidence"><b>${escapeHTML(record.project_name)}</b><span>${escapeHTML(record.personal_role)}。${escapeHTML(record.work_content)}</span>${record.portfolio_status === 'linked' && record.portfolio_reference ? `<button class="evidence-portfolio-trigger" type="button" data-project="${escapeHTML(record.portfolio_reference)}">查看相关作品 ${chevronIcon('right')}</button>` : ''}</div>`).join('')
-        : '<span class="trace-empty">当前没有可直接关联的项目证据；不把未记录视为不具备。</span>';
-      const sourceText = requirement.source_text || requirement.source_texts?.[0] || requirement.original_text;
-      return `<details class="trace-requirement trace-status-${escapeHTML(requirement.status)}"><summary><span class="trace-requirement-head"><b>${escapeHTML(requirement.normalized_requirement || requirement.original_text)}</b><span>${escapeHTML(requirement.status_label)}${requirement.priority ? ' · 优先条件' : ''}</span></span><small class="trace-source">JD原文：${escapeHTML(sourceText)}</small></summary><div class="trace-requirement-body"><p>${escapeHTML(requirement.explanation)}</p><small>核验口径：${escapeHTML(requirement.verification_criteria)}</small><div class="trace-evidence-list">${evidenceMarkup}</div></div></details>`;
-    }).join('')
-    : '<p class="trace-empty">没有足够的有效 JD 要求可供逐项对照。</p>';
-  jdTraceCount.textContent = `${result.dimensions.length} 项`;
-  resumeTraceCount.textContent = `${result.evidenceRecords.length} 条证据`;
+  if (jdTrace) {
+    jdTrace.innerHTML = result.dimensions.map((dimension) => {
+      const score = dimension.score === null ? '不适用' : `${dimension.score} / 100`;
+      return `<div class="trace-row"><b>${escapeHTML(dimension.label)}</b><span><strong>${score}</strong> · 有效权重 ${dimension.applicable ? `${dimension.weight}%（按适用维度归一化）` : '不参与'}<br />${escapeHTML(dimension.jd)}</span></div>`;
+    }).join('');
+  }
+  if (resumeTrace) {
+    resumeTrace.innerHTML = result.requirements.length
+      ? result.requirements.map((requirement) => {
+        const evidenceMarkup = requirement.evidence?.length
+          ? requirement.evidence.map((record) => `<div class="trace-evidence"><b>${escapeHTML(record.project_name)}</b><span>${escapeHTML(record.personal_role)}。${escapeHTML(record.work_content)}</span>${record.portfolio_status === 'linked' && record.portfolio_reference ? `<button class="evidence-portfolio-trigger" type="button" data-project="${escapeHTML(record.portfolio_reference)}">查看相关作品 ${chevronIcon('right')}</button>` : ''}</div>`).join('')
+          : '<span class="trace-empty">当前没有可直接关联的项目证据；不把未记录视为不具备。</span>';
+        const sourceText = requirement.source_text || requirement.source_texts?.[0] || requirement.original_text;
+        return `<details class="trace-requirement trace-status-${escapeHTML(requirement.status)}"><summary><span class="trace-requirement-head"><b>${escapeHTML(requirement.normalized_requirement || requirement.original_text)}</b><span>${escapeHTML(requirement.status_label)}${requirement.priority ? ' · 优先条件' : ''}</span></span><small class="trace-source">JD原文：${escapeHTML(sourceText)}</small></summary><div class="trace-requirement-body"><p>${escapeHTML(requirement.explanation)}</p><small>核验口径：${escapeHTML(requirement.verification_criteria)}</small><div class="trace-evidence-list">${evidenceMarkup}</div></div></details>`;
+      }).join('')
+      : '<p class="trace-empty">没有足够的有效 JD 要求可供逐项对照。</p>';
+  }
+  if (jdTraceCount) jdTraceCount.textContent = `${result.dimensions.length} 项`;
+  if (resumeTraceCount) resumeTraceCount.textContent = `${result.requirements.length} 条对照`;
 }
 
 function evidenceCardMarkup(record) {
