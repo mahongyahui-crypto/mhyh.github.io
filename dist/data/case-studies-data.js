@@ -179,18 +179,164 @@ export const CASE_RECORDS = [
     order: 2,
     number: 2,
     title: '设计系统与 AI Skill',
-    summary: '搭建 Figma 组件库、Token 规范与 UI Skill，支持研发团队高效复用。',
-    cardSummary: 'Figma 组件规范建设与 AI 辅助研发落地。',
+    subtitle: '把 Figma 三层设计基线打包为可执行的 Agent UI Skill（v2.2.0），打通设计出图、React + AntD 5 研发实现与 CI 自动机检闭环。',
+    summary: '将万机经营平台 Figma 三层设计基线沉淀为可执行 AI UI Skill（v2.2.0），含 20 份规则文档、AntD 5 主题 Token 与自动机检脚本。',
+    cardSummary: 'Figma 三层基线、AntD 5 主题 Token 与 AI 可执行 UI Skill。',
     category: 'DESIGN SYSTEM',
     type: 'DESIGN SYSTEM',
-    status: '案例整理中 · 即将公开',
+    role: 'UI 设计师（主导 Figma 设计基线建设与 AI UI Skill 打包落地）',
+    scope: 'Token 规范 · 平台壳层 · 核心组件 · 5 套状态插画 · AI Skill & CI 机检',
+    status: 'v2.2.0 已打包落地 · 完整案例',
+    contentStatus: '事实边界：基线覆盖万机经营管理平台 PC Web 中后台 14 个业务模块与 366 条真实路由（107 已建、244 占位），聚焦设计母体到 React + AntD 5 研发实现的工程化闭环。',
     published: true,
-    detailReady: false,
+    detailReady: true,
+    publicPermission: '已公开',
     palette: ['#e6def0', '#f2edf6', '#d6c9e8'],
     posterTheme: 'orbit',
     imageKind: 'wide',
-    media: [],
-    sections: []
+    heroImage: 'assets/cases/wanji-ui-skill/cover.webp?v=20261216-v59.66',
+    heroImageAlt: '万机经营平台设计基线颜色与基础 Token 体系',
+    heroCaption: '万机经营平台设计基线（00-基础）：12 基础色、语义状态色与商务蓝色弥散规范',
+    poster: {
+      src: 'assets/cases/wanji-ui-skill/cover.webp?v=20261216-v59.66',
+      alt: '万机经营平台设计基线颜色与基础 Token 体系'
+    },
+    media: [
+      {
+        id: 'skill-architecture',
+        src: 'assets/cases/wanji-ui-skill/skill-architecture.webp',
+        alt: '从 Figma 设计基线到 AI UI Skill 与 CI 自动机检的三层架构图',
+        caption: 'wanji-design-baseline v2.2.0 工程闭环：从 Figma 三层设计基线到 20 份可执行规则文档、AntD 5 Token 与 CI 机检脚本'
+      },
+      {
+        id: 'foundation-full',
+        src: 'assets/cases/wanji-ui-skill/foundation-full.webp',
+        alt: '万机经营平台 00-基础完整规范画板',
+        caption: '00-基础完整基线（颜色 Token、Noto Sans SC 六级排版、间距与圆角、64/266/56 壳层尺寸与间距应用规范，点击可放大）'
+      },
+      {
+        id: 'shell-overview',
+        src: 'assets/cases/wanji-ui-skill/shell-overview.webp',
+        alt: '01-平台壳层与万机塘经营概览范本页',
+        caption: '01-平台壳层范本页（14 个业务模块顶栏 + 266px 侧栏 + 无页面级大标题 C6 决策 + 数据概览标准排布）'
+      },
+      {
+        id: 'core-components',
+        src: 'assets/cases/wanji-ui-skill/core-components.webp',
+        alt: '02-组件库 25 个 Ant Design 4.x 核心组件母体',
+        caption: '02-核心组件母体（25 个高频基础输入、表单控件、导航、表格、详情描述与弹层官方实例，严禁 detach 手画）'
+      },
+      {
+        id: 'status-illustrations',
+        src: 'assets/cases/wanji-ui-skill/status-illustrations.webp',
+        alt: '全平台 5 套官方状态页蓝白 3D 插画体系',
+        caption: '全平台统一 5 套状态页插画（暂无数据 / 搜索无结果 / 功能建设中 / 无访问权限 / 加载异常），统一承接 244 个待建占位路由'
+      }
+    ],
+    sections: [
+      {
+        id: 'background',
+        number: '01',
+        title: '从静态规范到 AI 可执行 UI Skill',
+        description: '设计规范最大的痛点不是“没画出来”，而是研发和 AI 写代码时读不到、不遵守。',
+        blocks: [
+          {
+            type: 'text',
+            paragraphs: [
+              '万机经营管理平台覆盖 14 个核心业务模块、366 条真实菜单路由（其中 107 个已建页面、244 个待建占位）。随着团队引入 AI 辅助前端开发，传统的静态 Figma 规范经常在落地阶段走样：硬编码 hex 颜色、圆角和间距不统一、表格风格各自为战。',
+              '为此我将整套 Figma 三层设计基线（00-基础 / 01-平台壳层 / 02-组件）结构化沉淀为标准 Agent Skill 包（wanji-design-baseline v2.2.0），包含 1 份 SKILL.md 入口、20 份场景规则文档、8 类页面蓝图、AntD 5 主题配置文件与自动化机检脚本，让设计师、前端研发和 AI 编码助手共享同一份“唯一事实源”。'
+            ]
+          },
+          {
+            type: 'summary',
+            label: 'KEY DELIVERABLES',
+            text: '核心产物：Figma 3 页设计基线 + wanji-design-baseline v2.2.0 技能包（20 份规则文档 + CSS/AntD5/ECharts 主题代码 + 5 套状态插画 + check_baseline.py CI 校验脚本）。'
+          }
+        ]
+      },
+      {
+        id: 'foundations',
+        number: '02',
+        title: '基础 Token 与「四层最小覆盖」原则',
+        description: '设计以 Ant Design 4.x 官方组件为母体，生产以 AntD 5 Theme Token 实现，只做必要覆盖以控制维护成本。',
+        blocks: [
+          {
+            type: 'image',
+            mediaId: 'foundation-full'
+          },
+          {
+            type: 'text',
+            paragraphs: [
+              '颜色严格收敛为「12 基础色 + 7 壳层色 + 8 数据可视化系列色」：内容区保持纯白底（#FFFFFF）降低高密度办公疲劳，品牌蓝（#1677FF）克制地仅用于品牌识别、选中态、主操作与关键数据，顶部仅做轻盈淡蓝弥散（#F2F7FF）。',
+              '排版锁定 Noto Sans SC 六级节奏（Display 32/44 仅给首屏关键经营数字，避免大字泛滥），间距严格走 4/8/12/16/24/32 体系（卡片间 12px、卡片内 16px、区块间 24px），容器圆角统一 8px、控件圆角统一 6px，从根源消灭视觉碎裂感。'
+            ]
+          }
+        ]
+      },
+      {
+        id: 'platform-shell',
+        number: '03',
+        title: '平台壳层与关键架构决策（C4–C6）',
+        description: '通过 366 条线上真实路由踏勘，把“壳层跟基线、骨架跟线上”的冲突规则写进文档，形成可复制范本页。',
+        blocks: [
+          {
+            type: 'image',
+            mediaId: 'shell-overview'
+          },
+          {
+            type: 'text',
+            paragraphs: [
+              '统一锁定平台壳层骨架：顶栏 Header 64px、品牌区与侧栏展开态 266px（收起态 56px）、面包屑条 56px、内容边距 12px，同时硬约束内容区必须采用 flex: 1 自适应，禁止写死 1602/1920 像素宽。',
+              '沉淀 6 条关键平台级决策：纯白卡面 + 8px 圆角（C4）、全站表头统一 #F8F8F8 配贯穿竖线 #E5E6EB（C5）、以及极具 B 端效率思维的 C6 决策——取消冗余的页面级大标题，把定位交给面包屑与侧栏，主操作直接并入面包屑/工具条，为数据看板和长表格多释放一行黄金首屏高度。'
+            ]
+          }
+        ]
+      },
+      {
+        id: 'components-states',
+        number: '04',
+        title: '核心组件母体与 5 套官方状态页体系',
+        description: '业务图标统一 IconPark 线性规范，并用 5 套蓝白 3D 状态插画统一承接全站空态、异常与 244 个待建路由。',
+        blocks: [
+          {
+            type: 'image',
+            mediaId: 'core-components'
+          },
+          {
+            type: 'image',
+            mediaId: 'status-illustrations'
+          },
+          {
+            type: 'text',
+            paragraphs: [
+              '在 Figma 02-组件页沉淀 25 个高频核心官方组件实例与经营概览业务规范组件，明确「只做实例覆盖、严禁 detach 手画控件」的硬约束；全站业务图标统一采用 IconPark 线性（outline，16/20/24px），选中态只变色不切面性，保持视觉轻盈统一。',
+              '针对线上实测发现的 244 个待建菜单占位页及常见空态/无权限/加载失败场景，统一输出 5 套风格一致的状态插画与 HTML 状态页模板（state-page.html / state-building.html），彻底告别零散杂乱的占位文案。'
+            ]
+          }
+        ]
+      },
+      {
+        id: 'workflows-ci',
+        number: '05',
+        title: '三条闭环工作流与自动化机检验收',
+        description: '不只做“好看的规范文档”，更用主题代码和 Python 校验脚本把设计评审变成可自动执行的工程约束。',
+        blocks: [
+          {
+            type: 'text',
+            paragraphs: [
+              '工作流 A（Figma 出图）：基于 30 秒事实表、壳层复制与 8 类页面蓝图（含需求管理 14 页完整规格示例），设计出 1440 / 1920 双帧并输出结构化页面规格书。',
+              '工作流 B（React + AntD 5 研发实现）：直接向开发交付 wanji-tokens.css、wanji-antd5-theme.ts 与 wanji-chart-theme.js 三份可执行主题资产，前端只需接入 ConfigProvider 与 var(--wj-*) 变量即可 1:1 对齐设计基线。',
+              '工作流 C（评审与 CI 机检）：沉淀 11 条高频误用对照与评审清单，配套 scripts/check_baseline.py --strict 脚本自动扫描业务代码中的表外色、遗留 AntD 默认蓝（#1890FF）、错误圆角与字号违规，让设计规范真正拥有工程执行力。'
+            ]
+          },
+          {
+            type: 'summary',
+            label: 'ENGINEERING IMPACT',
+            text: '设计基线从“靠人肉走查的文档”升级为“AI 助手可直接读取、前端可直接引入 Theme Token、CI 可自动拦截违规”的工程化设计系统。'
+          }
+        ]
+      }
+    ]
   },
   {
     id: 'wanji-app',
