@@ -109,7 +109,8 @@ main > section#work.featured-work-section.section-pad,
   --case-tone: #dce8f6;
   --case-accent: #b9c9d9;
   --case-ambient: #8db69c;
-  transform: translate3d(0, var(--content-shift, 0px), 0);
+  transform: translate3d(0, var(--content-shift, 0px), 0) scale(var(--content-scale, 1));
+  will-change: transform;
 }
 
 .case-studies-content .sticky-stage:not(.is-ready) .stage-content {
@@ -3015,41 +3016,36 @@ main > section#work.featured-work-section.section-pad,
 }
 
 @media (max-width: 1024px) {
-  /* Mobile & portrait tablet: render portfolio in clean normal document flow
-     with zero scroll-hijack white curtain, zero inert taps, and steady spacing. */
-  .case-studies-content .story-spacer {
-    display: none !important;
+  /* Mobile & portrait tablet: full-viewport THINK. MAKE. fade-in reveal so the
+     dissolve transition stays silky while keeping Archive cleanly below the fold. */
+  .case-studies-content {
+    --story-travel: clamp(220px, 34svh, 340px);
+    --browse-hold: clamp(100px, 14svh, 150px);
   }
 
   .case-studies-content .sticky-stage {
-    position: relative !important;
-    top: auto !important;
-    min-height: 0 !important;
+    min-height: calc(100svh - var(--stage-top));
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
   }
 
-  .case-studies-content .entrance-mask,
   .case-studies-content .entrance-title {
-    display: none !important;
-    visibility: hidden !important;
-    pointer-events: none !important;
-  }
-
-  .case-studies-content .stage-content {
-    pointer-events: auto !important;
-    transform: none !important;
-  }
-
-  .case-studies-content .case-section {
-    margin-top: 28px;
-    padding-top: 40px;
-    padding-bottom: 12px;
-    border-top: 1px solid #ecebe6;
+    height: 100%;
+    place-items: center;
+    padding: 0 16px;
   }
 
   .case-studies-content .archive-section {
-    margin-top: 28px;
-    padding-top: 28px;
+    margin-top: 24px;
+    padding-top: 32px;
     border-top: 1px solid #ecebe6;
+  }
+}
+
+@media (max-width: 760px) {
+  .case-studies-content .carousel-window {
+    --poster-width: min(78vw, calc(var(--page-width) * .78), 310px, calc((100svh - var(--stage-top) - 210px) * .8));
   }
 }
 

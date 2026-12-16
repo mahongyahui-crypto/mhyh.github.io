@@ -134,5 +134,5 @@ export async function initFeaturedWork() {
   root.innerHTML = caseMarkup;
   root.dataset.caseReviewMode = localReview ? 'local' : 'public';
   root.style.setProperty('--case-header-height', `${Math.ceil(document.querySelector('.topbar')?.getBoundingClientRect().height || 76)}px`);
-  await import('./case-studies-v59.js?v=20261216-v59.76');
+  await import('./case-studies-v59.js?v=20261216-v59.77');
 }
