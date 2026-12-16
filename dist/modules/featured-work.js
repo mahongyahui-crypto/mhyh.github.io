@@ -36,7 +36,7 @@ const caseMarkup = `
                 </svg>
                 <button class="play-toggle" type="button" data-play-toggle aria-label="暂停自动播放" aria-pressed="false"></button>
               </div>
-              <h1 class="active-title" data-active-title>暂无项目</h1>
+              <h2 class="active-title" data-active-title>暂无项目</h2>
               <p class="active-summary" data-active-summary>项目公开后将在这里展示。</p>
             </div>
           </div>
@@ -58,7 +58,7 @@ const caseMarkup = `
       <button class="folder-toggle folder-toggle--collapsed" type="button" data-archive-toggle aria-expanded="false" aria-controls="archive-expanded" aria-label="打开全部项目档案">
         <span class="folder-art" aria-hidden="true"><span class="folder-back"></span><span class="folder-paper folder-paper--one"></span><span class="folder-paper folder-paper--two"></span><span class="folder-paper folder-paper--three"></span><span class="folder-front"><span>ARCHIVE</span><small data-file-count>00 FILES</small></span></span>
       </button>
-      <div class="archive-copy"><span class="archive-eyebrow">PROJECT ARCHIVE</span><h2 id="archive-heading">全部项目</h2><span class="archive-copy-count" data-copy-count>00 FILES</span></div>
+      <div class="archive-copy"><span class="archive-eyebrow">02 / PROJECT ARCHIVE</span><h2 id="archive-heading">全部项目</h2><span class="archive-copy-count" data-copy-count>00 FILES</span></div>
       <p class="archive-description">历年产品设计与业务实践。</p>
       <button class="archive-open-link" type="button" data-archive-open aria-controls="archive-expanded">打开档案<svg class="chevron-svg" viewBox="0 0 14 14" aria-hidden="true"><path d="m5 3 4 4-4 4" /></svg></button>
     </div>

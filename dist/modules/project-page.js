@@ -31,7 +31,7 @@ function projectHref(project) {
 function renderHeader() {
   return `<header class="topbar project-page-topbar" id="top">
     <a class="brand" href="${ROOT_PREFIX}#top" aria-label="返回首页">
-      <img class="brand-logo" src="${ROOT_PREFIX}assets/harper-ma-logo.png" alt="Harper Ma / 马弘雅卉" width="2172" height="724" />
+      <img class="brand-logo" src="${ROOT_PREFIX}assets/harper-ma-logo.webp?v=20261216" alt="Harper Ma / 马弘雅卉" width="720" height="240" decoding="async" />
     </a>
     <div class="topbar-meta" aria-label="工作经验、职业定位与工作地点">
       <span class="topbar-meta-item topbar-meta-experience">5+ YEARS</span>
@@ -245,7 +245,7 @@ function renderProject(project) {
 
       ${renderNextProject(project)}
     </main>
-    <footer class="footer section-pad project-page-footer"><span>© 2026 马弘雅卉</span><span>DESIGNED WITH INTENT / BUILT FOR THE NEXT OPPORTUNITY</span><span>CHENGDU · CN</span></footer>
+    <footer class="footer section-pad project-page-footer"><span>© 2026 马弘雅卉</span><span>DESIGNED WITH INTENT / BUILT FOR THE NEXT OPPORTUNITY</span><span>XI'AN / CHENGDU</span></footer>
     ${renderLightbox()}
   </div>`;
 }

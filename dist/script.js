@@ -5,7 +5,7 @@ import { initExperience } from './modules/experience.js?v=experience-hover-20261
 import { initReveal } from './modules/reveal.js';
 import { analyzeJobDescription } from './modules/job-fit-engine.js?v=match-engine-v3-20261119-1';
 import { trackEvent } from './modules/analytics.js?v=analytics-contract-20261119-1';
-import { initFeaturedWork } from './modules/featured-work.js?v=20261210-v59.49-responsive-adaptive';
+import { initFeaturedWork } from './modules/featured-work.js?v=20261216-v59.54-cleanup';
 import { chevronIcon, hydrateChevronIcons } from './modules/chevron-icon.js?v=arrow-icons-20261130-1';
 
 const $ = (selector, parent = document) => parent.querySelector(selector);
