@@ -629,15 +629,25 @@ function renderDimensionCards(dimensions) {
 
 let activeTraceRequirements = [];
 
+function stripLeadingBullet(value) {
+  return String(value || '').replace(/^\s*(?:\d+[.、)）]|[•·\-—*])\s*/, '').trim();
+}
+
 function renderTraceDetailMarkup(requirement) {
   if (!requirement) return '<p class="trace-empty">请选择左侧任意一条 JD 要求查看对应证据。</p>';
   const titleText = requirement.normalized_requirement || requirement.original_text;
   const sourceText = requirement.source_text || requirement.source_texts?.[0] || requirement.original_text;
-  const showSource = sourceText && normalize(sourceText) !== normalize(titleText);
-  const evidenceMarkup = requirement.evidence?.length
-    ? requirement.evidence.map((record) => `<article class="trace-evidence"><div class="trace-evidence-head"><b>${escapeHTML(record.project_name)}</b>${record.portfolio_status === 'linked' && record.portfolio_reference ? `<button class="evidence-portfolio-trigger" type="button" data-project="${escapeHTML(record.portfolio_reference)}">查看相关作品 ${chevronIcon('right')}</button>` : ''}</div><span>${escapeHTML(record.work_content)}</span></article>`).join('')
+  const cleanedSource = stripLeadingBullet(sourceText).replace(/^(?:工作地点|相关经验|合作形式|学历条件)[:：\s]*/, '');
+  const cleanedTitle = stripLeadingBullet(titleText).replace(/^(?:工作地点|相关经验|合作形式|学历条件)[:：\s]*/, '');
+  const showSource = cleanedSource && normalize(cleanedSource) !== normalize(cleanedTitle);
+  const evidenceListRecords = requirement.evidence || [];
+  const explanationText = requirement.status === 'supported' && evidenceListRecords.length > 2
+    ? `当前履历与作品集资料库中，有 ${evidenceListRecords.length} 项真实经历可直接支持该要求：`
+    : requirement.explanation;
+  const evidenceMarkup = evidenceListRecords.length
+    ? evidenceListRecords.map((record) => `<article class="trace-evidence"><div class="trace-evidence-head"><b>${escapeHTML(record.project_name)}</b>${record.portfolio_status === 'linked' && record.portfolio_reference ? `<button class="evidence-portfolio-trigger" type="button" data-project="${escapeHTML(record.portfolio_reference)}">查看相关作品 ${chevronIcon('right')}</button>` : ''}</div><span>${escapeHTML(record.work_content)}</span></article>`).join('')
     : '<span class="trace-empty">当前资料未记录直接对应的项目证据。</span>';
-  return `<div class="trace-detail-head"><h4>${escapeHTML(titleText)}</h4><span class="trace-status-tag is-${escapeHTML(requirement.status)}">${escapeHTML(requirement.status_label)}${requirement.priority ? ' · 优先' : ''}</span></div>${showSource ? `<small class="trace-source-inline">JD原文：${escapeHTML(sourceText)}</small>` : ''}<p class="trace-detail-explanation">${escapeHTML(requirement.explanation)}</p><div class="trace-detail-evidence-label">关联经历与项目证据</div><div class="trace-evidence-list">${evidenceMarkup}</div>`;
+  return `<div class="trace-detail-head"><h4>${escapeHTML(titleText)}</h4><span class="trace-status-tag is-${escapeHTML(requirement.status)}">${escapeHTML(requirement.status_label)}${requirement.priority ? ' · 优先' : ''}</span></div>${showSource ? `<small class="trace-source-inline">JD原文：${escapeHTML(sourceText)}</small>` : ''}<p class="trace-detail-explanation">${escapeHTML(explanationText)}</p><div class="trace-evidence-list">${evidenceMarkup}</div>`;
 }
 
 function renderTrace(result) {
@@ -656,7 +666,10 @@ function renderTrace(result) {
       const listMarkup = activeTraceRequirements.map((requirement, index) => {
         const titleText = requirement.normalized_requirement || requirement.original_text;
         const active = index === 0;
-        return `<button class="trace-split-item${active ? ' is-active' : ''}" type="button" role="option" aria-selected="${active ? 'true' : 'false'}" data-trace-index="${index}"><span class="trace-split-title">${escapeHTML(titleText)}</span><span class="trace-status-tag is-${escapeHTML(requirement.status)}">${escapeHTML(requirement.status_label)}${requirement.priority ? ' · 优先' : ''}</span></button>`;
+        const indicator = requirement.status === 'supported'
+          ? `<span class="trace-status-dot is-supported" title="${escapeHTML(requirement.status_label)}" aria-label="${escapeHTML(requirement.status_label)}"></span>`
+          : `<span class="trace-status-tag is-${escapeHTML(requirement.status)}">${escapeHTML(requirement.status_label)}</span>`;
+        return `<button class="trace-split-item${active ? ' is-active' : ''}" type="button" role="option" aria-selected="${active ? 'true' : 'false'}" data-trace-index="${index}"><span class="trace-split-title">${escapeHTML(titleText)}</span>${indicator}</button>`;
       }).join('');
       resumeTrace.innerHTML = `<div class="trace-split"><div class="trace-split-list" role="listbox" aria-label="JD 逐项要求列表">${listMarkup}</div><div class="trace-split-detail" id="traceSplitDetail" aria-live="polite">${renderTraceDetailMarkup(activeTraceRequirements[0])}</div></div>`;
     }
