@@ -37,7 +37,7 @@ export const CASE_RECORDS = [
       },
       {
         id: 'compare-home',
-        beforeImage: 'assets/cases/wanji-erp/compare-before.webp',
+        beforeImage: 'assets/cases/wanji-erp/compare-before.webp?v=20261216-v59.69',
         afterImage: 'assets/cases/wanji-erp/compare-after.webp',
         caption: '拖动中间滑块对比：旧版高饱和深蓝顶栏与平铺数字卡片 vs 新版浅色降噪导航、快捷入口与清晰卡片层级'
       },
