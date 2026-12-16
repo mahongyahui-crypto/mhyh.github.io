@@ -27,10 +27,9 @@ function renderFigure(media, extraClass = '') {
   const alt = media.alt || '项目设计素材';
   const caption = media.caption || '';
   return `<figure class="cr-figure ${extraClass}">
-    <button class="cr-media-trigger" type="button" data-cr-zoom data-zoom-src="${escapeHTML(media.src)}" data-zoom-alt="${escapeHTML(alt)}" data-zoom-caption="${escapeHTML(caption)}">
+    <div class="cr-media-frame">
       <img src="${escapeHTML(media.src)}" alt="${escapeHTML(alt)}" loading="lazy" decoding="async" />
-      <span class="cr-zoom-badge">点击放大</span>
-    </button>
+    </div>
     ${caption ? `<figcaption>${escapeHTML(caption)}</figcaption>` : ''}
   </figure>`;
 }
@@ -97,7 +96,6 @@ function renderInteractiveToggle(block, mediaById) {
       <div class="cr-it-tabs" role="group" aria-label="交互状态切换">${tabsHtml}</div>
       <div class="cr-it-meta">
         ${initial.badge ? `<span class="cr-it-badge" data-it-badge-el>${escapeHTML(initial.badge)}</span>` : '<span class="cr-it-badge" data-it-badge-el hidden></span>'}
-        <button type="button" class="cr-it-zoom" data-cr-zoom data-it-zoom-btn data-zoom-src="${escapeHTML(initial.media.src)}" data-zoom-alt="${escapeHTML(initial.media.alt || '')}" data-zoom-caption="${escapeHTML(initial.media.caption || initial.badge || '')}">放大</button>
       </div>
     </div>
     <div class="cr-it-stage">${slidesHtml}</div>
@@ -206,7 +204,6 @@ function initInteractiveTogglesIn(root) {
     const slides = $$('[data-it-slide]', widget);
     const tabs = $$('.cr-it-tab[data-it-set]', widget);
     const badgeEl = $('[data-it-badge-el]', widget);
-    const zoomBtn = $('[data-it-zoom-btn]', widget);
     if (!slides.length) return;
 
     const activate = (targetId) => {
@@ -227,11 +224,6 @@ function initInteractiveTogglesIn(root) {
         const badgeText = nextSlide.dataset.itBadge || '';
         badgeEl.textContent = badgeText;
         badgeEl.hidden = !badgeText;
-      }
-      if (zoomBtn) {
-        zoomBtn.dataset.zoomSrc = nextSlide.dataset.itSrc || '';
-        zoomBtn.dataset.zoomAlt = nextSlide.dataset.itAlt || '';
-        zoomBtn.dataset.zoomCaption = nextSlide.dataset.itCaption || '';
       }
     };
 
@@ -292,9 +284,6 @@ let overlay = null;
 let bodyEl = null;
 let topTitleEl = null;
 let topCounterEl = null;
-let zoomEl = null;
-let zoomImg = null;
-let zoomCaption = null;
 let previousOverflow = '';
 let lastFocused = null;
 
@@ -319,34 +308,14 @@ function ensureModalMounted() {
       <div class="cr-scroll" id="crScroll">
         <div class="cr-body" id="crBody"></div>
       </div>
-    </div>
-    <div class="cr-zoom-overlay" id="crZoomOverlay" hidden>
-      <div class="cr-zoom-backdrop" data-cr-zoom-close></div>
-      <div class="cr-zoom-stage">
-        <button class="cr-zoom-close" type="button" data-cr-zoom-close aria-label="关闭大图预览">关闭 ×</button>
-        <img id="crZoomImg" alt="" />
-        <p id="crZoomCaption"></p>
-      </div>
     </div>`;
   document.body.append(overlay);
 
   bodyEl = $('#crBody', overlay);
   topTitleEl = $('#crTopTitle', overlay);
   topCounterEl = $('#crTopCounter', overlay);
-  zoomEl = $('#crZoomOverlay', overlay);
-  zoomImg = $('#crZoomImg', overlay);
-  zoomCaption = $('#crZoomCaption', overlay);
 
   overlay.addEventListener('click', (event) => {
-    if (event.target.closest('[data-cr-zoom-close]')) {
-      closeZoom();
-      return;
-    }
-    const zoomBtn = event.target.closest('[data-cr-zoom]');
-    if (zoomBtn) {
-      openZoom(zoomBtn.dataset.zoomSrc, zoomBtn.dataset.zoomAlt, zoomBtn.dataset.zoomCaption);
-      return;
-    }
     const jumpBtn = event.target.closest('[data-cr-jump]');
     if (jumpBtn) {
       const target = $('#' + jumpBtn.dataset.crJump, overlay);
@@ -373,23 +342,9 @@ function ensureModalMounted() {
     if (!overlay || overlay.hidden) return;
     if (event.key === 'Escape') {
       event.preventDefault();
-      if (zoomEl && !zoomEl.hidden) closeZoom();
-      else closeCaseReader();
+      closeCaseReader();
     }
   });
-}
-
-function openZoom(src, alt, caption) {
-  if (!zoomEl || !zoomImg) return;
-  zoomImg.src = src || '';
-  zoomImg.alt = alt || '';
-  if (zoomCaption) zoomCaption.textContent = caption || '';
-  zoomEl.hidden = false;
-}
-
-function closeZoom() {
-  if (!zoomEl) return;
-  zoomEl.hidden = true;
 }
 
 export function openCaseReader(projectIdOrSlug) {
@@ -426,7 +381,6 @@ export function openCaseReader(projectIdOrSlug) {
 
 export function closeCaseReader() {
   if (!overlay || overlay.hidden) return;
-  closeZoom();
   overlay.classList.remove('is-open');
   overlay.hidden = true;
   document.body.style.overflow = previousOverflow;
