@@ -127,13 +127,15 @@ function artMarkup(project, usage) {
 
 function posterMarkup(project, index) {
   const palette = project.palette;
+  const cardCopy = project.cardSummary || project.summary;
+  const footLabel = project.detailReady && project.detailHref ? "查看案例详情" : (project.image ? "项目整理中" : "素材待补充");
   return '<button class="poster" type="button" data-project-index="' + index + '" data-project-id="' + escapeHTML(project.id) + '" data-motif="' + escapeHTML(project.motif) + '" data-slot="hidden" aria-label="' + number(index + 1) + " " + escapeHTML(project.title) + (project.detailReady && project.detailHref ? "，点击进入项目详情" : "，详情内容待补充") + '" tabindex="-1" style="--tone-a:' + palette[0] + ";--tone-b:" + palette[1] + ";--tone-c:" + palette[2] + '">' +
     '<span class="poster-paper" data-motif="' + escapeHTML(project.motif) + '">' +
       '<span class="poster-topline"><span>' + number(index + 1) + '</span><span class="poster-type">' + escapeHTML(project.type) + '</span></span>' +
       '<span class="poster-heading">' + escapeHTML(project.title) + '</span>' +
-      '<span class="poster-summary">' + escapeHTML(project.summary) + '</span>' +
+      '<span class="poster-summary">' + escapeHTML(cardCopy) + '</span>' +
       artMarkup(project, "poster") +
-      '<span class="poster-foot"><span>' + (project.image ? "PROJECT · 本地审阅素材" : "CONCEPT · 素材待补") + '</span>' + icon("right") + '</span>' +
+      '<span class="poster-foot"><span>' + footLabel + '</span>' + icon("right") + '</span>' +
     '</span></button>';
 }
 
@@ -396,11 +398,14 @@ function updateArchivePreview() {
   const image = project.image
     ? '<img src="' + escapeHTML(project.image) + '" alt="' + escapeHTML(project.imageAlt || "") + '" loading="lazy">'
     : '<span class="preview-placeholder">CONCEPT<br>素材待补</span>';
+  const previewAction = project.detailReady && project.detailHref
+    ? '<span class="preview-cta">查看完整案例 ' + icon("right") + '</span>'
+    : '';
   archivePreview.innerHTML = '<div class="preview-image" style="--tone-a:' + project.palette[0] + ';--tone-b:' + project.palette[1] + '">' + image + '</div>' +
     '<div class="preview-meta"><span>FILE / ' + number(archiveSelected + 1) + ' / ' + number(projects.length) + '</span><span>' + escapeHTML(project.type) + '</span></div>' +
     '<h3 class="preview-title">' + escapeHTML(project.title) + '</h3>' +
     '<p class="preview-summary">' + escapeHTML(project.summary) + '</p>' +
-    '<p class="preview-status">' + escapeHTML(project.status) + '</p>';
+    '<div class="preview-foot"><span class="preview-status">' + escapeHTML(project.status) + '</span>' + previewAction + '</div>';
   if (project.detailReady && project.detailHref) {
     archivePreview.dataset.previewDetail = "true";
     archivePreview.setAttribute("role", "link");

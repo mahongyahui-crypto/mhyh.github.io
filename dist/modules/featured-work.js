@@ -1,4 +1,4 @@
-import { DETAIL_PROJECTS, projectPath } from '../data/featured-projects.js?v=20261216-v59.63';
+import { DETAIL_PROJECTS, projectPath } from '../data/featured-projects.js?v=20261216-v59.64';
 
 const LOCAL_REVIEW_KEY = 'review-only';
 const LOCAL_HOSTS = new Set(['localhost', '127.0.0.1', '[::1]']);
@@ -99,6 +99,7 @@ function projectForCarousel(project, index, localReview) {
     id: project.id || project.slug || String(index + 1),
     title: project.title,
     summary: project.summary || project.description || '',
+    cardSummary: project.cardSummary || project.summary || project.description || '',
     type: project.category || project.type || 'PRODUCT DESIGN',
     palette: Array.isArray(project.palette) ? project.palette : PALETTES[index % PALETTES.length],
     motif,
@@ -132,5 +133,5 @@ export async function initFeaturedWork() {
   root.innerHTML = caseMarkup;
   root.dataset.caseReviewMode = localReview ? 'local' : 'public';
   root.style.setProperty('--case-header-height', `${Math.ceil(document.querySelector('.topbar')?.getBoundingClientRect().height || 76)}px`);
-  await import('./case-studies-v59.js?v=20261210-v59.49-responsive-adaptive');
+  await import('./case-studies-v59.js?v=20261216-v59.64');
 }

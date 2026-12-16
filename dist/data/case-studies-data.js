@@ -8,6 +8,7 @@ export const CASE_RECORDS = [
     title: '万机管家企业版 ERP 视觉升级',
     subtitle: '面向约 2000+ 企业客户的 PC 端核心经营系统，在不打断既有业务路径的前提下重构视觉层级、数据看板与库存列表体验。',
     summary: '独立主导万机管家企业版 ERP PC 端视觉升级，重构工作台、销售/库存双环数据看板、高密度库存列表与老客户平滑过渡引导，约 1 个月完成设计并交付研发。',
+    cardSummary: '重构工作台、双环数据看板与库存列表，约 1 个月完成设计并交付研发。',
     category: 'B端 ERP · 视觉升级',
     type: 'B端 ERP · 视觉升级',
     role: 'UI 设计师（独立主导整套 PC 端 UI 视觉升级与交付）',
@@ -20,11 +21,11 @@ export const CASE_RECORDS = [
     palette: ['#dce8f6', '#f0f5fb', '#cbdcf0'],
     posterTheme: 'ribbon',
     imageKind: 'wide',
-    heroImage: 'assets/cases/wanji-erp/cover.webp',
+    heroImage: 'assets/cases/wanji-erp/cover.webp?v=20261216-v59.64',
     heroImageAlt: '万机管家企业版 ERP 改版后的工作台首页',
     heroCaption: '改版后的企业版工作台：重构浅色顶部导航、快捷菜单、销售指标卡、语义预警与库存双环分布图',
     poster: {
-      src: 'assets/cases/wanji-erp/cover.webp',
+      src: 'assets/cases/wanji-erp/cover.webp?v=20261216-v59.64',
       alt: '万机管家企业版 ERP 改版后的工作台首页'
     },
     media: [
