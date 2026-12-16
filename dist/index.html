@@ -22,7 +22,7 @@
     <meta name="twitter:image" content="https://mahongyahui.top/assets/og-cover.png?v=20261216" />
     <link rel="icon" href="favicon.svg" type="image/svg+xml" />
     <title>马弘雅卉 / Product Designer</title>
-    <link rel="stylesheet" href="styles.css?v=20261216-v59.56" />
+    <link rel="stylesheet" href="styles.css?v=20261216-v59.57" />
     <link rel="stylesheet" href="case-studies-v59.css?v=20261211-v59.53-mobile-divider-space" />
     <link rel="stylesheet" href="hero-about.css?v=20261201-v48-2" />
   </head>
@@ -234,7 +234,6 @@
           <div class="match-result is-hidden" id="matchResult" aria-live="polite">
               <div class="match-report-heading">
                 <div class="match-report-title"><span class="section-index">01 / MATCH REPORT</span><span class="report-badge">本地规则</span></div>
-                <span class="match-report-note">按当前 JD 与资料库逐项比对</span>
               </div>
               <div class="result-summary result-summary--compact">
                 <div class="result-summary-left">
@@ -247,15 +246,14 @@
                     <p id="scoreDesc">一次粘贴，一次比对；结果只基于当前已有的简历与作品集资料。</p>
                     <span class="score-compare" id="scoreCompare">按五维加权后显示</span>
                   </div>
-                  <div class="result-risk result-risk--inline">
+                  <div class="result-risk result-risk--inline" id="resultRiskBox" hidden>
                     <span class="result-risk-label">重点关注</span>
-                    <p id="resultRisk">匹配后显示当前 JD 中最需要核对的条件。</p>
+                    <p id="resultRisk"></p>
                   </div>
                 </div>
                 <div class="result-radar-compact">
                   <span class="result-label">五维概览</span>
                   <svg id="radarChart" viewBox="0 0 300 300" role="img" aria-label="五维初筛匹配雷达图"></svg>
-                  <p class="radar-note">0–100 分 · 按 JD 显性条件客观比对</p>
                 </div>
               </div>
               <div class="result-hard-gates" id="hardGateSummary" hidden>
@@ -299,7 +297,7 @@
                   <div class="trace-content" id="resumeTrace"></div>
                 </details>
               </div>
-              <div class="result-tip"><span class="tip-title">初筛提示</span><div class="result-tip-body"><p id="resultTip"></p><ul class="interview-question-list" id="interviewQuestions"></ul></div></div>
+              <div class="result-tip" id="resultTipBox" hidden><span class="tip-title">初筛提示</span><div class="result-tip-body"><p id="resultTip"></p><ul class="interview-question-list" id="interviewQuestions"></ul></div></div>
           </div>
         </section>
 
@@ -554,7 +552,7 @@
     </dialog>
 
     <div class="toast" id="toast" role="status"></div>
-    <script type="module" src="script.js?v=20261216-v59.56"></script>
+    <script type="module" src="script.js?v=20261216-v59.57"></script>
     <script type="module" src="modules/hero-about-layout.js?v=20261201-v48-2"></script>
   </body>
 </html>

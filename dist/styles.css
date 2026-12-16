@@ -9210,12 +9210,32 @@ html.project-lightbox-open {
 }
 
 /* V5.9.56: Compact Match Report layout — summary + compact radar, slim hard gates, pill signals, collapsible evidence. */
+#match.match-section {
+  row-gap: 0;
+}
+
+#match.match-section .match-result {
+  margin-top: 32px;
+  padding-top: 22px;
+}
+
+.match-result .match-report-heading {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
 .match-result .result-summary.result-summary--compact {
   display: grid;
-  grid-template-columns: minmax(0, 1.35fr) minmax(240px, 300px);
-  gap: clamp(24px, 4vw, 56px);
+  grid-template-columns: minmax(0, 1.35fr) minmax(220px, 280px);
+  gap: clamp(20px, 3.5vw, 48px);
   align-items: center;
-  padding: 0 0 26px;
+  margin-top: 16px;
+  padding: 0 0 22px;
+}
+
+.match-result .result-risk[hidden],
+.match-result .result-tip[hidden] {
+  display: none;
 }
 
 .match-result .result-summary-left {

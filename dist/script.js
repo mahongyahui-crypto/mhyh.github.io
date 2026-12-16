@@ -46,7 +46,9 @@ const resumeTrace = $('#resumeTrace');
 const jdTraceCount = $('#jdTraceCount');
 const resumeTraceCount = $('#resumeTraceCount');
 const resultTip = $('#resultTip');
+const resultTipBox = $('#resultTipBox');
 const resultRisk = $('#resultRisk');
+const resultRiskBox = $('#resultRiskBox');
 const hardGateSummary = $('#hardGateSummary');
 const hardGateNote = $('#hardGateNote');
 const hardGateList = $('#hardGateList');
@@ -684,10 +686,10 @@ function renderMatchResult(jd, shouldScroll = true) {
   const resultStatus = result.blocked ? '硬性条件需单独核验' : level.label;
   scoreStatus.textContent = resultStatus;
   scoreStatus.className = `score-status is-${scoreTone}${result.blocked ? ' is-blocked' : ''}`;
-  const scoreMeta = `支持 ${result.ratios.supported ?? '—'}% · 待核实 ${result.ratios.pending ?? '—'}% · 明确不满足 ${result.ratios.unmet ?? '—'}%`;
+  const scoreMeta = `支持 ${result.ratios.supported ?? '—'}% · 待核实 ${result.ratios.pending ?? '—'}% · 不满足 ${result.ratios.unmet ?? '—'}%`;
   scoreCompare.textContent = result.score === null
     ? `有效必备要求 ${result.validRequirementCount} 项 · 未生成综合百分比`
-    : `五维有效权重归一化 · ${scoreMeta}`;
+    : scoreMeta;
   radarChart.innerHTML = renderRadar(result.dimensions);
   if (dimensionCards) dimensionCards.innerHTML = renderDimensionCards(result.dimensions);
   matchedSkills.innerHTML = result.matchedItems.length ? result.matchedItems.map((item) => `<span class="skill-chip">${escapeHTML(item)}</span>`).join('') : '<span class="signal-empty">暂未命中显性必备项</span>';
@@ -733,7 +735,11 @@ function renderMatchResult(jd, shouldScroll = true) {
   $$('.result-trace > details').forEach((details) => {
     details.open = false;
   });
-  resultRisk.textContent = result.risks[0] || '未识别到明确风险；仍需结合项目深度与面试信息判断。';
+  const topRisk = result.risks[0] || '';
+  if (resultRiskBox) resultRiskBox.hidden = !topRisk;
+  resultRisk.textContent = topRisk;
+  const hasActionableTip = Boolean(result.blocked || result.unmetItems.length || result.dataGaps.length || result.interviewQuestions.length || result.score === null);
+  if (resultTipBox) resultTipBox.hidden = !hasActionableTip;
   resultTip.textContent = result.blocked
     ? result.gateReasons[0]
     : result.unmetItems[0]
@@ -742,7 +748,7 @@ function renderMatchResult(jd, shouldScroll = true) {
         ? `优先补充：${result.dataGaps[0]}。`
         : result.score === null
           ? '有效要求过少，暂不生成综合百分比。'
-          : '当前没有识别到明确的待补充条件；最终仍需结合项目深度和面试信息判断。';
+          : '';
   if (interviewQuestions) {
     interviewQuestions.innerHTML = result.interviewQuestions.length
       ? result.interviewQuestions.map((question) => `<li>${escapeHTML(question)}</li>`).join('')
