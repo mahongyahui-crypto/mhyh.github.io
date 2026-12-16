@@ -31,11 +31,16 @@ const gapSkills = $('#gapSkills');
 const unknownSkills = $('#unknownSkills');
 const bonusSkills = $('#bonusSkills');
 const evidenceList = $('#evidenceList');
+const evidenceDrawer = $('#evidenceDrawer');
 const evidenceAllList = $('#evidenceAllList');
 const evidenceDetails = $('#evidenceDetails');
 const evidenceCount = $('#evidenceCount');
 const gapExtraDetails = $('#gapExtraDetails');
 const gapExtraCount = $('#gapExtraCount');
+const gapGroupUnmet = $('#gapGroupUnmet');
+const gapGroupPending = $('#gapGroupPending');
+const gapGroupMatched = $('#gapGroupMatched');
+const gapGroupBonus = $('#gapGroupBonus');
 const jdTrace = $('#jdTrace');
 const resumeTrace = $('#resumeTrace');
 const jdTraceCount = $('#jdTraceCount');
@@ -43,6 +48,7 @@ const resumeTraceCount = $('#resumeTraceCount');
 const resultTip = $('#resultTip');
 const resultRisk = $('#resultRisk');
 const hardGateSummary = $('#hardGateSummary');
+const hardGateNote = $('#hardGateNote');
 const hardGateList = $('#hardGateList');
 const interviewQuestions = $('#interviewQuestions');
 let lastAnalyzedJD = '';
@@ -586,12 +592,12 @@ function radarPoint(cx, cy, radius, index, total, value = 100) {
 function renderRadar(dimensions) {
   const cx = 150;
   const cy = 150;
-  const radius = 100;
+  const radius = 92;
   const total = dimensions.length;
   const grid = [25, 50, 75, 100].map((level) => `<polygon points="${dimensions.map((_, index) => radarPoint(cx, cy, radius, index, total, level)).join(' ')}" />`).join('');
   const axes = dimensions.map((_, index) => `<line x1="${cx}" y1="${cy}" x2="${radarPoint(cx, cy, radius, index, total).split(',')[0]}" y2="${radarPoint(cx, cy, radius, index, total).split(',')[1]}" />`).join('');
   const labels = dimensions.map((dimension, index) => {
-    const point = radarPoint(cx, cy, radius + 27, index, total).split(',');
+    const point = radarPoint(cx, cy, radius + 24, index, total).split(',');
     const anchor = Number(point[0]) < cx - 5 ? 'end' : Number(point[0]) > cx + 5 ? 'start' : 'middle';
     return `<text x="${point[0]}" y="${point[1]}" text-anchor="${anchor}">${escapeHTML(dimension.shortLabel || dimension.label)}</text>`;
   }).join('');
@@ -633,7 +639,7 @@ function renderTrace(result) {
 }
 
 function evidenceCardMarkup(record) {
-  return `<article class="evidence-item"><div class="evidence-item-head"><b>${escapeHTML(record.project_name)}</b><span>${escapeHTML(record.project_status)}</span></div><p>${escapeHTML(record.work_content)}</p><small>${escapeHTML(record.personal_role)}</small>${record.portfolio_status === 'linked' && record.portfolio_reference ? `<button class="evidence-portfolio-trigger" type="button" data-project="${escapeHTML(record.portfolio_reference)}">查看相关作品 ${chevronIcon('right')}</button>` : '<span class="evidence-no-link">作品尚未单独关联</span>'}</article>`;
+  return `<article class="evidence-item"><div class="evidence-item-head"><b>${escapeHTML(record.project_name)}</b><span>${escapeHTML(record.project_status)}</span></div><p>${escapeHTML(record.work_content)}</p><small>${escapeHTML(record.personal_role)}</small>${record.portfolio_status === 'linked' && record.portfolio_reference ? `<button class="evidence-portfolio-trigger" type="button" data-project="${escapeHTML(record.portfolio_reference)}">查看相关作品 ${chevronIcon('right')}</button>` : ''}</article>`;
 }
 
 function renderEvidenceCards(records) {
@@ -683,20 +689,26 @@ function renderMatchResult(jd, shouldScroll = true) {
     ? `有效必备要求 ${result.validRequirementCount} 项 · 未生成综合百分比`
     : `五维有效权重归一化 · ${scoreMeta}`;
   radarChart.innerHTML = renderRadar(result.dimensions);
-  dimensionCards.innerHTML = renderDimensionCards(result.dimensions);
-  matchedSkills.innerHTML = result.matchedItems.length ? result.matchedItems.map((item) => `<span class="skill-chip">✅ ${escapeHTML(item)}</span>`).join('') : '<span class="gap-item">暂无命中项</span>';
-  gapSkills.innerHTML = result.unmetItems.map((item) => `<span class="gap-item">❌ ${escapeHTML(item)}</span>`).join('') || '<span class="gap-item">未识别到明确缺口</span>';
-  unknownSkills.innerHTML = result.unknownItems.map((item) => `<span class="gap-item is-unknown">⚠ ${escapeHTML(item)}</span>`).join('') || '<span class="gap-item is-unknown">暂无待补充条件</span>';
-  const bonusItems = [...result.bonusItems.map((item) => `已支持：${item}`), ...result.bonusPendingItems.map((item) => `待核实：${item}`)];
-  bonusSkills.innerHTML = bonusItems.length ? bonusItems.map((item) => `<span class="skill-chip bonus-chip">➕ ${escapeHTML(item)}</span>`).join('') : '<span class="gap-item bonus-empty">未识别到优先条件（不扣分）</span>';
+  if (dimensionCards) dimensionCards.innerHTML = renderDimensionCards(result.dimensions);
+  matchedSkills.innerHTML = result.matchedItems.length ? result.matchedItems.map((item) => `<span class="skill-chip">${escapeHTML(item)}</span>`).join('') : '<span class="signal-empty">暂未命中显性必备项</span>';
+  gapSkills.innerHTML = result.unmetItems.map((item) => `<span class="gap-item">${escapeHTML(item)}</span>`).join('');
+  unknownSkills.innerHTML = result.unknownItems.map((item) => `<span class="gap-item is-unknown">${escapeHTML(item)}</span>`).join('');
+  const bonusItems = [...result.bonusItems.map((item) => `已支持 · ${item}`), ...result.bonusPendingItems.map((item) => `待核实 · ${item}`)];
+  bonusSkills.innerHTML = bonusItems.map((item) => `<span class="skill-chip bonus-chip">${escapeHTML(item)}</span>`).join('');
+  if (gapGroupUnmet) gapGroupUnmet.hidden = result.unmetItems.length === 0;
+  if (gapGroupPending) gapGroupPending.hidden = result.unknownItems.length === 0;
+  if (gapGroupMatched) gapGroupMatched.hidden = false;
+  if (gapGroupBonus) gapGroupBonus.hidden = bonusItems.length === 0;
   const evidenceRecords = result.evidenceRecords || [];
-  const previewRecords = evidenceRecords.slice(0, 3);
-  evidenceList.innerHTML = renderEvidenceCards(previewRecords);
+  if (evidenceList) evidenceList.innerHTML = renderEvidenceCards(evidenceRecords);
+  if (evidenceDrawer) {
+    evidenceDrawer.hidden = evidenceRecords.length === 0;
+    evidenceDrawer.open = false;
+  }
+  if (evidenceCount) evidenceCount.textContent = evidenceRecords.length ? `${evidenceRecords.length} 项` : '';
   if (evidenceAllList && evidenceDetails) {
     evidenceAllList.innerHTML = renderEvidenceCards(evidenceRecords);
-    const extraEvidenceCount = Math.max(0, evidenceRecords.length - previewRecords.length);
-    evidenceDetails.hidden = extraEvidenceCount === 0;
-    if (evidenceCount) evidenceCount.textContent = extraEvidenceCount ? `还有 ${extraEvidenceCount} 条` : '';
+    evidenceDetails.hidden = true;
   }
   if (gapExtraDetails) {
     const extraCount = result.matchedItems.length + bonusItems.length;
@@ -705,8 +717,17 @@ function renderMatchResult(jd, shouldScroll = true) {
   }
   if (hardGateSummary && hardGateList) {
     const hardItems = result.hardGates.items;
+    const allSupported = hardItems.length > 0 && hardItems.every((requirement) => requirement.status === 'supported');
     hardGateSummary.hidden = hardItems.length === 0;
-    hardGateList.innerHTML = hardItems.map((requirement) => `<div class="hard-gate-item is-${escapeHTML(requirement.status)}"><b>${escapeHTML(requirement.status_label)}</b><span>${escapeHTML(requirement.normalized_requirement)}</span><p>${escapeHTML(requirement.explanation)}</p></div>`).join('');
+    hardGateSummary.classList.toggle('is-all-passed', allSupported);
+    if (hardGateNote) {
+      hardGateNote.textContent = allSupported
+        ? `已全部满足（${hardItems.length} 项）`
+        : '存在未满足或待核实项，请单独核验';
+    }
+    hardGateList.innerHTML = allSupported
+      ? hardItems.map((requirement) => `<span class="hard-gate-pill">${escapeHTML(requirement.normalized_requirement)}</span>`).join('')
+      : hardItems.map((requirement) => `<div class="hard-gate-item is-${escapeHTML(requirement.status)}"><b>${escapeHTML(requirement.status_label)}</b><span>${escapeHTML(requirement.normalized_requirement)}</span><p>${escapeHTML(requirement.explanation)}</p></div>`).join('');
   }
   renderTrace(result);
   $$('.result-trace > details').forEach((details) => {

@@ -9208,3 +9208,264 @@ html.project-lightbox-open {
     transform: translateX(2px);
   }
 }
+
+/* V5.9.56: Compact Match Report layout — summary + compact radar, slim hard gates, pill signals, collapsible evidence. */
+.match-result .result-summary.result-summary--compact {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(240px, 300px);
+  gap: clamp(24px, 4vw, 56px);
+  align-items: center;
+  padding: 0 0 26px;
+}
+
+.match-result .result-summary-left {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+
+.match-result .result-score-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 12px 18px;
+}
+
+.match-result .result-score-head .score-status {
+  margin-top: 0;
+  padding: 5px 12px;
+  border-radius: 999px;
+}
+
+.match-result .result-summary--compact .score-summary-copy h3 {
+  margin: 0 0 6px;
+  font-size: clamp(22px, 2.2vw, 32px);
+}
+
+.match-result .result-summary--compact .score-summary-copy p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.65;
+}
+
+.match-result .result-summary--compact .score-compare {
+  display: block;
+  margin-top: 8px;
+}
+
+.match-result .result-risk.result-risk--inline {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  padding: 10px 14px;
+  border-left: 2px solid var(--ink);
+  border-radius: 0 8px 8px 0;
+  background: #f6f6f3;
+}
+
+.match-result .result-risk.result-risk--inline .result-risk-label {
+  flex: none;
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.match-result .result-risk.result-risk--inline p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+.match-result .result-radar-compact {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-left: clamp(20px, 3vw, 40px);
+  border-left: 1px solid var(--line-dark);
+  text-align: center;
+}
+
+.match-result .result-radar-compact .result-label {
+  margin: 0 0 4px;
+  font-size: 12px;
+  letter-spacing: .06em;
+  color: #666661;
+}
+
+.match-result .result-radar-compact #radarChart {
+  display: block;
+  width: min(100%, 228px);
+  height: auto;
+  margin: 0 auto;
+  overflow: visible;
+}
+
+.match-result .result-radar-compact .radar-note {
+  margin: 4px 0 0;
+  color: #777771;
+  font-size: 11px;
+  line-height: 1.45;
+}
+
+.match-result .result-hard-gates.is-all-passed {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 18px;
+  margin-top: 18px;
+  padding: 12px 18px;
+}
+
+.match-result .result-hard-gates.is-all-passed .result-hard-gates-heading {
+  gap: 10px;
+}
+
+.match-result .result-hard-gates.is-all-passed .result-label {
+  font-size: 13px;
+}
+
+.match-result .result-hard-gates.is-all-passed .result-hard-gates-note {
+  font-size: 12px;
+}
+
+.match-result .result-hard-gates.is-all-passed .result-hard-gate-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 8px;
+  margin-top: 0;
+}
+
+.match-result .hard-gate-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border: 1px solid #d6d6d0;
+  border-radius: 999px;
+  background: var(--paper);
+  color: #333330;
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.match-result .result-signals-card {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-top: 18px;
+  padding: 20px 22px;
+  border: 1px solid var(--line-dark);
+  border-radius: 12px;
+  background: #fafaf8;
+}
+
+.match-result .signal-group[hidden] {
+  display: none;
+}
+
+.match-result .signal-group .gap-heading {
+  display: block;
+  margin: 0 0 10px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: .04em;
+  color: #555550;
+}
+
+.match-result .signal-group .gap-heading.is-critical {
+  color: #9c3328;
+}
+
+.match-result .signal-group .chip-list,
+.match-result .signal-group .gap-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.match-result .result-signals-card .skill-chip,
+.match-result .result-signals-card .gap-item {
+  display: inline-flex;
+  align-items: center;
+  width: auto;
+  margin: 0;
+  padding: 5px 12px;
+  border: 1px solid #d6d6d0;
+  border-radius: 999px;
+  background: var(--paper);
+  color: #222220;
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.match-result .result-signals-card .gap-item::before {
+  display: none;
+  content: none;
+}
+
+.match-result .result-signals-card .gap-item {
+  border-color: #dfbeb9;
+  background: #fdf6f5;
+  color: #8c2f25;
+}
+
+.match-result .result-signals-card .gap-item.is-unknown {
+  border-color: #dcd6c4;
+  background: #fbf9f2;
+  color: #5d5336;
+}
+
+.match-result .result-signals-card .skill-chip.bonus-chip {
+  border-style: dashed;
+  color: #555550;
+}
+
+.match-result .signal-empty {
+  color: #777771;
+  font-size: 13px;
+}
+
+.match-result .result-trace {
+  margin-top: 16px;
+}
+
+.match-result .result-trace > details[hidden] {
+  display: none;
+}
+
+.match-result #evidenceDrawer .evidence-item {
+  padding: 14px 0;
+}
+
+.match-result #evidenceDrawer .evidence-item + .evidence-item {
+  border-top: 1px solid var(--line-dark);
+}
+
+@media (max-width: 860px) {
+  .match-result .result-summary.result-summary--compact {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+  }
+
+  .match-result .result-radar-compact {
+    padding-left: 0;
+    padding-top: 18px;
+    border-left: 0;
+    border-top: 1px solid var(--line-dark);
+  }
+}
+
+@media (max-width: 680px) {
+  .match-result .result-risk.result-risk--inline {
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .match-result .result-signals-card {
+    padding: 16px;
+  }
+
+  .match-result .result-hard-gates.is-all-passed {
+    padding: 12px 14px;
+  }
+}

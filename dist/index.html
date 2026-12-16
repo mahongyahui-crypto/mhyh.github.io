@@ -22,7 +22,7 @@
     <meta name="twitter:image" content="https://mahongyahui.top/assets/og-cover.png?v=20261216" />
     <link rel="icon" href="favicon.svg" type="image/svg+xml" />
     <title>马弘雅卉 / Product Designer</title>
-    <link rel="stylesheet" href="styles.css?v=20261216-v59.55" />
+    <link rel="stylesheet" href="styles.css?v=20261216-v59.56" />
     <link rel="stylesheet" href="case-studies-v59.css?v=20261211-v59.53-mobile-divider-space" />
     <link rel="stylesheet" href="hero-about.css?v=20261201-v48-2" />
   </head>
@@ -236,26 +236,59 @@
                 <div class="match-report-title"><span class="section-index">01 / MATCH REPORT</span><span class="report-badge">本地规则</span></div>
                 <span class="match-report-note">按当前 JD 与资料库逐项比对</span>
               </div>
-              <div class="result-summary">
-                <div class="score-ring" id="scoreRing"><div><strong id="scoreValue">0</strong><span>/ 100</span></div></div>
-                <div class="score-summary-copy"><span class="result-kicker">综合适配结论</span><h3 id="scoreTitle">等待生成简报</h3><p id="scoreDesc">一次粘贴，一次比对；结果只基于当前已有的简历与作品集资料。</p><span class="score-status" id="scoreStatus">等待分析</span><span class="score-compare" id="scoreCompare">按五维加权后显示</span></div>
-                <div class="result-risk"><span class="result-risk-label">最值得关注的缺口 / 风险</span><p id="resultRisk">匹配后显示当前 JD 中最需要核对的条件。</p></div>
+              <div class="result-summary result-summary--compact">
+                <div class="result-summary-left">
+                  <div class="result-score-head">
+                    <div class="score-ring" id="scoreRing"><div><strong id="scoreValue">0</strong><span>/ 100</span></div></div>
+                    <span class="score-status" id="scoreStatus">等待分析</span>
+                  </div>
+                  <div class="score-summary-copy">
+                    <h3 id="scoreTitle">等待生成简报</h3>
+                    <p id="scoreDesc">一次粘贴，一次比对；结果只基于当前已有的简历与作品集资料。</p>
+                    <span class="score-compare" id="scoreCompare">按五维加权后显示</span>
+                  </div>
+                  <div class="result-risk result-risk--inline">
+                    <span class="result-risk-label">重点关注</span>
+                    <p id="resultRisk">匹配后显示当前 JD 中最需要核对的条件。</p>
+                  </div>
+                </div>
+                <div class="result-radar-compact">
+                  <span class="result-label">五维概览</span>
+                  <svg id="radarChart" viewBox="0 0 300 300" role="img" aria-label="五维初筛匹配雷达图"></svg>
+                  <p class="radar-note">0–100 分 · 按 JD 显性条件客观比对</p>
+                </div>
               </div>
               <div class="result-hard-gates" id="hardGateSummary" hidden>
-                <div class="result-hard-gates-heading"><span class="result-label">硬性任职条件</span><span class="result-hard-gates-note">单独核验，不用综合分掩盖</span></div>
+                <div class="result-hard-gates-heading"><span class="result-label">硬性任职条件</span><span class="result-hard-gates-note" id="hardGateNote">单独核验，不用综合分掩盖</span></div>
                 <div class="result-hard-gate-list" id="hardGateList"></div>
               </div>
-              <div class="radar-panel">
-                <div class="radar-wrap"><span class="result-label">五维分析</span><svg id="radarChart" viewBox="0 0 300 300" role="img" aria-label="五维初筛匹配雷达图"></svg><p class="radar-note">五轴均为 0–100 分；只展示 JD 显性条件与资料库的客观比对。</p></div>
-                <div class="dimension-panel"><span class="result-label">五维拆分</span><div class="dimension-cards" id="dimensionCards"></div></div>
-              </div>
-              <div class="result-columns">
-                <div class="gap-summary"><span class="result-label">关键要求与缺口</span><div class="gap-group"><b class="gap-heading is-critical">不满足要求</b><div class="gap-list" id="gapSkills"></div></div><div class="gap-group"><b class="gap-heading is-unknown">信息不足 / 待补充</b><div class="gap-list" id="unknownSkills"></div></div><details class="result-collapsible gap-extra-details" id="gapExtraDetails"><summary><span>查看已符合要求与附加加分</span><span class="result-collapsible-count" id="gapExtraCount"></span></summary><div class="result-collapsible-content"><div class="gap-group"><b class="gap-heading is-hit">已符合要求</b><div class="chip-list" id="matchedSkills"></div></div><div class="gap-group"><b class="gap-heading is-bonus">附加加分</b><div class="chip-list" id="bonusSkills"></div></div></div></details></div>
-                <div class="result-evidence-panel"><span class="result-label">真实经历证据</span><p class="result-section-note">来自当前简历与作品集资料库的可核验依据。</p><div class="evidence-list" id="evidenceList"></div><details class="result-collapsible evidence-extra-details" id="evidenceDetails"><summary><span>查看全部证据</span><span class="result-collapsible-count" id="evidenceCount"></span></summary><div class="result-collapsible-content"><div class="evidence-list evidence-all-list" id="evidenceAllList"></div></div></details></div>
+              <div class="result-signals-card" id="resultSignalsCard">
+                <div class="signal-group" id="gapGroupUnmet" hidden>
+                  <b class="gap-heading is-critical">不满足要求</b>
+                  <div class="gap-list" id="gapSkills"></div>
+                </div>
+                <div class="signal-group" id="gapGroupPending" hidden>
+                  <b class="gap-heading is-unknown">待补充核验</b>
+                  <div class="gap-list" id="unknownSkills"></div>
+                </div>
+                <div class="signal-group" id="gapGroupMatched">
+                  <b class="gap-heading is-hit">已符合要求</b>
+                  <div class="chip-list" id="matchedSkills"></div>
+                </div>
+                <div class="signal-group" id="gapGroupBonus" hidden>
+                  <b class="gap-heading is-bonus">优先 / 加分项</b>
+                  <div class="chip-list" id="bonusSkills"></div>
+                </div>
               </div>
               <div class="result-trace">
+                <details id="evidenceDrawer">
+                  <summary><span class="trace-summary-title">真实经历证据</span><span class="trace-summary-note">查看可核验的项目经历与关联作品</span><span id="evidenceCount"></span></summary>
+                  <div class="trace-content">
+                    <div class="evidence-list" id="evidenceList"></div>
+                  </div>
+                </details>
                 <details>
-                  <summary><span class="trace-summary-title">评分依据</span><span class="trace-summary-note">查看各维度评分规则与权重</span><span id="jdTraceCount"></span></summary>
+                  <summary><span class="trace-summary-title">评分依据</span><span class="trace-summary-note">查看五维分项评分与权重规则</span><span id="jdTraceCount"></span></summary>
                   <div class="trace-content">
                     <div class="result-controls"><div class="result-rule-note"><b>报告口径</b><span>专业技能 30 · 项目经验 25 · 岗位职责 25 · 行业背景 10 · 任职条件 10</span><small>只按 JD 显性要求计算；不适用维度不参与；待核实不自动计入支持；优先条件不计入基础支持率。</small></div></div>
                     <div id="jdTrace"></div>
@@ -521,7 +554,7 @@
     </dialog>
 
     <div class="toast" id="toast" role="status"></div>
-    <script type="module" src="script.js?v=20261216-v59.55"></script>
+    <script type="module" src="script.js?v=20261216-v59.56"></script>
     <script type="module" src="modules/hero-about-layout.js?v=20261201-v48-2"></script>
   </body>
 </html>
