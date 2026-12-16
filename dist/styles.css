@@ -9927,3 +9927,25 @@ html.project-lightbox-open {
     opacity: 0;
   }
 }
+
+/* V5.9.75: Mobile responsive integrity — remove legacy 92px left-rail offset on #home,
+   keep Hero title within 360px+ viewports, and prevent horizontal page overflow. */
+@media (max-width: 680px) {
+  html,
+  body {
+    overflow-x: clip;
+    max-width: 100%;
+  }
+
+  main > section#home.section-pad {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  #home #heroLens .hero-lens-base .hero-title,
+  #home #heroLens .hero-lens-reveal .hero-title {
+    font-size: clamp(26px, 8.4vw, 46px);
+    line-height: 1;
+    letter-spacing: -.06em;
+  }
+}

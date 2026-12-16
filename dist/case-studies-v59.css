@@ -3014,6 +3014,44 @@ main > section#work.featured-work-section.section-pad,
   line-height: 1.5;
 }
 
+@media (max-width: 980px) {
+  /* Mobile & portrait tablet: render portfolio in clean normal document flow
+     with zero scroll-hijack white curtain, zero inert taps, and steady spacing. */
+  .case-studies-content .story-spacer {
+    display: none !important;
+  }
+
+  .case-studies-content .sticky-stage {
+    position: relative !important;
+    top: auto !important;
+    min-height: 0 !important;
+  }
+
+  .case-studies-content .entrance-mask,
+  .case-studies-content .entrance-title {
+    display: none !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+  }
+
+  .case-studies-content .stage-content {
+    pointer-events: auto !important;
+    transform: none !important;
+  }
+
+  .case-studies-content .case-section {
+    padding-top: 44px;
+    padding-bottom: 12px;
+    border-top: 1px solid #ecebe6;
+  }
+
+  .case-studies-content .archive-section {
+    margin-top: 28px;
+    padding-top: 28px;
+    border-top: 1px solid #ecebe6;
+  }
+}
+
 @media (max-width: 760px) {
   .case-reader-overlay {
     padding: 0;
@@ -3022,12 +3060,74 @@ main > section#work.featured-work-section.section-pad,
   .case-reader-overlay .cr-sheet {
     width: 100%;
     height: 100svh;
+    height: 100dvh;
     border-radius: 0;
     border: 0;
+  }
+
+  .case-reader-overlay .cr-topbar {
+    padding: 12px 16px;
+  }
+
+  .case-reader-overlay .cr-body {
+    padding: 20px 16px 36px;
+  }
+
+  .case-reader-overlay .cr-toc {
+    gap: 6px;
+    margin-top: 18px;
+  }
+
+  .case-reader-overlay .cr-toc-chip {
+    padding: 5px 10px;
+    font-size: 12px;
+  }
+
+  .case-reader-overlay .cr-chapters {
+    gap: 32px;
+    margin-top: 28px;
+  }
+
+  .case-reader-overlay .cr-chapter {
+    padding-top: 26px;
+  }
+
+  .case-reader-overlay .cr-chapter-head {
+    gap: 10px;
+    margin-bottom: 14px;
   }
 
   .case-reader-overlay .cr-meta,
   .case-reader-overlay .cr-gallery {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .cr-it-bar {
+    gap: 8px;
+  }
+
+  .cr-it-tab {
+    padding: 5px 11px;
+    font-size: 12px;
+  }
+
+  .cr-it-badge {
+    font-size: 11px;
+    padding: 4px 9px;
+  }
+
+  .cr-it-hotspot-tip {
+    top: calc(100% + 5px);
+    padding: 3px 8px;
+    font-size: 10px;
+  }
+
+  .case-reader-overlay .cr-footer-nav {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .case-reader-overlay .cr-switch-btn {
+    justify-content: center;
   }
 }

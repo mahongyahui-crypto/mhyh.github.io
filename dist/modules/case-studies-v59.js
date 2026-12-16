@@ -47,6 +47,7 @@ const waveSvg = $(".wave-progress");
 const waveClip = $("[data-wave-clip]");
 const ambientLight = $(".ambient-light");
 const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+const compactFlow = matchMedia("(max-width: 980px)");
 const finePointer = matchMedia("(hover: hover) and (pointer: fine)");
 
 const STORAGE_KEY = "harper-v59-demo-state";
@@ -319,17 +320,19 @@ function setScrollGeometry() {
   const stageTop = readStageTop();
   const sectionTop = section.getBoundingClientRect().top + window.scrollY;
   scrollStart = Math.max(0, sectionTop - stageTop);
-  if (reducedMotion.matches) {
+  if (reducedMotion.matches || compactFlow.matches) {
     stageMode = "flow";
     browseHold = 0;
-    stickyStage.classList.add("is-flow", "is-reduced-motion");
+    stickyStage.classList.add("is-flow", "is-ready");
+    stickyStage.classList.toggle("is-reduced-motion", reducedMotion.matches);
+    stickyStage.classList.toggle("is-compact-flow", compactFlow.matches && !reducedMotion.matches);
+    stickyStage.style.top = "";
     scrollTravel = 1;
     updateEntrance();
     return;
   }
 
-  stickyStage.classList.remove("is-reduced-motion");
-  stickyStage.classList.remove("is-flow");
+  stickyStage.classList.remove("is-reduced-motion", "is-compact-flow", "is-flow");
   scrollTravel = Math.max(1, storyTravelSpacer.getBoundingClientRect().height);
   browseHold = Math.max(0, browseHoldSpacer.getBoundingClientRect().height);
   const availableHeight = Math.max(1, innerHeight - stageTop);
@@ -338,32 +341,34 @@ function setScrollGeometry() {
 }
 
 function updateEntrance() {
-  if (!reducedMotion.matches) {
+  const bypassEntrance = reducedMotion.matches || compactFlow.matches;
+  if (!bypassEntrance) {
     const liveSectionTop = section.getBoundingClientRect().top + window.scrollY;
     scrollStart = Math.max(0, liveSectionTop - currentStageTop);
     const liveTravel = storyTravelSpacer.getBoundingClientRect().height;
     if (liveTravel > 1) scrollTravel = liveTravel;
   }
-  const progress = reducedMotion.matches ? 1 : clamp((window.scrollY - scrollStart) / Math.max(1, scrollTravel), 0, 1);
+  const progress = bypassEntrance ? 1 : clamp((window.scrollY - scrollStart) / Math.max(1, scrollTravel), 0, 1);
   currentProgress = progress;
   const titleOut = smoothstep((progress - .06) / .42);
   const maskOut = smoothstep((progress - .16) / .82);
   const carouselSettle = 1 - smoothstep(progress / .90);
-  const titleOpacity = reducedMotion.matches ? 1 : 1 - titleOut;
-  const maskOpacity = reducedMotion.matches ? 0 : 1 - maskOut;
+  const titleOpacity = reducedMotion.matches ? 1 : compactFlow.matches ? 0 : 1 - titleOut;
+  const maskOpacity = bypassEntrance ? 0 : 1 - maskOut;
   const titleTravel = stageMode === "natural-tall" ? 40 : 96;
-  const titleShift = reducedMotion.matches ? 0 : -titleTravel * smoothstep((progress - .04) / .62);
-  const contentShift = reducedMotion.matches ? 0 : 38 * carouselSettle;
+  const titleShift = bypassEntrance ? 0 : -titleTravel * smoothstep((progress - .04) / .62);
+  const contentShift = bypassEntrance ? 0 : 38 * carouselSettle;
   stickyStage.style.setProperty("--title-opacity", String(titleOpacity));
   stickyStage.style.setProperty("--mask-opacity", String(maskOpacity));
   stickyStage.style.setProperty("--title-shift", titleShift + "px");
   stageContent.style.setProperty("--content-shift", contentShift + "px");
   // Enable browsing as soon as the title has cleared and cards are visibly unveiled.
   const visualSettled = titleOpacity <= .02 && maskOpacity <= .25;
-  const ready = reducedMotion.matches || visualSettled;
+  const ready = bypassEntrance || visualSettled;
   entryState = ready ? "ready" : progress <= .015 ? "intro" : "transition";
   stickyStage.classList.toggle("is-ready", ready);
   stickyStage.classList.toggle("is-reduced-motion", reducedMotion.matches);
+  stickyStage.classList.toggle("is-compact-flow", compactFlow.matches && !reducedMotion.matches);
   stageContent.inert = !ready;
   stageContent.setAttribute("aria-hidden", ready ? "false" : "true");
   titleLayer.setAttribute("aria-hidden", ready && !reducedMotion.matches ? "true" : "false");
@@ -846,6 +851,11 @@ function initializeObservers() {
       currentProgress = 1;
     }
     setScrollGeometry();
+    syncAutoplay();
+  });
+  compactFlow.addEventListener?.("change", () => {
+    setScrollGeometry();
+    updatePosterPositions();
     syncAutoplay();
   });
   window.addEventListener("resize", () => {
