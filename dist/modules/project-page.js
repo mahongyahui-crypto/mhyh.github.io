@@ -1,4 +1,4 @@
-import { DETAIL_PROJECTS, FEATURED_PROJECT_BY_SLUG, projectPath, projectIndexPath } from '../data/featured-projects.js?v=20261216-v59.67';
+import { DETAIL_PROJECTS, FEATURED_PROJECT_BY_SLUG, projectPath, projectIndexPath } from '../data/featured-projects.js?v=20261216-v59.70';
 import { chevronIcon, hydrateChevronIcons } from './chevron-icon.js?v=arrow-icons-20261130-1';
 
 const ROOT_PREFIX = '../../';
@@ -127,6 +127,49 @@ function renderCompare(media) {
   </div>`;
 }
 
+function renderInteractiveToggle(block, mediaById) {
+  const states = (Array.isArray(block.states) ? block.states : [])
+    .map((state) => ({ ...state, media: mediaById.get(state.mediaId) || state.media }))
+    .filter((state) => state.media?.src);
+  if (!states.length) return '';
+
+  const initial = states[0];
+  const tabsHtml = states.map((state, idx) => `
+    <button type="button" class="cr-it-tab${idx === 0 ? ' is-active' : ''}" data-it-set="${escapeHTML(state.id)}" aria-pressed="${idx === 0 ? 'true' : 'false'}">
+      ${escapeHTML(state.label || `状态 ${idx + 1}`)}
+    </button>`).join('');
+
+  const slidesHtml = states.map((state, idx) => {
+    const hs = state.hotspot;
+    const tipAlignClass = hs?.tipAlign === 'left' ? ' cr-it-hotspot--tip-left' : '';
+    const resolvedSrc = assetUrl(state.media.src);
+    const hotspotHtml = hs ? `
+      <button type="button" class="cr-it-hotspot${tipAlignClass}" data-it-set="${escapeHTML(hs.target)}"
+        style="left:${hs.left}%;top:${hs.top}%;width:${hs.width}%;height:${hs.height}%;"
+        aria-label="${escapeHTML(hs.tip || '点击切换状态')}">
+        <span class="cr-it-hotspot-ring" aria-hidden="true"></span>
+        ${hs.tip ? `<span class="cr-it-hotspot-tip">${escapeHTML(hs.tip)}</span>` : ''}
+      </button>` : '';
+
+    return `<div class="cr-it-slide${idx === 0 ? ' is-active' : ''}" data-it-slide="${escapeHTML(state.id)}" data-it-badge="${escapeHTML(state.badge || '')}" data-it-src="${escapeHTML(resolvedSrc)}" data-it-alt="${escapeHTML(state.media.alt || state.label || '')}" data-it-caption="${escapeHTML(state.media.caption || state.badge || '')}"${idx === 0 ? '' : ' aria-hidden="true"'}>
+      <img src="${escapeHTML(resolvedSrc)}" alt="${escapeHTML(state.media.alt || state.label || '交互状态演示')}" loading="lazy" decoding="async" />
+      ${hotspotHtml}
+    </div>`;
+  }).join('');
+
+  return `<div class="cr-it" data-interactive-toggle>
+    <div class="cr-it-bar">
+      <div class="cr-it-tabs" role="group" aria-label="交互状态切换">${tabsHtml}</div>
+      <div class="cr-it-meta">
+        ${initial.badge ? `<span class="cr-it-badge" data-it-badge-el>${escapeHTML(initial.badge)}</span>` : '<span class="cr-it-badge" data-it-badge-el hidden></span>'}
+        <button type="button" class="cr-it-zoom" data-lightbox-trigger data-it-zoom-btn data-lightbox-src="${escapeHTML(assetUrl(initial.media.src))}" data-lightbox-alt="${escapeHTML(initial.media.alt || '')}" data-lightbox-caption="${escapeHTML(initial.media.caption || initial.badge || '')}">放大</button>
+      </div>
+    </div>
+    <div class="cr-it-stage">${slidesHtml}</div>
+    ${block.hint ? `<p class="cr-it-hint">${escapeHTML(block.hint)}</p>` : ''}
+  </div>`;
+}
+
 function renderBlock(block, project, mediaById) {
   if (!block || typeof block !== 'object') return '';
   if (block.type === 'text') {
@@ -144,6 +187,7 @@ function renderBlock(block, project, mediaById) {
     return `<div class="project-media-gallery">${items.length ? items.map((media) => renderMediaFigure(media)).join('') : '<div class="project-media-missing" role="status"><span>真实素材待补充</span><small>当前没有可公开的页面素材。</small></div>'}</div><p class="project-media-caption">${escapeHTML(block.caption || '')}</p>`;
   }
   if (block.type === 'compare') return renderCompare(mediaById.get(block.mediaId) || block.media);
+  if (block.type === 'interactive-toggle') return renderInteractiveToggle(block, mediaById);
   return '';
 }
 
@@ -390,6 +434,48 @@ function initMediaErrorStates(root) {
   });
 }
 
+function initInteractiveToggles(root) {
+  $$('[data-interactive-toggle]', root).forEach((widget) => {
+    const slides = $$('[data-it-slide]', widget);
+    const tabs = $$('.cr-it-tab[data-it-set]', widget);
+    const badgeEl = $('[data-it-badge-el]', widget);
+    const zoomBtn = $('[data-it-zoom-btn]', widget);
+    if (!slides.length) return;
+
+    const activate = (targetId) => {
+      const nextSlide = slides.find((s) => s.dataset.itSlide === targetId);
+      if (!nextSlide) return;
+      slides.forEach((slide) => {
+        const isActive = slide === nextSlide;
+        slide.classList.toggle('is-active', isActive);
+        if (isActive) slide.removeAttribute('aria-hidden');
+        else slide.setAttribute('aria-hidden', 'true');
+      });
+      tabs.forEach((tab) => {
+        const isActive = tab.dataset.itSet === targetId;
+        tab.classList.toggle('is-active', isActive);
+        tab.setAttribute('aria-pressed', String(isActive));
+      });
+      if (badgeEl) {
+        const badgeText = nextSlide.dataset.itBadge || '';
+        badgeEl.textContent = badgeText;
+        badgeEl.hidden = !badgeText;
+      }
+      if (zoomBtn) {
+        zoomBtn.dataset.lightboxSrc = nextSlide.dataset.itSrc || '';
+        zoomBtn.dataset.lightboxAlt = nextSlide.dataset.itAlt || '';
+        zoomBtn.dataset.lightboxCaption = nextSlide.dataset.itCaption || '';
+      }
+    };
+
+    widget.addEventListener('click', (event) => {
+      const trigger = event.target.closest('[data-it-set]');
+      if (!trigger || !widget.contains(trigger)) return;
+      activate(trigger.dataset.itSet);
+    });
+  });
+}
+
 function initCompare(root) {
   $$('.project-compare[data-compare]', root).forEach((compare) => {
     const stage = $('[data-compare-stage]', compare);
@@ -612,6 +698,7 @@ function initProjectPage() {
   initProjectReveal(root);
   initMediaErrorStates(root);
   initCompare(root);
+  initInteractiveToggles(root);
   initLightbox(root);
 }
 
