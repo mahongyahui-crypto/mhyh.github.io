@@ -2208,10 +2208,10 @@ main > section#work.featured-work-section.section-pad,
 }
 
 .case-studies-content .poster-heading {
-  margin-top: 4px;
-  font-size: clamp(20px, 1.85vw, 27px);
-  line-height: 1.18;
-  letter-spacing: -.04em;
+  margin-top: 10px;
+  font-size: clamp(21px, 2vw, 29px);
+  line-height: 1.15;
+  letter-spacing: -.045em;
 }
 
 .case-studies-content .poster-summary {
@@ -2219,19 +2219,24 @@ main > section#work.featured-work-section.section-pad,
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
   overflow: hidden;
+  margin-top: 4px;
   font-size: 12px;
-  line-height: 1.5;
+  line-height: 1.55;
 }
 
 .case-studies-content .poster-art {
   flex: 1 1 auto;
   min-height: 0;
-  margin-top: 4px;
+  margin-top: 12px;
   overflow: hidden;
-  border-radius: 10px;
-  background: #ffffff;
-  transform: none;
-  box-shadow: 0 8px 22px rgb(24 28 36 / 10%);
+  border-radius: 12px;
+  background: rgb(255 255 255 / 72%);
+  transform: rotate(-1.6deg);
+  box-shadow: 0 10px 26px rgb(24 28 36 / 10%);
+}
+
+.case-studies-content .poster-art--concept {
+  background: rgb(255 255 255 / 58%);
 }
 
 .case-studies-content .poster-art img {

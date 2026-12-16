@@ -122,13 +122,13 @@ function artMarkup(project, usage) {
     const kind = project.imageKind === "portrait" ? "poster-art--portrait" : project.imageKind === "mixed" ? "poster-art--mixed" : "";
     return '<span class="poster-art ' + kind + '"><img src="' + escapeHTML(project.image) + '" alt="' + escapeHTML(project.imageAlt || "") + '" draggable="false"></span>';
   }
-  return '<span class="poster-art poster-art--concept"><span class="' + (project.motif === "ribbon" ? "concept-ribbon" : "concept-orbit") + '"></span><span class="concept-label">CONCEPT / 素材待补</span></span>';
+  return '<span class="poster-art poster-art--concept"><span class="' + (project.motif === "ribbon" ? "concept-ribbon" : "concept-orbit") + '"></span><span class="concept-label">CASE STUDY / 整理中</span></span>';
 }
 
 function posterMarkup(project, index) {
   const palette = project.palette;
   const cardCopy = project.cardSummary || project.summary;
-  const footLabel = project.detailReady && project.detailHref ? "查看案例详情" : (project.image ? "项目整理中" : "素材待补充");
+  const footLabel = project.detailReady && project.detailHref ? "查看案例详情" : "CASE STUDY · 整理中";
   return '<button class="poster" type="button" data-project-index="' + index + '" data-project-id="' + escapeHTML(project.id) + '" data-motif="' + escapeHTML(project.motif) + '" data-slot="hidden" aria-label="' + number(index + 1) + " " + escapeHTML(project.title) + (project.detailReady && project.detailHref ? "，点击进入项目详情" : "，详情内容待补充") + '" tabindex="-1" style="--tone-a:' + palette[0] + ";--tone-b:" + palette[1] + ";--tone-c:" + palette[2] + '">' +
     '<span class="poster-paper" data-motif="' + escapeHTML(project.motif) + '">' +
       '<span class="poster-topline"><span>' + number(index + 1) + '</span><span class="poster-type">' + escapeHTML(project.type) + '</span></span>' +
@@ -397,7 +397,7 @@ function updateArchivePreview() {
   }
   const image = project.image
     ? '<img src="' + escapeHTML(project.image) + '" alt="' + escapeHTML(project.imageAlt || "") + '" loading="lazy">'
-    : '<span class="preview-placeholder">CONCEPT<br>素材待补</span>';
+    : '<span class="preview-placeholder">CASE STUDY<br>案例整理中</span>';
   const previewAction = project.detailReady && project.detailHref
     ? '<span class="preview-cta">查看完整案例 ' + icon("right") + '</span>'
     : '';

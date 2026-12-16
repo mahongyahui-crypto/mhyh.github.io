@@ -1,4 +1,4 @@
-import { DETAIL_PROJECTS, FEATURED_PROJECT_BY_SLUG, projectPath, projectIndexPath } from '../data/featured-projects.js?v=20261216-v59.63';
+import { DETAIL_PROJECTS, FEATURED_PROJECT_BY_SLUG, projectPath, projectIndexPath } from '../data/featured-projects.js?v=20261216-v59.65';
 import { chevronIcon, hydrateChevronIcons } from './chevron-icon.js?v=arrow-icons-20261130-1';
 
 const ROOT_PREFIX = '../../';
@@ -183,8 +183,9 @@ function renderMobileToc(project) {
 }
 
 function renderNextProject(project) {
-  const index = DETAIL_PROJECTS.indexOf(project);
-  const next = DETAIL_PROJECTS[index + 1];
+  const readyProjects = DETAIL_PROJECTS.filter((item) => item.detailReady !== false && item.sections?.length);
+  const index = readyProjects.indexOf(project);
+  const next = index >= 0 ? readyProjects[index + 1] : null;
   const entry = next
     ? `<a class="project-next-link" href="${projectHref(next)}"><span>下一个项目</span><strong>${escapeHTML(next.title)}</strong>${chevronIcon('right')}</a>`
     : '';
