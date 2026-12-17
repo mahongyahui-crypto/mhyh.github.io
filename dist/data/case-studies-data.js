@@ -266,15 +266,15 @@ export const CASE_RECORDS = [
     order: 2,
     number: 2,
     title: '设计系统与 AI Skill',
-    subtitle: '为了让设计规范不再“画完就吃灰”，我把后台视觉标准直接打包成 AI 和前端开发都能调用的 UI Skill 工具包。',
-    summary: '针对 14 个后台业务模块与 300+ 页面，沉淀统一视觉基线、25 个常用组件与 5 套状态插画，并打包为 AI 可执行的 UI Skill。',
+    subtitle: '把 14 个后台模块的视觉规范打包成 AI 与研发可直接调用的 UI Skill 工具包。',
+    summary: '针对 14 个后台模块与 366 个页面，沉淀统一视觉基线、25 类常用组件与 5 套状态插画，并打包为 AI 可执行的 UI Skill。',
     cardSummary: '把后台设计规范打包成 AI 与研发直接可用的工具包。',
     category: 'DESIGN SYSTEM',
     type: 'DESIGN SYSTEM',
-    role: 'UI 设计师（主导全站设计规范制定与 AI UI Skill 打包落地）',
-    scope: '视觉基线 · 后台框架 · 常用组件 · 5 套状态插画 · AI 协作规则包',
-    status: 'v2.2.0 已落地使用 · 完整案例',
-    contentStatus: '项目范围：覆盖企业经营管理平台 14 个业务模块、366 个后台页面（含 244 个待建模块），帮助设计师、前端与 AI 编码工具统一视觉标准。',
+    role: '主导规范制定与 UI Skill 打包',
+    scope: '视觉基线 · 组件 · 状态插画 · Skill 包',
+    status: 'v2.2.0 已落地',
+    contentStatus: '',
     published: true,
     detailReady: true,
     publicPermission: '已公开',
@@ -282,11 +282,12 @@ export const CASE_RECORDS = [
     ambient: '#a589cc',
     posterTheme: 'orbit',
     imageKind: 'wide',
-    heroImage: 'assets/cases/wanji-ui-skill/cover.webp?v=20261216-v59.88',
+    heroImage: 'assets/cases/wanji-ui-skill/cover.webp?v=20261216-v59.89',
     heroImageAlt: '企业经营平台设计基线配色与基础规范',
-    heroCaption: '设计基线总览：全站品牌色、语义状态色与浅蓝清爽头部氛围规范',
+    heroCaption: '',
+    explicitMedia: true,
     poster: {
-      src: 'assets/cases/wanji-ui-skill/cover.webp?v=20261216-v59.88',
+      src: 'assets/cases/wanji-ui-skill/cover.webp?v=20261216-v59.89',
       alt: '企业经营平台设计基线配色与基础规范'
     },
     media: [
@@ -294,81 +295,101 @@ export const CASE_RECORDS = [
         id: 'skill-architecture',
         src: 'assets/cases/wanji-ui-skill/skill-architecture.webp?v=20261216-v59.67',
         alt: '从 Figma 设计基线到 AI UI Skill 与前端自动查错的三步闭环图',
-        caption: '三步闭环：先在 Figma 画清楚标准 → 再打包成 AI 能读懂的规则包 → 最后交付给开发一键套用与自动查错'
+        caption: ''
       },
       {
         id: 'foundation-color-type',
         src: 'assets/cases/wanji-ui-skill/foundation-color-type.webp?v=20261216-v59.67',
         alt: '全站配色体系与六级字号排版规范',
-        caption: '配色与字体：收敛为 12 个基础色与 6 级清晰字号，降低高频后台办公的视觉疲劳'
+        caption: ''
       },
       {
         id: 'foundation-spacing-shell',
         src: 'assets/cases/wanji-ui-skill/foundation-spacing-shell.webp?v=20261216-v59.67',
         alt: '间距圆角体系、后台框架尺寸与三大视觉原则',
-        caption: '间距与框架尺寸：统一 4px 倍数间距、6/8px 圆角和固定顶栏/侧栏尺寸，确立“白底为主、蓝色做动作”原则'
+        caption: ''
       },
       {
         id: 'shell-overview',
-        src: 'assets/cases/wanji-ui-skill/shell-overview.webp?v=20261216-v59.88',
+        src: 'assets/cases/wanji-ui-skill/shell-overview.webp?v=20261216-v59.89',
         alt: '企业经营管理平台标准页面范本（经营概览）',
-        caption: '标准后台页面范本：统一 14 个模块顶栏与侧栏布局，去掉多余页面大标题，把首屏空间留给核心数据与图表'
+        caption: ''
       },
       {
         id: 'components-inputs-nav',
         src: 'assets/cases/wanji-ui-skill/components-inputs-nav.webp?v=20261216-v59.67',
         alt: '按钮、输入框、表单控件与导航核心组件规范',
-        caption: '高频输入与导航组件：统一按钮、表单、标签页、面包屑与分页的默认样式，避免团队各自手画'
+        caption: ''
       },
       {
         id: 'components-data-table',
         src: 'assets/cases/wanji-ui-skill/components-data-table.webp?v=20261216-v59.67',
         alt: '数据卡片、标签与高频表格核心组件规范',
-        caption: '数据与表格组件：统一浅灰表头、清晰纵向分隔线与紧凑信息密度，适合多字段后台高效核对'
+        caption: ''
       },
       {
         id: 'status-illustrations',
         src: 'assets/cases/wanji-ui-skill/status-illustrations.webp?v=20261216-v59.67',
         alt: '全平台 5 套统一蓝白 3D 状态页插画',
-        caption: '5 套统一状态插画：覆盖暂无数据、搜索无结果、功能建设中、无访问权限与加载异常，统一收口全站空态体验'
+        caption: ''
       }
     ],
     sections: [
       {
         id: 'background',
         number: '01',
-        title: '为什么要把设计规范做成 AI Skill？',
-        description: '把静态设计规范打包成 AI 与研发可直接调用的工具包。',
+        title: '为什么做成 AI Skill',
+        description: '让规范不再吃灰，从源头对齐设计与研发。',
         blocks: [
           {
-            type: 'text',
-            paragraphs: [
-              '该企业经营管理平台覆盖 14 个业务模块、300 多个后台页面。以前每次新需求上线，开发或 AI 工具写出来的页面经常出现颜色不统一、圆角大小不一、间距随意的问题，设计师要花大量时间做重复的像素级走查。',
-              '因此我没有停留在“画一份静态 Figma 规范”，而是把颜色、排版、布局、组件和常见避坑点全部整理成结构化规则，打包成一套 AI 和前端开发都能直接读取的 UI Skill（已迭代至 v2.2.0），让团队从源头对齐同一套视觉标准。'
+            type: 'cards',
+            columns: 3,
+            items: [
+              {
+                tag: '01 / 痛点',
+                title: '366 个页面样式难统一',
+                text: '开发与 AI 写页面常出现色值、圆角与间距各写各的。'
+              },
+              {
+                tag: '02 / 做法',
+                title: '把规范打包为 AI Skill',
+                text: '将颜色、组件与避坑规则结构化，AI 直接读取。'
+              },
+              {
+                tag: '03 / 成果',
+                title: '设计基线 + 自动验收',
+                text: '配套前端主题配置与查错脚本，告别机械像素走查。'
+              }
             ]
           },
           {
-            type: 'summary',
-            label: '核心成果',
-            text: '一套 Figma 设计基线 + 一套 AI 可执行的 UI Skill 技能包（含前端主题配置、5 套状态插画、常见页面模板与自动查错脚本）。'
+            type: 'image',
+            mediaId: 'skill-architecture',
+            hideCaption: true
           }
         ]
       },
       {
         id: 'foundations',
         number: '02',
-        title: '先定清楚“长什么样”：配色、字体与间距',
-        description: '长时间办公坚持「白底降噪、蓝色做动作、间距有规律」。',
+        title: '视觉基线：配色与间距',
+        description: '坚持「白底降噪、蓝色做动作、间距有规律」。',
         blocks: [
           {
-            type: 'gallery',
-            mediaIds: ['foundation-color-type', 'foundation-spacing-shell'],
-            caption: '左：12 个基础色与 6 级清晰字号规范；右：4px 倍数间距、6/8px 圆角与后台框架尺寸标准'
-          },
-          {
-            type: 'text',
-            paragraphs: [
-              '全站内容区保持干净纯白底色，只在顶部保留一抹轻盈淡蓝氛围；品牌蓝克制地只用在主按钮、当前选中项和关键数据上，避免满屏高饱和色造成疲劳。同时把字体、圆角和卡片间距全部收口成固定档位，新人接手也能直接画出一致的页面。'
+            type: 'interactive-toggle',
+            states: [
+              {
+                id: 'color-type',
+                label: '配色与字号',
+                badge: '12 个基础色 · 6 级清晰字号',
+                mediaId: 'foundation-color-type'
+              },
+              {
+                id: 'spacing-shell',
+                label: '间距与壳层',
+                badge: '4px 倍数 · 6/8px 圆角 · 固定壳层',
+                mediaId: 'foundation-spacing-shell'
+              }
             ]
           }
         ]
@@ -376,40 +397,59 @@ export const CASE_RECORDS = [
       {
         id: 'platform-shell',
         number: '03',
-        title: '定好页面骨架：把空间留给业务数据',
-        description: '梳理 366 个真实页面，沉淀统一顶栏与侧栏标准骨架。',
+        title: '标准页面骨架',
+        description: '统一 14 个模块导航，把首屏留给核心数据。',
         blocks: [
           {
-            type: 'image',
-            mediaId: 'shell-overview'
+            type: 'cards',
+            columns: 2,
+            items: [
+              {
+                tag: '壳层统一',
+                title: '固定顶栏、侧栏与面包屑',
+                text: '跨模块切换时视觉位置与操作路径保持稳定一致。'
+              },
+              {
+                tag: '首屏提效',
+                title: '去掉冗余页面大标题',
+                text: '用侧栏高亮与面包屑承接定位，为看板多腾一行空间。'
+              }
+            ]
           },
           {
-            type: 'text',
-            paragraphs: [
-              '固定了顶栏、侧边栏和面包屑的高度与留白，并做了一个很实用的效率取舍：取消传统后台顶部占地方的“页面大标题”，直接用侧栏高亮和面包屑告诉用户当前位置，把主要操作按钮放到工具条里——让原本拥挤的数据看板和长表格多出一整行黄金展示空间。'
-            ]
+            type: 'image',
+            mediaId: 'shell-overview',
+            hideCaption: true
           }
         ]
       },
       {
         id: 'components-states',
         number: '04',
-        title: '整理常用组件与 5 套统一状态插画',
-        description: '沉淀 25 类常用组件与 5 套状态插画，收口全站空态细节。',
+        title: '组件库与状态插画',
+        description: '25 类高频组件 + 5 套蓝白 3D 空态，开箱即用。',
         blocks: [
           {
-            type: 'gallery',
-            mediaIds: ['components-inputs-nav', 'components-data-table'],
-            caption: '左：高频表单输入、筛选与导航组件；右：数据卡片、标签与统一表格规范'
-          },
-          {
-            type: 'image',
-            mediaId: 'status-illustrations'
-          },
-          {
-            type: 'text',
-            paragraphs: [
-              '把后台最常用的 25 类基础组件（按钮、表单、筛选、表格、弹窗等）整理成直接可用的标准实例，全站图标统一采用简洁的线性风格。同时针对线上大量待开发功能和异常场景，配套设计了 5 套风格统一的蓝白状态插画与页面模板，彻底消除杂乱的临时占位页。'
+            type: 'interactive-toggle',
+            states: [
+              {
+                id: 'inputs-nav',
+                label: '表单与导航',
+                badge: '按钮 · 输入 · 筛选 · 标签页 · 分页',
+                mediaId: 'components-inputs-nav'
+              },
+              {
+                id: 'data-table',
+                label: '数据与表格',
+                badge: '浅灰表头 · 紧凑多字段核对',
+                mediaId: 'components-data-table'
+              },
+              {
+                id: 'status-art',
+                label: '5 套状态插画',
+                badge: '空数据 · 无结果 · 建设中 · 无权限 · 异常',
+                mediaId: 'status-illustrations'
+              }
             ]
           }
         ]
@@ -417,14 +457,28 @@ export const CASE_RECORDS = [
       {
         id: 'workflows-ci',
         number: '05',
-        title: '不只画设计稿：给研发和 AI 的落地闭环',
-        description: '出图有模板、开发有主题、验收有自动查错脚本。',
+        title: '研发与 AI 落地闭环',
+        description: '出图有模板、开发有主题、验收可自动查错。',
         blocks: [
           {
-            type: 'text',
-            paragraphs: [
-              '面向设计与 AI 协作：把 8 类常见后台页型（看板、列表、表单、待办等）和 11 条高频易错点写成清晰规则，AI 辅助生成页面时能自动对齐颜色、字号与布局，减少反复返工。',
-              '面向前端开发与验收：直接提供可一键引入的配色和图表主题文件，并配套自动检查脚本——开发提交代码前跑一遍，就能自动标出写错的颜色、圆角或字号，把设计师从机械的像素走查里解放出来，把精力放回更重要的业务体验上。'
+            type: 'cards',
+            columns: 3,
+            items: [
+              {
+                tag: '01 / AI 辅助',
+                title: '8 类页型 + 11 条规则',
+                text: 'AI 生成页面自动对齐颜色、字号与布局，减少返工。'
+              },
+              {
+                tag: '02 / 前端复用',
+                title: '一键引入主题配置',
+                text: '直接交付配色与图表主题，不再逐项手工核对色值。'
+              },
+              {
+                tag: '03 / 自动走查',
+                title: '提交前脚本自动查错',
+                text: '自动标出越界色值与圆角，把精力留给核心体验。'
+              }
             ]
           }
         ]

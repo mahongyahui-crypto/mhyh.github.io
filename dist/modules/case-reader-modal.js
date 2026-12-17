@@ -1,4 +1,4 @@
-import { DETAIL_PROJECTS } from '../data/featured-projects.js?v=20261216-v59.88';
+import { DETAIL_PROJECTS } from '../data/featured-projects.js?v=20261216-v59.89';
 import { chevronIcon, hydrateChevronIcons } from './chevron-icon.js?v=arrow-icons-20261130-1';
 
 const $ = (selector, parent = document) => parent.querySelector(selector);
@@ -26,11 +26,10 @@ function renderFigure(media, extraClass = '', hideCaption = false) {
   if (!media?.src) return '';
   const alt = media.alt || '项目设计素材';
   const caption = hideCaption ? '' : (media.caption || '');
-  const loadingAttr = extraClass.includes('cr-figure--hero') ? 'eager' : 'lazy';
   return `<figure class="cr-figure ${extraClass}">
     <div class="cr-stage">
       <div class="cr-media-frame">
-        <img src="${escapeHTML(media.src)}" alt="${escapeHTML(alt)}" loading="${loadingAttr}" decoding="async" />
+        <img src="${escapeHTML(media.src)}" alt="${escapeHTML(alt)}" loading="eager" decoding="async" />
       </div>
     </div>
     ${caption ? `<figcaption>${escapeHTML(caption)}</figcaption>` : ''}
@@ -99,7 +98,7 @@ function renderInteractiveToggle(block, mediaById) {
       </button>` : '';
 
     return `<div class="cr-it-slide${idx === 0 ? ' is-active' : ''}" data-it-slide="${escapeHTML(state.id)}" data-it-badge="${escapeHTML(state.badge || '')}" data-it-src="${escapeHTML(state.media.src)}" data-it-alt="${escapeHTML(state.media.alt || state.label || '')}" data-it-caption="${escapeHTML(state.media.caption || state.badge || '')}"${idx === 0 ? '' : ' aria-hidden="true"'}>
-      <img src="${escapeHTML(state.media.src)}" alt="${escapeHTML(state.media.alt || state.label || '交互状态演示')}" loading="lazy" decoding="async" />
+      <img src="${escapeHTML(state.media.src)}" alt="${escapeHTML(state.media.alt || state.label || '交互状态演示')}" loading="eager" decoding="async" />
       ${hotspotHtml}
     </div>`;
   }).join('');
@@ -135,7 +134,7 @@ function renderBlock(block, mediaById) {
   if (block.type === 'gallery') {
     const items = (block.mediaIds || []).map((id) => mediaById.get(id)).filter(Boolean);
     if (!items.length) return '';
-    return `<div class="cr-gallery">${items.map((m) => renderFigure(m)).join('')}</div>${block.caption ? `<p class="cr-caption">${escapeHTML(block.caption)}</p>` : ''}`;
+    return `<div class="cr-gallery">${items.map((m) => renderFigure(m, '', block.hideCaption === true)).join('')}</div>${block.caption ? `<p class="cr-caption">${escapeHTML(block.caption)}</p>` : ''}`;
   }
   if (block.type === 'compare') {
     return renderCompare(mediaById.get(block.mediaId) || block.media);

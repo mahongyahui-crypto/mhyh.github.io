@@ -1,4 +1,4 @@
-import { DETAIL_PROJECTS, FEATURED_PROJECT_BY_SLUG, projectPath, projectIndexPath } from '../data/featured-projects.js?v=20261216-v59.88';
+import { DETAIL_PROJECTS, FEATURED_PROJECT_BY_SLUG, projectPath, projectIndexPath } from '../data/featured-projects.js?v=20261216-v59.89';
 import { chevronIcon, hydrateChevronIcons } from './chevron-icon.js?v=arrow-icons-20261130-1';
 
 const ROOT_PREFIX = '../../';
@@ -190,7 +190,7 @@ function renderBlock(block, project, mediaById) {
   if (block.type === 'image') return renderMediaFigure(mediaById.get(block.mediaId) || block.media, 'project-media-card--single');
   if (block.type === 'gallery') {
     const items = (block.mediaIds || []).map((id) => mediaById.get(id)).filter(Boolean);
-    return `<div class="project-media-gallery">${items.length ? items.map((media) => renderMediaFigure(media)).join('') : '<div class="project-media-missing" role="status"><span>真实素材待补充</span><small>当前没有可公开的页面素材。</small></div>'}</div><p class="project-media-caption">${escapeHTML(block.caption || '')}</p>`;
+    return `<div class="project-media-gallery">${items.length ? items.map((media) => renderMediaFigure(block.hideCaption ? { ...media, caption: '' } : media)).join('') : '<div class="project-media-missing" role="status"><span>真实素材待补充</span><small>当前没有可公开的页面素材。</small></div>'}</div>${block.caption ? `<p class="project-media-caption">${escapeHTML(block.caption)}</p>` : ''}`;
   }
   if (block.type === 'compare') return renderCompare(mediaById.get(block.mediaId) || block.media);
   if (block.type === 'interactive-toggle') return renderInteractiveToggle(block, mediaById);
