@@ -240,15 +240,19 @@ main > section#work.featured-work-section.section-pad,
   opacity: var(--poster-opacity, 0);
   visibility: var(--poster-visibility, visible);
   z-index: var(--poster-layer, 1);
-  transition: transform 600ms cubic-bezier(.22, .61, .36, 1), opacity 520ms var(--curve);
+  transition: transform 500ms cubic-bezier(.22, 1, .36, 1), opacity 420ms cubic-bezier(.22, 1, .36, 1);
   filter: drop-shadow(0 13px 22px rgb(31 34 40 / 8%));
   -webkit-user-select: none;
   user-select: none;
+  will-change: transform, opacity;
 }
 
-.case-studies-content .poster-track[data-transition-source="hover"] .poster {
-  transition-duration: 1000ms, 760ms;
-  transition-timing-function: cubic-bezier(.42, 0, .58, 1), var(--curve);
+.case-studies-content .poster[data-slot="1"]:hover,
+.case-studies-content .poster[data-slot="-1"]:hover,
+.case-studies-content .poster[data-slot="2"]:hover,
+.case-studies-content .poster[data-slot="-2"]:hover {
+  --poster-opacity: 1;
+  filter: drop-shadow(0 16px 28px rgb(31 34 40 / 13%));
 }
 
 .case-studies-content .poster[data-slot="0"] {
@@ -287,12 +291,11 @@ main > section#work.featured-work-section.section-pad,
 
 .case-studies-content .poster[data-slot="edge"],
 .case-studies-content .poster[data-slot="-edge"] {
-  --scale: .52;
+  --scale: .54;
   --poster-opacity: 0;
   --poster-layer: 1;
   --yaw: 8deg;
   --vertical-offset: 12px;
-  display: none;
   pointer-events: none;
 }
 
@@ -301,9 +304,10 @@ main > section#work.featured-work-section.section-pad,
 }
 
 .case-studies-content .poster[data-slot="hidden"] {
+  --scale: .5;
   --poster-opacity: 0;
+  --poster-layer: 0;
   --poster-visibility: hidden;
-  display: none;
   pointer-events: none;
 }
 
@@ -1463,13 +1467,6 @@ main > section#work.featured-work-section.section-pad,
   --poster-opacity: 0;
   pointer-events: none;
 }
-
-  .case-studies-content .poster[data-slot="2"],
-  .case-studies-content .poster[data-slot="-2"],
-  .case-studies-content .poster[data-slot="edge"],
-  .case-studies-content .poster[data-slot="-edge"] {
-    display: none;
-  }
 
 .case-studies-content .archive-collapsed {
   grid-template-columns: minmax(150px, 23%) minmax(174px, 27%) minmax(130px, 1fr) auto;

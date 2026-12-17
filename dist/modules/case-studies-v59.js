@@ -170,21 +170,36 @@ function updatePosterPositions() {
   const windowRect = carouselWindow.getBoundingClientRect();
   slotStep = resizeProbe.getBoundingClientRect().width || windowRect.width * .18;
   posterTrack.style.setProperty("--drag-offset", dragOffset + "px");
+  const snappedCards = [];
   $$(".poster", posterTrack).forEach((card) => {
     const index = Number(card.dataset.projectIndex);
+    const prevDistance = card.dataset.distance !== undefined ? Number(card.dataset.distance) : null;
     const distance = modularDistance(index, activeIndex);
     const absolute = Math.abs(distance);
     let slot = String(distance);
     if (absolute > 2 && absolute <= 3) slot = distance < 0 ? "-edge" : "edge";
     if (absolute > 3) slot = "hidden";
+
+    // When a hidden/edge card wraps across the back of the ring (e.g. -3 <-> +3/+4),
+    // teleport it instantaneously while invisible so it never flies across the center.
+    const wrappedAcrossRing = prevDistance !== null && Math.abs(distance - prevDistance) > 2 && (Math.abs(prevDistance) >= 3 || absolute >= 3);
+    if (wrappedAcrossRing) {
+      card.style.transition = "none";
+      snappedCards.push(card);
+    }
+
     card.dataset.slot = slot;
     card.dataset.distance = String(distance);
     card.style.setProperty("--distance", String(distance));
     card.style.setProperty("--offset-x", distance * slotStep + "px");
     card.setAttribute("aria-current", distance === 0 ? "true" : "false");
     card.tabIndex = absolute <= 2 ? 0 : -1;
-    card.setAttribute("aria-hidden", absolute > 3 ? "true" : "false");
+    card.setAttribute("aria-hidden", absolute > 2 ? "true" : "false");
   });
+  if (snappedCards.length) {
+    posterTrack.offsetWidth;
+    snappedCards.forEach((card) => { card.style.transition = ""; });
+  }
 }
 
 function updateActiveCopy() {
@@ -748,9 +763,6 @@ function installCarouselEvents() {
     button.addEventListener("click", () => changeActive(activeIndex + Number(button.dataset.step), "arrow"));
   });
   $$(".poster", posterTrack).forEach((card) => {
-    card.addEventListener("pointerenter", onPosterPointerEnter);
-    card.addEventListener("pointermove", onPosterPointerMove);
-    card.addEventListener("pointerleave", onPosterPointerLeave);
     card.addEventListener("click", (event) => {
       if (suppressClick) {
         event.preventDefault();
