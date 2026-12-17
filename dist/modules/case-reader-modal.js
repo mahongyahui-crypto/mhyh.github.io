@@ -142,10 +142,6 @@ function renderProjectBody(project, index, total) {
     ? `<div class="cr-hero-media">${renderFigure({ src: coverSrc, alt: project.heroImageAlt || project.title, caption: project.heroCaption || '' }, 'cr-figure--hero')}</div>`
     : '';
 
-  const tocMarkup = hasDetail
-    ? `<nav class="cr-toc" aria-label="章节快速跳转">${project.sections.map((s) => `<button type="button" class="cr-toc-chip" data-cr-jump="cr-sec-${escapeHTML(s.id)}"><span>${escapeHTML(s.number)}</span>${escapeHTML(s.title)}</button>`).join('')}</nav>`
-    : '';
-
   let chaptersMarkup = '';
   if (hasDetail) {
     const firstExtraMedia = (project.media || []).find((m) => m?.src && m.src !== project.heroImage);
@@ -187,7 +183,6 @@ function renderProjectBody(project, index, total) {
       </div>
       ${metaRows.length ? `<dl class="cr-meta">${metaRows.map(([k, v]) => `<div><dt>${k}</dt><dd>${escapeHTML(v)}</dd></div>`).join('')}</dl>` : ''}
       ${coverMarkup}
-      ${tocMarkup}
     </div>
     ${chaptersMarkup}
     <footer class="cr-footer">
