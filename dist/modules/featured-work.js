@@ -1,5 +1,5 @@
-import { DETAIL_PROJECTS, projectPath } from '../data/featured-projects.js?v=20261216-v59.82';
-import './case-reader-modal.js?v=20261216-v59.82';
+import { DETAIL_PROJECTS, projectPath } from '../data/featured-projects.js?v=20261216-v59.83';
+import './case-reader-modal.js?v=20261216-v59.83';
 
 const LOCAL_REVIEW_KEY = 'review-only';
 const LOCAL_HOSTS = new Set(['localhost', '127.0.0.1', '[::1]']);
@@ -103,6 +103,7 @@ function projectForCarousel(project, index, localReview) {
     cardSummary: project.cardSummary || project.summary || project.description || '',
     type: project.category || project.type || 'PRODUCT DESIGN',
     palette: Array.isArray(project.palette) ? project.palette : PALETTES[index % PALETTES.length],
+    ambient: project.ambient || '',
     motif,
     image: media?.src || '',
     imageAlt: media?.alt || project.title,
@@ -134,5 +135,5 @@ export async function initFeaturedWork() {
   root.innerHTML = caseMarkup;
   root.dataset.caseReviewMode = localReview ? 'local' : 'public';
   root.style.setProperty('--case-header-height', `${Math.ceil(document.querySelector('.topbar')?.getBoundingClientRect().height || 76)}px`);
-  await import('./case-studies-v59.js?v=20261216-v59.79');
+  await import('./case-studies-v59.js?v=20261216-v59.83');
 }

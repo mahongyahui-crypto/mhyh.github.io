@@ -208,12 +208,13 @@ function updateActiveCopy() {
   $("[data-active-counter]").textContent = number(activeIndex + 1) + " / " + number(projects.length);
   $("[data-active-title]").textContent = project.title;
   $("[data-active-summary]").textContent = project.summary;
+  const ambient = project.ambient || project.palette[2];
   stageContent.style.setProperty("--case-tone", project.palette[0]);
   stageContent.style.setProperty("--case-accent", project.palette[2]);
-  stageContent.style.setProperty("--case-ambient", AMBIENT_COLORS[activeIndex] || project.palette[2]);
+  stageContent.style.setProperty("--case-ambient", ambient);
   ambientLight.style.setProperty("--case-tone", project.palette[0]);
   ambientLight.style.setProperty("--case-accent", project.palette[2]);
-  ambientLight.style.setProperty("--case-ambient", AMBIENT_COLORS[activeIndex] || project.palette[2]);
+  ambientLight.style.setProperty("--case-ambient", ambient);
   syncIndexProgress();
   updatePosterPositions();
   saved();
