@@ -1,4 +1,4 @@
-import { DETAIL_PROJECTS } from '../data/featured-projects.js?v=20261216-v59.85';
+import { DETAIL_PROJECTS } from '../data/featured-projects.js?v=20261216-v59.86';
 import { chevronIcon, hydrateChevronIcons } from './chevron-icon.js?v=arrow-icons-20261130-1';
 
 const $ = (selector, parent = document) => parent.querySelector(selector);
