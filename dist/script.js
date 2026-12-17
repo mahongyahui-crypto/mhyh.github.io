@@ -1,11 +1,11 @@
 import { CASE_LIBRARY } from './data/projects.js';
-import { BONUS_CATALOG, CITY_TERMS, DEGREE_RANK, EXPERIENCE_CATALOG, INDUSTRY_CATALOG, REQUIRED_SKILL_CATALOG, RESUME_PROFILE, SKILLS } from './data/match-profile.js?v=20261216-v59.55';
+import { BONUS_CATALOG, CITY_TERMS, DEGREE_RANK, EXPERIENCE_CATALOG, INDUSTRY_CATALOG, REQUIRED_SKILL_CATALOG, RESUME_PROFILE, SKILLS } from './data/match-profile.js?v=20261216-v59.80';
 import { initHeroLens } from './modules/hero-lens.js?v=smooth-flip-20261121-1';
 import { initExperience } from './modules/experience.js?v=experience-hover-20261117-1';
 import { initReveal } from './modules/reveal.js';
-import { analyzeJobDescription } from './modules/job-fit-engine.js?v=20261216-v59.62';
+import { analyzeJobDescription } from './modules/job-fit-engine.js?v=20261216-v59.80';
 import { trackEvent } from './modules/analytics.js?v=analytics-contract-20261119-1';
-import { initFeaturedWork } from './modules/featured-work.js?v=20261216-v59.79';
+import { initFeaturedWork } from './modules/featured-work.js?v=20261216-v59.80';
 import { chevronIcon, hydrateChevronIcons } from './modules/chevron-icon.js?v=arrow-icons-20261130-1';
 
 const $ = (selector, parent = document) => parent.querySelector(selector);

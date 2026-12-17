@@ -10,7 +10,7 @@ import {
   MATCH_WEIGHTS,
   PROJECT_EVIDENCE,
   RESUME_PROFILE
-} from '../data/match-profile.js?v=20261216-v59.55';
+} from '../data/match-profile.js?v=20261216-v59.80';
 
 const STATUS_LABELS = Object.freeze({
   supported: '有资料支持',

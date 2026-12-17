@@ -120,8 +120,8 @@ export const PROJECT_EVIDENCE = Object.freeze([
   }),
   evidence({
     project_id: 'project.wanji-enterprise-pc', evidence_id: 'evidence.wanji-enterprise-pc.visual-upgrade',
-    project_name: '企业级 ERP 视觉升级', personal_role: 'UI 设计师；独立主导整套 UI 视觉升级',
-    work_content: '涉及工作台、数据看板、库存列表等核心页面；设计周期约 1 个月，完成设计并交付开发。',
+    project_name: '企业级 ERP 视觉升级', personal_role: 'UI 设计师；主导 UI 设计基线搭建与核心页面范本输出',
+    work_content: '用 1 周搭建统一 UI 设计基线，并输出工作台、数据看板、库存列表等核心页面与框架范本，其余页面交由研发按基线复用落地。',
     supported_skills: ['UI 设计', '视觉升级', 'PC 后台', '数据看板', 'ERP', 'B 端'],
     supported_responsibilities: ['独立主导 UI 视觉升级', '核心页面设计', '开发交付'],
     industry_terms: ['企业服务', 'ERP', 'B 端'], project_terms: ['ERP', 'PC', '后台', '工作台', '数据看板', '库存'],
