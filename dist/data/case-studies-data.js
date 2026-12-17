@@ -491,21 +491,213 @@ export const CASE_RECORDS = [
     order: 3,
     number: 3,
     title: '门店经营移动 App',
-    summary: '独立主导整体 UI 体系与组件库，覆盖库存、开单、出库与售后等核心模块。',
-    cardSummary: '移动端库存、开单、出库与组件体系建设。',
+    subtitle: '独立主导连锁门店移动 App 整体 UI 体系与组件库，覆盖库存、开单、业绩与售后全链路。',
+    summary: '独立主导整体 UI 体系与组件库，覆盖 26 个业务页面、352 个主组件与库存、开单、业绩、售后核心链路。',
+    cardSummary: '移动端库存、开单、业绩与 352 个主组件体系建设。',
     category: 'MOBILE PRODUCT',
     type: 'MOBILE PRODUCT',
-    role: 'UI / 产品设计（独立主导整体 UI 视觉体系、组件库及部分核心业务设计）',
-    scope: '库存管理 · 销售开单 · 出库与售后 · 移动端组件库',
-    status: '案例整理中 · 即将公开',
+    role: '独立主导 UI 体系、组件库及核心业务设计',
+    scope: '首页 · 库存预警 · 开单售后 · 业绩 · 组件库',
+    status: '已上线运营 · 完整案例',
+    contentStatus: '',
     published: true,
-    detailReady: false,
+    detailReady: true,
+    publicPermission: '已公开',
     palette: ['#dcebe6', '#edf3ed', '#cdd8d3'],
     ambient: '#7eb09d',
     posterTheme: 'ribbon',
-    imageKind: 'portrait',
-    media: [],
-    sections: []
+    imageKind: 'wide',
+    heroImage: 'assets/cases/wanji-app/cover.webp?v=20261216-v59.90',
+    heroImageAlt: '门店经营移动 App 核心界面三联展示：库存列表、工作台首页与门店业绩总览',
+    heroCaption: '',
+    explicitMedia: true,
+    poster: {
+      src: 'assets/cases/wanji-app/cover.webp?v=20261216-v59.90',
+      alt: '门店经营移动 App 核心界面三联展示'
+    },
+    media: [
+      {
+        id: 'home-workbench',
+        src: 'assets/cases/wanji-app/home-workbench.webp?v=20261216-v59.90',
+        alt: '门店工作台首页、V1.1 业务域分组改版与个人中心',
+        caption: ''
+      },
+      {
+        id: 'inventory-flow',
+        src: 'assets/cases/wanji-app/inventory-flow.webp?v=20261216-v59.90',
+        alt: '二手与新机库存列表、五维底栏筛选与超期库龄预警',
+        caption: ''
+      },
+      {
+        id: 'inventory-detail',
+        src: 'assets/cases/wanji-app/inventory-detail.webp?v=20261216-v59.90',
+        alt: '一机一码机况详情、操作日志与单台快速出库表单',
+        caption: ''
+      },
+      {
+        id: 'pos-inbound',
+        src: 'assets/cases/wanji-app/pos-inbound.webp?v=20261216-v59.90',
+        alt: '单台入库选择型号、点选机况与成本定价区',
+        caption: ''
+      },
+      {
+        id: 'pos-sale',
+        src: 'assets/cases/wanji-app/pos-sale.webp?v=20261216-v59.90',
+        alt: '机器与配件组合出库、结算方式确认与出库成功回执',
+        caption: ''
+      },
+      {
+        id: 'pos-return',
+        src: 'assets/cases/wanji-app/pos-return.webp?v=20261216-v59.90',
+        alt: '销售退货单列表与退货毛利明细详情',
+        caption: ''
+      },
+      {
+        id: 'analytics-showcase',
+        src: 'assets/cases/wanji-app/analytics-showcase.webp?v=20261216-v59.90',
+        alt: '门店业绩目标达成双环看板、经营总览与店员业绩排行',
+        caption: ''
+      },
+      {
+        id: 'empty-states',
+        src: 'assets/cases/wanji-app/empty-states.webp?v=20261216-v59.90',
+        alt: '覆盖进销存、客流、排班与消息的 16 套统一业务空状态插画组件',
+        caption: ''
+      }
+    ],
+    sections: [
+      {
+        id: 'overview',
+        number: '01',
+        title: '视觉体系与全局架构',
+        description: '服务连锁门店一线高频操作，统一 26 个业务页面体验。',
+        blocks: [
+          {
+            type: 'cards',
+            columns: 3,
+            items: [
+              {
+                tag: '01 / 视觉语言',
+                title: '品牌红聚焦 · 浅灰降噪',
+                text: '品牌红强化开单与主操作，白卡浅灰耐看清晰。'
+              },
+              {
+                tag: '02 / 交互框架',
+                title: '底部居中红圆一键开单',
+                text: '工作台、库存、业绩与我的围绕高频开单展开。'
+              },
+              {
+                tag: '03 / 组件沉淀',
+                title: '26 个页面 · 352 个主组件',
+                text: '沉淀导航、筛选、卡片与 16 套空状态组件。'
+              }
+            ]
+          },
+          {
+            type: 'image',
+            mediaId: 'home-workbench',
+            hideCaption: true
+          }
+        ]
+      },
+      {
+        id: 'inventory',
+        number: '02',
+        title: '库存管理：多维查机与库龄预警',
+        description: '从扫码检索、五维筛选到超期预警，压缩一线找机成本。',
+        blocks: [
+          {
+            type: 'cards',
+            columns: 2,
+            items: [
+              {
+                tag: '高频找机',
+                title: '二手/新机切换 + 五维底栏筛选',
+                text: '顶部支持扫 IMEI 秒查，底部抽屉收口渠道、成色、内存与电池条件。'
+              },
+              {
+                tag: '周转止损',
+                title: '悬浮预警入口 + 一机一码详情',
+                text: '左下角常驻库龄预警，一键直达超 30 天高库龄机型并快速调价出库。'
+              }
+            ]
+          },
+          {
+            type: 'interactive-toggle',
+            states: [
+              {
+                id: 'inv-flow',
+                label: '列表 · 筛选 · 预警',
+                badge: '二手/新机列表 · 五维筛选 · 库龄预警',
+                mediaId: 'inventory-flow'
+              },
+              {
+                id: 'inv-detail',
+                label: '详情与快速出库',
+                badge: '一机一码机况 · 操作日志 · 单台出库表单',
+                mediaId: 'inventory-detail'
+              }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'pos-flow',
+        number: '03',
+        title: '核心闭环：入库、销售与退货',
+        description: '点选标签替代手工输入，打通门店收机、卖机与售后链路。',
+        blocks: [
+          {
+            type: 'interactive-toggle',
+            states: [
+              {
+                id: 'inbound',
+                label: '单台入库',
+                badge: '型号快选 · 点选机况 · 底部常驻定价区',
+                mediaId: 'pos-inbound'
+              },
+              {
+                id: 'sale',
+                label: '销售开单',
+                badge: '机器与配件同单出库 · 结算确认 · 成功回执',
+                mediaId: 'pos-sale'
+              },
+              {
+                id: 'return',
+                label: '销售退货',
+                badge: '退货订单列表 · 退货金额与毛利核对',
+                mediaId: 'pos-return'
+              }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'analytics-components',
+        number: '04',
+        title: '经营业绩与 16 套空状态组件',
+        description: '移动端一眼掌握门店达成率，组件库收口全场景空态细节。',
+        blocks: [
+          {
+            type: 'interactive-toggle',
+            states: [
+              {
+                id: 'analytics',
+                label: '门店与店员业绩',
+                badge: '深色目标双环 · 经营总览 · 店员明细排行',
+                mediaId: 'analytics-showcase'
+              },
+              {
+                id: 'empty-states',
+                label: '16 套空状态组件',
+                badge: '进销存 · 客流 · 排班 · 消息全场景统一',
+                mediaId: 'empty-states'
+              }
+            ]
+          }
+        ]
+      }
+    ]
   },
   {
     id: 'chaozhanggui-saas',
