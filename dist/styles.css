@@ -9740,6 +9740,43 @@ html.project-lightbox-open {
   }
 }
 
+.cr-cards {
+  display: grid;
+  gap: 14px;
+}
+.cr-cards--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.cr-cards--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.cr-card {
+  padding: 20px 22px;
+  border: 1px solid #eae9e4;
+  border-radius: 14px;
+  background: #fafaf8;
+}
+.cr-card-tag {
+  display: block;
+  margin-bottom: 8px;
+  color: #7c7c76;
+  font: 600 11px/1.2 var(--mono, monospace);
+  letter-spacing: .06em;
+}
+.cr-card h4 {
+  margin: 0 0 8px;
+  color: #111111;
+  font-size: 15.5px;
+  font-weight: 650;
+  line-height: 1.35;
+}
+.cr-card p {
+  margin: 0;
+  color: #555550;
+  font-size: 13.5px;
+  line-height: 1.68;
+}
+@media (max-width: 760px) {
+  .cr-cards--2,
+  .cr-cards--3 { grid-template-columns: minmax(0, 1fr); }
+}
+
 /* Interactive state-toggle prototype stage (shared for standalone project pages) */
 .cr-it {
   display: flex;

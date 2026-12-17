@@ -11,10 +11,11 @@ export const CASE_RECORDS = [
     cardSummary: '重构工作台、双环数据看板与库存列表体验。',
     category: 'ENTERPRISE ERP',
     type: 'ENTERPRISE ERP',
-    role: 'UI 设计师（主导 UI 设计基线搭建、核心页面与框架范本输出及研发交付）',
+    role: 'UI 设计师（1 周搭建 UI 设计基线 + 核心范本输出）',
     scope: '工作台 · 数据看板 · 库存列表 · 升级引导',
-    status: '已交付开发 · 完整案例',
-    contentStatus: '范围边界：聚焦视觉降噪、信息层级与表格效率升级，保持既有业务流程与操作习惯稳定。',
+    status: '2000+ 企业客户 · 研发按基线复用落地',
+    contentStatus: '',
+    explicitMedia: true,
     published: true,
     detailReady: true,
     publicPermission: '已公开',
@@ -30,59 +31,68 @@ export const CASE_RECORDS = [
     },
     media: [
       {
-        id: 'workbench-full',
-        src: 'assets/cases/wanji-erp/workbench-full.webp?v=20261216-v59.67',
-        alt: '企业版工作台质检师与维修师角色看板',
-        caption: '角色化工作台：统一质检师与维修师待办卡片网格'
-      },
-      {
         id: 'compare-home',
         beforeImage: 'assets/cases/wanji-erp/compare-before.webp?v=20261216-v59.72',
         afterImage: 'assets/cases/wanji-erp/compare-after.webp?v=20261216-v59.72',
-        caption: '拖动中间滑块，直观对比改版前后差异'
+        caption: ''
       },
       {
         id: 'workbench-charts',
         src: 'assets/cases/wanji-erp/workbench-charts.webp',
         alt: '库存预警与在库在途双环形数据看板',
-        caption: '在库 / 在途双环分布图 + 三类语义预警卡'
+        caption: ''
       },
       {
         id: 'inventory-expanded',
         src: 'assets/cases/wanji-erp/inventory-expanded.webp',
         alt: '库存列表展开多条件筛选状态',
-        caption: '库存列表（展开筛选）：12 项条件分区排布，暖橙描边突出「串号极速查」'
+        caption: ''
       },
       {
         id: 'inventory-collapsed',
         src: 'assets/cases/wanji-erp/inventory-collapsed.webp',
         alt: '库存列表收起筛选后的大表格浏览状态',
-        caption: '库存列表（收起筛选）：折叠筛选区释放纵向视口，首屏多展示近一倍明细行'
+        caption: ''
       },
       {
         id: 'upgrade-modal',
         src: 'assets/cases/wanji-erp/upgrade-modal.webp?v=20261216-v59.73',
         alt: '工作台视觉焕新公告弹窗',
-        caption: '视觉焕新弹窗：首次进入轻量告知核心变化'
+        caption: ''
       },
       {
         id: 'upgrade-guide',
         src: 'assets/cases/wanji-erp/upgrade-guide.webp',
         alt: '顶部返回旧版渐进式引导气泡',
-        caption: '返回旧版引导：支持随时切回旧版，降低老客户切换焦虑'
+        caption: ''
       }
     ],
     sections: [
       {
         id: 'background',
         number: '01',
-        title: '项目背景与改版边界',
-        description: '面向 2000+ 存量企业客户的视觉焕新：不动业务习惯，专注视觉降噪与信息提效。',
+        title: '项目背景与提效方式',
+        description: '面向 2000+ 存量企业客户的视觉焕新：不改变既有业务习惯，用设计基线撬动整站研发高效落地。',
         blocks: [
           {
-            type: 'text',
-            paragraphs: [
-              '旧版 ERP 随模块叠加出现深蓝顶栏压迫感强、卡片层级扁平、数据难快速扫描等问题。我用 1 周完成统一 UI 设计基线搭建，并输出工作台、数据看板、库存列表等核心页面与框架范本；其余长尾页面直接交由研发按基线复用落地，既提效又保证全站体验一致。'
+            type: 'cards',
+            columns: 3,
+            items: [
+              {
+                tag: '01 / 现状痛点',
+                title: '深蓝压迫 · 信息难扫',
+                text: '随业务模块持续叠加，旧版出现高饱和蓝顶栏压迫感强、卡片层级扁平、数据密度失衡等问题。'
+              },
+              {
+                tag: '02 / 改版边界',
+                title: '不动路径 · 专注降噪',
+                text: '存量企业员工对原菜单与流程已形成肌肉记忆，本次严格保持业务路径不变，聚焦视觉层级与浏览效率。'
+              },
+              {
+                tag: '03 / 交付提效',
+                title: '1 周基线 · 研发复用',
+                text: '用 1 周完成统一 UI 设计基线搭建，并输出核心页面与典型框架范本，其余页面交由研发按基线直接复用落地。'
+              }
             ]
           }
         ]
@@ -91,17 +101,26 @@ export const CASE_RECORDS = [
         id: 'workbench-compare',
         number: '02',
         title: '首页工作台：新旧视觉对比',
-        description: '拖动滑块对比顶栏降噪、快捷入口与销售卡片层级变化。',
+        description: '拖动中间滑块，直观对比顶栏降噪、快捷入口与核心销售卡片的视觉层级变化。',
         blocks: [
           {
             type: 'compare',
             mediaId: 'compare-home'
           },
           {
-            type: 'text',
-            paragraphs: [
-              '顶栏降噪：去掉高饱和深蓝通栏，改为浅色顶栏 + 胶囊激活态，让视觉焦点回归数据。',
-              '高频提效：前置 15 个常用快捷入口，销售指标改为左对齐加粗数值与环比趋势，一眼可扫。'
+            type: 'cards',
+            columns: 2,
+            items: [
+              {
+                tag: '导航与空间降噪',
+                title: '浅色轻盈顶栏 + 胶囊激活态',
+                text: '去掉旧版高饱和深蓝通栏，把视觉重心交还给经营数据；左侧独立出质检与维修工作台入口。'
+              },
+              {
+                tag: '高频动作与指标重构',
+                title: '15 项快捷入口 + 环比趋势卡片',
+                text: '统一高频入口图标风格，销售数据由弱对比小蓝字升级为左对齐加粗数值与环比趋势，一眼可扫。'
+              }
             ]
           }
         ]
@@ -110,16 +129,27 @@ export const CASE_RECORDS = [
         id: 'data-viz',
         number: '03',
         title: '库存看板：从平铺数字到双环分布',
-        description: '把十余个等宽数字块重构成双环分布图与语义预警卡，异常积压一眼定位。',
+        description: '把十余个等宽数字格升级为在库 / 在途双环分布图与语义预警卡，异常积压一眼定位。',
         blocks: [
           {
             type: 'image',
-            mediaId: 'workbench-charts'
+            mediaId: 'workbench-charts',
+            hideCaption: true
           },
           {
-            type: 'text',
-            paragraphs: [
-              '旧版需要逐格心算才能发现积压；新版按「在库 / 在途」对称拆分，顶部交代资金体量，下方以蓝橙双环呈现占比，配合上方红橙蓝三类预警卡直接定位异常。'
+            type: 'cards',
+            columns: 2,
+            items: [
+              {
+                tag: '可视化占比分布',
+                title: '在库 / 在途蓝橙双环对称拆分',
+                text: '告别旧版逐格心算，顶部先交代采购金额与总成本体量，下方以环形占比 + 明细列表清晰呈现结构。'
+              },
+              {
+                tag: '风险预警前置',
+                title: '红 / 橙 / 蓝三类语义预警卡',
+                text: '配件不足、超时未到货与仅出库超期按风险等级分色呈现，点击卡片直达处理列表。'
+              }
             ]
           }
         ]
@@ -128,11 +158,11 @@ export const CASE_RECORDS = [
         id: 'inventory-table',
         number: '04',
         title: '库存列表：筛选展开与收起交互',
-        description: '点击画面右上角「收起 / 展开」按钮，实时体验高频检索与大屏核对的切换。',
+        description: '兼顾多条件精准检索与大屏连续核对，点击画面右上角「收起 / 展开」按钮即可实时体验。',
         blocks: [
           {
             type: 'interactive-toggle',
-            hint: '提示：可直接点击画面右上角蓝色「收起 / 展开」位置，或使用上方按钮切换',
+            hint: '点击画面右上角蓝色「收起 / 展开」按钮，或使用上方标签切换状态',
             states: [
               {
                 id: 'expanded',
@@ -167,9 +197,19 @@ export const CASE_RECORDS = [
             ]
           },
           {
-            type: 'text',
-            paragraphs: [
-              '暖橙描边突出高频「串号极速查」；筛选区与表格间固定 4 项汇总指标带，一键收起筛选后首屏可多展示近一倍明细行。'
+            type: 'cards',
+            columns: 2,
+            items: [
+              {
+                tag: '高频检索提效',
+                title: '暖橙描边突出「串号极速查」',
+                text: '在 12 项常规检索条件中用暖橙描边强化最高频的 IMEI / 串号极速查入口，减少视线搜寻。'
+              },
+              {
+                tag: '大屏核对体验',
+                title: '固定汇总指标带 + 视口行数翻倍',
+                text: '筛选与表格间独立固定 4 项在库汇总指标；一键收起筛选后，首屏可多展示近一倍明细行。'
+              }
             ]
           }
         ]
@@ -178,11 +218,11 @@ export const CASE_RECORDS = [
         id: 'rollout-guide',
         number: '05',
         title: '平滑过渡：降低老客户切换阻力',
-        description: '点击画面中的蓝色按钮，体验「焕新公告 → 返回旧版引导」两步上线兜底流程。',
+        description: '面对已形成操作习惯的老客户，用「焕新弹窗 + 可随时返回旧版」两步兜底灰度上线，点击画面蓝色按钮体验流程。',
         blocks: [
           {
             type: 'interactive-toggle',
-            hint: '提示：点击弹窗「立即体验」进入下一步，再点击「我知道了」可重新演示',
+            hint: '点击弹窗「立即体验」进入下一步，再点击「我知道了」可重播演示',
             states: [
               {
                 id: 'modal',
@@ -213,12 +253,6 @@ export const CASE_RECORDS = [
                   tipAlign: 'left'
                 }
               }
-            ]
-          },
-          {
-            type: 'text',
-            paragraphs: [
-              '面对已形成肌肉记忆的企业老客户，用“轻量告知 + 随时可回退旧版”两步过渡机制，帮助产品团队平稳推进灰度上线。'
             ]
           }
         ]

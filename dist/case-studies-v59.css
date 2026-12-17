@@ -2463,24 +2463,31 @@ main > section#work.featured-work-section.section-pad,
 .case-reader-overlay .cr-meta {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 14px 24px;
-  margin: 24px 0 0;
-  padding: 18px 0;
-  border-top: 1px solid #e6e5e0;
-  border-bottom: 1px solid #e6e5e0;
+  gap: 12px;
+  margin: 26px 0 0;
+  padding: 0;
+  border: 0;
+}
+
+.case-reader-overlay .cr-meta > div {
+  padding: 15px 18px;
+  border: 1px solid #eae9e4;
+  border-radius: 12px;
+  background: #f8f8f6;
 }
 
 .case-reader-overlay .cr-meta dt {
-  margin: 0 0 4px;
+  margin: 0 0 5px;
   color: #858580;
-  font-size: 12px;
+  font-size: 11.5px;
+  letter-spacing: .04em;
 }
 
 .case-reader-overlay .cr-meta dd {
   margin: 0;
   color: #111111;
   font-size: 13.5px;
-  font-weight: 500;
+  font-weight: 550;
   line-height: 1.5;
 }
 
@@ -2527,45 +2534,54 @@ main > section#work.featured-work-section.section-pad,
 .case-reader-overlay .cr-chapters {
   display: flex;
   flex-direction: column;
-  gap: 44px;
-  margin-top: 40px;
+  gap: 56px;
+  margin-top: 52px;
 }
 
 .case-reader-overlay .cr-chapter {
-  padding-top: 36px;
-  border-top: 1px solid #e6e5e0;
+  padding-top: 44px;
+  border-top: 1px solid #e8e7e2;
   scroll-margin-top: 20px;
 }
 
 .case-reader-overlay .cr-chapter-head {
+  display: grid;
+  grid-template-columns: minmax(260px, .92fr) minmax(0, 1.08fr);
+  align-items: end;
+  gap: 12px 36px;
+  margin-bottom: 24px;
+}
+
+.case-reader-overlay .cr-chapter-title-col {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   gap: 6px;
-  margin-bottom: 16px;
+  min-width: 0;
 }
 
 .case-reader-overlay .cr-chapter-num {
   flex: none;
-  color: #858580;
+  color: #8a8a84;
   font: 600 12px/1 var(--mono, monospace);
-  letter-spacing: .08em;
+  letter-spacing: .1em;
 }
 
 .case-reader-overlay .cr-chapter-head h3 {
-  margin: 0 0 6px;
-  font-size: clamp(20px, 2.2vw, 26px);
+  margin: 0;
+  font-size: clamp(21px, 2.2vw, 27px);
   font-weight: 680;
-  line-height: 1.25;
+  line-height: 1.24;
   letter-spacing: -.03em;
   color: #111111;
 }
 
 .case-reader-overlay .cr-chapter-desc {
   margin: 0;
-  color: #666661;
+  color: #5c5c57;
   font-size: 14.5px;
-  line-height: 1.65;
+  line-height: 1.72;
+  text-wrap: pretty;
 }
 
 .case-reader-overlay .cr-chapter-body {
@@ -2576,7 +2592,7 @@ main > section#work.featured-work-section.section-pad,
 
 .case-reader-overlay .cr-text p {
   margin: 0;
-  color: #333330;
+  color: #3a3a36;
   font-size: 15px;
   line-height: 1.8;
   text-wrap: pretty;
@@ -2586,10 +2602,56 @@ main > section#work.featured-work-section.section-pad,
   margin-top: 12px;
 }
 
+/* Structured strategy & key-takeaway cards */
+.case-reader-overlay .cr-cards {
+  display: grid;
+  gap: 14px;
+}
+
+.case-reader-overlay .cr-cards--2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.case-reader-overlay .cr-cards--3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.case-reader-overlay .cr-card {
+  padding: 20px 22px;
+  border: 1px solid #eae9e4;
+  border-radius: 14px;
+  background: #fafaf8;
+}
+
+.case-reader-overlay .cr-card-tag {
+  display: block;
+  margin-bottom: 8px;
+  color: #7c7c76;
+  font: 600 11px/1.2 var(--mono, monospace);
+  letter-spacing: .06em;
+}
+
+.case-reader-overlay .cr-card h4 {
+  margin: 0 0 8px;
+  color: #111111;
+  font-size: 15.5px;
+  font-weight: 650;
+  line-height: 1.35;
+  letter-spacing: -.015em;
+}
+
+.case-reader-overlay .cr-card p {
+  margin: 0;
+  color: #555550;
+  font-size: 13.5px;
+  line-height: 1.68;
+  text-wrap: pretty;
+}
+
 .case-reader-overlay .cr-callout {
-  padding: 16px 20px;
+  padding: 18px 22px;
   border-left: 2px solid #111111;
-  border-radius: 0 10px 10px 0;
+  border-radius: 0 12px 12px 0;
   background: #f6f6f3;
 }
 
@@ -2608,6 +2670,37 @@ main > section#work.featured-work-section.section-pad,
   line-height: 1.65;
 }
 
+/* Tinted Studio Showcase Stage — frames white B2B UI with soft depth & contrast */
+.case-reader-overlay .cr-stage {
+  padding: clamp(14px, 2.2vw, 28px);
+  border: 1px solid #e4e8ee;
+  border-radius: 18px;
+  background: linear-gradient(180deg, #f3f6fa 0%, #eaeff5 100%);
+}
+
+.case-reader-overlay .cr-stage--compare .project-compare {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.case-reader-overlay .cr-stage--compare .project-compare-stage {
+  border-radius: 12px;
+  border: 1px solid rgb(15 23 42 / 8%);
+  box-shadow: 0 18px 44px rgb(15 23 42 / 10%), 0 2px 8px rgb(15 23 42 / 5%);
+}
+
+.case-reader-overlay .cr-stage--compare .project-compare-controls {
+  margin-top: 14px;
+  justify-content: center;
+}
+
+.case-reader-overlay .cr-stage--compare .project-compare-controls button {
+  background: #ffffff;
+  border-color: #dde2ea;
+}
+
 .case-reader-overlay .cr-figure {
   margin: 0;
 }
@@ -2616,10 +2709,11 @@ main > section#work.featured-work-section.section-pad,
   position: relative;
   display: block;
   width: 100%;
-  border: 1px solid #e4e4de;
+  border: 1px solid rgb(15 23 42 / 7%);
   border-radius: 12px;
   overflow: hidden;
-  background: #f5f5f2;
+  background: #ffffff;
+  box-shadow: 0 18px 44px rgb(15 23 42 / 9%), 0 2px 8px rgb(15 23 42 / 5%);
 }
 
 .case-reader-overlay .cr-media-frame img {
@@ -2627,6 +2721,29 @@ main > section#work.featured-work-section.section-pad,
   width: 100%;
   height: auto;
   object-fit: contain;
+}
+
+.case-reader-overlay .cr-stage--interactive .cr-it-tabs {
+  background: rgb(255 255 255 / 80%);
+  border-color: #dde3ec;
+}
+
+.case-reader-overlay .cr-stage--interactive .cr-it-badge {
+  background: rgb(255 255 255 / 88%);
+  border-color: #dde3ec;
+}
+
+.case-reader-overlay .cr-stage--interactive .cr-it-stage {
+  border: 1px solid rgb(15 23 42 / 7%);
+  border-radius: 12px;
+  box-shadow: 0 18px 44px rgb(15 23 42 / 9%), 0 2px 8px rgb(15 23 42 / 5%);
+  background: #ffffff;
+}
+
+.case-reader-overlay .cr-stage--interactive .cr-it-hint {
+  text-align: center;
+  color: #6b7280;
+  margin-top: 2px;
 }
 
 .case-reader-overlay .cr-figure figcaption,
@@ -3089,13 +3206,21 @@ main > section#work.featured-work-section.section-pad,
   }
 
   .case-reader-overlay .cr-chapter-head {
-    gap: 10px;
-    margin-bottom: 14px;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+    margin-bottom: 16px;
   }
 
   .case-reader-overlay .cr-meta,
-  .case-reader-overlay .cr-gallery {
+  .case-reader-overlay .cr-gallery,
+  .case-reader-overlay .cr-cards--2,
+  .case-reader-overlay .cr-cards--3 {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .case-reader-overlay .cr-stage {
+    padding: 10px;
+    border-radius: 14px;
   }
 
   .cr-it-bar {

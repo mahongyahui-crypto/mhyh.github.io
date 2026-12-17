@@ -1,4 +1,4 @@
-import { DETAIL_PROJECTS } from '../data/featured-projects.js?v=20261216-v59.80';
+import { DETAIL_PROJECTS } from '../data/featured-projects.js?v=20261216-v59.82';
 import { chevronIcon, hydrateChevronIcons } from './chevron-icon.js?v=arrow-icons-20261130-1';
 
 const $ = (selector, parent = document) => parent.querySelector(selector);
@@ -22,13 +22,16 @@ function mediaMap(project) {
   return new Map((Array.isArray(project.media) ? project.media : []).map((item) => [item.id, item]));
 }
 
-function renderFigure(media, extraClass = '') {
+function renderFigure(media, extraClass = '', hideCaption = false) {
   if (!media?.src) return '';
   const alt = media.alt || '项目设计素材';
-  const caption = media.caption || '';
+  const caption = hideCaption ? '' : (media.caption || '');
+  const loadingAttr = extraClass.includes('cr-figure--hero') ? 'eager' : 'lazy';
   return `<figure class="cr-figure ${extraClass}">
-    <div class="cr-media-frame">
-      <img src="${escapeHTML(media.src)}" alt="${escapeHTML(alt)}" loading="lazy" decoding="async" />
+    <div class="cr-stage">
+      <div class="cr-media-frame">
+        <img src="${escapeHTML(media.src)}" alt="${escapeHTML(alt)}" loading="${loadingAttr}" decoding="async" />
+      </div>
     </div>
     ${caption ? `<figcaption>${escapeHTML(caption)}</figcaption>` : ''}
   </figure>`;
@@ -36,8 +39,7 @@ function renderFigure(media, extraClass = '') {
 
 function renderCompare(media) {
   if (!media?.beforeImage || !media?.afterImage) return '';
-  const caption = media.caption || '拖动滑块查看改版前后对比';
-  return `<div class="cr-compare-wrap">
+  return `<div class="cr-stage cr-stage--compare">
     <div class="project-compare" data-compare style="--compare-position: 50%;" aria-label="新旧页面拖拽对比">
       <div class="project-compare-stage" data-compare-stage>
         <div class="project-compare-layer project-compare-after">
@@ -54,12 +56,23 @@ function renderCompare(media) {
       </div>
       <div class="project-compare-controls" aria-label="对比显示控制">
         <button type="button" data-compare-set="0">完整改版前</button>
-        <button type="button" data-compare-set="50">恢复 50%</button>
+        <button type="button" data-compare-set="50">居中 50%</button>
         <button type="button" data-compare-set="100">完整改版后</button>
       </div>
     </div>
-    <p class="cr-caption">${escapeHTML(caption)}</p>
   </div>`;
+}
+
+function renderCards(block) {
+  const items = Array.isArray(block.items) ? block.items : [];
+  if (!items.length) return '';
+  const cols = block.columns === 3 || items.length === 3 ? 3 : 2;
+  return `<div class="cr-cards cr-cards--${cols}">${items.map((item) => `
+    <article class="cr-card">
+      ${item.tag ? `<span class="cr-card-tag">${escapeHTML(item.tag)}</span>` : ''}
+      <h4>${escapeHTML(item.title || '')}</h4>
+      <p>${escapeHTML(item.text || '')}</p>
+    </article>`).join('')}</div>`;
 }
 
 function renderInteractiveToggle(block, mediaById) {
@@ -91,15 +104,17 @@ function renderInteractiveToggle(block, mediaById) {
     </div>`;
   }).join('');
 
-  return `<div class="cr-it" data-interactive-toggle>
-    <div class="cr-it-bar">
-      <div class="cr-it-tabs" role="group" aria-label="交互状态切换">${tabsHtml}</div>
-      <div class="cr-it-meta">
-        ${initial.badge ? `<span class="cr-it-badge" data-it-badge-el>${escapeHTML(initial.badge)}</span>` : '<span class="cr-it-badge" data-it-badge-el hidden></span>'}
+  return `<div class="cr-stage cr-stage--interactive">
+    <div class="cr-it" data-interactive-toggle>
+      <div class="cr-it-bar">
+        <div class="cr-it-tabs" role="group" aria-label="交互状态切换">${tabsHtml}</div>
+        <div class="cr-it-meta">
+          ${initial.badge ? `<span class="cr-it-badge" data-it-badge-el>${escapeHTML(initial.badge)}</span>` : '<span class="cr-it-badge" data-it-badge-el hidden></span>'}
+        </div>
       </div>
+      <div class="cr-it-stage">${slidesHtml}</div>
+      ${block.hint ? `<p class="cr-it-hint">${escapeHTML(block.hint)}</p>` : ''}
     </div>
-    <div class="cr-it-stage">${slidesHtml}</div>
-    ${block.hint ? `<p class="cr-it-hint">${escapeHTML(block.hint)}</p>` : ''}
   </div>`;
 }
 
@@ -108,11 +123,14 @@ function renderBlock(block, mediaById) {
   if (block.type === 'text') {
     return `<div class="cr-text">${(block.paragraphs || []).map((p) => `<p>${escapeHTML(p)}</p>`).join('')}</div>`;
   }
+  if (block.type === 'cards') {
+    return renderCards(block);
+  }
   if (block.type === 'summary') {
     return `<aside class="cr-callout"><span>${escapeHTML(block.label || '核心要点')}</span><p>${escapeHTML(block.text || '')}</p></aside>`;
   }
   if (block.type === 'image') {
-    return renderFigure(mediaById.get(block.mediaId) || block.media, 'cr-figure--single');
+    return renderFigure(mediaById.get(block.mediaId) || block.media, 'cr-figure--single', block.hideCaption === true);
   }
   if (block.type === 'gallery') {
     const items = (block.mediaIds || []).map((id) => mediaById.get(id)).filter(Boolean);
@@ -144,17 +162,17 @@ function renderProjectBody(project, index, total) {
 
   let chaptersMarkup = '';
   if (hasDetail) {
-    const firstExtraMedia = (project.media || []).find((m) => m?.src && m.src !== project.heroImage);
+    const firstExtraMedia = project.explicitMedia ? null : (project.media || []).find((m) => m?.src && m.src !== project.heroImage);
     chaptersMarkup = `<div class="cr-chapters">${project.sections.map((section, sIdx) => {
       const lead = sIdx === 0 && firstExtraMedia ? renderFigure(firstExtraMedia, 'cr-figure--lead') : '';
       const blocks = (section.blocks || []).map((b) => renderBlock(b, mediaById)).join('');
       return `<section class="cr-chapter" id="cr-sec-${escapeHTML(section.id)}">
         <div class="cr-chapter-head">
-          <span class="cr-chapter-num">${escapeHTML(section.number)}</span>
-          <div>
+          <div class="cr-chapter-title-col">
+            <span class="cr-chapter-num">${escapeHTML(section.number)}</span>
             <h3>${escapeHTML(section.title)}</h3>
-            ${section.description ? `<p class="cr-chapter-desc">${escapeHTML(section.description)}</p>` : ''}
           </div>
+          ${section.description ? `<p class="cr-chapter-desc">${escapeHTML(section.description)}</p>` : ''}
         </div>
         <div class="cr-chapter-body">${blocks}${lead}</div>
       </section>`;

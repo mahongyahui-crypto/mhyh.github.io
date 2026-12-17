@@ -1,4 +1,4 @@
-import { DETAIL_PROJECTS, FEATURED_PROJECT_BY_SLUG, projectPath, projectIndexPath } from '../data/featured-projects.js?v=20261216-v59.80';
+import { DETAIL_PROJECTS, FEATURED_PROJECT_BY_SLUG, projectPath, projectIndexPath } from '../data/featured-projects.js?v=20261216-v59.82';
 import { chevronIcon, hydrateChevronIcons } from './chevron-icon.js?v=arrow-icons-20261130-1';
 
 const ROOT_PREFIX = '../../';
@@ -175,6 +175,12 @@ function renderBlock(block, project, mediaById) {
   if (block.type === 'text') {
     return `<div class="project-block-text">${(block.paragraphs || []).map((paragraph) => `<p>${escapeHTML(paragraph)}</p>`).join('')}</div>`;
   }
+  if (block.type === 'cards') {
+    const items = Array.isArray(block.items) ? block.items : [];
+    if (!items.length) return '';
+    const cols = block.columns === 3 || items.length === 3 ? 3 : 2;
+    return `<div class="cr-cards cr-cards--${cols}">${items.map((item) => `<article class="cr-card">${item.tag ? `<span class="cr-card-tag">${escapeHTML(item.tag)}</span>` : ''}<h4>${escapeHTML(item.title || '')}</h4><p>${escapeHTML(item.text || '')}</p></article>`).join('')}</div>`;
+  }
   if (block.type === 'summary') {
     return `<aside class="project-block-summary"><span>${escapeHTML(block.label || 'CONTENT STATUS')}</span><p>${escapeHTML(block.text || '')}</p></aside>`;
   }
@@ -196,7 +202,7 @@ function renderChapter(section, project, index) {
   const mediaById = mediaMap(project);
   const blocks = Array.isArray(section.blocks) ? section.blocks : [];
   const projectMedia = Array.isArray(project.media) ? project.media : [];
-  const leadMedia = index === 0
+  const leadMedia = index === 0 && !project.explicitMedia
     ? projectMedia.find((media) => media?.src && media.src !== project.heroImage) || projectMedia.find((media) => media?.src)
     : null;
   const chapterLead = leadMedia ? renderMediaFigure(leadMedia, 'project-media-card--chapter-lead') : '';
