@@ -1,4 +1,4 @@
-import { DETAIL_PROJECTS } from '../data/featured-projects.js?v=20261216-v59.84';
+import { DETAIL_PROJECTS } from '../data/featured-projects.js?v=20261216-v59.85';
 import { chevronIcon, hydrateChevronIcons } from './chevron-icon.js?v=arrow-icons-20261130-1';
 
 const $ = (selector, parent = document) => parent.querySelector(selector);
@@ -208,7 +208,7 @@ function renderProjectBody(project, index, total) {
         ${prev ? `<button type="button" class="cr-switch-btn" data-cr-open="${escapeHTML(prev.id)}">${chevronIcon('left')}<span>上一个：${escapeHTML(prev.title)}</span></button>` : '<span></span>'}
         ${next ? `<button type="button" class="cr-switch-btn" data-cr-open="${escapeHTML(next.id)}"><span>下一个：${escapeHTML(next.title)}</span>${chevronIcon('right')}</button>` : '<span></span>'}
       </div>
-      <button type="button" class="cr-close-bottom" data-cr-close>关闭并返回作品集</button>
+      <button type="button" class="cr-close-bottom" data-cr-close>${chevronIcon('left')} 返回作品集</button>
     </footer>`;
 }
 
@@ -297,36 +297,47 @@ let overlay = null;
 let bodyEl = null;
 let topTitleEl = null;
 let topCounterEl = null;
+let topPrevBtn = null;
+let topNextBtn = null;
 let previousOverflow = '';
 let lastFocused = null;
+let historyPushed = false;
 
 function ensureModalMounted() {
   if (overlay) return;
   overlay = document.createElement('div');
-  overlay.className = 'case-reader-overlay';
+  overlay.className = 'case-reader-overlay case-reader-page';
   overlay.id = 'caseReaderOverlay';
   overlay.hidden = true;
   overlay.innerHTML = `
-    <div class="cr-backdrop" data-cr-close></div>
-    <div class="cr-sheet" role="dialog" aria-modal="true" aria-labelledby="caseReaderTitle" tabindex="-1">
+    <div class="cr-sheet" role="region" aria-labelledby="caseReaderTitle" tabindex="-1">
       <header class="cr-topbar">
-        <div class="cr-topbar-left">
-          <span class="cr-topbar-counter" id="crTopCounter">01 / 08</span>
-          <strong class="cr-topbar-title" id="crTopTitle">项目案例</strong>
+        <div class="cr-topbar-inner">
+          <button class="cr-back-btn" type="button" data-cr-close aria-label="返回作品集">
+            ${chevronIcon('left')}<span>返回作品集</span>
+          </button>
+          <div class="cr-topbar-center">
+            <span class="cr-topbar-counter" id="crTopCounter">01 / 08</span>
+            <strong class="cr-topbar-title" id="crTopTitle">项目案例</strong>
+          </div>
+          <div class="cr-topbar-pager">
+            <button class="cr-pager-btn" id="crTopPrev" type="button" aria-label="上一个项目">${chevronIcon('left')}<span>上一个</span></button>
+            <button class="cr-pager-btn" id="crTopNext" type="button" aria-label="下一个项目"><span>下一个</span>${chevronIcon('right')}</button>
+          </div>
         </div>
-        <button class="cr-close-btn" type="button" data-cr-close aria-label="关闭项目详情">
-          <span>关闭</span><span class="cr-close-x" aria-hidden="true">×</span>
-        </button>
       </header>
       <div class="cr-scroll" id="crScroll">
         <div class="cr-body" id="crBody"></div>
       </div>
     </div>`;
   document.body.append(overlay);
+  hydrateChevronIcons(overlay);
 
   bodyEl = $('#crBody', overlay);
   topTitleEl = $('#crTopTitle', overlay);
   topCounterEl = $('#crTopCounter', overlay);
+  topPrevBtn = $('#crTopPrev', overlay);
+  topNextBtn = $('#crTopNext', overlay);
 
   overlay.addEventListener('click', (event) => {
     const jumpBtn = event.target.closest('[data-cr-jump]');
@@ -336,7 +347,7 @@ function ensureModalMounted() {
       return;
     }
     const openBtn = event.target.closest('[data-cr-open]');
-    if (openBtn) {
+    if (openBtn && !openBtn.disabled) {
       openCaseReader(openBtn.dataset.crOpen);
       return;
     }
@@ -358,15 +369,26 @@ function ensureModalMounted() {
       closeCaseReader();
     }
   });
+
+  window.addEventListener('popstate', () => {
+    const match = window.location.hash.match(/^#case\/([^/?#]+)/);
+    if (match) {
+      openCaseReader(decodeURIComponent(match[1]), { fromHistory: true });
+    } else if (overlay && !overlay.hidden) {
+      historyPushed = false;
+      closeCaseReader({ fromHistory: true });
+    }
+  });
 }
 
-export function openCaseReader(projectIdOrSlug) {
+export function openCaseReader(projectIdOrSlug, options = {}) {
   ensureModalMounted();
   const index = DETAIL_PROJECTS.findIndex((p) => p.id === projectIdOrSlug || p.slug === projectIdOrSlug);
   const project = index >= 0 ? DETAIL_PROJECTS[index] : null;
   if (!project) return false;
 
-  if (overlay.hidden) {
+  const wasHidden = overlay.hidden;
+  if (wasHidden) {
     lastFocused = document.activeElement;
     previousOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
@@ -374,8 +396,22 @@ export function openCaseReader(projectIdOrSlug) {
     window.__CASE_STUDIES_V59__?.pause?.(true);
   }
 
+  const prev = index > 0 ? DETAIL_PROJECTS[index - 1] : null;
+  const next = index < DETAIL_PROJECTS.length - 1 ? DETAIL_PROJECTS[index + 1] : null;
+
   topCounterEl.textContent = `${pad2(index + 1)} / ${pad2(DETAIL_PROJECTS.length)}`;
   topTitleEl.textContent = project.title;
+  if (topPrevBtn) {
+    topPrevBtn.disabled = !prev;
+    if (prev) topPrevBtn.dataset.crOpen = prev.id;
+    else delete topPrevBtn.dataset.crOpen;
+  }
+  if (topNextBtn) {
+    topNextBtn.disabled = !next;
+    if (next) topNextBtn.dataset.crOpen = next.id;
+    else delete topNextBtn.dataset.crOpen;
+  }
+
   bodyEl.innerHTML = renderProjectBody(project, index, DETAIL_PROJECTS.length);
   hydrateChevronIcons(bodyEl);
   initCompareIn(bodyEl);
@@ -384,23 +420,52 @@ export function openCaseReader(projectIdOrSlug) {
   const scrollEl = $('#crScroll', overlay);
   if (scrollEl) scrollEl.scrollTop = 0;
 
+  // Keep homepage carousel synced to the currently viewed project so returning feels seamless.
+  window.__CASE_STUDIES_V59__?.goTo?.(index);
+
+  if (!options.fromHistory) {
+    const nextHash = `#case/${encodeURIComponent(project.slug || project.id)}`;
+    if (wasHidden) {
+      window.history.pushState({ caseReader: project.id }, '', nextHash);
+      historyPushed = true;
+    } else if (window.location.hash !== nextHash) {
+      window.history.replaceState({ caseReader: project.id }, '', nextHash);
+    }
+  }
+
   overlay.hidden = false;
   requestAnimationFrame(() => {
     overlay.classList.add('is-open');
-    $('.cr-close-btn', overlay)?.focus({ preventScroll: true });
+    if (wasHidden) $('.cr-back-btn', overlay)?.focus({ preventScroll: true });
   });
   return true;
 }
 
-export function closeCaseReader() {
+export function closeCaseReader(options = {}) {
   if (!overlay || overlay.hidden) return;
   overlay.classList.remove('is-open');
   overlay.hidden = true;
   document.body.style.overflow = previousOverflow;
   document.documentElement.classList.remove('case-reader-open');
   window.__CASE_STUDIES_V59__?.pause?.(false);
+  if (!options.fromHistory) {
+    if (historyPushed && window.location.hash.startsWith('#case/')) {
+      historyPushed = false;
+      window.history.back();
+    } else if (window.location.hash.startsWith('#case/')) {
+      window.history.replaceState(null, '', '#work');
+    }
+  }
   lastFocused?.focus?.({ preventScroll: true });
   lastFocused = null;
+}
+
+// Auto-open if user lands directly on a #case/<slug> hash link
+if (typeof window !== 'undefined') {
+  const initialMatch = window.location.hash.match(/^#case\/([^/?#]+)/);
+  if (initialMatch) {
+    requestAnimationFrame(() => openCaseReader(decodeURIComponent(initialMatch[1]), { fromHistory: true }));
+  }
 }
 
 window.__OPEN_CASE_READER__ = openCaseReader;

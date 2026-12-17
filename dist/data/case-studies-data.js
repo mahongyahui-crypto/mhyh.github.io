@@ -395,7 +395,7 @@ export const CASE_RECORDS = [
         id: 'components-states',
         number: '04',
         title: '整理常用组件与 5 套统一状态插画',
-        description: '高频控件直接复用标准组件，200 多个待建和空态页面也用同一套视觉语言兜底。',
+        description: '沉淀 25 类常用组件与 5 套状态插画，收口全站空态细节。',
         blocks: [
           {
             type: 'gallery',
