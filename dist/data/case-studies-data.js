@@ -73,7 +73,7 @@ export const CASE_RECORDS = [
         id: 'background',
         number: '01',
         title: '项目背景与提效方式',
-        description: '面向 2000+ 存量企业客户的视觉焕新：不改变既有业务习惯，用设计基线撬动整站研发高效落地。',
+        description: '服务 2000+ 企业客户，不动业务习惯，用设计基线撬动整站提效。',
         blocks: [
           {
             type: 'cards',
@@ -102,12 +102,8 @@ export const CASE_RECORDS = [
         id: 'workbench-compare',
         number: '02',
         title: '首页工作台：新旧视觉对比',
-        description: '拖动中间滑块，直观对比顶栏降噪、快捷入口与核心销售卡片的视觉层级变化。',
+        description: '拖动滑块，直观对比顶栏降噪、快捷入口与销售卡片层级变化。',
         blocks: [
-          {
-            type: 'compare',
-            mediaId: 'compare-home'
-          },
           {
             type: 'cards',
             columns: 2,
@@ -123,6 +119,10 @@ export const CASE_RECORDS = [
                 text: '统一高频入口图标风格，销售数据由弱对比小蓝字升级为左对齐加粗数值与环比趋势，一眼可扫。'
               }
             ]
+          },
+          {
+            type: 'compare',
+            mediaId: 'compare-home'
           }
         ]
       },
@@ -130,13 +130,8 @@ export const CASE_RECORDS = [
         id: 'data-viz',
         number: '03',
         title: '库存看板：从平铺数字到双环分布',
-        description: '把十余个等宽数字格升级为在库 / 在途双环分布图与语义预警卡，异常积压一眼定位。',
+        description: '把零散数字格升级为双环分布与语义预警卡，积压风险一眼定位。',
         blocks: [
-          {
-            type: 'image',
-            mediaId: 'workbench-charts',
-            hideCaption: true
-          },
           {
             type: 'cards',
             columns: 2,
@@ -152,6 +147,11 @@ export const CASE_RECORDS = [
                 text: '配件不足、超时未到货与仅出库超期按风险等级分色呈现，点击卡片直达处理列表。'
               }
             ]
+          },
+          {
+            type: 'image',
+            mediaId: 'workbench-charts',
+            hideCaption: true
           }
         ]
       },
@@ -159,8 +159,24 @@ export const CASE_RECORDS = [
         id: 'inventory-table',
         number: '04',
         title: '库存列表：筛选展开与收起交互',
-        description: '兼顾多条件精准检索与大屏连续核对，点击画面右上角「收起 / 展开」按钮即可实时体验。',
+        description: '兼顾精准检索与大屏核对，点击右上角「收起 / 展开」实时体验。',
         blocks: [
+          {
+            type: 'cards',
+            columns: 2,
+            items: [
+              {
+                tag: '高频检索提效',
+                title: '暖橙描边突出「串号极速查」',
+                text: '在 12 项常规检索条件中用暖橙描边强化最高频的 IMEI / 串号极速查入口，减少视线搜寻。'
+              },
+              {
+                tag: '大屏核对体验',
+                title: '固定汇总指标带 + 视口行数翻倍',
+                text: '筛选与表格间独立固定 4 项在库汇总指标；一键收起筛选后，首屏可多展示近一倍明细行。'
+              }
+            ]
+          },
           {
             type: 'interactive-toggle',
             hint: '点击画面右上角蓝色「收起 / 展开」按钮，或使用上方标签切换状态',
@@ -196,22 +212,6 @@ export const CASE_RECORDS = [
                 }
               }
             ]
-          },
-          {
-            type: 'cards',
-            columns: 2,
-            items: [
-              {
-                tag: '高频检索提效',
-                title: '暖橙描边突出「串号极速查」',
-                text: '在 12 项常规检索条件中用暖橙描边强化最高频的 IMEI / 串号极速查入口，减少视线搜寻。'
-              },
-              {
-                tag: '大屏核对体验',
-                title: '固定汇总指标带 + 视口行数翻倍',
-                text: '筛选与表格间独立固定 4 项在库汇总指标；一键收起筛选后，首屏可多展示近一倍明细行。'
-              }
-            ]
           }
         ]
       },
@@ -219,7 +219,7 @@ export const CASE_RECORDS = [
         id: 'rollout-guide',
         number: '05',
         title: '平滑过渡：降低老客户切换阻力',
-        description: '面对已形成操作习惯的老客户，用「焕新弹窗 + 可随时返回旧版」两步兜底灰度上线，点击画面蓝色按钮体验流程。',
+        description: '以「焕新弹窗 + 返回旧版引导」兜底灰度上线，点击蓝色按钮体验。',
         blocks: [
           {
             type: 'interactive-toggle',
@@ -338,7 +338,7 @@ export const CASE_RECORDS = [
         id: 'background',
         number: '01',
         title: '为什么要把设计规范做成 AI Skill？',
-        description: '以前“画完 Figma 规范文档发给开发”，落地时照样经常走样——换个思路，把规范变成 AI 和研发都能直接执行的工具包。',
+        description: '把静态设计规范打包成 AI 与研发可直接调用的工具包。',
         blocks: [
           {
             type: 'text',
@@ -358,7 +358,7 @@ export const CASE_RECORDS = [
         id: 'foundations',
         number: '02',
         title: '先定清楚“长什么样”：配色、字体与间距',
-        description: '后台系统需要长时间盯屏办公，视觉原则是「白底降噪、蓝色做动作、间距有规律」。',
+        description: '长时间办公坚持「白底降噪、蓝色做动作、间距有规律」。',
         blocks: [
           {
             type: 'gallery',
@@ -377,7 +377,7 @@ export const CASE_RECORDS = [
         id: 'platform-shell',
         number: '03',
         title: '定好页面骨架：把空间留给业务数据',
-        description: '梳理了全站 366 个真实菜单页面，抽出一套通用的后台框架范本，新页面直接套壳填内容。',
+        description: '梳理 366 个真实页面，沉淀统一顶栏与侧栏标准骨架。',
         blocks: [
           {
             type: 'image',
@@ -417,8 +417,8 @@ export const CASE_RECORDS = [
       {
         id: 'workflows-ci',
         number: '05',
-        title: '不止是设计稿：给研发和 AI 的落地闭环',
-        description: '好的设计系统必须能帮团队省时间——出图有模板、开发有主题、验收有自动脚本。',
+        title: '不只画设计稿：给研发和 AI 的落地闭环',
+        description: '出图有模板、开发有主题、验收有自动查错脚本。',
         blocks: [
           {
             type: 'text',

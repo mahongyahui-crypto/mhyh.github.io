@@ -2546,10 +2546,10 @@ main > section#work.featured-work-section.section-pad,
 
 .case-reader-overlay .cr-chapter-head {
   display: grid;
-  grid-template-columns: minmax(260px, .92fr) minmax(0, 1.08fr);
+  grid-template-columns: auto minmax(0, 1fr);
   align-items: end;
-  gap: 12px 36px;
-  margin-bottom: 24px;
+  gap: 12px 32px;
+  margin-bottom: 22px;
 }
 
 .case-reader-overlay .cr-chapter-title-col {
@@ -2578,9 +2578,11 @@ main > section#work.featured-work-section.section-pad,
 
 .case-reader-overlay .cr-chapter-desc {
   margin: 0;
+  justify-self: end;
+  text-align: right;
   color: #5c5c57;
-  font-size: 14.5px;
-  line-height: 1.72;
+  font-size: 14px;
+  line-height: 1.6;
   text-wrap: pretty;
 }
 
@@ -3209,6 +3211,11 @@ main > section#work.featured-work-section.section-pad,
     grid-template-columns: minmax(0, 1fr);
     gap: 8px;
     margin-bottom: 16px;
+  }
+
+  .case-reader-overlay .cr-chapter-desc {
+    justify-self: start;
+    text-align: left;
   }
 
   .case-reader-overlay .cr-meta,
