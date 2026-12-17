@@ -23,47 +23,47 @@ export const CASE_RECORDS = [
     ambient: '#7fa4d8',
     posterTheme: 'ribbon',
     imageKind: 'wide',
-    heroImage: 'assets/cases/wanji-erp/cover.webp?v=20261216-v59.86',
+    heroImage: 'assets/cases/wanji-erp/cover.webp?v=20261216-v59.87',
     heroImageAlt: '企业级 ERP 系统改版后的工作台首页（已脱敏）',
     heroCaption: '',
     poster: {
-      src: 'assets/cases/wanji-erp/cover.webp?v=20261216-v59.86',
+      src: 'assets/cases/wanji-erp/cover.webp?v=20261216-v59.87',
       alt: '企业级 ERP 系统改版后的工作台首页（已脱敏）'
     },
     media: [
       {
         id: 'compare-home',
-        beforeImage: 'assets/cases/wanji-erp/compare-before.webp?v=20261216-v59.86',
-        afterImage: 'assets/cases/wanji-erp/compare-after.webp?v=20261216-v59.86',
+        beforeImage: 'assets/cases/wanji-erp/compare-before.webp?v=20261216-v59.87',
+        afterImage: 'assets/cases/wanji-erp/compare-after.webp?v=20261216-v59.87',
         caption: ''
       },
       {
         id: 'workbench-charts',
-        src: 'assets/cases/wanji-erp/workbench-charts.webp?v=20261216-v59.86',
+        src: 'assets/cases/wanji-erp/workbench-charts.webp?v=20261216-v59.87',
         alt: '库存预警与在库在途双环形数据看板',
         caption: ''
       },
       {
         id: 'inventory-expanded',
-        src: 'assets/cases/wanji-erp/inventory-expanded.webp?v=20261216-v59.86',
+        src: 'assets/cases/wanji-erp/inventory-expanded.webp?v=20261216-v59.87',
         alt: '库存列表展开多条件筛选状态',
         caption: ''
       },
       {
         id: 'inventory-collapsed',
-        src: 'assets/cases/wanji-erp/inventory-collapsed.webp?v=20261216-v59.86',
+        src: 'assets/cases/wanji-erp/inventory-collapsed.webp?v=20261216-v59.87',
         alt: '库存列表收起筛选后的大表格浏览状态',
         caption: ''
       },
       {
         id: 'upgrade-modal',
-        src: 'assets/cases/wanji-erp/upgrade-modal.webp?v=20261216-v59.86',
+        src: 'assets/cases/wanji-erp/upgrade-modal.webp?v=20261216-v59.87',
         alt: '工作台视觉焕新公告弹窗',
         caption: ''
       },
       {
         id: 'upgrade-guide',
-        src: 'assets/cases/wanji-erp/upgrade-guide.webp?v=20261216-v59.86',
+        src: 'assets/cases/wanji-erp/upgrade-guide.webp?v=20261216-v59.87',
         alt: '顶部返回旧版渐进式引导气泡',
         caption: ''
       }
@@ -282,11 +282,11 @@ export const CASE_RECORDS = [
     ambient: '#a589cc',
     posterTheme: 'orbit',
     imageKind: 'wide',
-    heroImage: 'assets/cases/wanji-ui-skill/cover.webp?v=20261216-v59.86',
+    heroImage: 'assets/cases/wanji-ui-skill/cover.webp?v=20261216-v59.87',
     heroImageAlt: '企业经营平台设计基线配色与基础规范（已脱敏）',
     heroCaption: '设计基线总览：全站品牌色、语义状态色与浅蓝清爽头部氛围规范',
     poster: {
-      src: 'assets/cases/wanji-ui-skill/cover.webp?v=20261216-v59.86',
+      src: 'assets/cases/wanji-ui-skill/cover.webp?v=20261216-v59.87',
       alt: '企业经营平台设计基线配色与基础规范（已脱敏）'
     },
     media: [
@@ -310,7 +310,7 @@ export const CASE_RECORDS = [
       },
       {
         id: 'shell-overview',
-        src: 'assets/cases/wanji-ui-skill/shell-overview.webp?v=20261216-v59.86',
+        src: 'assets/cases/wanji-ui-skill/shell-overview.webp?v=20261216-v59.87',
         alt: '企业经营管理平台标准页面范本（经营概览，已脱敏）',
         caption: '标准后台页面范本：统一 14 个模块顶栏与侧栏布局，去掉多余页面大标题，把首屏空间留给核心数据与图表'
       },
