@@ -411,7 +411,22 @@ export function openCaseReader(projectIdOrSlug, options = {}) {
     else delete topNextBtn.dataset.crOpen;
   }
 
-  bodyEl.innerHTML = renderProjectBody(project, index, DETAIL_PROJECTS.length);
+  const fullCase = project.slug === 'wanji-app';
+  bodyEl.hidden = fullCase;
+  const reader = bodyEl.parentElement;
+  reader.querySelector('[data-store-case]')?.remove();
+  if (fullCase) {
+    bodyEl.replaceChildren();
+    const frame = document.createElement('iframe');
+    frame.dataset.storeCase = '';
+    frame.title = project.title;
+    frame.allowFullscreen = true;
+    frame.style.cssText = 'display:block;width:100%;height:100%;border:0;background:white';
+    frame.src = new URL('../assets/cases/wanji-app/case.html?v=20261218-12', import.meta.url).href;
+    reader.append(frame);
+  } else {
+    bodyEl.innerHTML = renderProjectBody(project, index, DETAIL_PROJECTS.length);
+  }
   hydrateChevronIcons(bodyEl);
   initCompareIn(bodyEl);
   initInteractiveTogglesIn(bodyEl);
@@ -444,6 +459,7 @@ export function closeCaseReader(options = {}) {
   if (!overlay || overlay.hidden) return;
   overlay.classList.remove('is-open');
   overlay.hidden = true;
+  overlay.querySelector('[data-store-case]')?.remove();
   document.body.style.overflow = previousOverflow;
   document.documentElement.classList.remove('case-reader-open');
   window.__CASE_STUDIES_V59__?.pause?.(false);
