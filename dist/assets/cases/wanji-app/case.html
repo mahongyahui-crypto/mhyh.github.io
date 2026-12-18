@@ -650,7 +650,22 @@ main>.plate,.chapter .showcase{padding:10px}
 .showcase .demo-options span{display:inline;font-size:11px}
 .showcase .demo-options nav button{padding-inline:5px}
 }
-</style></head>
+</style><style>.inline-demo .magnify{display:none}
+.inline-demo:is(:fullscreen,.expanded) .tools{display:flex!important;justify-content:flex-end;gap:8px;min-height:44px;flex-shrink:0}
+.inline-demo:is(:fullscreen,.expanded) .zoom,.inline-demo:is(:fullscreen,.expanded) .magnify{min-height:40px;min-width:44px;padding:6px 12px;background:#f4f5f6}
+.inline-demo:is(:fullscreen,.expanded){padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);background:#fff}
+.inline-demo:is(:fullscreen,.expanded) p[role=status]{display:none!important}
+.inline-demo:not(.wide):is(:fullscreen,.expanded) .canvas{display:flex;align-items:center;justify-content:center;padding:0;min-height:0}
+.inline-demo:not(.wide):is(:fullscreen,.expanded) .canvas iframe{width:min(100%,402px)!important;height:100%!important;max-height:874px;aspect-ratio:auto;border-radius:0}
+@media(max-width:1000px),(pointer:coarse){
+.inline-demo.wide:not(:fullscreen,.expanded) .canvas{height:clamp(245px,min(74dvh,100dvh - 118px),750px)!important}
+.inline-demo.wide:is(:fullscreen,.expanded) .magnify{display:block}
+.inline-demo.wide:is(:fullscreen,.expanded) .canvas{overflow:auto;overscroll-behavior:contain}
+.inline-demo.wide .tools{gap:10px}
+.inline-demo.wide .zoom{min-height:42px;flex:none}
+.inline-demo.wide:not(:fullscreen,.expanded) .tools{padding:10px}
+.inline-demo.wide .guide div{font-size:13px}
+}</style></head>
 <body id="top">
   <a class="skip" href="#content">跳到项目内容</a>
   
@@ -1098,9 +1113,51 @@ frame.onload=()=>{
  style.textContent='.prototype-stage>.review-panel,.stage-note,body>main>.aside{display:none!important}.prototype-stage,.prototype-stage .stage-wrap,.prototype-stage .phone-shell{display:block!important;padding:0!important;margin:0!important;height:100dvh!important;min-height:0!important;max-height:none!important;width:100%!important}.phone-screen{height:100%!important}html,body{scrollbar-width:none}';
  doc.head.append(style);
  if(!['hq','inspect'].includes(k))return;
- let raf;
+ const mobile=matchMedia('(max-width:1000px),(pointer:coarse)');
+const sheet=doc.createElement('style');sheet.textContent="html,body,.app,.shell,.workspace,.content{min-width:0!important;width:100%!important;max-width:100%!important}\n.globalbar,.sidebar{display:none!important}\n.shell{display:block!important;height:100dvh!important}\n.workspace{height:100%!important;overflow:auto!important;overscroll-behavior:contain}\n.content{padding:14px!important;margin:0!important}\n.heading,.card-head,.filters,.sop-store-filterbar,.heading-actions,.drawer-foot,.sop-row-actions,.sop-task-step-toolbar,.sop-task-section-title{flex-wrap:wrap!important;gap:8px!important;height:auto!important;white-space:normal!important}\n.heading h1{font-size:20px!important}\n.card,.drawer,.drawer-content,.drawer-head,.drawer-foot,.sop-form-section,.field,.field-inline,.sop-store-picker,.sop-store-trigger,.sop-store-filterbar,.sop-task-edit-step,.filters,.sop-schedule-preview,.table-wrap{min-width:0!important;max-width:100%!important;box-sizing:border-box!important}\n.card-head,.drawer-head,.drawer-content,.drawer-foot,.sop-task-edit-step{padding:12px!important}\n.drawer{width:100%!important;height:100dvh!important}\n.drawer-content{overflow:auto!important;overscroll-behavior:contain}\n.field-inline,.field,.filters,.sop-store-filterbar,.sop-task-edit-step,.sop-form-section{grid-template-columns:minmax(0,1fr)!important}\ninput,select,textarea,.field-inline>*,.drawer-content *:not(table){min-width:0!important;max-width:100%!important}\ninput,select,textarea{font-size:16px!important}\n.btn,.close,.sop-store-trigger{min-height:40px!important;white-space:normal!important}\n.table-wrap table,.table-wrap tbody,.table-wrap tr{display:block!important;width:100%!important;min-width:0!important;max-width:100%!important}\n.table-wrap thead,.table-wrap colgroup{display:none!important}\n.table-wrap tr{padding:10px 12px!important;border-top:1px solid #ddd!important;box-sizing:border-box}\n.table-wrap td{display:flex!important;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;white-space:normal!important;overflow-wrap:anywhere;width:100%!important;max-width:none!important;min-width:0!important;height:auto!important;padding:6px 0!important;border:0!important;text-align:left!important;box-sizing:border-box;position:static!important;font-size:14px!important}\n.table-wrap td[data-col]:before{content:attr(data-col);color:#697383;font-size:12px}\n.table-wrap td>*{min-width:0;max-width:100%}\n.table-wrap td .btn{font-size:14px!important}\n@media(max-height:500px){.drawer-head,.drawer-foot{padding:5px 12px!important}}\n";sheet.textContent+='.app{min-height:0!important;height:100dvh!important}html,body,#app{height:100dvh!important;overflow:hidden!important}.workspace{height:100dvh!important}';doc.head.append(sheet);
+const full=()=>dialog.matches(':fullscreen,.expanded');
+let distance=0,start=1,pan=null;
+doc.addEventListener('touchstart',e=>{
+pan=null;
+if(full()&&mobile.matches&&level>1&&e.touches.length===1){
+const a=e.touches[0];pan={x:a.screenX,y:a.screenY,left:stage.scrollLeft,top:stage.scrollTop}
+}
+},{passive:true});
+doc.addEventListener('touchmove',e=>{
+if(!pan||distance||e.touches.length!==1)return;
+const a=e.touches[0],dx=pan.x-a.screenX,dy=pan.y-a.screenY;
+if(Math.hypot(dx,dy)<4)return;
+const y=pan.top+dy;
+if(Math.abs(dx)<Math.abs(dy)&&(y<0||y>stage.scrollHeight-stage.clientHeight)&&!pan.used)return;
+pan.used=true;e.preventDefault();stage.scrollTo(pan.left+dx,y);
+},{passive:false});
+doc.addEventListener('touchcancel',()=>{pan=null;distance=0});
+function scaleTo(next,x=stage.clientWidth/2,y=stage.clientHeight/2){
+ const old=level;level=Math.max(1,Math.min(2.5,next));
+ frame.style.transform='scale('+level+')';
+ stage.scrollLeft=(stage.scrollLeft+x)*level/old-x;
+ stage.scrollTop=(stage.scrollTop+y)*level/old-y;
+ reset.textContent=Math.round(level*100)+'%';
+}
+frame.magnify=scaleTo;
+doc.addEventListener('touchstart',e=>{if(full()&&mobile.matches&&e.touches.length===2){const [a,b]=e.touches;distance=Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY)*level;start=level;e.preventDefault()}},{passive:false});
+doc.addEventListener('touchmove',e=>{if(distance&&e.touches.length===2){e.preventDefault();const [a,b]=e.touches;scaleTo(start*level*Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY)/distance,(a.clientX+b.clientX)*level/2-stage.scrollLeft,(a.clientY+b.clientY)*level/2-stage.scrollTop)}},{passive:false});
+doc.addEventListener('touchend',()=>distance=0);
+function compact(){
+sheet.disabled=!mobile.matches;
+if(!mobile.matches)return false;
+for(const table of doc.querySelectorAll('.table-wrap table')){
+ const keys=Array.from(table.querySelectorAll('thead th'),th=>th.textContent.trim());
+ for(const row of table.querySelectorAll('tbody tr'))Array.from(row.cells).forEach((cell,i)=>{if(keys[i]&&cell.colSpan===1)cell.dataset.col=keys[i]})
+}
+stage.style.height='';
+Object.assign(frame.style,{width:'100%',height:'100%',minWidth:'0',transform:'scale('+(full()?level:1)+')'});
+if(!full())scaleTo(1);
+return true;
+}
+let raf;
  function fit(){
- if(frame.hidden||!stage.clientWidth)return;
+ if(frame.hidden||!stage.clientWidth||compact())return;
  const w=stage.clientWidth,base=Math.max(1440,w);
  let needed=base;
  for(const el of doc.querySelectorAll('.table-wrap'))if(el.clientWidth&&el.scrollWidth>el.clientWidth+1)needed=Math.max(needed,frame.offsetWidth+el.scrollWidth-el.clientWidth+4);
@@ -1112,10 +1169,10 @@ frame.onload=()=>{
  }
  const queue=()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(fit)};
  frame.stopFit?.();
- const resize=new ResizeObserver(queue);resize.observe(stage);
- const observer=new MutationObserver(()=>{if(!frame.hidden)frame.style.width=Math.max(1440,stage.clientWidth)+'px';queue()});
+ const resize=new ResizeObserver(queue);resize.observe(stage);mobile.addEventListener('change',queue);
+ const observer=new MutationObserver(()=>{if(!mobile.matches&&!frame.hidden)frame.style.width=Math.max(1440,stage.clientWidth)+'px';queue()});
  observer.observe(doc.body,{childList:true,subtree:true});
- frame.stopFit=()=>{resize.disconnect();observer.disconnect()};
+ frame.stopFit=()=>{resize.disconnect();observer.disconnect();mobile.removeEventListener('change',queue)};
  frame.fit=queue;queue();
 };
 }
@@ -1131,11 +1188,17 @@ hint.hidden=false;hint.textContent=originals.length?'左侧可操作 · 右侧�
 }
 for(const [k,[name]] of Object.entries(modules)){
  if(!({sop:['sop','hq','inspect'],att:['att','todo'],traffic:['traffic']})[key].includes(k))continue;
-const b=document.createElement('button');b.dataset.key=k;b.textContent=name;b.onclick=()=>{trigger.click();show(k)};menu.append(b);
+const b=document.createElement('button');b.dataset.key=k;b.textContent=name;b.onclick=()=>{trigger.click();show(k);if(dialog.classList.contains("wide")){stage.style.height=Math.round(Math.min(760,Math.max(320,stage.clientWidth*.575)))+"px";requestAnimationFrame(()=>stage.scrollIntoView({block:"center",behavior:"instant"}))}};menu.append(b);
 }
 
 
+let level=1;
 const zoom=dialog.querySelector('.zoom');
+function control(name,label,fn){const b=document.createElement('button');b.type='button';b.className='magnify';b.textContent=name;b.setAttribute('aria-label',label);b.onclick=()=>frames.get(active)?.magnify?.(fn());zoom.before(b);return b}
+control('−','缩小',()=>level-.25);
+const reset=control('100%','还原缩放',()=>1);
+control('+','放大',()=>level+.25);
+
 zoom.onclick=async()=>{if(document.fullscreenElement)return document.exitFullscreen();
 if(dialog.classList.contains('expanded'))return dialog.classList.remove('expanded'),zoom.textContent='全屏';
 try{await dialog.requestFullscreen()}catch{dialog.classList.add('expanded');zoom.textContent='退出全屏'}};
