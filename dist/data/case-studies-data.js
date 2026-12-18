@@ -486,284 +486,296 @@ export const CASE_RECORDS = [
     ]
   },
   {
-    id: 'wanji-app',
-    slug: 'wanji-app',
-    order: 3,
-    number: 3,
-    title: '连锁门店管理 App',
-    subtitle: '从 0 到 1 负责二手数码连锁门店移动经营工具的 UI/UX 与组件库建设，独立主导打卡考勤、门店 SOP 与客流管理交互原型。',
-    summary: '面向二手数码连锁门店，从 0 到 1 主导 UI/UX 与 352 个主组件建设，独立完成打卡考勤、门店 SOP 与客流管理原型及交互设计。',
-    cardSummary: '0→1 连锁门店 App：独立主导打卡、SOP、客流交互及组件库。',
-    category: 'MOBILE PRODUCT',
-    type: 'MOBILE PRODUCT',
-    role: '0→1 独立 UI/UX · 独立主导打卡、SOP 与客流交互原型',
-    scope: '首页待办与权限 · 考勤排班 · 门店 SOP · 客流 · 进销存 · 组件库',
-    status: '已上线运营 · 服务约 10 家企业客户',
-    contentStatus: '',
-    published: true,
-    detailReady: true,
-    publicPermission: '已公开',
-    palette: ['#dcebe6', '#edf3ed', '#cdd8d3'],
-    ambient: '#7eb09d',
-    posterTheme: 'ribbon',
-    imageKind: 'wide',
-    heroImage: 'assets/cases/wanji-app/cover.webp?v=20261216-v59.91',
-    heroImageAlt: '连锁门店管理 App 核心界面：门店运营 SOP、工作台首页与门店业绩看板',
-    heroCaption: '',
-    explicitMedia: true,
-    poster: {
-      src: 'assets/cases/wanji-app/cover.webp?v=20261216-v59.91',
-      alt: '连锁门店管理 App 核心界面三联展示'
+    "id": "wanji-app",
+    "slug": "wanji-app",
+    "order": 3,
+    "number": 3,
+    "title": "连锁门店管理 App",
+    "subtitle": "为连锁二手数码门店设计移动工作台，串联开店检查、顾客接待和经营分析。",
+    "summary": "从 0 到 1 负责 App 的 UI/UX 与组件库，独立完成客流、考勤打卡和门店 SOP 的产品方案与交互设计。",
+    "cardSummary": "0→1 连锁门店 App：独立主导打卡、SOP、客流交互及组件库。",
+    "category": "MOBILE PRODUCT",
+    "type": "MOBILE PRODUCT",
+    "role": "产品方案、UI/UX 与组件库",
+    "scope": "门店 App 与总部端 SOP",
+    "status": "已上线，曾服务约 10 家企业客户",
+    "contentStatus": "",
+    "published": true,
+    "detailReady": true,
+    "publicPermission": "已公开",
+    "palette": [
+      "#dcebe6",
+      "#edf3ed",
+      "#cdd8d3"
+    ],
+    "ambient": "#7eb09d",
+    "posterTheme": "ribbon",
+    "imageKind": "wide",
+    "heroImage": "assets/cases/wanji-app/cover.webp?v=20261216-v59.91",
+    "heroImageAlt": "连锁门店管理 App 核心界面：门店运营 SOP、工作台首页与门店业绩看板",
+    "heroCaption": "",
+    "explicitMedia": true,
+    "poster": {
+      "src": "assets/cases/wanji-app/cover.webp?v=20261216-v59.91",
+      "alt": "连锁门店管理 App 核心界面三联展示"
     },
-    media: [
+    "media": [
       {
-        id: 'home-iteration',
-        src: 'assets/cases/wanji-app/home-iteration.webp?v=20261216-v59.91',
-        alt: '首页工作台迭代过程：从早期红顶版演进至白底轻量化与业务分域上线版',
-        caption: ''
+        "id": "home-iteration",
+        "src": "assets/cases/wanji-app/home-iteration.webp?v=20261216-v59.91",
+        "alt": "首页工作台迭代过程：从早期红顶版演进至白底轻量化与业务分域上线版",
+        "caption": ""
       },
       {
-        id: 'home-todo-role',
-        src: 'assets/cases/wanji-app/home-todo-role.webp?v=20261216-v59.91',
-        alt: '待办任务列表、执行频次筛选与店长角色权限管理视图',
-        caption: ''
+        "id": "home-todo-role",
+        "src": "assets/cases/wanji-app/home-todo-role.webp?v=20261216-v59.91",
+        "alt": "待办任务列表、执行频次筛选与店长角色权限管理视图",
+        "caption": ""
       },
       {
-        id: 'attendance-flow',
-        src: 'assets/cases/wanji-app/attendance-flow.webp?v=20261216-v59.91',
-        alt: '考勤打卡多状态流转与管理者全店今日记录视图',
-        caption: ''
+        "id": "attendance-flow",
+        "src": "assets/cases/wanji-app/attendance-flow.webp?v=20261216-v59.91",
+        "alt": "考勤打卡多状态流转与管理者全店今日记录视图",
+        "caption": ""
       },
       {
-        id: 'scheduling-flow',
-        src: 'assets/cases/wanji-app/scheduling-flow.webp?v=20261216-v59.91',
-        alt: '门店日周月排班、发布前冲突自动拦截与员工换班审批',
-        caption: ''
+        "id": "sop-flow",
+        "src": "assets/cases/wanji-app/sop-flow.webp?v=20261216-v59.91",
+        "alt": "门店运营 SOP 任务总览、分步清单与总部示例图拍照核验",
+        "caption": ""
       },
       {
-        id: 'sop-flow',
-        src: 'assets/cases/wanji-app/sop-flow.webp?v=20261216-v59.91',
-        alt: '门店运营 SOP 任务总览、分步清单与总部示例图拍照核验',
-        caption: ''
+        "id": "traffic-flow",
+        "src": "assets/cases/wanji-app/traffic-flow.webp?v=20261216-v59.91",
+        "alt": "客流接待记录多状态、客流登记关联销售单回填与变更解绑二次确认",
+        "caption": ""
       },
       {
-        id: 'traffic-flow',
-        src: 'assets/cases/wanji-app/traffic-flow.webp?v=20261216-v59.91',
-        alt: '客流接待记录多状态、客流登记关联销售单回填与变更解绑二次确认',
-        caption: ''
+        "id": "inventory-flow",
+        "src": "assets/cases/wanji-app/inventory-flow.webp?v=20261216-v59.91",
+        "alt": "二手与新机库存列表、五维底栏筛选与超期库龄预警",
+        "caption": ""
       },
       {
-        id: 'inventory-flow',
-        src: 'assets/cases/wanji-app/inventory-flow.webp?v=20261216-v59.91',
-        alt: '二手与新机库存列表、五维底栏筛选与超期库龄预警',
-        caption: ''
+        "id": "pos-sale",
+        "src": "assets/cases/wanji-app/pos-sale.webp?v=20261216-v59.91",
+        "alt": "机器与配件组合出库、结算方式确认与出库成功回执",
+        "caption": ""
       },
       {
-        id: 'pos-sale',
-        src: 'assets/cases/wanji-app/pos-sale.webp?v=20261216-v59.91',
-        alt: '机器与配件组合出库、结算方式确认与出库成功回执',
-        caption: ''
+        "id": "analytics-showcase",
+        "src": "assets/cases/wanji-app/analytics-showcase.webp?v=20261216-v59.91",
+        "alt": "门店业绩目标达成双环看板、经营总览与店员业绩排行",
+        "caption": ""
       },
       {
-        id: 'analytics-showcase',
-        src: 'assets/cases/wanji-app/analytics-showcase.webp?v=20261216-v59.91',
-        alt: '门店业绩目标达成双环看板、经营总览与店员业绩排行',
-        caption: ''
-      },
-      {
-        id: 'empty-states',
-        src: 'assets/cases/wanji-app/empty-states.webp?v=20261216-v59.91',
-        alt: '覆盖进销存、客流、排班与消息的 16 套统一业务空状态插画组件',
-        caption: ''
+        "id": "empty-states",
+        "src": "assets/cases/wanji-app/empty-states.webp?v=20261216-v59.91",
+        "alt": "覆盖进销存、客流、排班与消息的 16 套统一业务空状态插画组件",
+        "caption": ""
       }
     ],
-    sections: [
+    "sections": [
       {
-        id: 'home-workbench',
-        number: '01',
-        title: '首页工作台：迭代、待办与权限',
-        description: '从红底旧版迭代至白底分域，梳理高频入口、待办与岗位权限。',
-        blocks: [
+        "id": "home-workbench",
+        "number": "01",
+        "title": "总部与门店如何协作",
+        "description": "工作台先回答今天要做什么，再按岗位提供业务入口。",
+        "blocks": [
           {
-            type: 'cards',
-            columns: 3,
-            items: [
+            "type": "cards",
+            "columns": 3,
+            "items": [
               {
-                tag: '01 / 视觉迭代',
-                title: '红顶降噪 → 浅灰白卡',
-                text: '去掉早期红顶压迫感，按供应链与采销域重排入口。'
+                "tag": "01 / 工作台",
+                "title": "从首页进入日常业务",
+                "text": "把常用功能和待处理任务放在首页，减少在菜单间来回查找。"
               },
               {
-                tag: '02 / 待办管理',
-                title: '首屏直出 + 多维筛选',
-                text: '待办按紧迫度透出，进列表支持频次与截止日筛选。'
+                "tag": "02 / 总部与门店",
+                "title": "总部定标准，门店交凭证",
+                "text": "总部按周期下发任务。门店员工各自执行，总部按门店查看结果。"
               },
               {
-                tag: '03 / 角色权限',
-                title: '按岗位差异化呈现',
-                text: '区分店长与店员视角，动态控制门店切换与管理入口。'
+                "tag": "03 / 我的职责",
+                "title": "从 0 到 1 设计 App",
+                "text": "我负责整体 UI/UX 与组件库，参与待办设计，并与同事协作完成总部 SOP。"
               }
             ]
           },
           {
-            type: 'interactive-toggle',
-            states: [
+            "type": "interactive-toggle",
+            "states": [
               {
-                id: 'home-iter',
-                label: '首页迭代过程',
-                badge: '早期红顶版 → 常用功能版 → V1.1 业务分域上线版',
-                mediaId: 'home-iteration'
+                "id": "home-iter",
+                "label": "首页迭代过程",
+                "badge": "早期红顶版 → 常用功能版 → V1.1 业务分域上线版",
+                "mediaId": "home-iteration"
               },
               {
-                id: 'todo-role',
-                label: '待办与角色权限',
-                badge: '待办任务层级 · 频次筛选抽屉 · 店长管理视角',
-                mediaId: 'home-todo-role'
+                "id": "todo-role",
+                "label": "待办与角色权限",
+                "badge": "待办任务层级 · 频次筛选抽屉 · 店长管理视角",
+                "mediaId": "home-todo-role"
               }
             ]
           }
         ]
       },
       {
-        id: 'attendance-scheduling',
-        number: '02',
-        title: '打卡考勤与排班（独立交互）',
-        description: '独立设计排班规则、打卡状态机与管理者视图，兼顾多角色场景。',
-        blocks: [
+        "id": "store-sop",
+        "number": "02",
+        "title": "门店 SOP",
+        "description": "我独立设计移动端 SOP 的产品方案与交互，让员工知道每一步要做什么、如何提交。",
+        "blocks": [
           {
-            type: 'cards',
-            columns: 3,
-            items: [
+            "type": "cards",
+            "columns": 2,
+            "items": [
               {
-                tag: '01 / 打卡状态',
-                title: '定位校验 + 异常防呆',
-                text: '完整覆盖待打卡、已完成、防误触确认与异常状态。'
+                "tag": "任务下发",
+                "title": "总部配置，员工独立执行",
+                "text": "按门店、角色和周期下发任务，每位员工分别提交。"
               },
               {
-                tag: '02 / 权限分层',
-                title: '员工月历 vs 店长全店',
-                text: '店员查个人记录与换班，管理者看全店考勤并导出。'
-              },
-              {
-                tag: '03 / 排班校验',
-                title: '发布前自动冲突拦截',
-                text: '自动识别请假冲突，未处理前拦截整批排班发布。'
+                "tag": "标准核验",
+                "title": "示例与现场凭证对照",
+                "text": "门店按步骤核对标准，总部按人检查提交记录。"
               }
             ]
           },
           {
-            type: 'interactive-toggle',
-            states: [
+            "type": "image",
+            "mediaId": "sop-flow",
+            "hideCaption": true
+          }
+        ]
+      },
+      {
+        "id": "customer-traffic",
+        "number": "03",
+        "title": "客流管理",
+        "description": "同一位顾客想买手机，也想给旧机估价。客流算一组，结果要分开记录。",
+        "blocks": [
+          {
+            "type": "cards",
+            "columns": 2,
+            "items": [
               {
-                id: 'attendance',
-                label: '考勤打卡全状态',
-                badge: '上班打卡 · 今日已完成 · 店长全店记录与导出',
-                mediaId: 'attendance-flow'
+                "tag": "接待口径",
+                "title": "一组客流，多项业务",
+                "text": "同一次到店只记一组客流，购买和回收分别记录结果。"
               },
               {
-                id: 'scheduling',
-                label: '排班与换班审批',
-                badge: '全店日周月视图 · 冲突自动拦截 · 换班审批流',
-                mediaId: 'scheduling-flow'
+                "tag": "单据关联",
+                "title": "从接待记录追溯到订单",
+                "text": "未完成的登记可以暂存，成交后关联对应业务单据。"
+              }
+            ]
+          },
+          {
+            "type": "image",
+            "mediaId": "traffic-flow",
+            "hideCaption": true
+          }
+        ]
+      },
+      {
+        "id": "attendance-scheduling",
+        "number": "04",
+        "title": "考勤与待办",
+        "description": "店员先看到自己的记录和任务，管理者按权限查看门店情况。",
+        "blocks": [
+          {
+            "type": "cards",
+            "columns": 3,
+            "items": [
+              {
+                "tag": "01 / 考勤",
+                "title": "核对上下班时间",
+                "text": "跨日工作时，保留可查的上下班记录。"
+              },
+              {
+                "tag": "02 / 权限",
+                "title": "按角色查看记录",
+                "text": "员工核对个人记录，管理者查看门店考勤。"
+              },
+              {
+                "tag": "03 / 待办",
+                "title": "从任务直接进入执行",
+                "text": "按频次和截止时间筛选，打开待办处理门店任务。"
+              }
+            ]
+          },
+          {
+            "type": "interactive-toggle",
+            "states": [
+              {
+                "id": "attendance",
+                "label": "考勤状态总览",
+                "badge": "上下班打卡 · 个人记录 · 门店考勤",
+                "mediaId": "attendance-flow"
+              },
+              {
+                "id": "todo-role",
+                "label": "待办与角色权限",
+                "badge": "待办任务层级 · 频次筛选抽屉 · 店长管理视角",
+                "mediaId": "home-todo-role"
               }
             ]
           }
         ]
       },
       {
-        id: 'store-sop',
-        number: '03',
-        title: '门店 SOP（独立交互）',
-        description: '总部制定标准作业流程，门店员工按步核验并提交闭环。',
-        blocks: [
+        "id": "product-and-system",
+        "number": "05",
+        "title": "设计系统与组件库",
+        "description": "我从 0 到 1 搭建了 App 组件库，让相同操作在不同业务中保持一致。",
+        "blocks": [
           {
-            type: 'cards',
-            columns: 2,
-            items: [
+            "type": "interactive-toggle",
+            "states": [
               {
-                tag: '进度可视化',
-                title: '待完成 · 到期 · 逾期 + 本周进度',
-                text: '顶部状态卡直出临期与逾期风险，门店每日执行一目了然。'
+                "id": "inv",
+                "label": "库存与库龄预警",
+                "badge": "二手/新机列表 · 五维底栏筛选 · 超期预警",
+                "mediaId": "inventory-flow"
               },
               {
-                tag: '标准落地',
-                title: '总部正确示例图 + 现场拍照核验',
-                text: '每步附示范图与拍照上传入口，支持暂存进度与分步提交。'
+                "id": "pos",
+                "label": "销售开单与出库",
+                "badge": "机器与配件同单出库 · 结算确认 · 成功回执",
+                "mediaId": "pos-sale"
+              },
+              {
+                "id": "perf",
+                "label": "门店与店员业绩",
+                "badge": "深色目标双环 · 经营总览 · 店员明细排行",
+                "mediaId": "analytics-showcase"
+              },
+              {
+                "id": "ds",
+                "label": "业务空状态",
+                "badge": "库存、客流和消息等场景的空状态设计",
+                "mediaId": "empty-states"
               }
             ]
-          },
-          {
-            type: 'image',
-            mediaId: 'sop-flow',
-            hideCaption: true
           }
         ]
       },
       {
-        id: 'customer-traffic',
-        number: '04',
-        title: '客流管理（独立原型到高保真）',
-        description: '独立完成产品原型与交互方案，打通到店登记与销售单关联。',
-        blocks: [
+        "id": "wanji-app-outcome",
+        "title": "项目成果",
+        "description": "App 已上线，历史使用规模约 10 家企业客户。",
+        "blocks": [
           {
-            type: 'cards',
-            columns: 2,
-            items: [
-              {
-                tag: '全状态沉淀',
-                title: '多业务登记 + 成交状态分层',
-                text: '支持二手机、回收、维修同单登记，区分成交、定金与待跟进。'
-              },
-              {
-                tag: '单据联动',
-                title: '关联销售单回填 + 变更二次确认',
-                text: '已成交自动关联真实销售单，改回未成交时弹窗确认解绑防误删。'
-              }
-            ]
-          },
-          {
-            type: 'image',
-            mediaId: 'traffic-flow',
-            hideCaption: true
-          }
-        ]
-      },
-      {
-        id: 'product-and-system',
-        number: '05',
-        title: '进销存全貌与 0→1 组件库',
-        description: '其余核心业务高保真集中呈现，352 个主组件保障全端一致。',
-        blocks: [
-          {
-            type: 'interactive-toggle',
-            states: [
-              {
-                id: 'inv',
-                label: '库存与库龄预警',
-                badge: '二手/新机列表 · 五维底栏筛选 · 超期预警',
-                mediaId: 'inventory-flow'
-              },
-              {
-                id: 'pos',
-                label: '销售开单与出库',
-                badge: '机器与配件同单出库 · 结算确认 · 成功回执',
-                mediaId: 'pos-sale'
-              },
-              {
-                id: 'perf',
-                label: '门店与店员业绩',
-                badge: '深色目标双环 · 经营总览 · 店员明细排行',
-                mediaId: 'analytics-showcase'
-              },
-              {
-                id: 'ds',
-                label: '0→1 组件库与空态',
-                badge: '26 个页面 · 352 个主组件 · 16 套业务空状态',
-                mediaId: 'empty-states'
-              }
+            "type": "text",
+            "paragraphs": [
+              "客流管理、门店 SOP、总部 SOP、考勤管理及待办模块均已上线。"
             ]
           }
-        ]
+        ],
+        "number": "06"
       }
     ]
   },
