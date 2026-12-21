@@ -1038,7 +1038,7 @@ const info=[
 ['supporting-cases','attendance-flow','考勤状态总览',[['01 / 考勤','核对上下班时间','跨日工作时，保留可查的上下班记录。'],['02 / 权限','按角色查看记录','员工核对个人记录，管理者查看门店考勤。'],['03 / 待办','从任务直接进入执行','按频次和截止时间筛选，打开待办处理门店任务。']]],
 ['system','inventory-flow','库存与库龄',[]]];
 function plate(name,alt,backup){
-const img=new Image();img.className='plate';img.alt=alt;img.referrerPolicy='no-referrer';img.onerror=()=>{img.remove();backup()};img.src=base+name+'.webp?v=20261221-v59.92';return img}
+const img=new Image();img.className='plate';img.alt=alt;img.referrerPolicy='no-referrer';img.onerror=()=>{img.remove();backup()};img.src=base+name+'.webp?v=20261221-v59.93';return img}
 const hero=document.querySelector('.hero');hero.hidden=true;hero.before(plate('cover','门店 SOP、考勤与客流界面',()=>hero.hidden=false));
 for(const [id,file,label,notes] of info){
 const chapter=document.getElementById(id),box=chapter.querySelector('[data-switch]'),bar=box.querySelector('.switches');
