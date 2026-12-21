@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>服务接待 · 体验优化 V15 | 万机经营管理平台</title>
+<title>服务接待 · 体验优化 V16（飞鸽简约蓝独立版） | 万机客服工作台</title>
 <style>*{box-sizing:border-box}html,body{width:100%;height:100%;margin:0;overflow:hidden}
 :root{font:14px/1.55 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;color:#1c2d47;--blue:#1677ff;--line:#e5e7eb;--muted:#54647b;--gutter:16px;--nav:clamp(153px,11.6667vw,224px);--list:278px;--rail:48px;--aside:284px;--bar:64px;--reply:194px;--base:#eaf4ff}
 html{-webkit-font-smoothing:antialiased}body{display:flex;flex-direction:column;min-width:0;background:white}
@@ -2310,6 +2310,538 @@ body:not(.old) .msg-row[data-side=staff] .message{background:#e1ebff;color:#192e
 }
 
 </style>
+
+<style id="v16-feige-blue">
+/* =====================================================================
+   V16 去 AI 化精修层：企业微信 / 飞书级纯中性灰 × 哑光磨砂玻璃 × 工业级克制蓝
+   去极光、去发光阴影、去糖果胶囊、回归精准黑白灰对比度
+   ===================================================================== */
+:root {
+  --v16-brand: #1677ff;
+  --v16-brand-soft: #f0f6ff;
+  --v16-bubble-staff: #dcebff;
+  --v16-canvas: #f5f6f7;
+  --v16-line: #e5e6eb;
+  --v16-line-soft: #f0f1f4;
+  --v16-text-1: #1f2329;
+  --v16-text-2: #646a73;
+  --v16-text-3: #8f959e;
+  --v16-red: #d93026;
+  --v16-orange: #c96408;
+  --nav: 60px !important;
+  --list: 276px;
+  --aside: 320px;
+  --aligned11: 54px;
+}
+
+/* 1. 极细悬停滚动条 */
+* { scrollbar-width: thin; scrollbar-color: rgba(31,35,41,.18) transparent; }
+::-webkit-scrollbar { width: 4px; height: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: transparent; border-radius: 99px; }
+*:hover::-webkit-scrollbar-thumb { background: rgba(31,35,41,.18); }
+::-webkit-scrollbar-thumb:hover { background: rgba(31,35,41,.34); }
+
+/* 2. 方案 B：默认隐藏顶部全局导航 */
+body:not(.v16-show-top) #top {
+  display: none !important;
+}
+body.v16-show-top #top {
+  height: 48px !important;
+  background: #ffffff !important;
+  border-bottom: 1px solid var(--v16-line) !important;
+}
+
+/* 3. 主画布铺满，纯白底、无灰框套娃 */
+#surface {
+  padding-bottom: 0 !important;
+  grid-template-columns: 62px var(--customList, 276px) minmax(0, 1fr) !important;
+  background: #ffffff !important;
+}
+body.no-list #surface {
+  grid-template-columns: 62px minmax(0, 1fr) !important;
+}
+main { background: #ffffff !important; }
+#frame {
+  margin: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+
+/* 4. 左侧真实物理毛玻璃轨（macOS 侧边栏级蚀刻磨砂质感：微粒噪点 + 折射高光边 + 亚克力浮雕选中块，无 AI 霓虹感） */
+#nav, .nav-small #nav {
+  width: 62px !important;
+  min-width: 62px !important;
+  padding: 13px 7px 13px !important;
+  position: relative !important;
+  isolation: isolate !important;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)' opacity='0.038'/%3E%3C/svg%3E"),
+    linear-gradient(168deg, rgba(255, 255, 255, 0.72) 0%, rgba(236, 243, 253, 0.56) 46%, rgba(219, 232, 250, 0.68) 100%) !important;
+  backdrop-filter: blur(24px) saturate(140%) !important;
+  -webkit-backdrop-filter: blur(24px) saturate(140%) !important;
+  border-right: 1px solid rgba(15, 23, 42, 0.08) !important;
+  box-shadow:
+    inset 1px 0 0 rgba(255, 255, 255, 0.92),
+    inset -1px 0 0 rgba(255, 255, 255, 0.75),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9) !important;
+  color: #475569 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  gap: 4px !important;
+  overflow-x: hidden !important;
+}
+/* 玻璃背后的一道极克制斜向冷光带，让磨砂产生真实透光层次 */
+#nav::before {
+  content: "" !important;
+  position: absolute !important;
+  inset: 0 !important;
+  z-index: -1 !important;
+  pointer-events: none !important;
+  background:
+    linear-gradient(135deg, rgba(22, 119, 255, 0.14) 0%, transparent 42%, rgba(22, 119, 255, 0.09) 75%, rgba(14, 165, 233, 0.12) 100%) !important;
+}
+#nav .nav-title, #nav #foldNav { display: none !important; }
+
+#v16BrandMark {
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  background: linear-gradient(180deg, #2c82ff 0%, #1677ff 100%);
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+  margin-bottom: 10px;
+  flex: none;
+  cursor: pointer;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  box-shadow:
+    0 2px 6px rgba(22, 119, 255, 0.24),
+    inset 0 1px 0 rgba(255, 255, 255, 0.4);
+}
+
+#business {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  gap: 3px !important;
+  width: 100% !important;
+}
+#business button {
+  width: 48px !important;
+  height: auto !important;
+  padding: 7px 2px !important;
+  border-radius: 8px !important;
+  border: 1px solid transparent !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 3px !important;
+  color: #4b5a6e !important;
+  background: transparent !important;
+  font-size: 10.5px !important;
+  font-weight: 450 !important;
+  text-align: center !important;
+  transition: all .14s ease !important;
+}
+#business button .ico {
+  width: 17px !important;
+  height: 17px !important;
+  stroke-width: 1.65 !important;
+}
+#business button span {
+  display: block !important;
+  line-height: 1.15 !important;
+  white-space: nowrap !important;
+}
+#business button:hover {
+  background: rgba(255, 255, 255, 0.52) !important;
+  border-color: rgba(255, 255, 255, 0.85) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9) !important;
+  color: var(--v16-text-1) !important;
+}
+#business button.current {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.94) 0%, rgba(255, 255, 255, 0.72) 100%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.96) !important;
+  box-shadow:
+    0 2px 8px rgba(15, 23, 42, 0.08),
+    0 1px 1px rgba(15, 23, 42, 0.04),
+    inset 0 1px 0 #ffffff !important;
+  color: var(--v16-brand) !important;
+  font-weight: 600 !important;
+}
+#business button.current::before { display: none !important; }
+#nav hr, #business hr {
+  border: none !important;
+  width: 24px !important;
+  height: 1px !important;
+  background: rgba(15, 23, 42, 0.09) !important;
+  margin: 4px auto !important;
+}
+
+.v16-rail-footer {
+  margin-top: auto;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  padding-top: 8px;
+  border-top: 1px solid rgba(15, 23, 42, 0.08);
+}
+.v16-rail-util {
+  width: 48px;
+  padding: 6px 2px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  color: #4b5a6e;
+  font-size: 10px;
+  line-height: 1.15;
+  transition: all .14s ease;
+}
+.v16-rail-util:hover {
+  background: rgba(255, 255, 255, 0.55);
+  border-color: rgba(255, 255, 255, 0.85);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  color: var(--v16-text-1);
+}
+.v16-rail-util.on {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.94) 0%, rgba(255, 255, 255, 0.74) 100%);
+  border-color: rgba(255, 255, 255, 0.96);
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08), inset 0 1px 0 #ffffff;
+  color: var(--v16-brand);
+}
+.v16-rail-util svg {
+  width: 16px; height: 16px;
+  fill: none; stroke: currentColor; stroke-width: 1.65;
+  stroke-linecap: round; stroke-linejoin: round;
+}
+
+/* 5. 左侧会话列表：纯白底、纯中性字色、去糖果胶囊与粉底涂抹 */
+#groups {
+  background: #ffffff !important;
+  border-right: 1px solid var(--v16-line) !important;
+}
+.group-head {
+  height: 54px !important;
+  flex: 0 0 54px !important;
+  padding: 0 14px !important;
+  border-bottom: 1px solid var(--v16-line) !important;
+  color: var(--v16-text-1) !important;
+}
+.group-head strong {
+  font-size: 14px !important;
+  font-weight: 600 !important;
+  color: var(--v16-text-1) !important;
+}
+#serviceCount { display: none !important; }
+.group-head #fresh { margin-left: auto !important; }
+.group-head button { color: var(--v16-text-2) !important; }
+.group-head button:hover { color: var(--v16-text-1) !important; }
+
+.search {
+  margin: 10px 12px 4px !important;
+  height: 30px !important;
+  background: var(--v16-canvas) !important;
+  border: 1px solid transparent !important;
+  border-radius: 5px !important;
+}
+.search:focus-within {
+  background: #ffffff !important;
+  border-color: var(--v16-brand) !important;
+}
+.group-tabs {
+  margin-top: 4px !important;
+  padding: 0 14px !important;
+  border-bottom: 1px solid var(--v16-line) !important;
+  gap: 18px !important;
+}
+.group-tabs button {
+  flex: 0 0 auto !important;
+  height: 34px !important;
+  font-size: 12.5px !important;
+  color: var(--v16-text-2) !important;
+}
+.group-tabs button[aria-pressed=true] {
+  color: var(--v16-text-1) !important;
+  font-weight: 600 !important;
+}
+.group-tabs button[aria-pressed=true]:after {
+  background: var(--v16-brand) !important;
+}
+
+#groupList { padding: 4px 0 !important; }
+#groupList .group-row, #groupList .w7row {
+  background: #ffffff !important;
+  border-bottom: 1px solid var(--v16-line-soft) !important;
+  border-radius: 0 !important;
+  margin: 0 !important;
+  transition: background .1s;
+}
+#groupList .group-row:hover, #groupList .w7row:hover {
+  background: #f7f8fa !important;
+}
+#groupList .group-row.on, #groupList .w7row.on {
+  background: #eef4fe !important;
+  position: relative;
+}
+#groupList .group-row.on::before, #groupList .w7row.on::before {
+  content: "";
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  width: 2.5px;
+  background: var(--v16-brand);
+}
+#groupList .w7entry {
+  padding: 10px 14px !important;
+  gap: 4px !important;
+}
+#groupList .w7line strong, #groupList .group-data b {
+  color: var(--v16-text-1) !important;
+  font-weight: 550 !important;
+}
+/* 标签去糖果化：纯中性浅灰 3px 工业小标 */
+#groupList .w7facts > span,
+#groupList .w7facts i,
+#groupList .w7facts .w7tag {
+  background: #f2f3f5 !important;
+  color: #646a73 !important;
+  border: none !important;
+  border-radius: 3px !important;
+  font-weight: 400 !important;
+  font-size: 10.5px !important;
+  padding: 0 5px !important;
+}
+/* SLA 状态去胶囊化：用克制的纯文字语义色，干净利落 */
+#groupList .w7facts small.wait9.late {
+  background: transparent !important;
+  color: var(--v16-red) !important;
+  padding: 0 !important;
+  border-radius: 0 !important;
+  font-size: 11px !important;
+  font-weight: 500 !important;
+}
+#groupList .w7facts small.wait9.slow,
+#groupList .w7facts small.wait9.review[data-owner=staff] {
+  background: transparent !important;
+  color: var(--v16-orange) !important;
+  padding: 0 !important;
+  border-radius: 0 !important;
+  font-size: 11px !important;
+  font-weight: 500 !important;
+}
+#groupList .w7facts small.wait9.review[data-owner=customer] {
+  background: transparent !important;
+  color: var(--v16-text-2) !important;
+  padding: 0 !important;
+  border-radius: 0 !important;
+  font-size: 11px !important;
+}
+#groupList .w7facts small.wait9.calm {
+  color: var(--v16-text-3) !important;
+  background: transparent !important;
+  font-size: 11px !important;
+}
+
+/* 6. 顶部轻量 KPI 横带：纯白、克制中性对比 */
+#thread .control9 {
+  height: 54px !important;
+  min-height: 54px !important;
+  background: #ffffff !important;
+  border-bottom: 1px solid var(--v16-line) !important;
+  display: flex !important;
+  align-items: center !important;
+  padding: 0 20px !important;
+}
+#queues9 {
+  display: flex !important;
+  align-items: center !important;
+  gap: 36px !important;
+  width: 100% !important;
+}
+#queues9 .metric9 {
+  flex: 0 0 auto !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  justify-content: center !important;
+  gap: 1px !important;
+  margin: 0 !important;
+  padding: 3px 8px !important;
+  border-radius: 5px !important;
+  cursor: pointer !important;
+}
+#queues9 .metric9:hover { background: var(--v16-canvas) !important; }
+#queues9 .metric9::before { display: none !important; }
+#queues9 .metric9 span {
+  font-size: 11.5px !important;
+  color: var(--v16-text-3) !important;
+  line-height: 1.2 !important;
+}
+#queues9 .metric9 b { display: flex !important; align-items: baseline !important; gap: 3px !important; }
+#queues9 .metric9 strong {
+  font-size: 16px !important;
+  font-weight: 600 !important;
+  color: var(--v16-text-1) !important;
+  line-height: 1.2 !important;
+}
+#queues9 .metric9[data-queue="slow"]:not(.none9) strong { color: var(--v16-orange) !important; }
+#queues9 .metric9[data-queue="late"]:not(.none9) strong { color: var(--v16-red) !important; }
+#queues9 .metric9 small { font-size: 11px !important; color: var(--v16-text-3) !important; font-weight: 400 !important; }
+
+/* 7. 中央对话区：纯中性企微/微信画布 + 利落细描边 */
+.subject {
+  height: 50px !important;
+  background: #ffffff !important;
+  border-bottom: 1px solid var(--v16-line) !important;
+  padding: 0 20px !important;
+}
+.subject h1 {
+  font-size: 14px !important;
+  font-weight: 600 !important;
+  color: var(--v16-text-1) !important;
+}
+.subject span#edition, .subject span#level {
+  background: #f2f3f5 !important;
+  border: none !important;
+  color: var(--v16-text-2) !important;
+  font-size: 11px !important;
+  border-radius: 3px !important;
+  font-weight: 450 !important;
+}
+#thread .subject .mode12 #arToggle,
+#thread .subject #arSettings {
+  background: #ffffff !important;
+  border-color: var(--v16-line) !important;
+  color: var(--v16-text-2) !important;
+  height: 28px !important;
+}
+#thread #arBanner {
+  background: #fafafa !important;
+  border-bottom: 1px solid var(--v16-line) !important;
+  color: var(--v16-text-2) !important;
+}
+#chatLog {
+  background: var(--v16-canvas) !important;
+  mask-image: none !important;
+  -webkit-mask-image: none !important;
+  padding: 18px 24px 24px !important;
+}
+#thread #chatLog .msg-row .message {
+  border-radius: 6px !important;
+  background: #ffffff !important;
+  border: 1px solid #e8eaed !important;
+  box-shadow: none !important;
+  color: var(--v16-text-1) !important;
+  font-size: 13.5px !important;
+  line-height: 1.6 !important;
+  padding: 8px 12px !important;
+}
+body:not(.old) #thread #chatLog .msg-row[data-side=staff] .message {
+  background: var(--v16-bubble-staff) !important;
+  border-color: #cde0fa !important;
+  color: var(--v16-text-1) !important;
+  box-shadow: none !important;
+}
+.msg-meta { font-size: 11.5px !important; color: var(--v16-text-3) !important; }
+
+/* 输入区：中性白底 + 工业线框快捷回复按钮 */
+#compose {
+  background: #ffffff !important;
+  border-top: 1px solid var(--v16-line) !important;
+  padding: 8px 18px 12px !important;
+}
+#draft {
+  border: none !important;
+  padding: 4px 2px !important;
+  font-size: 13.5px !important;
+  color: var(--v16-text-1) !important;
+}
+#draft:focus { box-shadow: none !important; }
+#quick {
+  background: #ffffff !important;
+  color: var(--v16-text-1) !important;
+  border: 1px solid #dcdfe6 !important;
+  border-radius: 5px !important;
+  height: 28px !important;
+  font-size: 12px !important;
+  font-weight: 450 !important;
+}
+#quick:hover {
+  border-color: var(--v16-brand) !important;
+  color: var(--v16-brand) !important;
+}
+#send {
+  border-radius: 5px !important;
+  height: 30px !important;
+  font-size: 12.5px !important;
+  letter-spacing: .04em !important;
+}
+
+/* 8. 右侧重数据面板：纯黑白灰对比，克制点缀 */
+#profile {
+  background: #ffffff !important;
+  border-left: 1px solid var(--v16-line) !important;
+  color: var(--v16-text-1) !important;
+}
+#profile .pf-tabs {
+  height: 54px !important;
+  min-height: 54px !important;
+  border-bottom: 1px solid var(--v16-line) !important;
+}
+#profile .pf-tabs button {
+  font-size: 13px !important;
+  color: var(--v16-text-2) !important;
+}
+#profile .pf-tabs button[aria-selected=true] {
+  color: var(--v16-text-1) !important;
+  font-weight: 600 !important;
+}
+#profile .pf-tabs button[aria-selected=true]::after {
+  background: var(--v16-brand) !important;
+}
+#profile .pf-badge,
+#profile .head12 span,
+#profile .head12 span + span {
+  background: #f2f3f5 !important;
+  color: var(--v16-text-2) !important;
+  border-radius: 3px !important;
+}
+#profile .b0 { background: #d6e4ff !important; }
+#profile .b1 { background: #74a9ff !important; }
+#profile .b2 { background: #1677ff !important; }
+#profile .day12 {
+  background: var(--v16-canvas) !important;
+  border-radius: 6px !important;
+}
+#profile .issueBox13 {
+  border: 1px solid var(--v16-line) !important;
+  border-radius: 6px !important;
+}
+#profile .issueSubject13 {
+  background: var(--v16-canvas) !important;
+  border-bottom: 1px solid var(--v16-line) !important;
+}
+#profile .rMini .issueBox13 h3 {
+  font-size: 14.5px !important;
+  color: var(--v16-text-1) !important;
+}
+#profile .rMini .rCurrent .step13 p,
+#profile .portrait11 p {
+  font-size: 13px !important;
+  color: var(--v16-text-2) !important;
+}
+#profile dt, #profile .pf-member small { color: var(--v16-text-3) !important; }
+#profile .pf-value { color: var(--v16-text-1) !important; }
+</style>
+
 </head>
 <body>
 <svg class="ws-sprite" aria-hidden="true"><defs>
@@ -6248,28 +6780,78 @@ date.onchange=()=>refresh(date.value,select.value);select.onchange=render;
 window.openDaily8=(day='11-11')=>{refresh(days.includes(day)?day:'11-11','');if(!dlg.open)dlg.showModal()};
 })();
 </script>
+
+<script id="v16-enhancements">
+(function(){
+  const nav = document.getElementById('nav');
+  if (!nav) return;
+
+  // 1. 左侧蓝轨顶部加万机品牌标
+  const mark = document.createElement('div');
+  mark.id = 'v16BrandMark';
+  mark.textContent = '万';
+  mark.title = '万机客服工作台（方案 B 独立全屏版）';
+  nav.insertBefore(mark, nav.firstChild);
+
+  // 2. 精简左侧蓝轨菜单文案为 2 字（保持图标+短标签极简视觉）
+  const shortMap = {
+    '服务接待': '接待',
+    '自动配置': '配置',
+    '问题中心': '问题',
+    '数据看板': '看板',
+    '客户档案': '客户',
+    '知识中心': '知识',
+    '我的收藏': '收藏',
+    '标准标签': '标签'
+  };
+  const shortenNav = () => {
+    nav.querySelectorAll('#business button span').forEach((sp) => {
+      const t = sp.textContent.trim();
+      if (shortMap[t]) sp.textContent = shortMap[t];
+    });
+  };
+  shortenNav();
+  setTimeout(shortenNav, 120);
+
+  // 3. 左侧蓝轨底部加入：模拟来信 + 返回主平台（可一键切回顶部全局导航对比）
+  const footer = document.createElement('div');
+  footer.className = 'v16-rail-footer';
+  footer.innerHTML = `
+    <button type="button" class="v16-rail-util" id="v16SimBtn" title="模拟客户来信（保留 V15 演示能力）">
+      <svg viewBox="0 0 24 24"><path d="M3 5h18v14H3z"/><path d="m3 6 9 7 9-7"/></svg>
+      <span>模拟</span>
+    </button>
+    <button type="button" class="v16-rail-util" id="v16PlatformBtn" title="显示/隐藏顶部万机经营管理平台导航">
+      <svg viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+      <span>主平台</span>
+    </button>
+  `;
+  nav.appendChild(footer);
+
+  document.getElementById('v16SimBtn').addEventListener('click', () => {
+    const arDemo = document.getElementById('arDemo');
+    if (arDemo) arDemo.click();
+  });
+
+  const platBtn = document.getElementById('v16PlatformBtn');
+  platBtn.addEventListener('click', () => {
+    const shown = document.body.classList.toggle('v16-show-top');
+    platBtn.classList.toggle('on', shown);
+  });
+})();
+</script>
+
 <script>(function(){
   const demo = new URLSearchParams(location.search).get('demo');
   if (!demo) return;
   window.addEventListener('load', () => {
     setTimeout(() => {
-      if (demo === 'before') {
-        document.getElementById('before')?.click();
-      } else if (demo === 'quick') {
-        document.getElementById('quick')?.click();
-      } else if (demo === 'manage') {
-        document.getElementById('entryManage')?.click();
-      } else if (demo === 'issues') {
-        document.querySelector('[data-info="问题中心"]')?.click();
-      } else if (demo === 'daily') {
-        document.querySelector('.s8link')?.click();
-      } else if (demo === 'profile-info') { [...document.querySelectorAll('#profile .pf-tabs button')].find(b => b.textContent.includes('客户资料'))?.click(); } else if (demo === 'profile-members') { [...document.querySelectorAll('#profile .pf-tabs button')].find(b => b.textContent.includes('群成员'))?.click(); } else if (demo === 'knowledge') {
-        document.querySelector('[data-info="知识中心"]')?.click();
-        setTimeout(() => {
-          document.querySelector('.mo-kitem, [data-m-page="知识中心"] li, [data-m-page="知识中心"] button.mo-row')?.click();
-        }, 120);
-      }
-    }, 150);
+      if (demo === 'quick') document.getElementById('quick')?.click();
+      else if (demo === 'manage') document.getElementById('entryManage')?.click();
+      else if (demo === 'daily') document.querySelector('.s8link')?.click();
+      else if (demo === 'profile-info') [...document.querySelectorAll('#profile .pf-tabs button')].find(b => b.textContent.includes('客户资料'))?.click();
+      else if (demo === 'profile-members') [...document.querySelectorAll('#profile .pf-tabs button')].find(b => b.textContent.includes('群成员'))?.click();
+    }, 180);
   });
 })();</script>
 </body></html>

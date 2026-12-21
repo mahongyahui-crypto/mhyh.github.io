@@ -932,7 +932,7 @@ export const CASE_RECORDS = [
         id: 'before-after',
         number: '01',
         title: '改版前后对比',
-        description: '收窄双栏导航释放会话列表，顶部统计升级为 SLA 超时预警，右侧收敛为客户画像与问题定位。',
+        description: '从嵌套在后台的双栏挤压布局，升级为独立新标签页打开的专职工作台：去掉全局顶栏、收窄极简侧栏，释放对话与列表空间。',
         blocks: [
           {
             type: 'compare',
