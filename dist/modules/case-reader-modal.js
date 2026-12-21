@@ -1,4 +1,4 @@
-import { DETAIL_PROJECTS } from '../data/featured-projects.js?v=20261216-v59.91';
+import { DETAIL_PROJECTS } from '../data/featured-projects.js?v=20261221-v59.95';
 import { chevronIcon, hydrateChevronIcons } from './chevron-icon.js?v=arrow-icons-20261130-1';
 
 const $ = (selector, parent = document) => parent.querySelector(selector);
@@ -141,6 +141,39 @@ function renderBlock(block, mediaById) {
   }
   if (block.type === 'interactive-toggle') {
     return renderInteractiveToggle(block, mediaById);
+  }
+  if (block.type === 'embed' && block.src) {
+    const title = block.title || '高保真可交互原型';
+    const note = block.note || '';
+    if (block.mode === 'launch') {
+      const chips = Array.isArray(block.chips) ? block.chips : [];
+      return `<div class="cr-stage cr-stage--launch">
+        <div class="cr-launch-card">
+          <div class="cr-launch-copy">
+            <span class="cr-launch-eyebrow">${escapeHTML(block.eyebrow || 'INTERACTIVE PROTOTYPE · DESKTOP 1440PX')}</span>
+            <h4>${escapeHTML(title)}</h4>
+            ${note ? `<p>${escapeHTML(note)}</p>` : ''}
+            ${chips.length ? `<div class="cr-launch-chips">${chips.map((c) => `<span>${escapeHTML(c)}</span>`).join('')}</div>` : ''}
+          </div>
+          <a class="cr-launch-cta" href="${escapeHTML(block.src)}" target="_blank" rel="noopener">
+            <span>${escapeHTML(block.ctaLabel || '全屏体验交互原型')}</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>`;
+    }
+    const height = Number(block.height) || 740;
+    return `<div class="cr-stage cr-stage--embed">
+      <div class="cr-embed-bar">
+        <div class="cr-embed-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+        <span class="cr-embed-title">${escapeHTML(title)}</span>
+        ${note ? `<span class="cr-embed-note">${escapeHTML(note)}</span>` : ''}
+        <a class="cr-embed-open" href="${escapeHTML(block.src)}" target="_blank" rel="noopener">新窗口全屏体验 ↗</a>
+      </div>
+      <div class="cr-embed-frame" style="height:${height}px">
+        <iframe src="${escapeHTML(block.src)}" title="${escapeHTML(title)}" loading="lazy" allowfullscreen></iframe>
+      </div>
+    </div>`;
   }
   return '';
 }

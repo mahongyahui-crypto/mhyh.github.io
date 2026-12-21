@@ -868,25 +868,133 @@ export const CASE_RECORDS = [
     sections: []
   },
   {
-    id: 'store-prototypes',
-    slug: 'store-prototypes',
+    id: 'service-desk',
+    slug: 'service-desk',
     order: 8,
     number: 8,
-    title: '门店补货与预警原型',
-    summary: '结合销售数据与库存规则，设计可解释的智能补货建议与首页预警联动方案。',
-    cardSummary: '智能补货规则与首页预警联动产品方案。',
-    category: 'PRODUCT DESIGN',
-    type: 'PRODUCT DESIGN',
-    role: '产品 / UI / 交互设计（主导需求方案、可点击原型与验收口径）',
-    scope: '智能补货计算规则 · 首页库存预警联动 · 阈值与权限边界',
-    status: '案例整理中 · 即将公开',
+    title: '客服工作台体验优化',
+    subtitle: '面向 B2B 专属服务群的 PC 端客服工作台重构，聚焦角色辨识、SLA 超时预警、客户画像与接待提效闭环。',
+    summary: '面向 B2B 专属服务群的 PC 端客服工作台重构，从全左消息流升级为左右分栏与固定身份色，串联 SLA 预警、客户画像、一键定位提问与快捷回复共享库。',
+    cardSummary: 'B2B 专属服务群客服工作台重构与高保真可交互原型。',
+    category: 'PRODUCT & UX DESIGN',
+    type: 'B2B WORKBENCH',
+    role: '独立负责体验优化方案、交互设计与高保真可交互原型',
+    scope: '服务接待重构 · 客户画像与定位提问 · 快捷回复与自动配置 · 多模块工作台',
+    status: '已上线投入使用（附高保真可交互原型）',
     published: true,
-    detailReady: false,
-    palette: ['#e2e9df', '#f0f4ed', '#d0ddca'],
-    ambient: '#8fb284',
+    detailReady: true,
+    explicitMedia: true,
+    palette: ['#e6eef9', '#f3f7fc', '#d5e4f7'],
+    ambient: '#3b82f6',
     posterTheme: 'orbit',
     imageKind: 'wide',
-    media: [],
-    sections: []
+    heroImage: 'assets/cases/service-desk/hero-workbench.webp',
+    heroImageAlt: '万机经营管理平台客服工作台体验优化后主界面',
+    poster: {
+      src: 'assets/cases/service-desk/hero-workbench.webp',
+      alt: '客服工作台体验优化主界面'
+    },
+    media: [
+      {
+        id: 'hero-workbench',
+        src: 'assets/cases/service-desk/hero-workbench.webp',
+        alt: '服务接待工作台（改造后）'
+      },
+      {
+        id: 'compare-layout',
+        beforeImage: 'assets/cases/service-desk/compare-before.webp',
+        afterImage: 'assets/cases/service-desk/compare-after.webp',
+        alt: '客服工作台改版前与体验优化版对比'
+      },
+      {
+        id: 'focus-sla-profile',
+        src: 'assets/cases/service-desk/focus-sla-profile.webp',
+        alt: 'SLA 实时预警条、优先级队列与右侧客户画像特写'
+      },
+      {
+        id: 'focus-customer-info',
+        src: 'assets/cases/service-desk/focus-customer-info.webp',
+        alt: '右侧三栏上下文面板：服务记录、客户资料与群成员分组'
+      },
+      {
+        id: 'focus-quick-reply',
+        src: 'assets/cases/service-desk/focus-quick-reply.webp',
+        alt: '单群自动回复开关、输入区与团队共享快捷回复特写'
+      },
+      {
+        id: 'focus-daily-issues',
+        src: 'assets/cases/service-desk/focus-daily-issues.webp',
+        alt: '接待日报与团队首响复盘'
+      }
+    ],
+    sections: [
+      {
+        id: 'before-after',
+        number: '01',
+        title: '改版前后对比',
+        description: '收窄双栏导航释放会话列表，顶部统计升级为 SLA 超时预警，右侧收敛为客户画像与问题定位。',
+        blocks: [
+          {
+            type: 'compare',
+            mediaId: 'compare-layout'
+          }
+        ]
+      },
+      {
+        id: 'focused-modules',
+        number: '02',
+        title: '关键模块特写',
+        description: '局部放大高频提效场景：超时预警、右侧三栏客户资料、共享快捷回复与接待日报复盘。',
+        blocks: [
+          {
+            type: 'interactive-toggle',
+            states: [
+              {
+                id: 'sla-profile',
+                label: 'SLA 预警与客户画像',
+                badge: '超时色阶 · 客户画像 · 定位提问',
+                mediaId: 'focus-sla-profile'
+              },
+              {
+                id: 'customer-info',
+                label: '客户资料与群成员',
+                badge: '服务记录 · 权益与分层 · 群成员角色',
+                mediaId: 'focus-customer-info'
+              },
+              {
+                id: 'quick-reply',
+                label: '快捷回复与自动回执',
+                badge: '单群自动回复 · 共享话术图文预览',
+                mediaId: 'focus-quick-reply'
+              },
+              {
+                id: 'daily-report',
+                label: '接待日报复盘',
+                badge: '每日首响统计 · 问题分布 · 首问原文',
+                mediaId: 'focus-daily-issues'
+              }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'live-prototype',
+        number: '03',
+        title: '高保真可交互原型',
+        description: '桌面端四栏工作台适合全宽体验，点击下方按钮在新窗口以完整视口操作全部模块。',
+        blocks: [
+          {
+            type: 'embed',
+            mode: 'launch',
+            eyebrow: 'INTERACTIVE PROTOTYPE · DESKTOP FULL VIEW',
+            title: '万机经营管理平台 · 客服工作台（完整脱敏版）',
+            note: '支持体验模拟客户来信、单群自动回复、快捷回复共享库、接待日报、问题中心与知识中心。',
+            chips: ['模拟客户来信', '快捷回复共享库', '自动配置', '问题中心', '接待日报', '知识中心'],
+            ctaLabel: '全屏体验交互原型',
+            src: 'assets/cases/service-desk/prototype.html'
+          }
+        ]
+      }
+    ]
   }
 ];
