@@ -1,4 +1,4 @@
-import { DETAIL_PROJECTS, FEATURED_PROJECT_BY_SLUG, projectPath, projectIndexPath } from '../data/featured-projects.js?v=20261216-v59.91';
+import { DETAIL_PROJECTS, FEATURED_PROJECT_BY_SLUG, projectPath, projectIndexPath } from '../data/featured-projects.js?v=20261222-v60.07';
 import { chevronIcon, hydrateChevronIcons } from './chevron-icon.js?v=arrow-icons-20261130-1';
 
 const ROOT_PREFIX = '../../';
@@ -86,13 +86,13 @@ function renderMediaFigure(media, className = '') {
   if (!media?.src) {
     return `<div class="project-media-missing ${className}" role="status"><span>真实素材待补充</span><small>未使用虚构界面或随机 Mockup</small></div>`;
   }
-  const caption = media.caption || '真实项目素材；说明待补充。';
+  const caption = media.caption || '';
   return `<figure class="project-media-card ${className}">
-    <button class="project-media-trigger" type="button" data-lightbox-trigger data-lightbox-src="${escapeHTML(assetUrl(media.src))}" data-lightbox-alt="${escapeHTML(media.alt || '项目设计素材')}" data-lightbox-caption="${escapeHTML(caption)}">
+    <button class="project-media-trigger" type="button" data-lightbox-trigger data-lightbox-src="${escapeHTML(assetUrl(media.src))}" data-lightbox-alt="${escapeHTML(media.alt || '项目设计素材')}" data-lightbox-caption="${escapeHTML(caption || media.alt || '')}">
       ${renderMediaImage(media)}
       <span class="project-media-open">点击放大</span>
     </button>
-    <figcaption>${escapeHTML(caption)}</figcaption>
+    ${caption ? `<figcaption>${escapeHTML(caption)}</figcaption>` : ''}
   </figure>`;
 }
 
@@ -107,7 +107,7 @@ function renderCompareSide(source, label, alt, side) {
 }
 
 function renderCompare(media) {
-  const caption = media?.caption || '真实新旧素材待补充。';
+  const caption = media?.caption || '';
   return `<div class="project-compare-block">
     <div class="project-compare" data-compare style="--compare-position: 50%;" aria-label="新旧页面拖拽对比">
       <div class="project-compare-stage" data-compare-stage>
@@ -123,7 +123,7 @@ function renderCompare(media) {
         <button type="button" data-compare-set="100">完整改版后</button>
       </div>
     </div>
-    <p class="project-media-caption">${escapeHTML(caption)}</p>
+    ${caption ? `<p class="project-media-caption">${escapeHTML(caption)}</p>` : ''}
   </div>`;
 }
 
@@ -180,6 +180,29 @@ function renderBlock(block, project, mediaById) {
     if (!items.length) return '';
     const cols = block.columns === 3 || items.length === 3 ? 3 : 2;
     return `<div class="cr-cards cr-cards--${cols}">${items.map((item) => `<article class="cr-card">${item.tag ? `<span class="cr-card-tag">${escapeHTML(item.tag)}</span>` : ''}<h4>${escapeHTML(item.title || '')}</h4><p>${escapeHTML(item.text || '')}</p></article>`).join('')}</div>`;
+  }
+  if (block.type === 'flow') {
+    const steps = Array.isArray(block.steps) ? block.steps : [];
+    if (!steps.length) return '';
+    return `<ol class="cr-cards cr-cards--${Math.min(3, Math.max(2, steps.length))}">${steps.map((step, idx) => `<li class="cr-card" style="list-style:none;"><span class="cr-card-tag">${escapeHTML(step.step || String(idx + 1).padStart(2, '0'))}</span><h4>${escapeHTML(step.title || '')}</h4>${step.text ? `<p>${escapeHTML(step.text)}</p>` : ''}</li>`).join('')}</ol>`;
+  }
+  if (block.type === 'evidence') {
+    const items = Array.isArray(block.items) ? block.items : [];
+    if (!items.length) return '';
+    return `<div class="cr-cards cr-cards--2">${items.map((item) => `<article class="cr-card">${item.tag ? `<span class="cr-card-tag">${escapeHTML(item.tag)}</span>` : ''}<h4>${escapeHTML(item.title || '')}</h4><pre style="margin:8px 0 0;padding:12px;border-radius:8px;background:#f8f8f6;overflow-x:auto;font:400 12px/1.6 ui-monospace,monospace;white-space:pre;"><code>${escapeHTML(item.code || '')}</code></pre></article>`).join('')}</div>`;
+  }
+  if (block.type === 'embed' && block.src) {
+    const title = block.title || '高保真可交互原型';
+    const note = block.note || '';
+    const href = assetUrl(block.src);
+    const chips = Array.isArray(block.chips) ? block.chips : [];
+    return `<a class="cr-card" href="${escapeHTML(href)}" target="_blank" rel="noopener" style="display:block;text-decoration:none;border-color:rgba(0,0,0,0.12);padding:24px;">
+      <span class="cr-card-tag">${escapeHTML(block.eyebrow || 'INTERACTIVE PROTOTYPE · DESKTOP FULL VIEW')}</span>
+      <h4 style="font-size:18px;margin-bottom:8px;">${escapeHTML(title)}</h4>
+      ${note ? `<p style="margin-bottom:12px;">${escapeHTML(note)}</p>` : ''}
+      ${chips.length ? `<div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px;">${chips.map((c) => `<span style="padding:4px 10px;border-radius:999px;border:1px solid rgba(0,0,0,0.08);font-size:12px;color:#475569;background:#f8f8f6;">${escapeHTML(c)}</span>`).join('')}</div>` : ''}
+      <span style="display:inline-flex;align-items:center;gap:6px;padding:10px 18px;border-radius:999px;background:#161616;color:#ffffff;font-size:13.5px;font-weight:560;">${escapeHTML(block.ctaLabel || '全屏体验交互原型')}${chevronIcon('right')}</span>
+    </a>`;
   }
   if (block.type === 'summary') {
     return `<aside class="project-block-summary"><span>${escapeHTML(block.label || 'CONTENT STATUS')}</span><p>${escapeHTML(block.text || '')}</p></aside>`;
@@ -285,13 +308,18 @@ function renderProject(project) {
       </section>
 
       <section class="project-reading section-pad" aria-label="项目详情阅读区">
-        <div class="project-reading-inner">
+        ${project.detailReady !== false && project.sections?.length ? `<div class="project-reading-inner">
           <div class="project-section-nav project-reveal" aria-label="项目章节导航">${renderToc(project, 'project-toc--top')}</div>
           <div class="project-main-column">
             ${renderMobileToc(project)}
             <div class="project-chapter-list">${project.sections.map((section, index) => renderChapter(section, project, index)).join('')}</div>
           </div>
-        </div>
+        </div>` : `<div class="cr-card" style="max-width:720px;margin:0 auto;padding:28px;">
+          <span class="cr-card-tag">CASE STUDY · 整理中</span>
+          <h2 style="margin:0 0 10px;font-size:22px;">详细图文案例正在陆续脱敏整理</h2>
+          <p style="margin:0 0 10px;">${escapeHTML(project.summary || '')}</p>
+          <p style="margin:0;color:#606368;">该项目为真实工作交付经历，完整设计过程与界面细节正在脱敏整理中；如需提前了解，欢迎直接联系或在面试现场演示。</p>
+        </div>`}
       </section>
 
       ${renderNextProject(project)}

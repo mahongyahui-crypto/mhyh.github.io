@@ -9747,30 +9747,33 @@ html.project-lightbox-open {
 .cr-cards--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .cr-cards--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .cr-card {
-  padding: 20px 22px;
-  border: 1px solid #eae9e4;
-  border-radius: 14px;
-  background: #fafaf8;
+  padding: 16px 18px;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  border-radius: 10px;
+  background: #ffffff;
 }
 .cr-card-tag {
   display: block;
-  margin-bottom: 8px;
-  color: #7c7c76;
+  margin-bottom: 6px;
+  color: #6b6e74;
   font: 600 11px/1.2 var(--mono, monospace);
+  font-variant-numeric: tabular-nums;
   letter-spacing: .06em;
 }
 .cr-card h4 {
-  margin: 0 0 8px;
+  margin: 0 0 6px;
   color: #111111;
   font-size: 15.5px;
   font-weight: 650;
   line-height: 1.35;
+  text-wrap: balance;
 }
 .cr-card p {
   margin: 0;
-  color: #555550;
-  font-size: 13.5px;
-  line-height: 1.68;
+  color: #4f5258;
+  font-size: 14px;
+  line-height: 1.65;
+  text-wrap: pretty;
 }
 @media (max-width: 760px) {
   .cr-cards--2,
@@ -9866,10 +9869,40 @@ html.project-lightbox-open {
 
 .cr-it-stage {
   position: relative;
-  border: 1px solid #e4e4de;
+  border: 1px solid rgba(0, 0, 0, 0.08);
   border-radius: 12px;
   overflow: hidden;
-  background: #f5f5f2;
+  background: #ffffff;
+}
+
+/* Unified Swiss editorial surfaces for standalone /projects/<slug>/ routes (zero homepage impact) */
+.project-route-page .project-media-card {
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  border-radius: 12px;
+  background: #ffffff;
+}
+
+.project-route-page .project-media-trigger,
+.project-route-page .project-media-image {
+  background: #ffffff;
+}
+
+.project-route-page .project-compare {
+  padding: 0;
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
+}
+
+.project-route-page .project-compare-stage {
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  border-radius: 12px;
+  background: #ffffff;
+  box-shadow: 0 10px 28px -22px rgba(0, 0, 0, 0.16);
+}
+
+.project-route-page .project-compare-image {
+  background: #ffffff;
 }
 
 .cr-it-slide {

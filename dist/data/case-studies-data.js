@@ -6,14 +6,14 @@ export const CASE_RECORDS = [
     order: 1,
     number: 1,
     title: '企业级 ERP 视觉升级',
-    subtitle: '面向 2000+ 企业客户的 PC 端核心经营系统，在不改变既有业务路径的前提下，重构视觉层级、数据看板与库存列表。',
-    summary: '1 周搭建 UI 设计基线并输出核心页面与框架范本，其余页面交由研发按基线复用落地。',
+    subtitle: '存量覆盖 2000+ 企业客户的 PC 端核心经营系统，不动业务路径重构视觉与看板。',
+    summary: '1 周内独立搭建 UI 设计基线并输出核心页面与典型框架范本，其余存量页面交由研发团队按基线复用落地。',
     cardSummary: '重构工作台、双环数据看板与库存列表体验。',
     category: 'ENTERPRISE ERP',
     type: 'ENTERPRISE ERP',
-    role: 'UI 设计师（1 周搭建 UI 设计基线 + 核心范本输出）',
+    role: 'UI 设计师（1 周搭建 UI 基线 + 核心范本输出；研发团队按基线复用）',
     scope: '工作台 · 数据看板 · 库存列表 · 升级引导',
-    status: '2000+ 企业客户 · 研发按基线复用落地',
+    status: '已交付研发按基线落地（产品原有存量客户 2000+）',
     contentStatus: '',
     explicitMedia: true,
     published: true,
@@ -72,27 +72,27 @@ export const CASE_RECORDS = [
       {
         id: 'background',
         number: '01',
-        title: '项目背景与提效方式',
-        description: '服务 2000+ 企业客户，不动业务习惯，用设计基线撬动整站提效。',
+        title: '改版约束与交付策略',
+        description: '不动业务路径，1 周基线驱动研发复用。',
         blocks: [
           {
             type: 'cards',
             columns: 3,
             items: [
               {
-                tag: '01 / 现状痛点',
+                tag: '01 / 痛点',
                 title: '深蓝压迫 · 信息难扫',
-                text: '随业务模块持续叠加，旧版出现高饱和蓝顶栏压迫感强、卡片层级扁平、数据密度失衡等问题。'
+                text: '旧版顶栏饱和度过高、卡片层级扁平，高频数据难以快速扫读。'
               },
               {
-                tag: '02 / 改版边界',
+                tag: '02 / 边界',
                 title: '不动路径 · 专注降噪',
-                text: '存量企业员工对原菜单与流程已形成肌肉记忆，本次严格保持业务路径不变，聚焦视觉层级与浏览效率。'
+                text: '保留老客户肌肉记忆，严守既有菜单与业务流程不变。'
               },
               {
-                tag: '03 / 交付提效',
+                tag: '03 / 交付',
                 title: '1 周基线 · 研发复用',
-                text: '用 1 周完成统一 UI 设计基线搭建，并输出核心页面与典型框架范本，其余页面交由研发按基线直接复用落地。'
+                text: '1 周完成 UI 基线与核心范本，其余页面交由研发按基线复用。'
               }
             ]
           }
@@ -102,21 +102,21 @@ export const CASE_RECORDS = [
         id: 'workbench-compare',
         number: '02',
         title: '首页工作台：新旧视觉对比',
-        description: '拖动滑块，直观对比顶栏降噪、快捷入口与销售卡片层级变化。',
+        description: '拖动滑块，对比顶栏降噪与指标层级变化。',
         blocks: [
           {
             type: 'cards',
             columns: 2,
             items: [
               {
-                tag: '导航与空间降噪',
-                title: '浅色轻盈顶栏 + 胶囊激活态',
-                text: '去掉旧版高饱和深蓝通栏，把视觉重心交还给经营数据；左侧独立出质检与维修工作台入口。'
+                tag: '导航降噪',
+                title: '浅色顶栏 + 胶囊激活态',
+                text: '去深蓝压迫感，视觉重心回归数据，独立质检与维修入口。'
               },
               {
-                tag: '高频动作与指标重构',
-                title: '15 项快捷入口 + 环比趋势卡片',
-                text: '统一高频入口图标风格，销售数据由弱对比小蓝字升级为左对齐加粗数值与环比趋势，一眼可扫。'
+                tag: '指标重构',
+                title: '15 项快捷入口 + 环比趋势卡',
+                text: '统一入口图标，销售指标升级为加粗数值与环比趋势。'
               }
             ]
           },
@@ -130,21 +130,21 @@ export const CASE_RECORDS = [
         id: 'data-viz',
         number: '03',
         title: '库存看板：从平铺数字到双环分布',
-        description: '把零散数字格升级为双环分布与语义预警卡，积压风险一眼定位。',
+        description: '双环分布与语义预警，积压风险一眼定位。',
         blocks: [
           {
             type: 'cards',
             columns: 2,
             items: [
               {
-                tag: '可视化占比分布',
-                title: '在库 / 在途蓝橙双环对称拆分',
-                text: '告别旧版逐格心算，顶部先交代采购金额与总成本体量，下方以环形占比 + 明细列表清晰呈现结构。'
+                tag: '占比分布',
+                title: '在库 / 在途蓝橙双环',
+                text: '顶部总览成本，下方双环与明细呈现库存结构。'
               },
               {
-                tag: '风险预警前置',
-                title: '红 / 橙 / 蓝三类语义预警卡',
-                text: '配件不足、超时未到货与仅出库超期按风险等级分色呈现，点击卡片直达处理列表。'
+                tag: '风险前置',
+                title: '三类语义预警卡',
+                text: '按风险等级分色提示，点击直达处理列表。'
               }
             ]
           },
@@ -159,27 +159,27 @@ export const CASE_RECORDS = [
         id: 'inventory-table',
         number: '04',
         title: '库存列表：筛选展开与收起交互',
-        description: '兼顾精准检索与大屏核对，点击右上角「收起 / 展开」实时体验。',
+        description: '兼顾检索与大屏核对，支持一键折叠筛选。',
         blocks: [
           {
             type: 'cards',
             columns: 2,
             items: [
               {
-                tag: '高频检索提效',
-                title: '暖橙描边突出「串号极速查」',
-                text: '在 12 项常规检索条件中用暖橙描边强化最高频的 IMEI / 串号极速查入口，减少视线搜寻。'
+                tag: '高频检索',
+                title: '暖橙突出「串号极速查」',
+                text: '在 12 项筛选中强化高频串号入口，减少搜寻。'
               },
               {
-                tag: '大屏核对体验',
-                title: '固定汇总指标带 + 视口行数翻倍',
-                text: '筛选与表格间独立固定 4 项在库汇总指标；一键收起筛选后，首屏可多展示近一倍明细行。'
+                tag: '大屏核对',
+                title: '固定汇总带 + 一键折叠筛选',
+                text: '汇总指标常驻，收起筛选后首屏行数近翻倍。'
               }
             ]
           },
           {
             type: 'interactive-toggle',
-            hint: '点击画面右上角蓝色「收起 / 展开」按钮，或使用上方标签切换状态',
+            hint: '点击画面右上角「收起 / 展开」或上方标签切换',
             states: [
               {
                 id: 'expanded',
@@ -219,7 +219,7 @@ export const CASE_RECORDS = [
         id: 'rollout-guide',
         number: '05',
         title: '平滑过渡：降低老客户切换阻力',
-        description: '以「焕新弹窗 + 返回旧版引导」兜底灰度上线，点击蓝色按钮体验。',
+        description: '焕新弹窗 + 返回旧版引导，平滑灰度上线。',
         blocks: [
           {
             type: 'interactive-toggle',
@@ -373,7 +373,7 @@ export const CASE_RECORDS = [
         id: 'foundations',
         number: '02',
         title: '视觉基线：配色与间距',
-        description: '坚持「白底降噪、蓝色做动作、间距有规律」。',
+        description: '白底降噪、蓝色做动作、间距有规律。',
         blocks: [
           {
             type: 'interactive-toggle',
@@ -398,7 +398,7 @@ export const CASE_RECORDS = [
         id: 'platform-shell',
         number: '03',
         title: '标准页面骨架',
-        description: '统一 14 个模块导航，把首屏留给核心数据。',
+        description: '统一 14 个模块导航，首屏留给核心数据。',
         blocks: [
           {
             type: 'cards',
@@ -427,7 +427,7 @@ export const CASE_RECORDS = [
         id: 'components-states',
         number: '04',
         title: '组件库与状态插画',
-        description: '25 类高频组件 + 5 套蓝白 3D 空态，开箱即用。',
+        description: '25 类高频组件 + 5 套蓝白 3D 空态。',
         blocks: [
           {
             type: 'interactive-toggle',
@@ -457,27 +457,52 @@ export const CASE_RECORDS = [
       {
         id: 'workflows-ci',
         number: '05',
-        title: '研发与 AI 落地闭环',
-        description: '出图有模板、开发有主题、验收可自动查错。',
+        title: '从 Figma 规范到 AI Skill 落地',
+        description: '规范转为 Skill、主题 Token 与自动查错。',
         blocks: [
           {
             type: 'cards',
             columns: 3,
             items: [
               {
-                tag: '01 / AI 辅助',
+                tag: '01 / AI 约束',
                 title: '8 类页型 + 11 条规则',
-                text: 'AI 生成页面自动对齐颜色、字号与布局，减少返工。'
+                text: 'AI 自动读取规则，对齐壳层、色值与圆角。'
               },
               {
                 tag: '02 / 前端复用',
-                title: '一键引入主题配置',
-                text: '直接交付配色与图表主题，不再逐项手工核对色值。'
+                title: '统一主题 Token 配置',
+                text: '沉淀配色与图表主题，研发直接引用不抄色值。'
               },
               {
-                tag: '03 / 自动走查',
-                title: '提交前脚本自动查错',
-                text: '自动标出越界色值与圆角，把精力留给核心体验。'
+                tag: '03 / 自动验收',
+                title: '提交前脚本查错',
+                text: '自动标出越界色值与圆角，减少机械走查。'
+              }
+            ]
+          },
+          {
+            type: 'evidence',
+            items: [
+              {
+                title: 'UI Skill 目录与规则结构（脱敏示例）',
+                tag: 'SKILL STRUCTURE',
+                code: `ui-design-skill/
+├── SKILL.md            # 壳层、排版、11 条硬约束入口
+├── tokens/
+│   ├── theme-antd.ts   # 主色/中性色/圆角/字阶 Token
+│   └── chart-theme.ts  # 看板图表色板与语义映射
+├── templates/          # 8 类后台标准页型骨架说明
+└── scripts/
+    └── lint-tokens.mjs # 越界色值与圆角自动校验`
+              },
+              {
+                title: '自动化走查规则摘要（脱敏示例）',
+                tag: 'AUTO CHECK RULES',
+                code: `[Rule 01] 禁止在页面内硬编码非基线 Hex 色值
+[Rule 02] 卡片/容器圆角限定 6px / 8px，间距取 4px 倍数
+[Rule 03] 列表页保留面包屑与侧栏高亮，不叠冗余大标题
+[Rule 04] 表格与空态统一调用组件库状态插画（5 套）`
               }
             ]
           }
@@ -496,9 +521,9 @@ export const CASE_RECORDS = [
     "cardSummary": "0→1 连锁门店 App：独立主导打卡、SOP、客流交互及组件库。",
     "category": "MOBILE PRODUCT",
     "type": "MOBILE PRODUCT",
-    "role": "产品方案、UI/UX 与组件库",
-    "scope": "门店 App 与总部端 SOP",
-    "status": "已上线，曾服务约 10 家企业客户",
+    "role": "独立负责 App 整体 UI/UX、组件库及移动端考勤/SOP/客流产品方案与交互；配合同事完成 PC 总部 SOP",
+    "scope": "门店 App（考勤 · SOP · 客流 · 待办 · 进销存）与总部端 SOP",
+    "status": "上述模块均已上线 · 历史使用规模约 10 家企业客户",
     "contentStatus": "",
     "published": true,
     "detailReady": true,
@@ -580,7 +605,7 @@ export const CASE_RECORDS = [
         "id": "home-workbench",
         "number": "01",
         "title": "总部与门店如何协作",
-        "description": "工作台先回答今天要做什么，再按岗位提供业务入口。",
+        "description": "工作台先回答今天做什么，再按岗位进业务。",
         "blocks": [
           {
             "type": "cards",
@@ -599,7 +624,7 @@ export const CASE_RECORDS = [
               {
                 "tag": "03 / 我的职责",
                 "title": "从 0 到 1 设计 App",
-                "text": "我负责整体 UI/UX 与组件库，参与待办设计，并与同事协作完成总部 SOP。"
+                "text": "独立负责 UI/UX 与组件库，参与待办并协作总部 SOP。"
               }
             ]
           },
@@ -626,7 +651,7 @@ export const CASE_RECORDS = [
         "id": "store-sop",
         "number": "02",
         "title": "门店 SOP",
-        "description": "我独立设计移动端 SOP 的产品方案与交互，让员工知道每一步要做什么、如何提交。",
+        "description": "独立负责移动端 SOP，明确每步标准与凭证。",
         "blocks": [
           {
             "type": "cards",
@@ -655,7 +680,7 @@ export const CASE_RECORDS = [
         "id": "customer-traffic",
         "number": "03",
         "title": "客流管理",
-        "description": "同一位顾客想买手机，也想给旧机估价。客流算一组，结果要分开记录。",
+        "description": "一次到店记一组客流，多项业务分开记录。",
         "blocks": [
           {
             "type": "cards",
@@ -668,8 +693,8 @@ export const CASE_RECORDS = [
               },
               {
                 "tag": "单据关联",
-                "title": "从接待记录追溯到订单",
-                "text": "未完成的登记可以暂存，成交后关联对应业务单据。"
+                "title": "选单回填、人工核对提交",
+                "text": "未完成可存草稿；选单回填后由店员人工核对提交，不做隐式关联。"
               }
             ]
           },
@@ -684,7 +709,7 @@ export const CASE_RECORDS = [
         "id": "attendance-scheduling",
         "number": "04",
         "title": "考勤与待办",
-        "description": "店员先看到自己的记录和任务，管理者按权限查看门店情况。",
+        "description": "员工看个人记录，管理者按权限看门店。",
         "blocks": [
           {
             "type": "cards",
@@ -730,7 +755,7 @@ export const CASE_RECORDS = [
         "id": "product-and-system",
         "number": "05",
         "title": "设计系统与组件库",
-        "description": "我从 0 到 1 搭建了 App 组件库，让相同操作在不同业务中保持一致。",
+        "description": "从 0 到 1 搭建组件库，统一跨业务交互。",
         "blocks": [
           {
             "type": "interactive-toggle",
@@ -766,7 +791,7 @@ export const CASE_RECORDS = [
       {
         "id": "wanji-app-outcome",
         "title": "项目成果",
-        "description": "App 已上线，历史使用规模约 10 家企业客户。",
+        "description": "已上线，历史使用规模约 10 家企业客户。",
         "blocks": [
           {
             "type": "text",
@@ -785,21 +810,255 @@ export const CASE_RECORDS = [
     order: 4,
     number: 4,
     title: '餐饮 SaaS 管理系统',
-    summary: '参与从 0 到 1 多端产品建设，涵盖后台、收银、库存进销存与桌台点单。',
-    cardSummary: '多端进销存、桌台管理与扫码点单体验。',
+    subtitle: '陕西超掌柜 PC 端餐饮后台从 0 到 1 设计与重构，覆盖工作台、数据、进销存与商品。',
+    summary: '在陕西超掌柜科技有限公司任职期间（前期无产品经理），独立负责餐饮 SaaS 后台从 0 到 1 产品交互及后续改版重构，协同研发推进上线。',
+    cardSummary: '从 0 到 1 搭建并主导改版：工作台、数据中心、进销存与商品管理。',
     category: 'SAAS SYSTEM',
     type: 'SAAS SYSTEM',
-    role: 'UI 设计师（早期参与业务流程梳理与多端从 0 到 1 界面设计）',
-    scope: '门店管理后台 · 收银端 · 库存进销存 · 桌台与扫码点单',
-    status: '案例整理中 · 即将公开',
+    role: '独立负责从 0 到 1 产品方案、交互与 UI 及后续改版（前期无产品经理，协同研发落地）',
+    scope: '可配置工作台 · 数据中心 · 进销存 · 商品管理',
+    status: '从 0 到 1 上线并完成多轮改版迭代',
     published: true,
-    detailReady: false,
-    palette: ['#f0dfd2', '#f8eee6', '#e7cdbd'],
-    ambient: '#cf9873',
+    detailReady: true,
+    explicitMedia: true,
+    palette: ['#e8f0fc', '#f4f7fc', '#d7e5fb'],
+    ambient: '#6c9ffc',
     posterTheme: 'orbit',
     imageKind: 'wide',
-    media: [],
-    sections: []
+    heroImage: 'assets/cases/chaozhanggui-saas/hero-collage.webp',
+    heroImageAlt: '餐饮 SaaS 管理系统多模块总览：数据中心、进销存管理与商品列表',
+    poster: {
+      src: 'assets/cases/chaozhanggui-saas/hero-collage.webp',
+      alt: '餐饮 SaaS 管理系统多模块总览'
+    },
+    media: [
+      {
+        id: 'hero-collage',
+        src: 'assets/cases/chaozhanggui-saas/hero-collage.webp',
+        alt: '餐饮 SaaS 管理系统多模块总览：数据中心、进销存与商品管理'
+      },
+      {
+        id: 'wb-exec',
+        src: 'assets/cases/chaozhanggui-saas/wb-exec.webp',
+        alt: '工作台：经营决策视角（预约时间轴与三级库存预警）'
+      },
+      {
+        id: 'wb-store',
+        src: 'assets/cases/chaozhanggui-saas/wb-store.webp',
+        alt: '工作台：门店执行视角（高频快捷入口与销售排行）'
+      },
+      {
+        id: 'wb-detail-timeline',
+        src: 'assets/cases/chaozhanggui-saas/wb-detail-timeline.webp',
+        alt: '工作台局部：今日预约时间轴',
+        caption: '今日预约时间轴 · 同屏查看时段与到店状态'
+      },
+      {
+        id: 'wb-detail-alert',
+        src: 'assets/cases/chaozhanggui-saas/wb-detail-alert.webp',
+        alt: '工作台局部：三级库存预警卡片',
+        caption: '三级库存预警 · 缺货、告急、补货分列前置'
+      },
+      {
+        id: 'data-compare',
+        beforeImage: 'assets/cases/chaozhanggui-saas/data-before.webp',
+        afterImage: 'assets/cases/chaozhanggui-saas/data-after.webp',
+        alt: '数据中心改版前与 V3.0 趋势仪表盘对比'
+      },
+      {
+        id: 'inv-overview',
+        src: 'assets/cases/chaozhanggui-saas/inv-overview.webp',
+        alt: '进销存管理总览：库存指标、快捷操作与风险分级预警'
+      },
+      {
+        id: 'inv-list',
+        src: 'assets/cases/chaozhanggui-saas/inv-list.webp',
+        alt: '耗材库存列表：组合筛选与渐进行展开关联商品消耗'
+      },
+      {
+        id: 'inv-detail',
+        src: 'assets/cases/chaozhanggui-saas/inv-detail.webp',
+        alt: '耗材详情抽屉：库存概况、原位入出库报损与消耗记录',
+        caption: '耗材详情抽屉 · 聚合概况、流水与原位操作'
+      },
+      {
+        id: 'inv-in',
+        src: 'assets/cases/chaozhanggui-saas/inv-in.webp',
+        alt: '耗材入库抽屉：采购/退货/其他入库动态字段与双单位自动换算',
+        caption: '动态入库抽屉 · 动态切换字段与双单位换算'
+      },
+      {
+        id: 'prod-list',
+        src: 'assets/cases/chaozhanggui-saas/prod-list.webp',
+        alt: '商品列表管理：售卖状态体系与原位编辑'
+      },
+      {
+        id: 'prod-form',
+        src: 'assets/cases/chaozhanggui-saas/prod-form.webp',
+        alt: '商品新建：4 步分步引导表单与多规格模板复用'
+      }
+    ],
+    sections: [
+      {
+        id: 'workbench-dual-view',
+        number: '01',
+        title: '可配置工作台｜双视角布局与风险前置',
+        description: '按角色拆分双视角，预约与预警前置首屏。',
+        blocks: [
+          {
+            type: 'cards',
+            columns: 2,
+            items: [
+              {
+                tag: '01 双视角布局',
+                title: '决策与执行按需切换',
+                text: '经营视角看预约与预警；门店视角置顶桌台、订单等高频入口。'
+              },
+              {
+                tag: '02 风险前置',
+                title: '异常项直出首屏',
+                text: '缺货预警与今日预约外露至工作台，减少跨菜单查找。'
+              }
+            ]
+          },
+          {
+            type: 'interactive-toggle',
+            states: [
+              {
+                id: 'exec-view',
+                label: '经营决策视角',
+                badge: '预约时间轴 · 快捷操作 · 分级预警',
+                mediaId: 'wb-exec'
+              },
+              {
+                id: 'store-view',
+                label: '门店执行视角',
+                badge: '高频入口 · 实时预约 · 销售排行',
+                mediaId: 'wb-store'
+              }
+            ]
+          },
+          {
+            type: 'gallery',
+            mediaIds: ['wb-detail-timeline', 'wb-detail-alert']
+          }
+        ]
+      },
+      {
+        id: 'data-center-compare',
+        number: '02',
+        title: '数据中心｜数据层级与可视化优化',
+        description: '收敛高饱和色块，按总计—趋势—明细重组。',
+        blocks: [
+          {
+            type: 'cards',
+            columns: 2,
+            items: [
+              {
+                tag: '01 视觉降噪',
+                title: '色块收敛与多维趋势',
+                text: '收敛彩色指标噪音，升级为本月与上月叠加趋势。'
+              },
+              {
+                tag: '02 渐进披露',
+                title: '分域指标按需下钻',
+                text: '订单、会员、流量与顾客分块展示，点击详情再展开明细。'
+              }
+            ]
+          },
+          {
+            type: 'compare',
+            mediaId: 'data-compare'
+          }
+        ]
+      },
+      {
+        id: 'inventory-lifecycle',
+        number: '03',
+        title: '进销存重构｜耗材生命周期管理',
+        description: '串联预警、展开、详情与入库，形成闭环。',
+        blocks: [
+          {
+            type: 'cards',
+            columns: 2,
+            items: [
+              {
+                tag: '01 渐进展开',
+                title: '原位查看关联消耗',
+                text: '列表保持简洁，点击单行原位展开菜品与 7 日消耗比例。'
+              },
+              {
+                tag: '02 对象聚合',
+                title: '抽屉原位入出库与换算',
+                text: '详情抽屉聚合流水与入出库报损，支持双单位自动换算。'
+              }
+            ]
+          },
+          {
+            type: 'interactive-toggle',
+            states: [
+              {
+                id: 'inv-overview',
+                label: '进销存总览与预警',
+                badge: '库存指标 · 高频入口 · 分级预警',
+                mediaId: 'inv-overview'
+              },
+              {
+                id: 'inv-list',
+                label: '耗材列表与渐进展开',
+                badge: '组合筛选 · 原位展开消耗比例',
+                mediaId: 'inv-list'
+              }
+            ]
+          },
+          {
+            type: 'gallery',
+            mediaIds: ['inv-detail', 'inv-in']
+          }
+        ]
+      },
+      {
+        id: 'product-management',
+        number: '04',
+        title: '商品管理｜原位编辑与分步创建',
+        description: '支持列表原位改价，复杂建品拆为 4 步。',
+        blocks: [
+          {
+            type: 'cards',
+            columns: 2,
+            items: [
+              {
+                tag: '01 原位编辑',
+                title: '状态清晰，行内改价调库存',
+                text: '统一售卖、下架与售罄状态，展开规格即可改价。'
+              },
+              {
+                tag: '02 分步创建',
+                title: '4 步引导与规格模板复用',
+                text: '按基础、商品、销售、耗材分步录入，常用规格支持模板复用。'
+              }
+            ]
+          },
+          {
+            type: 'interactive-toggle',
+            states: [
+              {
+                id: 'prod-list',
+                label: '商品列表与原位编辑',
+                badge: '状态体系 · 原位修改 · 草稿与回收站',
+                mediaId: 'prod-list'
+              },
+              {
+                id: 'prod-form',
+                label: '4 步分步创建表单',
+                badge: '分步引导 · 规格模板 · 耗材绑定',
+                mediaId: 'prod-form'
+              }
+            ]
+          }
+        ]
+      }
+    ]
   },
   {
     id: 'private-mall',
@@ -873,14 +1132,14 @@ export const CASE_RECORDS = [
     order: 8,
     number: 8,
     title: '客服工作台体验优化',
-    subtitle: '面向 B2B 专属服务群的 PC 端客服工作台重构，聚焦角色辨识、SLA 超时预警、客户画像与接待提效闭环。',
-    summary: '面向 B2B 专属服务群的 PC 端客服工作台重构，从全左消息流升级为左右分栏与固定身份色，串联 SLA 预警、客户画像、一键定位提问与快捷回复共享库。',
-    cardSummary: 'B2B 专属服务群客服工作台重构与高保真可交互原型。',
+    subtitle: '面向 B2B 专属服务群的 PC 客服工作台重构，聚焦角色辨识、超时预警与接待提效。',
+    summary: '面向 B2B 专属服务群的 PC 客服工作台重构，串联左右分栏消息流、SLA 预警、客户画像与共享快捷回复。',
+    cardSummary: 'B2B 专属服务群客服工作台重构与可交互原型。',
     category: 'PRODUCT & UX DESIGN',
     type: 'B2B WORKBENCH',
-    role: '独立负责体验优化方案、交互设计与高保真可交互原型',
-    scope: '服务接待重构 · 客户画像与定位提问 · 快捷回复与自动配置 · 多模块工作台',
-    status: '已上线投入使用（附高保真可交互原型）',
+    role: '独立负责体验方案、交互设计与高保真原型',
+    scope: '服务接待 · 客户画像 · 快捷回复 · 接待日报',
+    status: '已上线（附可交互原型）',
     published: true,
     detailReady: true,
     explicitMedia: true,
@@ -889,7 +1148,7 @@ export const CASE_RECORDS = [
     posterTheme: 'orbit',
     imageKind: 'wide',
     heroImage: 'assets/cases/service-desk/hero-workbench.webp',
-    heroImageAlt: '万机经营管理平台客服工作台体验优化后主界面',
+    heroImageAlt: '企业经营管理平台客服工作台体验优化后主界面',
     poster: {
       src: 'assets/cases/service-desk/hero-workbench.webp',
       alt: '客服工作台体验优化主界面'
@@ -932,8 +1191,29 @@ export const CASE_RECORDS = [
         id: 'before-after',
         number: '01',
         title: '改版前后对比',
-        description: '从嵌套在后台的双栏挤压布局，升级为独立新标签页打开的专职工作台：去掉全局顶栏、收窄极简侧栏，释放对话与列表空间。',
+        description: '独立全屏专职工作台，释放对话与列表空间。',
         blocks: [
+          {
+            type: 'cards',
+            columns: 3,
+            items: [
+              {
+                tag: '01 / 辨识',
+                title: '左右分栏 + 身份色',
+                text: '一眼区分客户、客服与技术消息。'
+              },
+              {
+                tag: '02 / 控险',
+                title: 'SLA 预警 + 定位首问',
+                text: '按等待时长预警，一键直达未回复提问。'
+              },
+              {
+                tag: '03 / 提效',
+                title: '右侧资料 + 共享话术',
+                text: '同屏查看客户档案，减少切屏与重复输入。'
+              }
+            ]
+          },
           {
             type: 'compare',
             mediaId: 'compare-layout'
@@ -944,7 +1224,7 @@ export const CASE_RECORDS = [
         id: 'focused-modules',
         number: '02',
         title: '关键模块特写',
-        description: '局部放大高频提效场景：超时预警、右侧三栏客户资料、共享快捷回复与接待日报复盘。',
+        description: '聚焦超时预警、客户资料、快捷回复与日报。',
         blocks: [
           {
             type: 'interactive-toggle',
@@ -981,14 +1261,14 @@ export const CASE_RECORDS = [
         id: 'live-prototype',
         number: '03',
         title: '高保真可交互原型',
-        description: '点击进入完整桌面端原型，现场体验模拟客户来信、快捷回复与全部业务模块。',
+        description: '打开脱敏桌面原型，体验全流程接待交互。',
         blocks: [
           {
             type: 'embed',
             mode: 'launch',
             eyebrow: 'INTERACTIVE PROTOTYPE · DESKTOP FULL VIEW',
-            title: '万机客服工作台 · 可交互演示',
-            note: '完整脱敏后的桌面端原型，支持直接操作全流程交互。',
+            title: 'B2B 客服工作台 · 可交互演示',
+            note: '已脱敏桌面端原型，可直接点击体验全流程。',
             chips: ['模拟客户来信', '快捷回复共享库', '接待日报', '问题与知识中心'],
             ctaLabel: '全屏体验交互原型',
             previewImage: 'assets/cases/service-desk/compare-after.webp',

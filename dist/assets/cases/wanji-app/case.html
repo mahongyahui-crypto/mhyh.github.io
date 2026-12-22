@@ -66,24 +66,22 @@ main { padding-top: clamp(28px, 3.6vw, 52px); }
 .intro .mono { display: block; letter-spacing: .1em; }
 h1 { font-size: clamp(28px, 3.6vw, 44px); line-height: 1.12; margin: 10px 0 12px; letter-spacing: -.045em; font-weight: 700; }
 .intro > p { max-width: 65em; font-size: clamp(15px, 1.3vw, 17px); line-height: 1.7; color: #535658; text-wrap: pretty; }
-.meta { display: grid; gap: 12px; grid-template-columns: repeat(3,1fr); margin-top: 26px; }
-.meta > div { padding: 15px 18px; background: var(--paper); border-radius: 12px; }
+.meta { display: grid; gap: 12px; grid-template-columns: repeat(3,1fr); margin-top: 24px; }
+.meta > div { padding: 15px 18px; background: #ffffff; border: 1px solid rgba(0, 0, 0, 0.08); border-radius: 10px; }
 .meta dt { font-size: 12px; color: var(--quiet); }
 .meta dd { font-size: 13.5px; font-weight: 550; line-height: 1.55; margin-top: 4px; }
 .hero { margin-top: 24px; }
 
-/* Each panel uses its own native-width Figma export. No scaled parent or image filters. */
+/* Unified Swiss editorial surfaces — white ground, clean hairline, no heavy tinted gradients */
 .gallery, .pair, .duo, .library, .illustration {
-  border-radius: var(--radius);
-  background: linear-gradient(150deg, #f6f7f9, #edf0f4);
-  box-shadow: inset 0 0 0 1px rgb(37 49 64 / 5%);
+  border-radius: 12px;
+  background: #fafaf8;
+  border: 1px solid rgba(0, 0, 0, 0.07);
+  box-shadow: none;
 }
 .gallery { overflow: hidden; }
 .hero-gallery {
-  background:
-    radial-gradient(ellipse 42% 77% at 50% 20%, rgb(226 102 93 / 13%), transparent 100%),
-    radial-gradient(ellipse 65% 76% at 50% 99%, #e1e8ed, transparent 100%),
-    linear-gradient(#f6f7f8, #eef2f4);
+  background: #fafaf8;
 }
 .reel { display: flex; justify-content: center; align-items: flex-start; gap: clamp(26px, 5vw, 74px); padding: clamp(32px, 3.25vw, 50px) 0 30px; }
 .hero-gallery .reel { padding-block: clamp(38px, 4.1vw, 60px); gap: clamp(28px, 4.4vw, 66px); align-items: center; }
@@ -127,16 +125,16 @@ h1 { font-size: clamp(28px, 3.6vw, 44px); line-height: 1.12; margin: 10px 0 12px
 @media (min-resolution: 1.8dppx) { :root { --phone-width: 201px; } }
 
 /* Case study text stays live and selectable, including all diagram labels. */
-.chapter { border-top: 1px solid var(--line); margin-top: 56px; padding-top: 44px; }
-.chapter-heading, .chapter-heading > div { display: flex; gap: 14px; align-items: baseline; }
-.chapter-heading { justify-content: space-between; gap: 24px; margin-bottom: 24px; }
-h2 { font-size: clamp(21px, 2.2vw, 27px); font-weight: 680; line-height: 1.3; letter-spacing: -.035em; }
-.chapter-heading p { max-width: 56%; text-align: right; }
-.chapter-heading p, .split-copy p, .steps p, .duo-copy p, .note { color: var(--muted); font-size: 14px; line-height: 1.8; text-wrap: pretty; }
+.chapter { border-top: 1px solid var(--line); margin-top: 44px; padding-top: 34px; }
+.chapter-heading { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: end; gap: 12px 32px; margin-bottom: 18px; }
+.chapter-heading > div { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
+h2 { font-size: clamp(21px, 2.2vw, 27px); font-weight: 680; line-height: 1.24; letter-spacing: -.03em; text-wrap: balance; }
+.chapter-heading p { justify-self: end; max-width: none; text-align: right; white-space: nowrap; }
+.chapter-heading p, .split-copy p, .steps p, .duo-copy p, .note { color: #52555a; font-size: 14.5px; line-height: 1.65; text-wrap: pretty; }
+.flow { display: grid; grid-template-columns: repeat(3, 1fr); background: #ffffff; border: 1px solid rgba(0, 0, 0, 0.08); padding: 24px 4%; margin-top: 22px; border-radius: 10px; }
 h3 { font-size: 18px; line-height: 1.5; font-weight: 620; letter-spacing: -.02em; }
 h3 + p, .steps p { margin-top: 6px; }
 .split-copy { display: grid; grid-template-columns: 1fr 1fr; gap: 7%; }
-.flow { display: grid; grid-template-columns: repeat(3, 1fr); background: var(--paper); padding: 30px 4%; margin-top: 26px; border-radius: 14px; }
 .flow li { display: flex; align-items: center; gap: 14px; }
 .flow strong, .flow span { display: block; }
 .flow strong { font-weight: 600; }
@@ -220,6 +218,7 @@ html:has(.viewer[open]) { overflow: hidden; }
   .footer > a:not(.nav-btn):hover { color: black; }
 }
 @media (max-width: 980px) {
+  .chapter-heading p { white-space: normal; }
   .expand-hero { width: 40px; height: 40px; gap: 0; padding: 0; font-size: 0; }
   .flow { padding-inline: 24px; }
   .flow li { gap: 7px; }
@@ -715,7 +714,7 @@ main>.plate,.chapter .showcase{padding:10px}
     <section class="chapter" id="operating" aria-labelledby="operating-title">
       <header class="chapter-heading">
         <div><span class="mono">01</span><h2 id="operating-title">总部与门店如何协作</h2></div>
-        <p>总部负责标准与检查，门店负责执行与记录。</p>
+        <p>总部定标准与检查，门店执行并交凭证。</p>
       </header>
       <div class="split-copy">
         <div>
@@ -737,7 +736,7 @@ main>.plate,.chapter .showcase{padding:10px}
     <section class="chapter" id="sop" aria-labelledby="sop-title">
       <header class="chapter-heading">
         <div><span class="mono">02</span><h2 id="sop-title">门店 SOP</h2></div>
-        <p>开店前，怎样让不同门店的员工按同一标准检查柜台？</p>
+        <p>让不同门店员工按同一标准核验开店检查。</p>
       </header>
       <div class="showcase" data-switch>
         <div class="switches" role="group" aria-label="切换展示内容">
@@ -805,7 +804,7 @@ main>.plate,.chapter .showcase{padding:10px}
     <section class="chapter" id="traffic" aria-labelledby="traffic-title">
       <header class="chapter-heading">
         <div><span class="mono">03</span><h2 id="traffic-title">客流管理</h2></div>
-        <p>同一位顾客想买手机，也想给旧机估价。客流算一组，结果要分开记录。</p>
+        <p>一次到店记一组客流，多项业务分开记录。</p>
       </header>
       <div class="showcase" data-switch>
         <div class="switches" role="group" aria-label="切换展示内容">
@@ -873,7 +872,7 @@ main>.plate,.chapter .showcase{padding:10px}
     <section class="chapter" id="supporting-cases" aria-labelledby="supporting-cases-title">
       <header class="chapter-heading">
         <div><span class="mono">04</span><h2 id="supporting-cases-title">考勤与待办</h2></div>
-        <p>店员先看到自己的记录和任务，管理者按权限查看门店情况。</p>
+        <p>员工看个人记录，管理者按权限看门店。</p>
       </header>
       <div class="showcase" data-switch>
         <div class="switches" role="group" aria-label="切换展示内容">
@@ -949,7 +948,7 @@ main>.plate,.chapter .showcase{padding:10px}
     <section class="chapter" id="core-business" aria-labelledby="core-business-title">
       <header class="chapter-heading">
         <div><span class="mono">05</span><h2 id="core-business-title">核心业务界面</h2></div>
-        <p>覆盖门店日常的库存盘点、销售出库与经营数据复盘。</p>
+        <p>覆盖门店库存盘点、销售出库与经营复盘。</p>
       </header>
       <div class="showcase" data-switch>
         <div class="switches" role="group" aria-label="切换展示内容"></div>
@@ -959,7 +958,7 @@ main>.plate,.chapter .showcase{padding:10px}
     <section class="chapter" id="system" aria-labelledby="system-title">
       <header class="chapter-heading">
         <div><span class="mono">06</span><h2 id="system-title">设计系统与组件库</h2></div>
-        <p>我从 0 到 1 搭建了 App 组件库，让相同操作在不同业务中保持一致。</p>
+        <p>从 0 到 1 搭建组件库，统一跨业务交互。</p>
       </header>
       <div class="showcase" data-switch>
         <div class="switches" role="group" aria-label="切换展示内容">

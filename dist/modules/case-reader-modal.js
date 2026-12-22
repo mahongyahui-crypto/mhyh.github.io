@@ -1,4 +1,4 @@
-import { DETAIL_PROJECTS } from '../data/featured-projects.js?v=20261222-v59.97';
+import { DETAIL_PROJECTS } from '../data/featured-projects.js?v=20261222-v60.07';
 import { chevronIcon, hydrateChevronIcons } from './chevron-icon.js?v=arrow-icons-20261130-1';
 
 const $ = (selector, parent = document) => parent.querySelector(selector);
@@ -124,6 +124,28 @@ function renderBlock(block, mediaById) {
   }
   if (block.type === 'cards') {
     return renderCards(block);
+  }
+  if (block.type === 'flow') {
+    const steps = Array.isArray(block.steps) ? block.steps : [];
+    if (!steps.length) return '';
+    return `<ol class="cr-flow">${steps.map((step, idx) => `
+      <li>
+        <span class="cr-flow-step">${escapeHTML(step.step || pad2(idx + 1))}</span>
+        <strong>${escapeHTML(step.title || '')}</strong>
+        ${step.text ? `<p>${escapeHTML(step.text)}</p>` : ''}
+      </li>`).join('')}</ol>`;
+  }
+  if (block.type === 'evidence') {
+    const items = Array.isArray(block.items) ? block.items : [];
+    if (!items.length) return '';
+    return `<div class="cr-evidence-grid">${items.map((item) => `
+      <div class="cr-evidence-card">
+        <div class="cr-evidence-head">
+          <strong>${escapeHTML(item.title || '')}</strong>
+          ${item.tag ? `<span>${escapeHTML(item.tag)}</span>` : ''}
+        </div>
+        <pre class="cr-evidence-code"><code>${escapeHTML(item.code || '')}</code></pre>
+      </div>`).join('')}</div>`;
   }
   if (block.type === 'summary') {
     return `<aside class="cr-callout"><span>${escapeHTML(block.label || '核心要点')}</span><p>${escapeHTML(block.text || '')}</p></aside>`;
@@ -425,6 +447,7 @@ export function openCaseReader(projectIdOrSlug, options = {}) {
   const index = DETAIL_PROJECTS.findIndex((p) => p.id === projectIdOrSlug || p.slug === projectIdOrSlug);
   const project = index >= 0 ? DETAIL_PROJECTS[index] : null;
   if (!project) return false;
+  overlay.dataset.activeCase = project.slug || project.id || '';
 
   const wasHidden = overlay.hidden;
   if (wasHidden) {
@@ -462,7 +485,7 @@ export function openCaseReader(projectIdOrSlug, options = {}) {
     frame.title = project.title;
     frame.allowFullscreen = true;
     frame.style.cssText = 'display:block;width:100%;height:100%;border:0;background:white';
-    frame.src = new URL('../assets/cases/wanji-app/case.html?v=20261221-16', import.meta.url).href;
+    frame.src = new URL('../assets/cases/wanji-app/case.html?v=20261222-17', import.meta.url).href;
     reader.append(frame);
   } else {
     bodyEl.innerHTML = renderProjectBody(project, index, DETAIL_PROJECTS.length);
@@ -499,6 +522,7 @@ export function closeCaseReader(options = {}) {
   if (!overlay || overlay.hidden) return;
   overlay.classList.remove('is-open');
   overlay.hidden = true;
+  delete overlay.dataset.activeCase;
   overlay.querySelector('[data-store-case]')?.remove();
   document.body.style.overflow = previousOverflow;
   document.documentElement.classList.remove('case-reader-open');
