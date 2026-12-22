@@ -1,4 +1,4 @@
-import { DETAIL_PROJECTS } from '../data/featured-projects.js?v=20261221-v59.96';
+import { DETAIL_PROJECTS } from '../data/featured-projects.js?v=20261222-v59.97';
 import { chevronIcon, hydrateChevronIcons } from './chevron-icon.js?v=arrow-icons-20261130-1';
 
 const $ = (selector, parent = document) => parent.querySelector(selector);
@@ -147,19 +147,26 @@ function renderBlock(block, mediaById) {
     const note = block.note || '';
     if (block.mode === 'launch') {
       const chips = Array.isArray(block.chips) ? block.chips : [];
+      const preview = block.previewImage || '';
       return `<div class="cr-stage cr-stage--launch">
-        <div class="cr-launch-card">
+        <a class="cr-launch-card${preview ? ' cr-launch-card--split' : ''}" href="${escapeHTML(block.src)}" target="_blank" rel="noopener">
           <div class="cr-launch-copy">
-            <span class="cr-launch-eyebrow">${escapeHTML(block.eyebrow || 'INTERACTIVE PROTOTYPE · DESKTOP 1440PX')}</span>
+            <span class="cr-launch-eyebrow">${escapeHTML(block.eyebrow || 'INTERACTIVE PROTOTYPE · DESKTOP FULL VIEW')}</span>
             <h4>${escapeHTML(title)}</h4>
             ${note ? `<p>${escapeHTML(note)}</p>` : ''}
             ${chips.length ? `<div class="cr-launch-chips">${chips.map((c) => `<span>${escapeHTML(c)}</span>`).join('')}</div>` : ''}
+            <span class="cr-launch-cta">
+              <span>${escapeHTML(block.ctaLabel || '全屏体验交互原型')}</span>
+              ${chevronIcon('right')}
+            </span>
           </div>
-          <a class="cr-launch-cta" href="${escapeHTML(block.src)}" target="_blank" rel="noopener">
-            <span>${escapeHTML(block.ctaLabel || '全屏体验交互原型')}</span>
-            <span aria-hidden="true">↗</span>
-          </a>
-        </div>
+          ${preview ? `<div class="cr-launch-preview" aria-hidden="true">
+            <div class="cr-launch-window">
+              <div class="cr-launch-dots"><span></span><span></span><span></span></div>
+              <img src="${escapeHTML(preview)}" alt="" loading="eager" decoding="async" />
+            </div>
+          </div>` : ''}
+        </a>
       </div>`;
     }
     const height = Number(block.height) || 740;
@@ -168,7 +175,7 @@ function renderBlock(block, mediaById) {
         <div class="cr-embed-dots" aria-hidden="true"><span></span><span></span><span></span></div>
         <span class="cr-embed-title">${escapeHTML(title)}</span>
         ${note ? `<span class="cr-embed-note">${escapeHTML(note)}</span>` : ''}
-        <a class="cr-embed-open" href="${escapeHTML(block.src)}" target="_blank" rel="noopener">新窗口全屏体验 ↗</a>
+        <a class="cr-embed-open" href="${escapeHTML(block.src)}" target="_blank" rel="noopener"><span>新窗口全屏体验</span>${chevronIcon('right')}</a>
       </div>
       <div class="cr-embed-frame" style="height:${height}px">
         <iframe src="${escapeHTML(block.src)}" title="${escapeHTML(title)}" loading="lazy" allowfullscreen></iframe>

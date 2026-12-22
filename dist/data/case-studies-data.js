@@ -981,16 +981,17 @@ export const CASE_RECORDS = [
         id: 'live-prototype',
         number: '03',
         title: '高保真可交互原型',
-        description: '桌面端四栏工作台适合全宽体验，点击下方按钮在新窗口以完整视口操作全部模块。',
+        description: '点击进入完整桌面端原型，现场体验模拟客户来信、快捷回复与全部业务模块。',
         blocks: [
           {
             type: 'embed',
             mode: 'launch',
             eyebrow: 'INTERACTIVE PROTOTYPE · DESKTOP FULL VIEW',
-            title: '万机经营管理平台 · 客服工作台（完整脱敏版）',
-            note: '支持体验模拟客户来信、单群自动回复、快捷回复共享库、接待日报、问题中心与知识中心。',
-            chips: ['模拟客户来信', '快捷回复共享库', '自动配置', '问题中心', '接待日报', '知识中心'],
+            title: '万机客服工作台 · 可交互演示',
+            note: '完整脱敏后的桌面端原型，支持直接操作全流程交互。',
+            chips: ['模拟客户来信', '快捷回复共享库', '接待日报', '问题与知识中心'],
             ctaLabel: '全屏体验交互原型',
+            previewImage: 'assets/cases/service-desk/compare-after.webp',
             src: 'assets/cases/service-desk/prototype.html'
           }
         ]
