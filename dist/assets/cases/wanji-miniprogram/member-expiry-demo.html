@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>会员到期 · 情感化动效弹窗演示</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0; padding: 0; width: 100%; height: 100%;
+      background: #171a21;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", sans-serif;
+      display: flex; align-items: center; justify-content: center;
+      overflow: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .stage {
+      width: 100%; height: 100%;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      position: relative; padding: 32px 20px;
+      background: radial-gradient(circle at 50% 42%, rgba(255, 178, 55, 0.12) 0%, rgba(23, 26, 33, 0) 56%), #171a21;
+    }
+
+    .controls {
+      position: absolute; top: 18px; right: 20px;
+      display: flex; gap: 8px; z-index: 10;
+    }
+    .ctrl-btn {
+      padding: 6px 14px; border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.08);
+      color: rgba(255, 255, 255, 0.88);
+      font-size: 12px; font-weight: 500; cursor: pointer;
+      backdrop-filter: blur(8px);
+      transition: background .18s ease, border-color .18s ease, color .18s ease;
+    }
+    .ctrl-btn:hover { background: rgba(255, 255, 255, 0.18); border-color: rgba(255, 255, 255, 0.3); color: #fff; }
+
+    .modal-wrap {
+      position: relative;
+      padding-top: 38px;
+      animation: modalEnter 0.62s cubic-bezier(0.22, 1.15, 0.36, 1) both;
+    }
+
+    /* Soft layered base shadow card like original 260:7598 */
+    .modal-backplate {
+      position: absolute; left: 16px; right: 16px; bottom: -10px; height: 28px;
+      border-radius: 0 0 22px 22px;
+      background: rgba(255, 226, 160, 0.24);
+      z-index: 0;
+    }
+
+    .modal-card {
+      position: relative; z-index: 1;
+      width: 316px; max-width: calc(100vw - 40px);
+      background: linear-gradient(180deg, #fff5df 0%, #fffdf8 36%, #ffffff 100%);
+      border-radius: 24px;
+      padding: 52px 22px 24px;
+      text-align: center;
+      box-shadow: 0 26px 60px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    }
+
+    .close-x {
+      position: absolute; top: 16px; right: 16px;
+      width: 28px; height: 28px; border-radius: 999px;
+      background: rgba(162, 100, 5, 0.09); border: 0;
+      color: #8c6d46; font-size: 16px; line-height: 1;
+      display: grid; place-items: center; cursor: pointer;
+      transition: background .18s ease;
+    }
+    .close-x:hover { background: rgba(162, 100, 5, 0.18); }
+
+    /* Golden Battery Mascot */
+    .mascot {
+      position: absolute; top: -38px; left: 50%; transform: translateX(-50%);
+      width: 102px; height: 70px;
+      background: linear-gradient(180deg, #ffe26b 0%, #ffb72b 58%, #f5920b 100%);
+      border: 3.5px solid #ffffff;
+      border-radius: 18px;
+      box-shadow: 0 12px 26px rgba(245, 146, 11, 0.36), inset 0 3px 6px rgba(255, 255, 255, 0.65);
+      display: flex; align-items: center; justify-content: center;
+      animation: mascotFloat 2.8s ease-in-out infinite;
+    }
+    .mascot-gloss {
+      position: absolute; top: 5px; left: 10px; right: 24px; height: 10px;
+      border-radius: 999px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.72), rgba(255, 255, 255, 0));
+    }
+    .battery-badge {
+      position: absolute; top: -13px; right: -10px;
+      width: 36px; height: 20px; border-radius: 6px;
+      background: #1f242d; border: 2.5px solid #ffffff;
+      display: flex; align-items: center; padding: 2.5px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.28);
+    }
+    .battery-bar {
+      width: 8px; height: 100%; border-radius: 2px;
+      background: #ef4444;
+      animation: lowBlink 1.15s ease-in-out infinite;
+    }
+    .sweat {
+      position: absolute; top: 10px; left: 10px;
+      width: 8px; height: 11px;
+      border-radius: 50% 50% 50% 50% / 68% 68% 32% 32%;
+      background: linear-gradient(180deg, #7dd3fc 0%, #0ea5e9 100%);
+      animation: sweatFall 2.2s ease-in-out infinite;
+    }
+    .cheek {
+      position: absolute; bottom: 16px; width: 12px; height: 6px; border-radius: 999px;
+      background: rgba(239, 68, 68, 0.28);
+    }
+    .cheek.l { left: 14px; }
+    .cheek.r { right: 14px; }
+
+    .face { position: relative; z-index: 2; margin-top: 4px; animation: faceWobble 2.8s ease-in-out infinite; }
+
+    .pill {
+      display: inline-flex; align-items: center; gap: 4px;
+      padding: 5px 14px; border-radius: 999px;
+      background: #fff0f0; color: #cf2e2e;
+      font-size: 12.5px; font-weight: 500; margin-bottom: 12px;
+    }
+    .title { font-size: 20px; font-weight: 650; color: #16181d; margin: 0 0 8px; letter-spacing: -0.01em; }
+    .sub { font-size: 13.5px; color: #6e7480; margin: 0 0 24px; }
+
+    .actions { display: grid; grid-template-columns: 0.72fr 1.28fr; gap: 10px; }
+    .btn-cancel {
+      height: 44px; border-radius: 13px; border: 0;
+      background: #f2f3f5; color: #363b44; font-size: 14px; font-weight: 500;
+      cursor: pointer; transition: background .18s ease;
+    }
+    .btn-cancel:hover { background: #e8eaee; }
+    .btn-cta {
+      height: 44px; border-radius: 13px; border: 0; position: relative; overflow: hidden;
+      background: linear-gradient(90deg, #ffd449 0%, #ffa91f 100%);
+      color: #211503; font-size: 14px; font-weight: 600;
+      box-shadow: 0 8px 18px rgba(255, 169, 31, 0.36);
+      cursor: pointer; transition: transform .16s ease;
+    }
+    .btn-cta:active { transform: scale(0.97); }
+    .btn-cta::after {
+      content: ""; position: absolute; inset: 0;
+      background: linear-gradient(110deg, transparent 22%, rgba(255, 255, 255, 0.55) 50%, transparent 78%);
+      transform: translateX(-130%);
+      animation: shineSweep 2.5s ease-in-out infinite;
+    }
+
+    .hint {
+      margin-top: 26px; font-size: 12px; color: rgba(255, 255, 255, 0.48);
+    }
+
+    @keyframes modalEnter {
+      0% { opacity: 0; transform: translateY(20px) scale(0.92); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    @keyframes mascotFloat {
+      0%, 100% { transform: translate(-50%, 0); }
+      50% { transform: translate(-50%, -5px); }
+    }
+    @keyframes faceWobble {
+      0%, 100% { transform: rotate(0deg); }
+      25% { transform: rotate(-1.6deg); }
+      75% { transform: rotate(1.6deg); }
+    }
+    @keyframes lowBlink {
+      0%, 100% { opacity: 1; box-shadow: 0 0 6px rgba(239, 68, 68, 0.7); }
+      50% { opacity: 0.2; box-shadow: none; }
+    }
+    @keyframes sweatFall {
+      0% { transform: translateY(0) scale(0.9); opacity: 0.95; }
+      65% { transform: translateY(5px) scale(1); opacity: 0.75; }
+      100% { transform: translateY(7px) scale(0.85); opacity: 0; }
+    }
+    @keyframes shineSweep {
+      0%, 52% { transform: translateX(-130%); }
+      100% { transform: translateX(135%); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="stage">
+    <div class="controls">
+      <button type="button" class="ctrl-btn" id="replayBtn">重播入场动效</button>
+    </div>
+
+    <div class="modal-wrap" id="modalWrap">
+      <div class="modal-backplate" aria-hidden="true"></div>
+      <div class="modal-card" role="dialog" aria-label="会员到期动效弹窗">
+        <button type="button" class="close-x" id="closeBtn" aria-label="重播演示">×</button>
+
+        <div class="mascot" aria-hidden="true">
+          <span class="mascot-gloss"></span>
+          <span class="sweat"></span>
+          <span class="battery-badge"><span class="battery-bar"></span></span>
+          <span class="cheek l"></span>
+          <span class="cheek r"></span>
+          <svg class="face" width="52" height="26" viewBox="0 0 52 26" fill="none">
+            <path d="M9 6L17 10.5L9 15" stroke="#451a03" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M43 6L35 10.5L43 15" stroke="#451a03" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M20 20.5C22.5 17.5 29.5 17.5 32 20.5" stroke="#451a03" stroke-width="2.4" stroke-linecap="round"/>
+          </svg>
+        </div>
+
+        <div class="pill">⚡ 会员电量已耗尽</div>
+        <h2 class="title">账号已到期</h2>
+        <p class="sub">请续费后继续使用万机管家</p>
+
+        <div class="actions">
+          <button type="button" class="btn-cancel" id="cancelBtn">取消</button>
+          <button type="button" class="btn-cta" id="ctaBtn">⚡ 去续费充能</button>
+        </div>
+      </div>
+    </div>
+
+    <p class="hint">弹簧入场 · 金色电池微浮 · 低电量闪烁 · 汗珠轻落 · CTA 扫光（点击按钮可重播）</p>
+  </div>
+
+  <script>
+    const wrap = document.getElementById('modalWrap');
+    const replay = () => {
+      wrap.style.animation = 'none';
+      void wrap.offsetWidth;
+      wrap.style.animation = '';
+    };
+    ['replayBtn', 'closeBtn', 'cancelBtn', 'ctaBtn'].forEach((id) => {
+      document.getElementById(id).addEventListener('click', replay);
+    });
+  </script>
+</body>
+</html>

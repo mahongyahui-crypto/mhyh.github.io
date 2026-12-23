@@ -1314,9 +1314,16 @@ export const CASE_RECORDS = [
             hideCaption: true
           },
           {
-            type: 'gallery',
-            mediaIds: ['profile-icons', 'member-expiry'],
+            type: 'image',
+            mediaId: 'profile-icons',
             hideCaption: true
+          },
+          {
+            type: 'embed',
+            title: '会员到期 · 情感化动效弹窗',
+            note: '弹簧入场 · 低电量闪烁 · 充能高光扫过',
+            height: 500,
+            src: 'assets/cases/wanji-miniprogram/member-expiry-demo.html?v=20261223-v60.12'
           },
           {
             type: 'image',
