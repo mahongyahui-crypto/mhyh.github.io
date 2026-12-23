@@ -1170,9 +1170,9 @@ export const CASE_RECORDS = [
             columns: 3,
             items: [
               {
-                tag: '历史规模（非改版获客）',
+                tag: '产品体量',
                 title: '375万+ 累计 · 5万+ 日访',
-                text: '产品既有历史规模达 13万+ 单日打开、85万+ 单日页面访问，本次升级拓展经营与营销能力。'
+                text: '产品原有历史规模达 13万+ 单日打开、85万+ 单日页面访问，本次升级拓展经营与营销能力。'
               },
               {
                 tag: '经营前置',
@@ -1218,9 +1218,9 @@ export const CASE_RECORDS = [
           {
             type: 'interactive-toggle',
             states: [
-              { id: 'peer-core', label: '一期 · 同行与货源', badge: '320:1997 · 331:2200', mediaId: 'peer-core' },
-              { id: 'peer-transfer', label: '二期方案 · 加价转存', badge: '二期探索（未证实上线）', mediaId: 'peer-transfer' },
-              { id: 'peer-guides', label: '上下游引导海报', badge: '656:2820 · 657:2820', mediaId: 'peer-guides' }
+              { id: 'peer-core', label: '一期 · 同行与货源', badge: '同行清单 · 上游货源', mediaId: 'peer-core' },
+              { id: 'peer-transfer', label: '二期方案 · 加价转存', badge: '零售价直转 · 同行价分档加价', mediaId: 'peer-transfer' },
+              { id: 'peer-guides', label: '上下游引导海报', badge: '上游邀请 · 下游一键搬家', mediaId: 'peer-guides' }
             ]
           }
         ]
@@ -1241,17 +1241,17 @@ export const CASE_RECORDS = [
                 text: '与功能引导区分，聚焦稳定货源、统一品牌与品控信任；最终版补强门店实景与权益细化。'
               },
               {
-                tag: '晒晒经营 · 已定稿待确认上线',
+                tag: '晒晒经营',
                 title: '结合研发约束收敛为通用模板',
-                text: 'PM 定规则，设计师负责页面与海报视觉；统计 PRD 注明本期不做，待补齐三态定稿海报原图。'
+                text: 'PM 制定产品规则，设计师负责页面与海报视觉；从 27 套角色构想收敛为研发可落地的通用动态模板。'
               }
             ]
           },
           {
             type: 'interactive-toggle',
             states: [
-              { id: 'franchise', label: '加盟落地页（一期 → 最终版）', badge: '428:2309 → 594:2806', mediaId: 'franchise-compare' },
-              { id: 'share-stats', label: '经营统计与晒晒经营配置页', badge: '122:809 · 686:2822', mediaId: 'share-stats' }
+              { id: 'franchise', label: '加盟落地页（一期 → 最终版）', badge: '一期线上版 · 改版最终版', mediaId: 'franchise-compare' },
+              { id: 'share-stats', label: '经营统计与晒晒经营', badge: '机器统计 · 动态海报配置', mediaId: 'share-stats' }
             ]
           }
         ]
