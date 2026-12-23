@@ -1116,9 +1116,27 @@ export const CASE_RECORDS = [
         caption: ''
       },
       {
-        id: 'franchise-compare',
-        src: 'assets/cases/wanji-miniprogram/plate-franchise.webp?v=20261223-v60.10',
-        alt: '加盟落地页：一期线上版与改版最终版',
+        id: 'fr-p0',
+        src: 'assets/cases/wanji-miniprogram/plate-fr-p0.webp?v=20261223-v60.11',
+        alt: '加盟落地页 · 首屏对比：左一期插画版，右最终版开业实拍',
+        caption: ''
+      },
+      {
+        id: 'fr-p1',
+        src: 'assets/cases/wanji-miniprogram/plate-fr-p1.webp?v=20261223-v60.11',
+        alt: '加盟落地页 · 四大赋能对比：左一期文字卡片，右最终版实景落地案例',
+        caption: ''
+      },
+      {
+        id: 'fr-p23',
+        src: 'assets/cases/wanji-miniprogram/plate-fr-p23.webp?v=20261223-v60.11',
+        alt: '加盟落地页 · 加盟流程与合伙人标准对比',
+        caption: ''
+      },
+      {
+        id: 'fr-p4',
+        src: 'assets/cases/wanji-miniprogram/plate-fr-p4.webp?v=20261223-v60.11',
+        alt: '加盟落地页 · 留资表单对比：左一期基础表单，右最终版赠礼引导与企微 1 对 1',
         caption: ''
       },
       {
@@ -1250,9 +1268,16 @@ export const CASE_RECORDS = [
           {
             type: 'interactive-toggle',
             states: [
-              { id: 'franchise', label: '加盟落地页（一期 → 最终版）', badge: '一期线上版 · 改版最终版', mediaId: 'franchise-compare' },
-              { id: 'share-stats', label: '经营统计与晒晒经营', badge: '机器统计 · 动态海报配置', mediaId: 'share-stats' }
+              { id: 'fr-p0', label: '01 首屏信任', badge: '插画概念 → 门店开业实拍', mediaId: 'fr-p0' },
+              { id: 'fr-p1', label: '02 四大赋能', badge: '文字卡片 → 真实落地实录', mediaId: 'fr-p1' },
+              { id: 'fr-p23', label: '03 流程与合伙人', badge: '合作步骤 · 筛选标准', mediaId: 'fr-p23' },
+              { id: 'fr-p4', label: '04 留资与企微', badge: '基础表单 → 赠礼 + 企微 1 对 1', mediaId: 'fr-p4' }
             ]
+          },
+          {
+            type: 'image',
+            mediaId: 'share-stats',
+            hideCaption: true
           }
         ]
       },
