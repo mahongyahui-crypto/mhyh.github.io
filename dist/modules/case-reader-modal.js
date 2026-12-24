@@ -485,7 +485,7 @@ export function openCaseReader(projectIdOrSlug, options = {}) {
     frame.title = project.title;
     frame.allowFullscreen = true;
     frame.style.cssText = 'display:block;width:100%;height:100%;border:0;background:white';
-    frame.src = new URL('../assets/cases/wanji-app/case.html?v=20261224-v60.17', import.meta.url).href;
+    frame.src = new URL('../assets/cases/wanji-app/case.html?v=20261224-v60.18', import.meta.url).href;
     reader.append(frame);
   } else {
     bodyEl.innerHTML = renderProjectBody(project, index, DETAIL_PROJECTS.length);
