@@ -227,9 +227,9 @@ function renderProjectBody(project, index, total) {
   const hasDetail = project.detailReady !== false && Array.isArray(project.sections) && project.sections.length > 0;
   const mediaById = mediaMap(project);
   const metaRows = [
-    ['我的角色', project.role],
-    ['设计范围', project.scope],
-    ['项目状态', project.status]
+    ['角色', project.role],
+    ['范围', project.scope],
+    ['状态', project.status]
   ].filter(([, v]) => Boolean(v));
 
   const coverSrc = project.heroImage || project.poster?.src;
@@ -267,13 +267,15 @@ function renderProjectBody(project, index, total) {
   }
 
   return `<div class="cr-hero">
-      <div class="cr-hero-copy">
-        <span class="cr-eyebrow">${pad2(index + 1)} / ${escapeHTML(project.category || project.type || 'CASE STUDY')}</span>
-        <h2 id="caseReaderTitle">${escapeHTML(project.title)}</h2>
-        <p class="cr-subtitle">${escapeHTML(project.subtitle || project.summary || '')}</p>
-        ${project.contentStatus ? `<p class="cr-boundary">${escapeHTML(project.contentStatus)}</p>` : ''}
+      <div class="cr-hero-head">
+        <div class="cr-hero-copy">
+          <span class="cr-eyebrow">${pad2(index + 1)} / ${escapeHTML(project.category || project.type || 'CASE STUDY')}</span>
+          <h2 id="caseReaderTitle">${escapeHTML(project.title)}</h2>
+          <p class="cr-subtitle">${escapeHTML(project.subtitle || project.summary || '')}</p>
+          ${project.contentStatus ? `<p class="cr-boundary">${escapeHTML(project.contentStatus)}</p>` : ''}
+        </div>
+        ${metaRows.length ? `<dl class="cr-meta">${metaRows.map(([k, v]) => `<div><dt>${k}</dt><dd>${escapeHTML(v)}</dd></div>`).join('')}</dl>` : ''}
       </div>
-      ${metaRows.length ? `<dl class="cr-meta">${metaRows.map(([k, v]) => `<div><dt>${k}</dt><dd>${escapeHTML(v)}</dd></div>`).join('')}</dl>` : ''}
       ${coverMarkup}
     </div>
     ${chaptersMarkup}
