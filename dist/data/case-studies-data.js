@@ -1123,7 +1123,7 @@ export const CASE_RECORDS = [
       },
       {
         id: 'fr-p1',
-        src: 'assets/cases/wanji-miniprogram/plate-fr-p1.webp?v=20261223-v60.11',
+        src: 'assets/cases/wanji-miniprogram/plate-fr-p1.webp?v=20261224-v60.13',
         alt: '加盟落地页 · 四大赋能对比：左一期文字卡片，右最终版实景落地案例',
         caption: ''
       },
@@ -1135,7 +1135,7 @@ export const CASE_RECORDS = [
       },
       {
         id: 'fr-p4',
-        src: 'assets/cases/wanji-miniprogram/plate-fr-p4.webp?v=20261223-v60.11',
+        src: 'assets/cases/wanji-miniprogram/plate-fr-p4.webp?v=20261224-v60.13',
         alt: '加盟落地页 · 留资表单对比：左一期基础表单，右最终版赠礼引导与企微 1 对 1',
         caption: ''
       },
