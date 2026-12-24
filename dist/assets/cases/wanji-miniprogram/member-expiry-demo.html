@@ -8,7 +8,7 @@
     *, *::before, *::after { box-sizing: border-box; }
     html, body {
       margin: 0; padding: 0; width: 100%; height: 100%;
-      background: #171a21;
+      background: #f6f5f1;
       font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", sans-serif;
       display: flex; align-items: center; justify-content: center;
       overflow: hidden;
@@ -19,7 +19,7 @@
       width: 100%; height: 100%;
       display: flex; flex-direction: column; align-items: center; justify-content: center;
       position: relative; padding: 32px 20px;
-      background: radial-gradient(circle at 50% 42%, rgba(255, 178, 55, 0.12) 0%, rgba(23, 26, 33, 0) 56%), #171a21;
+      background: radial-gradient(circle at 50% 44%, rgba(255, 190, 74, 0.16) 0%, rgba(246, 245, 241, 0) 58%), #f6f5f1;
     }
 
     .controls {
@@ -28,14 +28,15 @@
     }
     .ctrl-btn {
       padding: 6px 14px; border-radius: 999px;
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      background: rgba(255, 255, 255, 0.08);
-      color: rgba(255, 255, 255, 0.88);
+      border: 1px solid rgba(17, 17, 17, 0.1);
+      background: rgba(255, 255, 255, 0.88);
+      color: #2b2b2e;
       font-size: 12px; font-weight: 500; cursor: pointer;
       backdrop-filter: blur(8px);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
       transition: background .18s ease, border-color .18s ease, color .18s ease;
     }
-    .ctrl-btn:hover { background: rgba(255, 255, 255, 0.18); border-color: rgba(255, 255, 255, 0.3); color: #fff; }
+    .ctrl-btn:hover { background: #ffffff; border-color: rgba(17, 17, 17, 0.22); color: #111111; }
 
     .modal-wrap {
       position: relative;
@@ -47,7 +48,7 @@
     .modal-backplate {
       position: absolute; left: 16px; right: 16px; bottom: -10px; height: 28px;
       border-radius: 0 0 22px 22px;
-      background: rgba(255, 226, 160, 0.24);
+      background: rgba(255, 198, 92, 0.28);
       z-index: 0;
     }
 
@@ -58,7 +59,7 @@
       border-radius: 24px;
       padding: 52px 22px 24px;
       text-align: center;
-      box-shadow: 0 26px 60px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+      box-shadow: 0 22px 54px rgba(32, 24, 10, 0.10), 0 4px 12px rgba(32, 24, 10, 0.05), 0 0 0 1px rgba(17, 17, 17, 0.05);
     }
 
     .close-x {
@@ -147,7 +148,7 @@
     }
 
     .hint {
-      margin-top: 26px; font-size: 12px; color: rgba(255, 255, 255, 0.48);
+      margin-top: 26px; font-size: 12px; color: #86868b;
     }
 
     @keyframes modalEnter {
