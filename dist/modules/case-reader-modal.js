@@ -1,5 +1,6 @@
-import { DETAIL_PROJECTS } from '../data/featured-projects.js?v=20261224-v60.13';
+import { DETAIL_PROJECTS } from '../data/featured-projects.js?v=20261224-v60.14';
 import { chevronIcon, hydrateChevronIcons } from './chevron-icon.js?v=arrow-icons-20261130-1';
+import { renderEditorialCase } from './editorial-case-renderer.js?v=20261224-v60.14';
 
 const $ = (selector, parent = document) => parent.querySelector(selector);
 const $$ = (selector, parent = document) => [...parent.querySelectorAll(selector)];
@@ -208,6 +209,21 @@ function renderBlock(block, mediaById) {
 }
 
 function renderProjectBody(project, index, total) {
+  const prev = index > 0 ? DETAIL_PROJECTS[index - 1] : null;
+  const next = index < total - 1 ? DETAIL_PROJECTS[index + 1] : null;
+  const footerMarkup = `<footer class="cr-footer">
+      <div class="cr-footer-nav">
+        ${prev ? `<button type="button" class="cr-switch-btn" data-cr-open="${escapeHTML(prev.id)}">${chevronIcon('left')}<span>上一个：${escapeHTML(prev.title)}</span></button>` : '<span></span>'}
+        ${next ? `<button type="button" class="cr-switch-btn" data-cr-open="${escapeHTML(next.id)}"><span>下一个：${escapeHTML(next.title)}</span>${chevronIcon('right')}</button>` : '<span></span>'}
+      </div>
+      <button type="button" class="cr-close-bottom" data-cr-close>${chevronIcon('left')} 返回作品集</button>
+    </footer>`;
+
+  if (project.layout === 'editorial') {
+    const editorialMarkup = renderEditorialCase(project, { prefix: '', mode: 'modal' });
+    if (editorialMarkup) return `${editorialMarkup}${footerMarkup}`;
+  }
+
   const hasDetail = project.detailReady !== false && Array.isArray(project.sections) && project.sections.length > 0;
   const mediaById = mediaMap(project);
   const metaRows = [
@@ -250,9 +266,6 @@ function renderProjectBody(project, index, total) {
     </div>`;
   }
 
-  const prev = index > 0 ? DETAIL_PROJECTS[index - 1] : null;
-  const next = index < total - 1 ? DETAIL_PROJECTS[index + 1] : null;
-
   return `<div class="cr-hero">
       <div class="cr-hero-copy">
         <span class="cr-eyebrow">${pad2(index + 1)} / ${escapeHTML(project.category || project.type || 'CASE STUDY')}</span>
@@ -264,13 +277,7 @@ function renderProjectBody(project, index, total) {
       ${coverMarkup}
     </div>
     ${chaptersMarkup}
-    <footer class="cr-footer">
-      <div class="cr-footer-nav">
-        ${prev ? `<button type="button" class="cr-switch-btn" data-cr-open="${escapeHTML(prev.id)}">${chevronIcon('left')}<span>上一个：${escapeHTML(prev.title)}</span></button>` : '<span></span>'}
-        ${next ? `<button type="button" class="cr-switch-btn" data-cr-open="${escapeHTML(next.id)}"><span>下一个：${escapeHTML(next.title)}</span>${chevronIcon('right')}</button>` : '<span></span>'}
-      </div>
-      <button type="button" class="cr-close-bottom" data-cr-close>${chevronIcon('left')} 返回作品集</button>
-    </footer>`;
+    ${footerMarkup}`;
 }
 
 function initInteractiveTogglesIn(root) {

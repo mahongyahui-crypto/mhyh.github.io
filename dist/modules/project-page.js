@@ -1,5 +1,6 @@
-import { DETAIL_PROJECTS, FEATURED_PROJECT_BY_SLUG, projectPath, projectIndexPath } from '../data/featured-projects.js?v=20261224-v60.13';
+import { DETAIL_PROJECTS, FEATURED_PROJECT_BY_SLUG, projectPath, projectIndexPath } from '../data/featured-projects.js?v=20261224-v60.14';
 import { chevronIcon, hydrateChevronIcons } from './chevron-icon.js?v=arrow-icons-20261130-1';
+import { renderEditorialCase } from './editorial-case-renderer.js?v=20261224-v60.14';
 
 const ROOT_PREFIX = '../../';
 
@@ -289,6 +290,21 @@ function renderLightbox() {
 }
 
 function renderProject(project) {
+  if (project.layout === 'editorial') {
+    const editorialMarkup = renderEditorialCase(project, { prefix: ROOT_PREFIX, mode: 'page' });
+    if (editorialMarkup) {
+      return `<div class="site-shell project-page-shell">
+        ${renderHeader()}
+        <main class="project-page-main cr-ed-page-wrap">
+          <div class="project-page-topline cr-ed-page-topline"><a class="project-back-link" href="${ROOT_PREFIX}${projectIndexPath(project.slug)}">${chevronIcon('left')} 返回项目案例</a><span>PROJECT ${escapeHTML(projectNumber(project))} / ${String(DETAIL_PROJECTS.length).padStart(2, '0')}</span></div>
+          ${editorialMarkup}
+          ${renderNextProject(project)}
+        </main>
+        <footer class="footer section-pad project-page-footer"><span>© 2026 马弘雅卉</span><span>DESIGNED WITH INTENT / BUILT FOR THE NEXT OPPORTUNITY</span><span>XI'AN / CHENGDU</span></footer>
+        ${renderLightbox()}
+      </div>`;
+    }
+  }
   const cover = renderCover(project);
   return `<div class="site-shell project-page-shell">
     ${renderHeader()}
