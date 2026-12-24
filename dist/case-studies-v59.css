@@ -2493,32 +2493,39 @@ main > section#work.featured-work-section.section-pad,
 .case-reader-overlay .cr-meta {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 12px;
-  margin: 24px 0 0;
-  padding: 0;
-  border: 0;
+  gap: 0;
+  margin: 28px 0 0;
+  padding: 18px 0;
+  border-top: 1px solid rgba(17, 17, 17, 0.1);
+  border-bottom: 1px solid rgba(17, 17, 17, 0.08);
 }
 
 .case-reader-overlay .cr-meta > div {
-  padding: 15px 18px;
-  border: 1px solid rgba(0, 0, 0, 0.08);
-  border-radius: 10px;
-  background: #ffffff;
+  padding: 0 24px 0 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+
+.case-reader-overlay .cr-meta > div + div {
+  padding-left: 24px;
+  border-left: 1px solid rgba(17, 17, 17, 0.08);
 }
 
 .case-reader-overlay .cr-meta dt {
-  margin: 0 0 5px;
-  color: #858580;
-  font-size: 11.5px;
-  letter-spacing: .04em;
+  margin: 0 0 6px;
+  color: #8a8a84;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: .06em;
 }
 
 .case-reader-overlay .cr-meta dd {
   margin: 0;
-  color: #111111;
+  color: #181818;
   font-size: 13.5px;
-  font-weight: 550;
-  line-height: 1.5;
+  font-weight: 500;
+  line-height: 1.55;
 }
 
 .case-reader-overlay .cr-hero-media {
@@ -3319,6 +3326,17 @@ main > section#work.featured-work-section.section-pad,
   .case-reader-overlay .cr-cards--2,
   .case-reader-overlay .cr-cards--3 {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .case-reader-overlay .cr-meta {
+    gap: 14px;
+    padding: 14px 0;
+  }
+
+  .case-reader-overlay .cr-meta > div,
+  .case-reader-overlay .cr-meta > div + div {
+    padding: 0;
+    border-left: 0;
   }
 
   .case-reader-overlay .cr-stage {
