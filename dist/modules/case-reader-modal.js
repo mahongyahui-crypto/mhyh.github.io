@@ -1,6 +1,6 @@
 import { DETAIL_PROJECTS } from '../data/featured-projects.js?v=20261224-v60.22';
 import { chevronIcon, hydrateChevronIcons } from './chevron-icon.js?v=arrow-icons-20261130-1';
-import { renderWanjiDesignSystem } from './wanji-ds-renderer.js?v=20261224-v60.22';
+import { renderWanjiDesignSystem } from './wanji-ds-renderer.js?v=20261224-v60.23';
 
 const $ = (selector, parent = document) => parent.querySelector(selector);
 const $$ = (selector, parent = document) => [...parent.querySelectorAll(selector)];

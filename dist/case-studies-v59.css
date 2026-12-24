@@ -3818,6 +3818,7 @@ main > section#work.featured-work-section.section-pad,
   font-size: 13px;
   font-weight: 500;
   color: var(--ds-ink);
+  text-decoration: none;
   cursor: pointer;
   white-space: nowrap;
   transition: opacity 0.2s ease;
