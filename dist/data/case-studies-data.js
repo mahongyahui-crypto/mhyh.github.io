@@ -1076,7 +1076,6 @@ export const CASE_RECORDS = [
     status: '2026-12-18 一期已上线，持续迭代中',
     contentStatus: '',
     explicitMedia: true,
-    layout: 'editorial',
     published: true,
     detailReady: true,
     publicPermission: '已公开',

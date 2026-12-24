@@ -1,4 +1,4 @@
-import { DETAIL_PROJECTS, projectPath } from '../data/featured-projects.js?v=20261224-v60.14';
+import { DETAIL_PROJECTS, projectPath } from '../data/featured-projects.js?v=20261224-v60.15';
 import './case-reader-modal.js?v=20261224-v60.15';
 
 const LOCAL_REVIEW_KEY = 'review-only';
