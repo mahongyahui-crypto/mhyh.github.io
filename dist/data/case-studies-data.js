@@ -1066,13 +1066,13 @@ export const CASE_RECORDS = [
     order: 5,
     number: 5,
     title: '万机小程序｜经营体验与视觉体系升级',
-    subtitle: '面向二手数码商家的移动经营工具，覆盖出入库、库存管理、经营统计和同行协作。',
-    summary: '在已有数百万用户的库存管理产品上，独立完成从库存记录到经营与营销场景的 UI/UX 改版，并建立小程序设计体系。',
+    subtitle: '二手数码 B 端经营工具，从库存记录升级为日常经营与同行协作。',
+    summary: '约一周独立完成小程序 UI/UX 改版与视觉组件库，12.18 一期上线。',
     cardSummary: '经营数据前置、上下游分流与小程序设计体系。',
     category: 'MINI PROGRAM REDESIGN',
     type: 'MINI PROGRAM REDESIGN',
-    role: '独立 UI/UX 设计、视觉体系建设（PM 主导产品方案）',
-    scope: '约一周（设计周期）· 首页 / 上下游 / 设计体系 / 加盟与经营海报',
+    role: '独立 UI/UX 设计 · 视觉体系',
+    scope: '约一周 · 首页 / 上下游 / 设计体系 / 营销海报',
     status: '2026.12.18 新版一期上线',
     contentStatus: '',
     explicitMedia: true,
@@ -1151,28 +1151,21 @@ export const CASE_RECORDS = [
         id: 'background',
         number: '01',
         title: '从库存记录到日常经营',
-        description: '在数百万级用户规模上拓展经营与营销能力，同时保持原有高频操作清晰。',
+        description: '原有库存工具拓展经营与营销，保持高频操作清晰。',
         blocks: [
-          {
-            type: 'text',
-            paragraphs: [
-              '万机小程序原本主要服务于商家的出库、入库和库存记录。随着用户活跃度达到一定规模，公司决定升级产品，在原有库存管理基础上拓展经营与营销能力。',
-              '这次设计的重点，是在新增业务入口的同时，保证商家原有高频操作仍然清晰，并让经营数据更加容易获取。'
-            ]
-          },
           {
             type: 'cards',
             columns: 2,
             items: [
               {
-                tag: '2026.12.22 后台快照',
+                tag: '历史规模 · 2026.12.22',
                 title: '375 万+ 累计用户',
-                text: '反映产品原有用户体量，不代表改版带来的新增或增长。'
+                text: '原有运营体量快照，不代表改版增长。'
               },
               {
-                tag: '2026.11.30 后台快照',
-                title: '5.25 万 历史单日访问人数',
-                text: '同日打开 13.82 万次、页面访问 85.22 万次（背景规模证据）。'
+                tag: '历史规模 · 2026.11.30',
+                title: '5.25 万 单日访问人数',
+                text: '同日打开 13.82 万次、页面访问 85.22 万次。'
               }
             ]
           }
@@ -1182,26 +1175,26 @@ export const CASE_RECORDS = [
         id: 'home-refactor',
         number: '02',
         title: '首页工作台重构',
-        description: '既能快速掌握店铺经营情况，也能高效完成日常出入库操作。',
+        description: '经营数据前置，高频出入库清晰分层。',
         blocks: [
           {
             type: 'cards',
             columns: 3,
             items: [
               {
-                tag: '01 经营概况前置',
-                title: '核心数据首屏醒目呈现',
-                text: '把销售金额、毛利、销售台数与在库成本前置，方便老板快速了解生意。'
+                tag: '01 数据前置',
+                title: '经营概况置顶',
+                text: '销售、毛利、库存成本首屏直出。'
               },
               {
-                tag: '02 高频任务突出',
-                title: '大卡片与图标分层组织',
-                text: '快速录入、扫码出库使用独立大卡片；其他机器管理以图标呈现。'
+                tag: '02 高频突出',
+                title: '大卡与图标分层',
+                text: '录入与出库用大卡，其余用图标。'
               },
               {
-                tag: '03 业务模块分组',
-                title: '机器管理与商城清晰分离',
-                text: '独立组织机器管理与小店商城管理，并区分两类上下游业务入口。'
+                tag: '03 模块分组',
+                title: '清晰区分业务',
+                text: '机器管理、商城与上下游独立分组。'
               }
             ]
           },
@@ -1216,21 +1209,21 @@ export const CASE_RECORDS = [
         id: 'peer-network',
         number: '03',
         title: '上下游业务分流',
-        description: '以「有货 / 没货」辅助商家区分场景，配套两套操作引导海报。',
+        description: '按「有货 / 没货」拆分路径，配引导海报。',
         blocks: [
           {
             type: 'cards',
             columns: 2,
             items: [
               {
-                tag: '有货 → 下游分发',
-                title: '管理下游 / 代理，邀请同行',
-                text: '面向有现货商家，独立展示同行清单与邀请协作路径。'
+                tag: '有货 → 下游',
+                title: '管理下游 / 代理',
+                text: '独立承载同行清单与邀请分发。'
               },
               {
-                tag: '没货 → 上游找货',
-                title: '寻找上游货源，发起合作',
-                text: '面向需调货商家，独立浏览上游货源并区分操作角色。'
+                tag: '没货 → 上游',
+                title: '寻找上游货源',
+                text: '独立浏览货盘，避免角色混杂。'
               }
             ]
           },
@@ -1245,7 +1238,7 @@ export const CASE_RECORDS = [
         id: 'design-system',
         number: '04',
         title: '小程序设计体系',
-        description: '独立建立 Figma 视觉规范与组件库，为多业务场景提供统一设计基线。',
+        description: '独立沉淀 Figma 视觉规范与组件库。',
         blocks: [
           {
             type: 'cards',
@@ -1253,18 +1246,18 @@ export const CASE_RECORDS = [
             items: [
               {
                 tag: '基础规则',
-                title: '色彩 · 字体 · 间距 · 圆角',
-                text: '14 色品牌与语义变量、12 套字阶与 4px 基线间距统一跨页层级。'
+                title: '14 色 · 12 套字阶',
+                text: '4px 间距与整数圆角统一跨页层级。'
               },
               {
                 tag: '组件与图标',
-                title: '按真实业务场景组织组件',
-                text: '覆盖基础按钮、筛选、表单、状态标识、业务图标与六档会员标签。'
+                title: '按业务场景组织',
+                text: '覆盖按钮、表单、业务图标与会员标签。'
               },
               {
-                tag: '业务应用',
-                title: '规范落到真实界面与细节',
-                text: '流光会员卡与到期动效弹窗作为视觉细节示例，支撑多模块交付。'
+                tag: '视觉细节',
+                title: '会员卡与到期动效',
+                text: '流光质感会员卡与情感化续费弹窗。'
               }
             ]
           },
@@ -1281,7 +1274,7 @@ export const CASE_RECORDS = [
           {
             type: 'embed',
             title: '会员到期 · 情感化动效弹窗',
-            note: '弹簧入场 · 低电量闪烁 · 充能高光扫过（点击可重播）',
+            note: '弹簧入场 · 低电量闪烁 · 充能扫光（点击可重播）',
             height: 480,
             src: 'assets/cases/wanji-miniprogram/member-expiry-demo.html?v=20261224-v60.19'
           },
@@ -1296,21 +1289,21 @@ export const CASE_RECORDS = [
         id: 'growth-marketing',
         number: '05',
         title: '加盟与经营海报',
-        description: '加盟页聚焦商业信任表达；晒晒经营以 1 套通用模板适配 27 种角色。',
+        description: '加盟页聚焦信任；经营海报 27 种角色收敛为 1 套模板。',
         blocks: [
           {
             type: 'cards',
             columns: 2,
             items: [
               {
-                tag: '加盟视觉表达',
-                title: '让货源、品牌与质量信任更清晰',
-                text: '精选最终方向设计，通过门店实拍与四大赋能帮助潜在加盟商理解价值。'
+                tag: '加盟视觉',
+                title: '门店实拍 + 四大赋能',
+                text: '聚焦货源、品牌与质量信任表达。'
               },
               {
                 tag: '晒晒经营 · 27 → 1',
-                title: '通用模板适配不同经营状态',
-                text: '结合小程序资源体积与维护约束，统一主视觉并动态承载角色、文案与数据（设计定稿，发布待确认）。'
+                title: '1 套模板适配 3 种状态',
+                text: '兼顾包体与维护，动态切换角色数据（待发布）。'
               }
             ]
           },
@@ -1329,17 +1322,17 @@ export const CASE_RECORDS = [
       {
         id: 'delivery',
         number: '06',
-        title: '设计与研发协作',
-        description: '约一周周期内独立完成设计交付，上线当天协同客服与研发响应异常。',
+        title: '交付协作与复盘',
+        description: '一周完成设计交付，上线当天响应异常。',
         blocks: [
           {
             type: 'flow',
             steps: [
-              { step: '01', title: '需求理解', text: '梳理业务与目标' },
-              { step: '02', title: '设计初版', text: '明确视觉方向' },
-              { step: '03', title: 'AI 反馈', text: '辅助探索与评审' },
-              { step: '04', title: '人工调整', text: '设计判断与精修' },
-              { step: '05', title: 'Figma 交付', text: '规范与研发对接' }
+              { step: '01', title: '需求理解', text: '梳理目标' },
+              { step: '02', title: '设计初版', text: '确定方向' },
+              { step: '03', title: 'AI 反馈', text: '辅助探索' },
+              { step: '04', title: '人工调整', text: '决策精修' },
+              { step: '05', title: 'Figma 交付', text: '研发落地' }
             ]
           },
           {
@@ -1347,31 +1340,15 @@ export const CASE_RECORDS = [
             columns: 2,
             items: [
               {
-                tag: '设计交付',
-                title: 'Codex 与 Antigravity 辅助',
-                text: '辅助需求理解、海报素材探索与规范搭建，最终在 Figma 完成设计交付。'
+                tag: '12.18 上线响应',
+                title: '旧版二维码兼容闭环',
+                text: '联动客服提供临时方案，约 14:40 修复后同步。'
               },
               {
-                tag: '12.18 上线响应',
-                title: '旧版商城二维码兼容处理',
-                text: '配合客服同步研发进度、统一回复并提供重新生成临时方案，约 14:40 修复后通知团队。'
+                tag: '复盘与下一步',
+                title: '下一次从行为数据开始',
+                text: '当前暂无功能级埋点，后续结合行为数据定优先级。'
               }
-            ]
-          }
-        ]
-      },
-      {
-        id: 'reflection',
-        number: '07',
-        title: '项目复盘',
-        description: '2026.12.18 一期上线，下一次优先从用户行为数据出发。',
-        blocks: [
-          {
-            type: 'text',
-            paragraphs: [
-              '2026 年 12 月 18 日，新版小程序一期上线。本次设计完成了首页工作台体验调整、多业务界面设计与统一视觉规范的建立。',
-              '如果重新进行这次改版，我希望先利用有限的时间进行用户调研和行为数据分析，结合功能使用频次、页面访问路径及任务完成情况确定设计优先级，而不是主要依赖已有经验。',
-              '目前暂无功能级行为埋点数据，因此暂不能验证本次改版对具体操作效率及转化的影响。'
             ]
           }
         ]

@@ -1,5 +1,5 @@
-import { DETAIL_PROJECTS, projectPath } from '../data/featured-projects.js?v=20261224-v60.20';
-import './case-reader-modal.js?v=20261224-v60.20';
+import { DETAIL_PROJECTS, projectPath } from '../data/featured-projects.js?v=20261224-v60.21';
+import './case-reader-modal.js?v=20261224-v60.21';
 
 const LOCAL_REVIEW_KEY = 'review-only';
 const LOCAL_HOSTS = new Set(['localhost', '127.0.0.1', '[::1]']);

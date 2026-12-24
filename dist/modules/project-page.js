@@ -1,4 +1,4 @@
-import { DETAIL_PROJECTS, FEATURED_PROJECT_BY_SLUG, projectPath, projectIndexPath } from '../data/featured-projects.js?v=20261224-v60.20';
+import { DETAIL_PROJECTS, FEATURED_PROJECT_BY_SLUG, projectPath, projectIndexPath } from '../data/featured-projects.js?v=20261224-v60.21';
 import { chevronIcon, hydrateChevronIcons } from './chevron-icon.js?v=arrow-icons-20261130-1';
 
 const ROOT_PREFIX = '../../';
