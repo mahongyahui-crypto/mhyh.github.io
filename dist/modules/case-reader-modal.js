@@ -1,5 +1,6 @@
-import { DETAIL_PROJECTS } from '../data/featured-projects.js?v=20261224-v60.21';
+import { DETAIL_PROJECTS } from '../data/featured-projects.js?v=20261224-v60.22';
 import { chevronIcon, hydrateChevronIcons } from './chevron-icon.js?v=arrow-icons-20261130-1';
+import { renderWanjiDesignSystem } from './wanji-ds-renderer.js?v=20261224-v60.22';
 
 const $ = (selector, parent = document) => parent.querySelector(selector);
 const $$ = (selector, parent = document) => [...parent.querySelectorAll(selector)];
@@ -119,6 +120,9 @@ function renderInteractiveToggle(block, mediaById) {
 
 function renderBlock(block, mediaById) {
   if (!block || typeof block !== 'object') return '';
+  if (block.type === 'design-system-showcase' && block.id === 'wanji-miniprogram-ds') {
+    return renderWanjiDesignSystem({ prefix: '', mode: 'modal' });
+  }
   if (block.type === 'text') {
     return `<div class="cr-text">${(block.paragraphs || []).map((p) => `<p>${escapeHTML(p)}</p>`).join('')}</div>`;
   }

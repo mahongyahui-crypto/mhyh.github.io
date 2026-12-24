@@ -1238,50 +1238,11 @@ export const CASE_RECORDS = [
         id: 'design-system',
         number: '04',
         title: '小程序设计体系',
-        description: '独立沉淀 Figma 视觉规范与组件库。',
+        description: '从基础规范、通用组件、业务视觉到真实页面落地。',
         blocks: [
           {
-            type: 'cards',
-            columns: 3,
-            items: [
-              {
-                tag: '基础规则',
-                title: '14 色 · 12 套字阶',
-                text: '4px 间距与整数圆角统一跨页层级。'
-              },
-              {
-                tag: '组件与图标',
-                title: '按业务场景组织',
-                text: '覆盖按钮、表单、业务图标与会员标签。'
-              },
-              {
-                tag: '视觉细节',
-                title: '会员卡与到期动效',
-                text: '流光质感会员卡与情感化续费弹窗。'
-              }
-            ]
-          },
-          {
-            type: 'gallery',
-            mediaIds: ['member-cards', 'member-tags'],
-            hideCaption: true
-          },
-          {
-            type: 'image',
-            mediaId: 'profile-icons',
-            hideCaption: true
-          },
-          {
-            type: 'embed',
-            title: '会员到期 · 情感化动效弹窗',
-            note: '弹簧入场 · 低电量闪烁 · 充能扫光（点击可重播）',
-            height: 480,
-            src: 'assets/cases/wanji-miniprogram/member-expiry-demo.html?v=20261224-v60.19'
-          },
-          {
-            type: 'image',
-            mediaId: 'design-baseline',
-            hideCaption: true
+            type: 'design-system-showcase',
+            id: 'wanji-miniprogram-ds'
           }
         ]
       },
