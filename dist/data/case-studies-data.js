@@ -1065,15 +1065,15 @@ export const CASE_RECORDS = [
     slug: 'wanji-miniprogram',
     order: 5,
     number: 5,
-    title: '万机小程序｜经营体验重构与视觉体系升级',
-    subtitle: '二手数码 B 端经营工具，从库存记录升级为经营看板与上下游协同。',
-    summary: '约一周完成小程序 UI/UX 重构、视觉基线与组件库，协同研发完成一期上线。',
-    cardSummary: '经营数据前置、上下游分流与小程序设计基线。',
+    title: '万机小程序｜经营体验与视觉体系升级',
+    subtitle: '面向二手数码商家的移动经营工具，覆盖出入库、库存管理、经营统计和同行协作。',
+    summary: '在已有数百万用户的库存管理产品上，独立完成从库存记录到经营与营销场景的 UI/UX 改版，并建立小程序设计体系。',
+    cardSummary: '经营数据前置、上下游分流与小程序设计体系。',
     category: 'MINI PROGRAM REDESIGN',
     type: 'MINI PROGRAM REDESIGN',
-    role: '独立 UI/UX 与视觉体系（PM 主导产品方案，协同研发落地）',
-    scope: '首页工作台 · 上下游协同 · 加盟页 · 经营海报 · 小程序组件库',
-    status: '2026-12-18 一期已上线，持续迭代中',
+    role: '独立 UI/UX 设计、视觉体系建设（PM 主导产品方案）',
+    scope: '约一周（设计周期）· 首页 / 上下游 / 设计体系 / 加盟与经营海报',
+    status: '2026.12.18 新版一期上线',
     contentStatus: '',
     explicitMedia: true,
     published: true,
@@ -1084,7 +1084,7 @@ export const CASE_RECORDS = [
     posterTheme: 'ribbon',
     imageKind: 'wide',
     heroImage: 'assets/cases/wanji-miniprogram/plate-hero.webp?v=20261223-v60.10',
-    heroImageAlt: '万机小程序核心界面总览（高频开单 · 首页工作台 · 个人中心）',
+    heroImageAlt: '万机小程序核心界面总览（开单 · 首页工作台 · 个人中心）',
     heroCaption: '',
     poster: {
       src: 'assets/cases/wanji-miniprogram/plate-hero.webp?v=20261223-v60.10',
@@ -1094,19 +1094,13 @@ export const CASE_RECORDS = [
       {
         id: 'home-focus',
         src: 'assets/cases/wanji-miniprogram/plate-home-focus.webp?v=20261223-v60.10',
-        alt: '首页工作台与经营概况、上下游分流局部特写',
+        alt: '首页工作台定稿（695:7711）及经营概况、上下游分流局部特写',
         caption: ''
       },
       {
         id: 'peer-core',
         src: 'assets/cases/wanji-miniprogram/plate-peer-core.webp?v=20261223-v60.10',
-        alt: '上游同行清单与下游上游货源',
-        caption: ''
-      },
-      {
-        id: 'peer-transfer',
-        src: 'assets/cases/wanji-miniprogram/plate-peer-transfer.webp?v=20261223-v60.10',
-        alt: '二期加价转存方案：零售价与同行价分档加价',
+        alt: '有货管理下游同行清单与没货寻找上游货源',
         caption: ''
       },
       {
@@ -1116,45 +1110,27 @@ export const CASE_RECORDS = [
         caption: ''
       },
       {
-        id: 'fr-p0',
-        src: 'assets/cases/wanji-miniprogram/plate-fr-p0.webp?v=20261223-v60.11',
-        alt: '加盟落地页 · 首屏对比：左一期插画版，右最终版开业实拍',
+        id: 'franchise-final',
+        src: 'assets/cases/wanji-miniprogram/plate-franchise-final.webp?v=20261224-v60.20',
+        alt: '加盟落地页最终方向设计：门店实拍首屏、四大赋能实录与留资企微（已脱敏）',
         caption: ''
       },
       {
-        id: 'fr-p1',
-        src: 'assets/cases/wanji-miniprogram/plate-fr-p1.webp?v=20261224-v60.13',
-        alt: '加盟落地页 · 四大赋能对比：左一期文字卡片，右最终版实景落地案例',
-        caption: ''
-      },
-      {
-        id: 'fr-p23',
-        src: 'assets/cases/wanji-miniprogram/plate-fr-p23.webp?v=20261223-v60.11',
-        alt: '加盟落地页 · 加盟流程与合伙人标准对比',
-        caption: ''
-      },
-      {
-        id: 'fr-p4',
-        src: 'assets/cases/wanji-miniprogram/plate-fr-p4.webp?v=20261224-v60.13',
-        alt: '加盟落地页 · 留资表单对比：左一期基础表单，右最终版赠礼引导与企微 1 对 1',
-        caption: ''
-      },
-      {
-        id: 'share-stats',
-        src: 'assets/cases/wanji-miniprogram/plate-share-stats.webp?v=20261223-v60.10',
-        alt: '机器经营统计与晒晒经营海报配置页',
+        id: 'share-posters',
+        src: 'assets/cases/wanji-miniprogram/share-posters-3state.webp?v=20261224-v60.20',
+        alt: '晒晒经营最终三态海报：出货掌柜（有销售）、货架守门员（只入库）、静音小掌柜（无进销）',
         caption: ''
       },
       {
         id: 'member-cards',
         src: 'assets/cases/wanji-miniprogram/member-cards.webp?v=20261223-v60.10',
-        alt: '个人中心 · 流光质感会员卡全套',
+        alt: '流光质感会员卡视觉组件',
         caption: ''
       },
       {
         id: 'member-tags',
         src: 'assets/cases/wanji-miniprogram/member-tags.webp?v=20261223-v60.10',
-        alt: '个人中心 · 会员等级标签全 6 档',
+        alt: '六档会员等级标签',
         caption: ''
       },
       {
@@ -1164,43 +1140,68 @@ export const CASE_RECORDS = [
         caption: ''
       },
       {
-        id: 'member-expiry',
-        src: 'assets/cases/wanji-miniprogram/member-expiry.webp?v=20261223-v60.10',
-        alt: '会员到期情感化动效弹窗',
-        caption: ''
-      },
-      {
         id: 'design-baseline',
         src: 'assets/cases/wanji-miniprogram/design-baseline.webp?v=20261223-v60.10',
-        alt: '万机管家小程序 UI 设计基线',
+        alt: '万机管家小程序完整 Figma 设计基线',
         caption: ''
       }
     ],
     sections: [
       {
-        id: 'home-refactor',
+        id: 'background',
         number: '01',
-        title: '产品规模与首页工作台重构',
-        description: '经营数据前置首屏，高频出入库与上下游清晰分层。',
+        title: '从库存记录到日常经营',
+        description: '在数百万级用户规模上拓展经营与营销能力，同时保持原有高频操作清晰。',
+        blocks: [
+          {
+            type: 'text',
+            paragraphs: [
+              '万机小程序原本主要服务于商家的出库、入库和库存记录。随着用户活跃度达到一定规模，公司决定升级产品，在原有库存管理基础上拓展经营与营销能力。',
+              '这次设计的重点，是在新增业务入口的同时，保证商家原有高频操作仍然清晰，并让经营数据更加容易获取。'
+            ]
+          },
+          {
+            type: 'cards',
+            columns: 2,
+            items: [
+              {
+                tag: '2026.12.22 后台快照',
+                title: '375 万+ 累计用户',
+                text: '反映产品原有用户体量，不代表改版带来的新增或增长。'
+              },
+              {
+                tag: '2026.11.30 后台快照',
+                title: '5.25 万 历史单日访问人数',
+                text: '同日打开 13.82 万次、页面访问 85.22 万次（背景规模证据）。'
+              }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'home-refactor',
+        number: '02',
+        title: '首页工作台重构',
+        description: '既能快速掌握店铺经营情况，也能高效完成日常出入库操作。',
         blocks: [
           {
             type: 'cards',
             columns: 3,
             items: [
               {
-                tag: '产品体量',
-                title: '375万+ 累计 · 5万+ 日访',
-                text: '原有 13万+ 日打开、85万+ 日页面访问，升级经营与营销能力。'
+                tag: '01 经营概况前置',
+                title: '核心数据首屏醒目呈现',
+                text: '把销售金额、毛利、销售台数与在库成本前置，方便老板快速了解生意。'
               },
               {
-                tag: '经营前置',
-                title: '核心指标与高频大卡',
-                text: '销售与毛利置顶，快速录入、扫码出库独立成大卡。'
+                tag: '02 高频任务突出',
+                title: '大卡片与图标分层组织',
+                text: '快速录入、扫码出库使用独立大卡片；其他机器管理以图标呈现。'
               },
               {
-                tag: '场景分流',
-                title: '有货 / 没货双色分流',
-                text: '直白区分下游代理与上游货源，降低寻路成本。'
+                tag: '03 业务模块分组',
+                title: '机器管理与商城清晰分离',
+                text: '独立组织机器管理与小店商城管理，并区分两类上下游业务入口。'
               }
             ]
           },
@@ -1213,70 +1214,29 @@ export const CASE_RECORDS = [
       },
       {
         id: 'peer-network',
-        number: '02',
-        title: '上下游业务隔离与新功能教育',
-        description: '隔离上下游角色路径，配套引导海报降低上手门槛。',
-        blocks: [
-          {
-            type: 'cards',
-            columns: 2,
-            items: [
-              {
-                tag: '角色隔离',
-                title: '同行清单与上游货源分离',
-                text: '拆分邀请审核与找货货盘，避免多角色状态混杂。'
-              },
-              {
-                tag: '功能教育',
-                title: '双端操作引导海报',
-                text: '讲清邀请同行与一键搬家步骤，降低初次使用阻力。'
-              }
-            ]
-          },
-          {
-            type: 'interactive-toggle',
-            states: [
-              { id: 'peer-core', label: '一期 · 同行与货源', badge: '同行清单 · 上游货源', mediaId: 'peer-core' },
-              { id: 'peer-transfer', label: '二期方案 · 加价转存', badge: '零售价直转 · 同行价分档加价', mediaId: 'peer-transfer' },
-              { id: 'peer-guides', label: '上下游引导海报', badge: '上游邀请 · 下游一键搬家', mediaId: 'peer-guides' }
-            ]
-          }
-        ]
-      },
-      {
-        id: 'growth-marketing',
         number: '03',
-        title: '加盟商业表达与动态经营海报',
-        description: '加盟页商业表达迭代；经营海报收敛为通用模板。',
+        title: '上下游业务分流',
+        description: '以「有货 / 没货」辅助商家区分场景，配套两套操作引导海报。',
         blocks: [
           {
             type: 'cards',
             columns: 2,
             items: [
               {
-                tag: '加盟迭代',
-                title: '一期线上版 → 改版最终版',
-                text: '聚焦货源、品牌与品控信任，最终版补强门店实景。'
+                tag: '有货 → 下游分发',
+                title: '管理下游 / 代理，邀请同行',
+                text: '面向有现货商家，独立展示同行清单与邀请协作路径。'
               },
               {
-                tag: '晒晒经营',
-                title: '27 套构想收敛为通用模板',
-                text: 'PM 定规则，设计师负责视觉并结合研发约束模板化。'
+                tag: '没货 → 上游找货',
+                title: '寻找上游货源，发起合作',
+                text: '面向需调货商家，独立浏览上游货源并区分操作角色。'
               }
             ]
           },
           {
-            type: 'interactive-toggle',
-            states: [
-              { id: 'fr-p0', label: '01 首屏信任', badge: '插画概念 → 门店开业实拍', mediaId: 'fr-p0' },
-              { id: 'fr-p1', label: '02 四大赋能', badge: '文字卡片 → 真实落地实录', mediaId: 'fr-p1' },
-              { id: 'fr-p23', label: '03 流程与合伙人', badge: '合作步骤 · 筛选标准', mediaId: 'fr-p23' },
-              { id: 'fr-p4', label: '04 留资与企微', badge: '基础表单 → 赠礼 + 企微 1 对 1', mediaId: 'fr-p4' }
-            ]
-          },
-          {
-            type: 'image',
-            mediaId: 'share-stats',
+            type: 'gallery',
+            mediaIds: ['peer-core', 'peer-guides'],
             hideCaption: true
           }
         ]
@@ -1284,27 +1244,27 @@ export const CASE_RECORDS = [
       {
         id: 'design-system',
         number: '04',
-        title: '小程序设计基线与组件体系',
-        description: '源自 Figma 真实规范，贯通色彩、字体、组件与动效。',
+        title: '小程序设计体系',
+        description: '独立建立 Figma 视觉规范与组件库，为多业务场景提供统一设计基线。',
         blocks: [
           {
             type: 'cards',
             columns: 3,
             items: [
               {
-                tag: '色彩与字体',
-                title: '14 色变量 · 12 套字号',
-                text: '品牌暖金 #FFB237 为主，PingFang SC 收敛为 10–18px。'
+                tag: '基础规则',
+                title: '色彩 · 字体 · 间距 · 圆角',
+                text: '14 色品牌与语义变量、12 套字阶与 4px 基线间距统一跨页层级。'
               },
               {
-                tag: '栅格与圆角',
-                title: '402px 画板 · 4px 间距',
-                text: '12px 边距，4/8/12/20/999px 整数圆角与 5 档投影。'
+                tag: '组件与图标',
+                title: '按真实业务场景组织组件',
+                text: '覆盖基础按钮、筛选、表单、状态标识、业务图标与六档会员标签。'
               },
               {
-                tag: '组件与动效',
-                title: '6 档会员卡 · 到期弹窗',
-                text: '沉淀图标库、流光会员视觉及会员到期情感化弹窗。'
+                tag: '业务应用',
+                title: '规范落到真实界面与细节',
+                text: '流光会员卡与到期动效弹窗作为视觉细节示例，支撑多模块交付。'
               }
             ]
           },
@@ -1321,8 +1281,8 @@ export const CASE_RECORDS = [
           {
             type: 'embed',
             title: '会员到期 · 情感化动效弹窗',
-            note: '弹簧入场 · 低电量闪烁 · 充能高光扫过',
-            height: 500,
+            note: '弹簧入场 · 低电量闪烁 · 充能高光扫过（点击可重播）',
+            height: 480,
             src: 'assets/cases/wanji-miniprogram/member-expiry-demo.html?v=20261224-v60.19'
           },
           {
@@ -1333,30 +1293,85 @@ export const CASE_RECORDS = [
         ]
       },
       {
-        id: 'delivery-reflection',
+        id: 'growth-marketing',
         number: '05',
-        title: 'AI 协作、上线响应与复盘',
-        description: 'AI 辅助交付、12-18 异常响应与后续观察规划。',
+        title: '加盟与经营海报',
+        description: '加盟页聚焦商业信任表达；晒晒经营以 1 套通用模板适配 27 种角色。',
         blocks: [
           {
             type: 'cards',
-            columns: 3,
+            columns: 2,
             items: [
               {
-                tag: '01 / AI 协作',
-                title: 'Codex + Antigravity 辅助',
-                text: '辅助素材探索与规范搭建，设计师主导精修与交付。'
+                tag: '加盟视觉表达',
+                title: '让货源、品牌与质量信任更清晰',
+                text: '精选最终方向设计，通过门店实拍与四大赋能帮助潜在加盟商理解价值。'
               },
               {
-                tag: '02 / 上线响应',
-                title: '12-18 旧码异常快速闭环',
-                text: '联动研发排查与客服安抚，提供新码临时方案直至修复。'
-              },
-              {
-                tag: '03 / 观察复盘',
-                title: '预留 7 天 / 30 天快照',
-                text: '预留 12-25 与 01-17 同口径复盘，后续补齐行为调研。'
+                tag: '晒晒经营 · 27 → 1',
+                title: '通用模板适配不同经营状态',
+                text: '结合小程序资源体积与维护约束，统一主视觉并动态承载角色、文案与数据（设计定稿，发布待确认）。'
               }
+            ]
+          },
+          {
+            type: 'image',
+            mediaId: 'franchise-final',
+            hideCaption: true
+          },
+          {
+            type: 'image',
+            mediaId: 'share-posters',
+            hideCaption: true
+          }
+        ]
+      },
+      {
+        id: 'delivery',
+        number: '06',
+        title: '设计与研发协作',
+        description: '约一周周期内独立完成设计交付，上线当天协同客服与研发响应异常。',
+        blocks: [
+          {
+            type: 'flow',
+            steps: [
+              { step: '01', title: '需求理解', text: '梳理业务与目标' },
+              { step: '02', title: '设计初版', text: '明确视觉方向' },
+              { step: '03', title: 'AI 反馈', text: '辅助探索与评审' },
+              { step: '04', title: '人工调整', text: '设计判断与精修' },
+              { step: '05', title: 'Figma 交付', text: '规范与研发对接' }
+            ]
+          },
+          {
+            type: 'cards',
+            columns: 2,
+            items: [
+              {
+                tag: '设计交付',
+                title: 'Codex 与 Antigravity 辅助',
+                text: '辅助需求理解、海报素材探索与规范搭建，最终在 Figma 完成设计交付。'
+              },
+              {
+                tag: '12.18 上线响应',
+                title: '旧版商城二维码兼容处理',
+                text: '配合客服同步研发进度、统一回复并提供重新生成临时方案，约 14:40 修复后通知团队。'
+              }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'reflection',
+        number: '07',
+        title: '项目复盘',
+        description: '2026.12.18 一期上线，下一次优先从用户行为数据出发。',
+        blocks: [
+          {
+            type: 'text',
+            paragraphs: [
+              '2026 年 12 月 18 日，新版小程序一期上线。本次设计完成了首页工作台体验调整、多业务界面设计与统一视觉规范的建立。',
+              '如果重新进行这次改版，我希望先利用有限的时间进行用户调研和行为数据分析，结合功能使用频次、页面访问路径及任务完成情况确定设计优先级，而不是主要依赖已有经验。',
+              '目前暂无功能级行为埋点数据，因此暂不能验证本次改版对具体操作效率及转化的影响。'
             ]
           }
         ]
