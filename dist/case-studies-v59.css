@@ -4190,3 +4190,228 @@ main > section#work.featured-work-section.section-pad,
     height: 400px;
   }
 }
+
+
+/* ==========================================================================
+   Xiao Fa Ting Visual Modules (strictly scoped .cr-xft for 09 xiao-fa-ting)
+   ========================================================================== */
+.cr-xft-flow {
+  border-top: 1px solid rgba(17, 17, 17, 0.1);
+  border-bottom: 1px solid rgba(17, 17, 17, 0.08);
+  padding: 24px 0;
+}
+
+.cr-xft-flow-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  margin-bottom: 18px;
+  font-size: 12px;
+  color: #777777;
+}
+
+.cr-xft-flow-head span:first-child {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #181818;
+}
+
+.cr-xft-main-track {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.cr-xft-main-track li {
+  position: relative;
+  padding: 16px 14px;
+  background: #ffffff;
+  border: 1px solid rgba(17, 17, 17, 0.08);
+  border-radius: 10px;
+}
+
+.cr-xft-main-track li + li::before {
+  content: "→";
+  position: absolute;
+  left: -13px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #a1a1aa;
+  font-size: 12px;
+}
+
+.cr-xft-role {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 7px;
+  border-radius: 4px;
+  margin-bottom: 8px;
+}
+
+.cr-xft-role--buyer { background: #fff1ed; color: #d9483b; }
+.cr-xft-role--seller { background: #eef4ff; color: #2463eb; }
+.cr-xft-role--both { background: #f4f4f5; color: #3f3f46; }
+.cr-xft-role--judge { background: #fef7e6; color: #b4690e; }
+.cr-xft-role--sys { background: #ecfdf3; color: #15803d; }
+
+.cr-xft-main-track strong {
+  display: block;
+  font-size: 14.5px;
+  font-weight: 650;
+  color: #111111;
+  margin-bottom: 4px;
+}
+
+.cr-xft-main-track p {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: #666666;
+}
+
+.cr-xft-branches {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 16px;
+}
+
+.cr-xft-branch {
+  padding: 14px 16px;
+  background: #f8f8f6;
+  border-left: 2px solid #d9483b;
+  border-radius: 0 8px 8px 0;
+}
+
+.cr-xft-branch-tag {
+  display: block;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: #b91c1c;
+  margin-bottom: 5px;
+}
+
+.cr-xft-branch p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.6;
+  color: #4b5563;
+}
+
+.cr-xft-branch b {
+  color: #111111;
+  font-weight: 600;
+}
+
+/* 4-Tier 3D Smartphone Judge IP Wide Showcase */
+.cr-xft-ip-wrap {
+  margin-bottom: 6px;
+}
+
+.cr-xft-ip-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.cr-xft-ip-card {
+  background: #ffffff;
+  border: 1px solid rgba(17, 17, 17, 0.08);
+  border-radius: 12px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.cr-xft-ip-stage {
+  height: 210px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px 14px 10px;
+}
+
+.cr-xft-ip-card--trainee .cr-xft-ip-stage { background: linear-gradient(180deg, #fff1f0 0%, #ffffff 100%); }
+.cr-xft-ip-card--formal .cr-xft-ip-stage { background: linear-gradient(180deg, #eff6ff 0%, #ffffff 100%); }
+.cr-xft-ip-card--senior .cr-xft-ip-stage { background: linear-gradient(180deg, #f5f3ff 0%, #ffffff 100%); }
+.cr-xft-ip-card--core .cr-xft-ip-stage { background: linear-gradient(180deg, #fef9e7 0%, #ffffff 100%); }
+
+.cr-xft-ip-stage img {
+  height: 176px;
+  width: auto;
+  object-fit: contain;
+  display: block;
+}
+
+.cr-xft-ip-info {
+  padding: 14px 16px 16px;
+  border-top: 1px solid rgba(17, 17, 17, 0.06);
+}
+
+.cr-xft-ip-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.cr-xft-ip-title strong {
+  font-size: 15px;
+  font-weight: 650;
+  color: #111111;
+}
+
+.cr-xft-ip-title span {
+  font-size: 11px;
+  color: #777777;
+}
+
+.cr-xft-ip-meta {
+  margin: 0 0 3px;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: #27272a;
+}
+
+.cr-xft-ip-perks {
+  margin: 0;
+  font-size: 12px;
+  color: #71717a;
+}
+
+.cr-xft-ip-note {
+  margin: 12px 0 0;
+  font-size: 12px;
+  color: #858585;
+  line-height: 1.5;
+}
+
+@media (max-width: 960px) {
+  .cr-xft-main-track {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .cr-xft-main-track li + li::before {
+    display: none;
+  }
+  .cr-xft-ip-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .cr-xft-main-track,
+  .cr-xft-branches,
+  .cr-xft-ip-grid {
+    grid-template-columns: 1fr;
+  }
+  .cr-xft-flow-head {
+    flex-direction: column;
+    gap: 4px;
+  }
+}

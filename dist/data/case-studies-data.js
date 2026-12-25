@@ -1511,5 +1511,230 @@ export const CASE_RECORDS = [
         ]
       }
     ]
+  },
+  {
+    id: 'xiao-fa-ting',
+    slug: 'xiao-fa-ting',
+    order: 9,
+    number: 9,
+    title: '小小法庭体验设计',
+    subtitle: '面向二手数码交易售后争议，设计买家、卖家与同行法官的多角色裁决体验。',
+    summary: '约一周完成三方案件详情骨架、法官盲投交互、四级成长权益与 3D 手机法官 IP 视觉，已正式上线。',
+    cardSummary: '三角色统一详情骨架、同行盲投交互与四级法官视觉。',
+    category: 'PEER DISPUTE RESOLUTION',
+    type: 'PEER DISPUTE RESOLUTION',
+    role: 'UI/UX 设计 · 3D 手机法官 IP 创意',
+    scope: '约一周 · 三角色详情 / 投票交互 / 等级权益',
+    status: '2026.07 已上线（日常约 20 条/日）',
+    contentStatus: '',
+    explicitMedia: true,
+    published: true,
+    detailReady: true,
+    publicPermission: '已公开',
+    palette: ['#f8e6e2', '#fdf7f5', '#edd5cf'],
+    ambient: '#d9483b',
+    posterTheme: 'ribbon',
+    imageKind: 'wide',
+    heroImage: 'assets/cases/xiao-fa-ting/plate-hero.webp?v=20261225-v60.26',
+    heroImageAlt: '小小法庭核心界面总览',
+    heroCaption: '',
+    poster: {
+      src: 'assets/cases/xiao-fa-ting/plate-hero.webp?v=20261225-v60.26',
+      alt: '小小法庭核心界面总览'
+    },
+    media: [
+      {
+        id: 'role-compare',
+        src: 'assets/cases/xiao-fa-ting/plate-role-compare.webp?v=20261225-v60.26',
+        alt: '买家、卖家与同行法官三方视角对照',
+        caption: ''
+      },
+      {
+        id: 'stage-zoom',
+        src: 'assets/cases/xiao-fa-ting/plate-stage-zoom.webp?v=20261225-v60.26',
+        alt: '补证、投票中与结案 VS 三阶段特写',
+        caption: ''
+      },
+      {
+        id: 'judge-sequence',
+        src: 'assets/cases/xiao-fa-ting/plate-judge-sequence.webp?v=20261225-v60.26',
+        alt: '法官投前盲投、弹窗确认、投后解锁与结案四步时序',
+        caption: ''
+      },
+      {
+        id: 'perks-compare',
+        src: 'assets/cases/xiao-fa-ting/plate-perks-compare.webp?v=20261225-v60.26',
+        alt: '四级成长页当前态、待升级预览与生态共创官皮肤',
+        caption: ''
+      },
+      {
+        id: 'emotion-contrast',
+        src: 'assets/cases/xiao-fa-ting/plate-emotion-contrast.webp?v=20261225-v60.26',
+        alt: '工作台荣誉视觉 vs 纠纷详情冷静视觉对比',
+        caption: ''
+      }
+    ],
+    sections: [
+      {
+        id: 'background',
+        number: '01',
+        title: '为什么需要同行评理',
+        description: '客服难鉴定二手数码机况，引入认证同行裁决。',
+        blocks: [
+          {
+            type: 'cards',
+            columns: 2,
+            items: [
+              {
+                tag: '传统客服',
+                title: '鉴定难、易质疑',
+                text: '缺乏成色与拆修判断能力。'
+              },
+              {
+                tag: '同行评理',
+                title: '7 人盲审终局',
+                text: '卖家拒绝两次触发，系统执行。'
+              }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'business-flow',
+        number: '02',
+        title: '把复杂纠纷变成清晰流程',
+        description: '限时规则串联主路径、超时判败与唯一申诉。',
+        blocks: [
+          {
+            type: 'custom-visual',
+            id: 'xft-flow'
+          }
+        ]
+      },
+      {
+        id: 'unified-skeleton',
+        number: '03',
+        title: '一套详情骨架，适配三种角色',
+        description: '统一事实载体，按角色 × 阶段动态切换局部。',
+        blocks: [
+          {
+            type: 'cards',
+            columns: 3,
+            items: [
+              {
+                tag: '身份盲审',
+                title: '我方/对方 vs 匿名',
+                text: '法官投前隐藏双方店名。'
+              },
+              {
+                tag: '进度槽位',
+                title: '进度与 VS 切换',
+                text: '投票显总进度，结案显红蓝 VS。'
+              },
+              {
+                tag: '底部权限',
+                title: '操作栏按阶段互斥',
+                text: '举证、撤销、申诉与投票分离。'
+              }
+            ]
+          },
+          {
+            type: 'image',
+            mediaId: 'role-compare',
+            hideCaption: true
+          },
+          {
+            type: 'image',
+            mediaId: 'stage-zoom',
+            hideCaption: true
+          }
+        ]
+      },
+      {
+        id: 'judge-voting',
+        number: '04',
+        title: '让法官独立、清楚地完成判断',
+        description: '按判案顺序分层，先盲投、锁定后再解锁意见。',
+        blocks: [
+          {
+            type: 'cards',
+            columns: 3,
+            items: [
+              {
+                tag: '认知顺序',
+                title: '争议 → 机器 → 证据',
+                text: '置顶成色与 IMEI，时间轴看交锋。'
+              },
+              {
+                tag: '双色阵营',
+                title: '橙红买家 · 蓝卖家',
+                text: '标签、按钮与 VS 票条全程一致。'
+              },
+              {
+                tag: '两步确认',
+                title: '选立场 + 理由提交',
+                text: '弹窗防误触，投完锁定并解意见。'
+              }
+            ]
+          },
+          {
+            type: 'image',
+            mediaId: 'judge-sequence',
+            hideCaption: true
+          }
+        ]
+      },
+      {
+        id: 'growth-visual',
+        number: '05',
+        title: '让同行参与拥有身份与成长感',
+        description: '3D 法官 IP 仅用于激励场景，纠纷页保持冷静。',
+        blocks: [
+          {
+            type: 'custom-visual',
+            id: 'xft-ip-showcase'
+          },
+          {
+            type: 'image',
+            mediaId: 'perks-compare',
+            hideCaption: true
+          },
+          {
+            type: 'image',
+            mediaId: 'emotion-contrast',
+            hideCaption: true
+          }
+        ]
+      },
+      {
+        id: 'reflection',
+        number: '06',
+        title: '上线观察与后续设想',
+        description: '已上线（约 20 条/日）；以下三项为后续设想。',
+        blocks: [
+          {
+            type: 'cards',
+            columns: 3,
+            items: [
+              {
+                tag: '后续设想 · 未上线',
+                title: '举证动态指引',
+                text: '按争议提示关键凭证并关联存证。'
+              },
+              {
+                tag: '后续设想 · 未上线',
+                title: '4:3 分歧与回避',
+                text: '高分歧案不扣分，补回避换单。'
+              },
+              {
+                tag: '后续设想 · 未上线',
+                title: '脱敏共识与回执',
+                text: '给双方判责摘要与结案执行回执。'
+              }
+            ]
+          }
+        ]
+      }
+    ]
   }
 ];

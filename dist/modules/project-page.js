@@ -1,6 +1,7 @@
-import { DETAIL_PROJECTS, FEATURED_PROJECT_BY_SLUG, projectPath, projectIndexPath } from '../data/featured-projects.js?v=20261225-v60.25';
+import { DETAIL_PROJECTS, FEATURED_PROJECT_BY_SLUG, projectPath, projectIndexPath } from '../data/featured-projects.js?v=20261225-v60.26';
 import { chevronIcon, hydrateChevronIcons } from './chevron-icon.js?v=arrow-icons-20261130-1';
 import { renderWanjiDesignSystem } from './wanji-ds-renderer.js?v=20261224-v60.22';
+import { renderXftVisual } from './xiaofating-renderer.js?v=20261225-v60.26';
 
 const ROOT_PREFIX = '../../';
 
@@ -175,6 +176,9 @@ function renderBlock(block, project, mediaById) {
   if (!block || typeof block !== 'object') return '';
   if (block.type === 'design-system-showcase' && block.id === 'wanji-miniprogram-ds') {
     return renderWanjiDesignSystem({ prefix: ROOT_PREFIX, mode: 'page' });
+  }
+  if (block.type === 'custom-visual' && block.id) {
+    return renderXftVisual(block.id, { prefix: ROOT_PREFIX });
   }
   if (block.type === 'text') {
     return `<div class="project-block-text">${(block.paragraphs || []).map((paragraph) => `<p>${escapeHTML(paragraph)}</p>`).join('')}</div>`;
