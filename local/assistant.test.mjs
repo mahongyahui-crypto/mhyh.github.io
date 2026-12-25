@@ -1,0 +1,49 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {answer} from './assistant.mjs';
+const run=(data,send)=>answer(data,'test-value',new AbortController().signal,send);
+const success=value=>Response.json({choices:[{finish_reason:'stop',message:{content:JSON.stringify(value)}}]});
+test('only published portfolio links and public facts, never private fields or arbitrary URLs',async()=>{
+  const result=await run({mode:'chat',message:'介绍ERP',history:[{question:'项目',answer:'ERP'}]},async(url,init)=>{
+    assert.equal(url,'https://api.deepseek.com/chat/completions');
+    const req=JSON.parse(init.body);
+    assert.equal(req.model,'deepseek-flash');
+    assert.equal(req.messages.length,2);
+    assert.doesNotMatch(init.body,/test-value|@qq.com|enterprise-finance|recycling-order-app|review-only/);
+    assert.equal(JSON.parse(req.messages[1].content).过往对话.length,1);
+    return success({answer:'示例',sources:['wanji-erp','private-mall','https://example.org/'],extra:'ignored'});
+  });
+  assert.deepEqual(result.body,{answer:'示例',sources:[{title:'企业级 ERP 视觉升级',href:'/projects/wanji-erp/'}]});
+});
+test('report uses the local scoring engine and cannot replace its score',async()=>{
+  const jd='要求 3 年以上 UI 设计经验，负责 ERP 后台与 Figma 组件库。';
+  const result=await run({mode:'report',jd,score:1234},async(url,init)=>{
+    const content=JSON.parse(JSON.parse(init.body).messages[1].content);
+    assert.equal(content.岗位描述,jd);
+    assert.notEqual(content.本地规则参考.分数,1234);
+    return success({strength:'一',gap:'二',question:'三',score:1234});
+  });
+  assert.equal(result.status,200);
+  assert.equal(result.body.score,undefined);
+  const follow=await run({mode:'chat',jd,message:'你刚才说的是什么？',report:result.body},async(url,init)=>{
+    const content=JSON.parse(JSON.parse(init.body).messages[1].content);
+    assert.equal(content.上次解读供追问参考.待核实,'二');
+    return success({answer:'项目经验'});
+  });
+  assert.equal(follow.status,200);
+});
+test('reject invalid inputs before calling the provider',async()=>{
+  for(const data of [{mode:'report',jd:''},{mode:'chat',message:'a'.repeat(601)},{mode:'other'},null]){
+    assert.equal((await run(data,()=>assert.fail())).status,400);
+  }
+});
+test('upstream errors are sanitized, missing output and timeouts are failures',async()=>{
+  const data={mode:'chat',message:'你好'};
+  for(const status of [401,402,429,500]){
+    const result=await run(data,async()=>new Response('secret',{status}));
+    assert.equal(result.status,status);
+    assert.doesNotMatch(result.body.error,/secret/);
+  }
+  assert.equal((await run(data,async()=>success({answer:''}))).status,502);
+  assert.equal((await run(data,async()=>{throw Error()})).status,504);
+});

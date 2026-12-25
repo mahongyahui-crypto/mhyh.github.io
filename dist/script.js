@@ -793,6 +793,7 @@ function renderMatchResult(jd, shouldScroll = true) {
       : '';
   }
   lastAnalyzedJD = jd;
+  matchResult.dispatchEvent(new CustomEvent('portfolio:matched', { detail: { jd } }));
   trackEvent('jd_analysis_complete', { page_id: 'portfolio', section_id: 'match', valid_requirement_count: result.validRequirementCount, score_available: result.score !== null });
   window.requestAnimationFrame(() => matchResult.classList.add('is-ready'));
   if (shouldScroll) matchResult.scrollIntoView({ behavior: 'smooth', block: 'nearest' });

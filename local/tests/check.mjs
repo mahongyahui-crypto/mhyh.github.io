@@ -1,0 +1,38 @@
+import {chromium} from 'playwright-core'
+import assert from 'node:assert/strict'
+const url='http://127.0.0.1:4198'
+const browser=await chromium.launch({channel:'chrome',headless:true})
+try {
+ const p=await browser.newPage({viewport:{width:390,height:844},isMobile:true,hasTouch:true})
+ p.setDefaultTimeout(5000)
+ p.on('pageerror',e=>console.error(e.message))
+ await p.goto(url+'/setup')
+ await p.screenshot({path:'config.png'})
+ let connected=false
+ await p.route('**/api/status',r=>r.fulfill({json:{configured:connected}}))
+ await p.route('**/api/setup',r=>{connected=!!r.request().postDataJSON().key;return r.fulfill({json:{message:'test'}})})
+ await p.route('**/api/assistant',r=>r.fulfill({json:{answer:'测试',strength:'测试',gap:'测试',question:'测试'}}))
+ await p.fill('#key','test-only-123456789')
+ await p.tap('form button:first-of-type')
+ await p.tap('#verify')
+ await p.waitForFunction(()=>document.querySelector('#result').textContent.includes('岗位解读已生成'))
+ await p.tap('#clear')
+ await p.waitForSelector('#verify',{state:'hidden'})
+ console.log('setup OK')
+ await p.goto(url)
+ await p.waitForTimeout(900)
+ await p.screenshot({path:'mobile-home.png'})
+ await p.tap('#aiLaunch')
+ await p.tap('.ai-links a[href="#match"]')
+ await p.waitForTimeout(1100)
+ await p.tap('[data-sample-jd="erp-ui"]')
+ await p.waitForTimeout(1400)
+ await p.screenshot({path:'natural.png'})
+ console.log('report y',await p.locator('#aiGenerate').boundingBox())
+ await p.tap('#aiGenerate')
+ await p.waitForSelector('#aiFollow')
+ await p.tap('#aiFollow')
+ await p.tap('.ai-links a[href="#contact"]')
+ await p.waitForTimeout(1400)
+ console.log('contact',await p.locator('#contactToggle').boundingBox())
+}finally{await browser.close()}

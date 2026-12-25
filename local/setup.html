@@ -1,0 +1,49 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>本机连接 DeepSeek · Harper Ma</title>
+<style>
+*{box-sizing:border-box}body{font:16px/1.65 'PingFang SC',sans-serif;color:#111;margin:0;padding:clamp(24px,8vh,88px) 22px}
+main{max-width:510px;margin:auto}header{font:13px monospace;letter-spacing:.05em;padding-bottom:20px;border-bottom:1px solid #ccc}h1{font-size:30px;line-height:1.25;margin:36px 0 16px}p{color:#494947}a{color:inherit;text-underline-offset:4px}label{display:block;font-weight:600}input,button{font:inherit;border-radius:12px;padding:12px 16px}input{display:block;width:100%;margin:8px 0 14px;border:1px solid #858580}button{background:#111;color:white;border:0;cursor:pointer}button+button{background:#eee;color:#111;margin-left:8px}button:disabled{opacity:.65}form{margin:26px 0}small{display:block;font-size:14px;margin:18px 0;color:#555552}output{display:block;margin:18px 0;font-weight:600}
+output,#result{white-space:pre-wrap;overflow-wrap:anywhere}#result{font-size:15px}#verify{margin-bottom:18px}button{margin-top:6px}</style><main><header>HARPER MA &nbsp; / &nbsp; 本机预览</header><h1>连接 DeepSeek</h1>
+<p>在 <a href="https://platform.deepseek.com/api_keys" target="_blank" rel="noopener noreferrer">DeepSeek 开放平台</a> 创建 API Key，复制后粘贴到下方。密钥只保存在这次本机服务的内存里，断开连接或停止服务后清除。</p>
+<form autocomplete="off"><label for="key">DeepSeek API Key</label><input type="password" autocomplete="off" id="key" spellcheck="false" placeholder="粘贴完整密钥" required maxlength="200" minlength="16">
+<button>验证并连接</button><button type="button" id="clear" hidden>断开连接</button>
+<output aria-live="polite"></output></form>
+<small>验证时只向 DeepSeek 查询余额是否可用。发送提问或生成岗位解读时，相关内容会传给 DeepSeek，按实际用量计费。每次启动最多允许 40 次模型请求。</small>
+<section id="tests" hidden><button id="verify" type="button">测试两个功能</button>
+<small>将使用公开案例提问，并解读一份示例 ERP 岗位。最多调用两次，按量计费。</small>
+<p id="result" role="status"></p></section><a href="/">打开本地个人站 →</a></main>
+<script nonce="NONCE">
+const form=document.querySelector('form'), field=document.querySelector('input'), output=document.querySelector('output'), clear=document.querySelector('#clear');
+async function check(){
+ const {configured}=await (await fetch('/api/status')).json();
+ clear.hidden=!configured;
+ document.querySelector('#tests').hidden=!configured;
+ if(configured&&!output.textContent) output.textContent='已配置。可返回个人站体验。';
+}
+async function connect(key){
+ field.value='';output.textContent='正在验证…';for(const b of form.querySelectorAll('button')) b.disabled=true;
+ try{
+ const res=await fetch('/api/setup',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({key})});
+ const value=await res.json();output.textContent=value.message||value.error;await check();
+ }catch{output.textContent='请重新启动本地预览后重试。'}
+ finally{for(const b of form.querySelectorAll('button')) b.disabled=false}
+}
+form.onsubmit=e=>{e.preventDefault();connect(field.value.trim())};clear.onclick=()=>connect('');check();
+const verify=document.querySelector('#verify'),result=document.querySelector('#result');
+verify.onclick=async()=>{
+ verify.disabled=true;
+ result.textContent='正在测试 AI 分身…';
+ const call=async data=>{
+  const reply=await fetch('/api/assistant',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});
+  const body=await reply.json();
+  if(!reply.ok)throw Error(body.error||'连接失败，请稍后重试。');
+  return body;
+ };
+ try{
+  const chat=await call({mode:'chat',message:'雅卉在 ERP 改版中做了哪些工作？请给出一个例子。'});
+  result.textContent='AI 分身已回复\n'+chat.answer+'\n\n正在测试岗位解读…';
+  const job=await call({mode:'report',jd:'招聘 ERP 产品设计师，负责后台工作台、库存列表和数据看板的体验设计。要求 3 年以上 UI 设计经验，熟悉 Figma 组件库，具有研发协作经验，具备团队管理经验优先。'});
+  result.textContent='AI 分身已回复\n'+chat.answer+'\n\n岗位解读已生成\n'+job.strength+'\n'+job.gap+'\n'+job.question;
+ }catch(e){result.textContent=result.textContent.split('正在测试')[0]+'测试未完成。'+e.message}
+ finally{verify.disabled=false}
+};
+</script></html>

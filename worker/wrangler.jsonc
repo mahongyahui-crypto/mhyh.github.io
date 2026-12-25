@@ -1,0 +1,8 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "portfolio-ai",
+  "main": "./index.js",
+  "compatibility_date": "2026-12-25",
+  "observability": { "enabled": true },
+  "secrets": { "required": ["DEEPSEEK_API_KEY"] }
+}
