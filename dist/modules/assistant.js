@@ -166,75 +166,287 @@ input.onkeydown=e=>{
   }
 };
 $('aiPrompts').querySelectorAll('button').forEach(b=>b.onclick=()=>ask(b.textContent));
-function reset(next){
-  reportRequest?.abort();
-  reportRequest=null;
-  if(current===job&&chat.open) chat.close();
-  job=newThread();
-  jd=next;
-  report=null;
-  $('matchResult')?.classList.remove('has-ai-report');
-  const badge=$('reportModeBadge');
-  if(badge) badge.textContent='本地五维';
-  $('aiReport').hidden=!jd;
-  output.replaceChildren();
-  $('aiReportSources')?.replaceChildren();
-  const footer=$('aiReportFooter');
-  if(footer) footer.hidden=true;
-  reportStatus.textContent='';
-  $('aiFollow').hidden=true;
-  generate.hidden=!jd;
-  generate.disabled=false;
-  generate.textContent='生成 AI 解读';
-  $('aiNotice').textContent='点击右上角「生成 AI 解读」，由 DeepSeek 结合公开作品集输出匹配依据、待核实项与面试追问（发送前请移除敏感信息）。';
+const cleanMd = s => String(s||'').replace(/\*\*(.*?)\*\*/g,'$1').replace(/__(.*?)__/g,'$1').replace(/`([^`]+)`/g,'$1').trim();
+const DIM_META = [
+  { key:'professional', label:'专业技能匹配', shortLabel:'专业技能' },
+  { key:'project', label:'项目经验匹配', shortLabel:'项目经验' },
+  { key:'responsibility', label:'岗位职责匹配', shortLabel:'岗位职责' },
+  { key:'industry', label:'行业背景匹配', shortLabel:'行业背景' },
+  { key:'constraint', label:'任职条件匹配', shortLabel:'任职条件' }
+];
+const STATUS_BADGE = { supported:'符合', pending:'待核实', unmet:'不满足' };
+let localSnap = null;
+
+function levelTone(level, score, blocked) {
+  if (blocked || level === '硬性条件受限' || level === '匹配度偏低' || (typeof score === 'number' && score < 55)) return 'reject';
+  if (level === '谨慎评估' || (typeof score === 'number' && score < 75)) return 'warn';
+  return 'high';
 }
-$('matchResult').addEventListener('portfolio:matched',e=>reset(e.detail.jd));
-$('jdInput').addEventListener('input',()=>{
-  if(jd&&$('jdInput').value.trim()!==jd) reset('');
-});
-generate.onclick=async()=>{
-  if(!jd||reportRequest) return;
-  if(jd.length>6000){reportStatus.textContent='岗位描述超过 6000 字，请精简后重新匹配。';return}
-  const controller=reportRequest=new AbortController();
-  generate.disabled=true;
-  generate.textContent='正在解读…';
-  reportStatus.textContent='DeepSeek 正在对照岗位要求与项目经历…';
-  try{
-    const data=await request({mode:'report',jd},controller.signal);
-    if(controller.signal.aborted) return;
-    report=data;
-    job=newThread();
-    output.replaceChildren();
-    for(const [k,label] of [['strength','匹配依据'],['gap','需要核实'],['question','面试追问']]) {
-      const row=create('div','','ai-verdict-row');
-      row.append(create('h4',label),create('p',data[k]));
-      output.append(row);
-    }
-    const sourcesBox=$('aiReportSources');
-    if(sourcesBox) {
-      sourcesBox.replaceChildren();
-      sources(sourcesBox,data.sources);
-    } else {
-      sources(output,data.sources);
-    }
-    const footer=$('aiReportFooter');
-    if(footer) footer.hidden=false;
-    $('aiFollow').hidden=false;
-    $('matchResult')?.classList.add('has-ai-report');
-    const badge=$('reportModeBadge');
-    if(badge) badge.textContent='DeepSeek AI · 五维';
-    $('aiNotice').textContent='DeepSeek 基于公开资料生成，仅供参考。';
-    reportStatus.textContent='';
-    generate.textContent='重新解读';
-  }catch(err){
-    if(controller.signal.aborted)return;
-    errorMessage(reportStatus,err);
-    if(report)reportStatus.prepend('已保留上次解读。');
-    generate.textContent='重试解读';
-  }finally{
-    if(reportRequest===controller){reportRequest=null;generate.disabled=false}
+
+function renderVerdictRows(items) {
+  output.replaceChildren();
+  for (const [label, text] of items) {
+    if (!text) continue;
+    const row = create('div', '', 'ai-verdict-row');
+    row.append(create('h4', label), create('p', text));
+    output.append(row);
   }
-};
+}
+
+function renderEvidenceList(items) {
+  const list = $('unifiedEvidenceList');
+  if (!list) return;
+  list.replaceChildren();
+  if (!items?.length) {
+    list.append(create('p', '当前岗位描述较简短，可展开下方逐条对照查看明细。', 'match-evidence-empty'));
+    return;
+  }
+  for (const item of items) {
+    const row = create('div', '', `match-evidence-item is-${item.status || 'pending'}`);
+    const badge = create('span', STATUS_BADGE[item.status] || '对照', `evidence-pill is-${item.status || 'pending'}`);
+    const req = create('strong', cleanMd(item.requirement), 'evidence-req');
+    const proof = create('p', cleanMd(item.proof), 'evidence-proof');
+    row.append(badge, req, proof);
+    list.append(row);
+  }
+  const meta = $('evidenceMeta');
+  if (meta) meta.textContent = `共 ${items.length} 条关键对照`;
+}
+
+function buildLocalEvidence(localResult) {
+  if (!localResult) return [];
+  const items = [];
+  const seen = new Set();
+  const push = (status, requirement, proof) => {
+    const req = cleanMd(requirement);
+    if (!req || seen.has(req) || items.length >= 5) return;
+    seen.add(req);
+    items.push({ status, requirement: req, proof: cleanMd(proof) || '详见下方原文逐条对照。' });
+  };
+  const reqs = localResult.requirements || [];
+  for (const r of reqs.filter(x => x.status === 'unmet')) {
+    push('unmet', r.normalized_requirement || r.raw_text, r.explanation || '公开资料中未满足该项要求。');
+  }
+  for (const r of reqs.filter(x => x.status === 'pending')) {
+    push('pending', r.normalized_requirement || r.raw_text, r.explanation || '公开资料未明确说明，建议面试核实。');
+  }
+  for (const r of reqs.filter(x => x.status === 'supported')) {
+    const firstProof = r.matched_evidence?.[0]?.title ? `关联经历：${r.matched_evidence[0].title}。${r.explanation || ''}` : (r.explanation || '公开作品集与经历中有对应实践支持。');
+    push('supported', r.normalized_requirement || r.raw_text, firstProof);
+  }
+  return items;
+}
+
+const LOCAL_CASE_LINKS = [
+  { match: /ERP|企业版/i, title: '企业级 ERP 视觉升级', href: '/projects/wanji-erp/' },
+  { match: /Skill|规范|组件库/i, title: '设计系统与 AI Skill', href: '/projects/wanji-ui-skill/' },
+  { match: /餐饮|SaaS|门店进销存/i, title: '餐饮 SaaS 管理系统', href: '/projects/chaozhanggui-saas/' },
+  { match: /连锁|门店.*App|万机掌柜/i, title: '连锁门店管理 App', href: '/projects/wanji-app/' },
+  { match: /小程序/i, title: '万机小程序视觉升级', href: '/projects/wanji-miniprogram/' },
+  { match: /客服|CRM|IM/i, title: '客服工作台体验优化', href: '/projects/service-desk/' },
+  { match: /法庭/i, title: '小小法庭体验设计', href: '/projects/xiao-fa-ting/' }
+];
+
+function buildLocalSources(localResult) {
+  const map = new Map();
+  for (const rec of (localResult?.evidenceRecords || [])) {
+    const name = `${rec.project_name || ''} ${rec.work_content || ''}`;
+    for (const item of LOCAL_CASE_LINKS) {
+      if (item.match.test(name) && !map.has(item.href)) {
+        map.set(item.href, { title: item.title, href: item.href });
+        break;
+      }
+    }
+    if (map.size >= 2) break;
+  }
+  return [...map.values()];
+}
+
+function renderScorePanel(score, levelLabel, dims, blocked) {
+  const tone = levelTone(levelLabel, score, blocked);
+  const ring = $('scoreRing');
+  const statusEl = $('scoreStatus');
+  if (ring) {
+    ring.className = `score-ring score-${tone}${blocked ? ' is-blocked' : ''}`;
+    ring.style.setProperty('--score-angle', `${(score ?? 0) * 3.6}deg`);
+  }
+  if (localSnap?.renderScoreNumber) localSnap.renderScoreNumber(score);
+  else if ($('scoreValue')) $('scoreValue').textContent = score ?? '--';
+  if (statusEl) {
+    statusEl.textContent = levelLabel || '已评估';
+    statusEl.className = `score-status is-${tone}${blocked ? ' is-blocked' : ''}`;
+  }
+  if (localSnap?.renderRadarSvg && dims) localSnap.renderRadarSvg(dims);
+}
+
+function renderLoadingState() {
+  const mr = $('matchResult');
+  mr?.classList.add('is-analyzing');
+  mr?.classList.remove('has-ai-report', 'is-fallback');
+  const badge = $('reportModeBadge');
+  if (badge) badge.textContent = 'AI 分析中…';
+  if ($('scoreValue')) $('scoreValue').textContent = '--';
+  if ($('scoreStatus')) {
+    $('scoreStatus').textContent = '分析中';
+    $('scoreStatus').className = 'score-status';
+  }
+  if ($('scoreTitle')) $('scoreTitle').textContent = 'DeepSeek 正在综合评估岗位适配度…';
+  if (localSnap?.renderRadarSvg) {
+    localSnap.renderRadarSvg(DIM_META.map(d => ({ ...d, score: null })));
+  }
+  output.replaceChildren();
+  for (let i = 0; i < 3; i++) {
+    const sk = create('div', '', 'ai-skeleton-row');
+    sk.append(create('span', '', 'ai-skeleton-label'), create('span', '', 'ai-skeleton-line'));
+    output.append(sk);
+  }
+  const evList = $('unifiedEvidenceList');
+  if (evList) {
+    evList.replaceChildren();
+    for (let i = 0; i < 3; i++) {
+      evList.append(create('div', '', 'match-evidence-skeleton'));
+    }
+  }
+  if ($('evidenceMeta')) $('evidenceMeta').textContent = '正在对照公开作品集与真实经历…';
+  if ($('aiReportFooter')) $('aiReportFooter').hidden = true;
+  if ($('aiFollow')) $('aiFollow').hidden = true;
+  reportStatus.textContent = '';
+  generate.disabled = true;
+  generate.textContent = '分析中…';
+}
+
+function renderLocalFallback(reasonText) {
+  if (!localSnap?.localResult) return;
+  const { localResult, localCopy, localLevel } = localSnap;
+  const mr = $('matchResult');
+  mr?.classList.remove('is-analyzing', 'has-ai-report');
+  mr?.classList.add('is-fallback');
+  const badge = $('reportModeBadge');
+  if (badge) badge.textContent = '本地规则兜底';
+  const levelLabel = localResult.blocked ? '硬性条件受限' : localLevel.label;
+  renderScorePanel(localResult.score, levelLabel, localResult.dimensions, localResult.blocked);
+  if ($('scoreTitle')) $('scoreTitle').textContent = localCopy.title;
+  const hitSummary = localResult.matchedItems.length
+    ? `公开资料支持 ${localResult.matchedItems.length} 项岗位要求，涵盖：${localResult.matchedItems.slice(0, 4).map(cleanMd).join('、')}${localResult.matchedItems.length > 4 ? '等' : ''}。`
+    : '当前岗位描述与公开经历的显性重合较少，建议结合下方逐条对照进一步确认。';
+  const gapParts = [];
+  if (localResult.blocked && localResult.gateReasons?.[0]) gapParts.push(cleanMd(localResult.gateReasons[0]));
+  if (localResult.unmetItems?.length) gapParts.push(`明确不满足：${localResult.unmetItems.slice(0, 3).map(cleanMd).join('、')}`);
+  if (localResult.unknownItems?.length) gapParts.push(`待补充核实：${localResult.unknownItems.slice(0, 3).map(cleanMd).join('、')}`);
+  const gapSummary = gapParts.length ? gapParts.join('；') + '。' : '当前已识别的必备要求均有资料支持，建议面试核实具体业务分工颗粒度。';
+  const questionSummary = localResult.interviewQuestions?.[0]
+    ? cleanMd(localResult.interviewQuestions[0])
+    : '可结合具体业务目标，追问她在主导复杂系统设计重构与研发协作落地中的关键取舍。';
+  renderVerdictRows([
+    ['匹配亮点', hitSummary],
+    ['待核实项', gapSummary],
+    ['面试追问', questionSummary]
+  ]);
+  const sourcesBox = $('aiReportSources');
+  if (sourcesBox) {
+    sourcesBox.replaceChildren();
+    sources(sourcesBox, buildLocalSources(localResult));
+  }
+  if ($('aiReportFooter')) $('aiReportFooter').hidden = false;
+  if ($('aiFollow')) $('aiFollow').hidden = false;
+  renderEvidenceList(buildLocalEvidence(localResult));
+  $('aiNotice').textContent = '当前由本地规则引擎基于公开简历与作品集生成（与 AI 评估同构）。';
+  reportStatus.textContent = reasonText || 'AI 暂不可用，已切换本地规则';
+  generate.disabled = false;
+  generate.textContent = '重试 AI 评估';
+}
+
+function renderAiResult(data) {
+  const mr = $('matchResult');
+  mr?.classList.remove('is-analyzing', 'is-fallback');
+  mr?.classList.add('has-ai-report');
+  const localResult = localSnap?.localResult;
+  const hasAiDims = data.dimensions && Object.values(data.dimensions).some(v => typeof v === 'number');
+  const dims = hasAiDims
+    ? DIM_META.map(d => ({ ...d, score: typeof data.dimensions[d.key] === 'number' ? data.dimensions[d.key] : null }))
+    : localResult?.dimensions;
+  const score = typeof data.score === 'number' ? data.score : (localResult?.score ?? null);
+  const blocked = data.level === '硬性条件受限' || Boolean(!data.level && localResult?.blocked);
+  const levelLabel = data.level || (blocked ? '硬性条件受限' : (localSnap?.localLevel?.label || '已评估'));
+  renderScorePanel(score, levelLabel, dims, blocked);
+  if ($('scoreTitle')) $('scoreTitle').textContent = data.verdict || localSnap?.localCopy?.title || 'AI 岗位适配评估完成';
+  renderVerdictRows([
+    ['匹配亮点', data.strength],
+    ['待核实项', data.gap],
+    ['面试追问', data.question]
+  ]);
+  const sourcesBox = $('aiReportSources');
+  if (sourcesBox) {
+    sourcesBox.replaceChildren();
+    sources(sourcesBox, data.sources?.length ? data.sources : buildLocalSources(localResult));
+  }
+  if ($('aiReportFooter')) $('aiReportFooter').hidden = false;
+  if ($('aiFollow')) $('aiFollow').hidden = false;
+  const evItems = Array.isArray(data.evidence) && data.evidence.length ? data.evidence : buildLocalEvidence(localResult);
+  renderEvidenceList(evItems);
+  const badge = $('reportModeBadge');
+  if (badge) badge.textContent = hasAiDims ? 'DeepSeek AI 评估' : 'DeepSeek AI · 五维';
+  $('aiNotice').textContent = 'DeepSeek 基于公开作品集与真实经历综合生成，仅供参考。';
+  reportStatus.textContent = '';
+  generate.disabled = false;
+  generate.textContent = '重新评估';
+}
+
+async function runEvaluation() {
+  if (!jd || reportRequest) return;
+  if (jd.length > 6000) {
+    renderLocalFallback('岗位描述超过 6000 字，已改用本地规则评估');
+    return;
+  }
+  const controller = reportRequest = new AbortController();
+  renderLoadingState();
+  try {
+    const data = await request({ mode: 'report', jd }, controller.signal);
+    if (controller.signal.aborted) return;
+    report = data;
+    job = newThread();
+    renderAiResult(data);
+  } catch (err) {
+    if (controller.signal.aborted) return;
+    const reason = err?.code === 402
+      ? 'AI 额度不足，已自动切换本地规则'
+      : err?.code === 429
+        ? 'AI 请求频繁，已自动切换本地规则'
+        : 'AI 暂不可用，已自动切换本地规则';
+    renderLocalFallback(reason);
+  } finally {
+    if (reportRequest === controller) {
+      reportRequest = null;
+      generate.disabled = false;
+    }
+  }
+}
+
+function reset(next, snap = null) {
+  reportRequest?.abort();
+  reportRequest = null;
+  if (current === job && chat.open) chat.close();
+  job = newThread();
+  jd = next;
+  report = null;
+  localSnap = snap;
+  if (!jd) {
+    $('matchResult')?.classList.remove('is-analyzing', 'has-ai-report', 'is-fallback');
+    output.replaceChildren();
+    $('unifiedEvidenceList')?.replaceChildren();
+    $('aiReportSources')?.replaceChildren();
+    if ($('aiReportFooter')) $('aiReportFooter').hidden = true;
+    reportStatus.textContent = '';
+    return;
+  }
+  runEvaluation();
+}
+
+$('matchResult').addEventListener('portfolio:matched', e => reset(e.detail.jd, e.detail));
+$('jdInput').addEventListener('input', () => {
+  if (jd && $('jdInput').value.trim() !== jd) reset('');
+});
+generate.onclick = () => runEvaluation();
 $('aiFollow').onclick=()=>show(job);
 
 // Keep the mobile launcher clear of the portfolio's bottom hero action.

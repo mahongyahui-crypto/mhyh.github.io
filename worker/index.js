@@ -19,10 +19,12 @@ const PROJECTS = [
 const PROFILE = {
   name: '马弘雅卉（Harper Ma）',
   positioning: 'UI/UX & Product Designer',
-  experience: '5年+ UI/UX 设计经验，三段正式职位均为 UI 设计师，兼做部分产品设计。',
+  experience: '5年+ UI/UX 设计经验（2021.06 至今），三段正式职位均为 UI 设计师，兼做部分产品设计。',
+  education: '全日制大专（广告设计与制作）',
+  employment: '全职',
   locations: '西安 / 成都 / 远程',
-  direction: 'UI 设计、UX 设计、B 端、SaaS、ERP、后台、连锁门店、多端产品、设计系统和 AI 辅助设计',
-  limitation: '公开资料不把经历换算为正式产品经理任职年限，也不公布薪资、到岗时间和出差意愿。'
+  direction: 'UI 设计、UX 设计、B 端、SaaS、ERP、后台、连锁门店、多端产品、小程序、设计系统和 AI 辅助设计（UI Skill / Codex）',
+  limitation: '学历为全日制大专（如 JD 明确要求本科及以上需如实标记不满足）；公开资料不把经历换算为正式产品经理任职年限，也不公布薪资、到岗时间和出差意愿。'
 };
 
 const rateBuckets = new Map();
@@ -78,7 +80,7 @@ async function callModel(payload, env) {
       thinking: { type: 'disabled' },
       temperature: 0.2,
       response_format: { type: 'json_object' },
-      max_tokens: 850,
+      max_tokens: 1100,
       stream: false,
       messages: payload
     }),
@@ -113,7 +115,7 @@ async function handleAssistant(request, env, origin) {
     ? { 岗位描述: jd, 本地规则参考: localSummary(jd) }
     : { 岗位描述: jd || undefined, 过往对话: history, 当前问题: message, 上次岗位解读: data?.report || undefined };
   const format = mode === 'report'
-    ? '返回 JSON：{"strength":"匹配依据，120字以内","gap":"需要核实或不足，120字以内","question":"一个针对性面试追问，100字以内","sources":["项目 slug"]}。不生成新的百分比分数。'
+    ? '返回 JSON：{"score":0到100整数,"level":"优先沟通|建议沟通|谨慎评估|匹配度偏低|硬性条件受限","verdict":"一句话核心结论，26字以内","dimensions":{"professional":0到100整数或null,"project":0到100整数或null,"responsibility":0到100整数或null,"industry":0到100整数或null,"constraint":0到100整数或null},"strength":"核心匹配亮点，90字以内","gap":"待核实或不足，90字以内","question":"一条针对性面试追问，80字以内","evidence":[{"status":"supported|pending|unmet","requirement":"岗位要求短语，24字以内","proof":"基于公开资料的一句话客观依据，60字以内"}],"sources":["项目 slug"]}。要求：五维分别为专业技能(30%)、项目经验(25%)、岗位职责(25%)、行业背景(10%)、任职条件(10%)，JD 未提及的维度填 null；若明确不满足学历/硬性门槛，constraint 给低分且 level 标为“硬性条件受限”；evidence 给 3 到 5 条最关键对照（优先放不满足和待核实项）。'
     : '返回 JSON：{"answer":"直接回答，180字以内","sources":["项目 slug"]}。';
   let model;
   try { model = await callModel([{ role: 'system', content: `${system}\n${format}` }, { role: 'user', content: JSON.stringify(userContext) }], env); }
@@ -126,7 +128,40 @@ async function handleAssistant(request, env, origin) {
   const sources = Array.isArray(value.sources)
     ? publicProjects().filter((project) => value.sources.includes(project.slug) && allowed.has(project.slug)).slice(0, 2)
     : [];
-  return json({ ...Object.fromEntries(required.map((field) => [field, cleanText(value[field], 1400)])), sources }, 200, origin);
+  if (mode === 'chat') {
+    return json({ answer: cleanText(value.answer, 1400), sources }, 200, origin);
+  }
+  const clampScore = (n) => (typeof n === 'number' && Number.isFinite(n) ? Math.max(0, Math.min(100, Math.round(n))) : null);
+  const rawDims = value.dimensions && typeof value.dimensions === 'object' ? value.dimensions : {};
+  const dimensions = {
+    professional: clampScore(rawDims.professional),
+    project: clampScore(rawDims.project),
+    responsibility: clampScore(rawDims.responsibility),
+    industry: clampScore(rawDims.industry),
+    constraint: clampScore(rawDims.constraint)
+  };
+  const validLevels = new Set(['优先沟通', '建议沟通', '谨慎评估', '匹配度偏低', '硬性条件受限']);
+  const score = clampScore(value.score);
+  const level = validLevels.has(value.level) ? value.level : '';
+  const verdict = cleanText(value.verdict, 120);
+  const validStatuses = new Set(['supported', 'pending', 'unmet']);
+  const evidence = Array.isArray(value.evidence)
+    ? value.evidence
+      .filter((item) => item && validStatuses.has(item.status) && cleanText(item.requirement, 80) && cleanText(item.proof, 180))
+      .slice(0, 6)
+      .map((item) => ({ status: item.status, requirement: cleanText(item.requirement, 80), proof: cleanText(item.proof, 180) }))
+    : [];
+  return json({
+    score,
+    level,
+    verdict,
+    dimensions,
+    strength: cleanText(value.strength, 1400),
+    gap: cleanText(value.gap, 1400),
+    question: cleanText(value.question, 1400),
+    evidence,
+    sources
+  }, 200, origin);
 }
 
 export default {

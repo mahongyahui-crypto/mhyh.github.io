@@ -7,6 +7,7 @@ const projects = CASE_RECORDS.filter(p=>allowed.has(p.slug)&&p.published&&p.deta
   .map(({slug,title,summary,contribution,role,status})=>({slug,title,summary,contribution,role,status}));
 const profile = {
   姓名:RESUME_PROFILE.displayName,英文名:'Harper Ma',经验:RESUME_PROFILE.uiYearsDisplay,
+  学历:RESUME_PROFILE.degreeLabel+'（'+RESUME_PROFILE.major+'）',
   意向地点:RESUME_PROFILE.locations,工作类型:RESUME_PROFILE.employment,
   经历:CAREER_TIMELINE.map(({company,role,display})=>({company,role,display})),
   说明:'三段正式职位均为 UI 设计师，兼做部分产品设计。餐饮 SaaS 负责库存、进销存、桌台管理和扫码点单等模块。当前工作包含 ERP、万机掌柜 App、Figma 规范和 UI Skill。联系方式见网页底部。未公布薪资、到岗时间及出差意愿。',
@@ -22,7 +23,7 @@ function context(jd) {
 const fail=(status,error)=>({status,body:{error}});
 const valid=(s,max)=>typeof s==='string'&&s.trim().length>0&&s.length<=max;
 const formats={
-  report:'结合岗位原文和公开案例进行语义对照。不得生成新分数或替代本地规则，不做录用决定。分别写具体匹配证据、缺口或待核实事项、一个有针对性的面试追问。每项不超过120字。JSON 格式 {"strength":"…","gap":"…","question":"…","sources":[]}',
+  report:'结合岗位原文和公开案例进行客观评估，不做录用决定。返回 JSON：{"score":0到100整数,"level":"优先沟通|建议沟通|谨慎评估|匹配度偏低|硬性条件受限","verdict":"一句话核心结论，26字以内","dimensions":{"professional":0到100整数或null,"project":0到100整数或null,"responsibility":0到100整数或null,"industry":0到100整数或null,"constraint":0到100整数或null},"strength":"核心匹配亮点，90字以内","gap":"待核实或不足，90字以内","question":"一条针对性面试追问，80字以内","evidence":[{"status":"supported|pending|unmet","requirement":"岗位要求短语，24字以内","proof":"基于公开资料的一句话客观依据，60字以内"}],"sources":["项目 slug"]}。五维依次为专业技能(30%)、项目经验(25%)、岗位职责(25%)、行业背景(10%)、任职条件(10%)，JD 未提及的维度填 null；若明确不满足学历/硬性门槛，constraint 给低分且 level 标为“硬性条件受限”；evidence 给 3 到 5 条最关键对照。',
   chat:'先直接回答，再用具体例子说明，尽量在180字以内。若有岗位上下文，围绕它回答追问，不另行打分。JSON 格式 {"answer":"…","sources":[]}'
 };
 export async function answer(data,key,signal,send=fetch) {
@@ -36,7 +37,7 @@ export async function answer(data,key,signal,send=fetch) {
   if(mode==='chat'&&jd&&prior&&!['strength','gap','question'].every(k=>valid(prior[k],1400))) return fail(400,'请重新生成岗位解读。');
   const content={...(mode==='chat'&&jd&&prior?{上次解读供追问参考:{依据:prior.strength,待核实:prior.gap,追问:prior.question}}:{}),...(jd?context(jd):{}),...(mode==='chat'?{过往对话:history,当前问题:message}:{})};
   const request={model:'deepseek-flash',thinking:{type:'disabled'},temperature:0.2,
-    response_format:{type:'json_object'},max_tokens:850,stream:false,
+    response_format:{type:'json_object'},max_tokens:1100,stream:false,
     messages:[{role:'system',content:base+'\n'+formats[mode]},{role:'user',content:JSON.stringify(content)}]};
   let response;
   try{
@@ -56,6 +57,26 @@ export async function answer(data,key,signal,send=fetch) {
     const body=Object.fromEntries(fields.map(k=>[k,value[k].trim()]));
     body.sources=projects.filter(p=>Array.isArray(value.sources)&&value.sources.includes(p.slug))
       .slice(0,2).map(({slug,title})=>({title,href:'/projects/'+slug+'/'}));
+    if(mode==='report') {
+      const clamp=n=>typeof n==='number'&&Number.isFinite(n)?Math.max(0,Math.min(100,Math.round(n))):null;
+      const rawDims=value.dimensions&&typeof value.dimensions==='object'?value.dimensions:{};
+      body.score=clamp(value.score);
+      body.level=['优先沟通','建议沟通','谨慎评估','匹配度偏低','硬性条件受限'].includes(value.level)?value.level:'';
+      body.verdict=valid(value.verdict,120)?value.verdict.trim():'';
+      body.dimensions={
+        professional:clamp(rawDims.professional),
+        project:clamp(rawDims.project),
+        responsibility:clamp(rawDims.responsibility),
+        industry:clamp(rawDims.industry),
+        constraint:clamp(rawDims.constraint)
+      };
+      body.evidence=Array.isArray(value.evidence)
+        ? value.evidence
+            .filter(item=>item&&['supported','pending','unmet'].includes(item.status)&&valid(item.requirement,80)&&valid(item.proof,180))
+            .slice(0,6)
+            .map(item=>({status:item.status,requirement:item.requirement.trim(),proof:item.proof.trim()}))
+        : [];
+    }
     return {status:200,body};
   }catch{return fail(502,'这次回答不完整，请重试。')}
 }

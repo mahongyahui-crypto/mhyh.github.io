@@ -25,7 +25,7 @@
     <link rel="stylesheet" href="styles.css?v=20261225-v60.56" />
     <link rel="stylesheet" href="case-studies-v59.css?v=20261225-v60.55" />
     <link rel="stylesheet" href="hero-about.css?v=20261201-v48-2" />
-    <link rel="stylesheet" href="assistant.css?v=20261225-v60.58" />
+    <link rel="stylesheet" href="assistant.css?v=20261225-v60.59" />
   </head>
   <body>
     <div class="site-shell">
@@ -221,7 +221,7 @@
                 <p class="match-input-error" id="jdError" role="alert" hidden></p>
               </div>
               <button class="button button-primary button-full" id="analyzeBtn" type="button"><span id="analyzeButtonLabel">开始匹配</span> <span data-chevron="right" aria-hidden="true"></span></button>
-              <p class="tool-caption">先在本地评分，生成报告后可选择 AI 解读。</p>
+              <p class="tool-caption">默认由 DeepSeek AI 综合评分与解读；若 AI 暂不可用，自动切换本地规则兜底。</p>
               <div class="fit-rule-strip" aria-label="五维评分权重">
                 <span class="fit-rule-title">REPORT BASIS</span>
                 <span><b>30%</b> 专业技能</span>
@@ -236,85 +236,74 @@
               <div class="match-report-heading">
                 <div class="match-report-title">
                   <span class="section-index">01 / MATCH REPORT</span>
-                  <span class="report-badge" id="reportModeBadge">本地五维</span>
+                  <span class="report-badge" id="reportModeBadge">AI 分析中</span>
                 </div>
                 <div class="match-report-actions">
-                  <button type="button" class="ai-solid" id="aiGenerate" aria-describedby="aiNotice">生成 AI 解读</button>
+                  <span class="report-fallback-hint" id="aiReportStatus" role="status"></span>
+                  <button type="button" class="ai-solid" id="aiGenerate" aria-describedby="aiNotice">重新评估</button>
                 </div>
               </div>
 
-              <div class="match-unified-card">
-                <div class="match-unified-main">
-                  <div class="match-score-bar">
-                    <div class="score-ring" id="scoreRing"><div><strong id="scoreValue">0</strong><span>/ 100</span></div></div>
-                    <div class="match-score-meta">
-                      <div class="match-score-line">
-                        <h3 id="scoreTitle">等待生成简报</h3>
-                        <span class="score-status" id="scoreStatus">等待分析</span>
-                      </div>
-                      <p class="match-score-desc" id="scoreDesc">一次粘贴，一次比对；结果只基于当前已有的简历与作品集资料。</p>
-                    </div>
+              <div class="match-core-grid">
+                <aside class="match-score-col" aria-label="综合评分与五维概览">
+                  <div class="match-score-head">
+                    <div class="score-ring" id="scoreRing"><div><strong id="scoreValue">--</strong><span>/ 100</span></div></div>
+                    <span class="score-status" id="scoreStatus">分析中</span>
                   </div>
-
-                  <div class="result-risk result-risk--inline" id="resultRiskBox" hidden>
-                    <span class="result-risk-label">重点关注</span>
-                    <p id="resultRisk"></p>
+                  <div class="match-radar-box">
+                    <svg id="radarChart" viewBox="-26 -18 352 336" role="img" aria-label="五维匹配雷达图"></svg>
+                    <p class="radar-note">专业30 · 项目25 · 职责25 · 行业10 · 条件10（未提及不计分）</p>
                   </div>
-
-                  <div class="result-hard-gates" id="hardGateSummary" hidden>
-                    <div class="result-hard-gates-heading"><span class="result-label">硬性任职条件</span><span class="result-hard-gates-note" id="hardGateNote">单独核验，不用综合分掩盖</span></div>
-                    <div class="result-hard-gate-list" id="hardGateList"></div>
-                  </div>
-
-                  <section id="aiReport" class="ai-report" aria-labelledby="aiHeading" hidden>
-                    <div class="ai-report-head">
-                      <h3 id="aiHeading">AI 岗位解读</h3>
-                      <p id="aiNotice">点击右上角「生成 AI 解读」，由 DeepSeek 结合公开作品集输出匹配依据、待核实项与面试追问（发送前请移除敏感信息）。</p>
-                    </div>
-                    <div id="aiReportStatus" role="status"></div>
-                    <div id="aiAnalysis"></div>
-                    <div class="ai-report-footer" id="aiReportFooter" hidden>
-                      <div id="aiReportSources"></div>
-                      <button type="button" class="ai-outline" id="aiFollow" hidden>就这个岗位继续问 ↗</button>
-                    </div>
-                  </section>
-                </div>
-
-                <aside class="result-radar-compact" aria-label="五维匹配概览">
-                  <span class="result-label">五维概览</span>
-                  <svg id="radarChart" viewBox="-26 -18 352 336" role="img" aria-label="五维初筛匹配雷达图"></svg>
-                  <span class="score-compare" id="scoreCompare">按五维加权后显示</span>
-                  <p class="radar-note">专业30 · 项目25 · 职责25 · 行业10 · 条件10（未提及不计分）</p>
                 </aside>
+
+                <section id="aiReport" class="match-verdict-col" aria-labelledby="scoreTitle">
+                  <div class="match-verdict-head">
+                    <span class="match-col-kicker" id="aiHeading">核心结论</span>
+                    <h3 id="scoreTitle">正在结合公开经历综合研判…</h3>
+                  </div>
+                  <div id="aiAnalysis" class="match-verdict-rows"></div>
+                  <div class="ai-report-footer" id="aiReportFooter" hidden>
+                    <div id="aiReportSources"></div>
+                    <button type="button" class="ai-outline" id="aiFollow" hidden>就这个岗位继续问 ↗</button>
+                  </div>
+                  <p id="aiNotice" class="match-ai-footnote">基于公开作品集与真实经历综合生成，仅供参考。</p>
+                </section>
               </div>
 
-              <div class="result-trace">
-                <details>
-                  <summary><span class="trace-summary-title">逐项证据与关键词对照</span><span class="trace-summary-note">查看 JD 逐条对照、需求标签与关联项目原文</span><span id="resumeTraceCount"></span></summary>
-                  <div class="trace-drawer-body">
-                    <div class="result-signals-card" id="resultSignalsCard">
-                      <div class="signal-group" id="gapGroupUnmet" hidden>
-                        <b class="gap-heading is-critical">不满足要求</b>
-                        <div class="gap-list" id="gapSkills"></div>
+              <section class="match-evidence-zone" aria-labelledby="evidenceZoneTitle">
+                <div class="match-evidence-head">
+                  <h4 id="evidenceZoneTitle">评估依据</h4>
+                  <span class="match-evidence-meta" id="evidenceMeta">基于岗位要求与真实项目关键对照</span>
+                </div>
+                <div class="match-evidence-list" id="unifiedEvidenceList"></div>
+
+                <div class="result-trace">
+                  <details>
+                    <summary><span class="trace-summary-title">查看完整 JD 原文逐条对照</span><span class="trace-summary-note">展开本地逐句拆解、需求标签与关联项目原文</span><span id="resumeTraceCount"></span></summary>
+                    <div class="trace-drawer-body">
+                      <div class="result-signals-card" id="resultSignalsCard">
+                        <div class="signal-group" id="gapGroupUnmet" hidden>
+                          <b class="gap-heading is-critical">不满足要求</b>
+                          <div class="gap-list" id="gapSkills"></div>
+                        </div>
+                        <div class="signal-group" id="gapGroupPending" hidden>
+                          <b class="gap-heading is-unknown">待补充核验</b>
+                          <div class="gap-list" id="unknownSkills"></div>
+                        </div>
+                        <div class="signal-group" id="gapGroupMatched">
+                          <b class="gap-heading is-hit">已符合要求</b>
+                          <div class="chip-list" id="matchedSkills"></div>
+                        </div>
+                        <div class="signal-group" id="gapGroupBonus" hidden>
+                          <b class="gap-heading is-bonus">优先 / 加分项</b>
+                          <div class="chip-list" id="bonusSkills"></div>
+                        </div>
                       </div>
-                      <div class="signal-group" id="gapGroupPending" hidden>
-                        <b class="gap-heading is-unknown">待补充核验</b>
-                        <div class="gap-list" id="unknownSkills"></div>
-                      </div>
-                      <div class="signal-group" id="gapGroupMatched">
-                        <b class="gap-heading is-hit">已符合要求</b>
-                        <div class="chip-list" id="matchedSkills"></div>
-                      </div>
-                      <div class="signal-group" id="gapGroupBonus" hidden>
-                        <b class="gap-heading is-bonus">优先 / 加分项</b>
-                        <div class="chip-list" id="bonusSkills"></div>
-                      </div>
+                      <div class="trace-content" id="resumeTrace"></div>
                     </div>
-                    <div class="trace-content" id="resumeTrace"></div>
-                  </div>
-                </details>
-              </div>
-              <div class="result-tip" id="resultTipBox" hidden><span class="tip-title">初筛提示</span><div class="result-tip-body"><p id="resultTip"></p><ul class="interview-question-list" id="interviewQuestions"></ul></div></div>
+                  </details>
+                </div>
+              </section>
           </div>
         </section>
 
@@ -621,8 +610,8 @@
         <p id="aiPrivacy">问题与近期对话将发送给 DeepSeek，请勿填写隐私信息。回答仅供参考。</p>
       </div>
     </dialog>
-    <script type="module" src="modules/assistant.js?v=20261225-v60.58"></script>
-    <script type="module" src="script.js?v=20261225-v60.58"></script>
+    <script type="module" src="modules/assistant.js?v=20261225-v60.59"></script>
+    <script type="module" src="script.js?v=20261225-v60.59"></script>
     <script type="module" src="modules/hero-about-layout.js?v=20261201-v48-2"></script>
   </body>
 </html>

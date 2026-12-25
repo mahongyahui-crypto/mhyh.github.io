@@ -716,26 +716,20 @@ function renderMatchResult(jd, shouldScroll = true) {
   }
   const level = resultLevelV3(result.score);
   const scoreTone = result.blocked ? 'reject' : level.tone;
-  scoreRing.className = `score-ring score-${scoreTone}${result.blocked ? ' is-blocked' : ''}`;
-  scoreRing.style.setProperty('--score-angle', `${(result.score ?? 0) * 3.6}deg`);
-  animateNumber(scoreValue, result.score);
-  scoreTitle.textContent = copy.title;
-  scoreDesc.textContent = copy.desc;
-  const resultStatus = result.blocked ? '硬性条件需单独核验' : level.label;
-  scoreStatus.textContent = resultStatus;
-  scoreStatus.className = `score-status is-${scoreTone}${result.blocked ? ' is-blocked' : ''}`;
+  if (scoreDesc) scoreDesc.textContent = copy.desc;
   const scoreMeta = `支持 ${result.ratios.supported ?? '—'}% · 待核实 ${result.ratios.pending ?? '—'}% · 不满足 ${result.ratios.unmet ?? '—'}%`;
-  scoreCompare.textContent = result.score === null
-    ? `有效必备要求 ${result.validRequirementCount} 项 · 未生成综合百分比`
-    : scoreMeta;
-  radarChart.innerHTML = renderRadar(result.dimensions);
+  if (scoreCompare) {
+    scoreCompare.textContent = result.score === null
+      ? `有效必备要求 ${result.validRequirementCount} 项 · 未生成综合百分比`
+      : scoreMeta;
+  }
   if (dimensionCards) dimensionCards.innerHTML = renderDimensionCards(result.dimensions);
   const cleanChip = (item) => String(item || '').replace(/\*\*(.*?)\*\*/g, '$1').replace(/__(.*?)__/g, '$1').replace(/`([^`]+)`/g, '$1').trim();
-  matchedSkills.innerHTML = result.matchedItems.length ? result.matchedItems.map((item) => `<span class="skill-chip">${escapeHTML(cleanChip(item))}</span>`).join('') : '<span class="signal-empty">暂未命中显性必备项</span>';
-  gapSkills.innerHTML = result.unmetItems.map((item) => `<span class="gap-item">${escapeHTML(cleanChip(item))}</span>`).join('');
-  unknownSkills.innerHTML = result.unknownItems.map((item) => `<span class="gap-item is-unknown">${escapeHTML(cleanChip(item))}</span>`).join('');
+  if (matchedSkills) matchedSkills.innerHTML = result.matchedItems.length ? result.matchedItems.map((item) => `<span class="skill-chip">${escapeHTML(cleanChip(item))}</span>`).join('') : '<span class="signal-empty">暂未命中显性必备项</span>';
+  if (gapSkills) gapSkills.innerHTML = result.unmetItems.map((item) => `<span class="gap-item">${escapeHTML(cleanChip(item))}</span>`).join('');
+  if (unknownSkills) unknownSkills.innerHTML = result.unknownItems.map((item) => `<span class="gap-item is-unknown">${escapeHTML(cleanChip(item))}</span>`).join('');
   const bonusItems = [...result.bonusItems.map((item) => `已支持 · ${cleanChip(item)}`), ...result.bonusPendingItems.map((item) => `待核实 · ${cleanChip(item)}`)];
-  bonusSkills.innerHTML = bonusItems.map((item) => `<span class="skill-chip bonus-chip">${escapeHTML(item)}</span>`).join('');
+  if (bonusSkills) bonusSkills.innerHTML = bonusItems.map((item) => `<span class="skill-chip bonus-chip">${escapeHTML(item)}</span>`).join('');
   if (gapGroupUnmet) gapGroupUnmet.hidden = result.unmetItems.length === 0;
   if (gapGroupPending) gapGroupPending.hidden = result.unknownItems.length === 0;
   if (gapGroupMatched) gapGroupMatched.hidden = false;
@@ -776,25 +770,41 @@ function renderMatchResult(jd, shouldScroll = true) {
   });
   const topRisk = result.risks[0] || '';
   if (resultRiskBox) resultRiskBox.hidden = !topRisk;
-  resultRisk.textContent = topRisk;
+  if (resultRisk) resultRisk.textContent = topRisk;
   const hasActionableTip = Boolean(result.blocked || result.unmetItems.length || result.dataGaps.length || result.interviewQuestions.length || result.score === null);
   if (resultTipBox) resultTipBox.hidden = !hasActionableTip;
-  resultTip.textContent = result.blocked
-    ? result.gateReasons[0]
-    : result.unmetItems[0]
-      ? `优先核对：${result.unmetItems[0]}。`
-      : result.dataGaps[0]
-        ? `优先补充：${result.dataGaps[0]}。`
-        : result.score === null
-          ? '有效要求过少，暂不生成综合百分比。'
-          : '';
+  if (resultTip) {
+    resultTip.textContent = result.blocked
+      ? result.gateReasons[0]
+      : result.unmetItems[0]
+        ? `优先核对：${result.unmetItems[0]}。`
+        : result.dataGaps[0]
+          ? `优先补充：${result.dataGaps[0]}。`
+          : result.score === null
+            ? '有效要求过少，暂不生成综合百分比。'
+            : '';
+  }
   if (interviewQuestions) {
     interviewQuestions.innerHTML = result.interviewQuestions.length
       ? result.interviewQuestions.map((question) => `<li>${escapeHTML(question)}</li>`).join('')
       : '';
   }
   lastAnalyzedJD = jd;
-  matchResult.dispatchEvent(new CustomEvent('portfolio:matched', { detail: { jd } }));
+  matchResult.dispatchEvent(new CustomEvent('portfolio:matched', {
+    detail: {
+      jd,
+      localResult: result,
+      localCopy: copy,
+      localLevel: level,
+      scoreTone,
+      renderRadarSvg: (dims) => {
+        if (radarChart) radarChart.innerHTML = renderRadar(dims);
+      },
+      renderScoreNumber: (val) => {
+        if (scoreValue) animateNumber(scoreValue, val);
+      }
+    }
+  }));
   trackEvent('jd_analysis_complete', { page_id: 'portfolio', section_id: 'match', valid_requirement_count: result.validRequirementCount, score_available: result.score !== null });
   window.requestAnimationFrame(() => matchResult.classList.add('is-ready'));
   if (shouldScroll) matchResult.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
