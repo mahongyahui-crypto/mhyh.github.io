@@ -20,6 +20,9 @@
   inset: 0 0 auto;
   height: var(--hero-front-height);
   min-height: 0;
+  transform: translateZ(1px);
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
 }
 
 #home #heroLens #heroFlipCard > .hero-about-face {
@@ -37,6 +40,44 @@
   padding-block: clamp(24px, 2.8vw, 44px);
   padding-inline: max(var(--about-inset), var(--about-nav-inset)) var(--about-inset);
   container: hero-about / inline-size;
+  transform: rotateX(180deg) translateZ(1px);
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+}
+
+/* Prevent iOS Safari WebKit 3D compositing bleed-through where front-face
+   buttons/titles with nested transforms paint upside-down over the back face. */
+#home #heroLens.is-flipping .hero-front-face .hero-content,
+#home #heroLens.is-flipping .hero-front-face .hero-title,
+#home #heroLens.is-flipping .hero-front-face .title-base,
+#home #heroLens.is-flipping .hero-front-face .title-middle,
+#home #heroLens.is-flipping .hero-front-face .title-signature {
+  transform-style: flat;
+}
+
+#home #heroLens .hero-front-face :is(.hero-lens-base, .hero-content, .hero-lens-bottomline, .hero-lens-actions, .hero-lens-actions a, .hero-mobile-flip-btn) {
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+}
+
+#home #heroLens #heroFlipCard:not(.is-flipped) > .hero-front-face {
+  opacity: 1;
+  transition: opacity 45ms linear 92ms;
+}
+
+#home #heroLens #heroFlipCard:not(.is-flipped) > .hero-about-face {
+  opacity: 0;
+  transition: opacity 35ms linear 75ms;
+}
+
+#home #heroLens #heroFlipCard.is-flipped > .hero-front-face {
+  opacity: 0;
+  transition: opacity 35ms linear 75ms;
+}
+
+#home #heroLens #heroFlipCard.is-flipped > .hero-about-face {
+  opacity: 1;
+  transition: opacity 45ms linear 92ms;
 }
 
 #home #heroLens:not(.is-flipping) #heroFlipCard > .hero-face[aria-hidden="true"] {
@@ -401,7 +442,8 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  #home #heroLens.hero-lens.is-flipping {
+  #home #heroLens.hero-lens.is-flipping,
+  #home #heroLens #heroFlipCard > .hero-face {
     transition: none;
   }
 }
