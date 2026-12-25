@@ -47,17 +47,8 @@ export function initHeroLens(root = document.querySelector('#heroLens')) {
   let mobilePeekDelay = 0;
   let mobilePeekFrame = 0;
   let mobilePeekActive = false;
-  const PEEK_SESSION_KEY = 'hero_mobile_peek_seen';
-  const hasSeenMobilePeek = () => {
-    try { return window.sessionStorage?.getItem(PEEK_SESSION_KEY) === '1'; }
-    catch { return false; }
-  };
-  const markMobilePeekSeen = () => {
-    mobilePeekPlayed = true;
-    try { window.sessionStorage?.setItem(PEEK_SESSION_KEY, '1'); }
-    catch {}
-  };
-  let mobilePeekPlayed = hasSeenMobilePeek();
+  let mobilePeekPlayed = false;
+  let wasHeroOutOfView = false;
 
   const isMobileLensMode = () => !finePointer.matches || window.innerWidth <= 768;
 
@@ -86,7 +77,8 @@ export function initHeroLens(root = document.querySelector('#heroLens')) {
       if (!rect) return;
       const peakRadius = Math.max(108, getResponsiveRadius(rect) * 0.96);
       if (peakRadius <= 12) return;
-      markMobilePeekSeen();
+      mobilePeekPlayed = true;
+      wasHeroOutOfView = false;
       mobilePeekActive = true;
       const startTime = performance.now();
       const duration = 1850;
@@ -246,7 +238,7 @@ export function initHeroLens(root = document.querySelector('#heroLens')) {
 
   const beginTouchPointer = (event) => {
     cancelMobilePeek();
-    markMobilePeekSeen();
+    wasHeroOutOfView = false;
     if (event.target.closest('a, button')) return;
     if (event.pointerType !== 'touch' || flipped || reducedMotion.matches) return;
     touchPointerId = event.pointerId;
@@ -365,7 +357,6 @@ export function initHeroLens(root = document.querySelector('#heroLens')) {
     const nextFlipped = Boolean(nextValue);
     if (flipped === nextFlipped) return;
     cancelMobilePeek();
-    markMobilePeekSeen();
     flipped = nextFlipped;
     closePointerLens({ immediate: true, resetPosition: true });
     flipCard.classList.toggle('is-flipped', flipped);
@@ -426,7 +417,13 @@ export function initHeroLens(root = document.querySelector('#heroLens')) {
   });
 
   document.querySelectorAll('.nav a[href="#home"], .brand[href="#top"]').forEach((link) => {
-    link.addEventListener('click', () => setFlipped(false));
+    link.addEventListener('click', () => {
+      setFlipped(false);
+      mobilePeekPlayed = false;
+      wasHeroOutOfView = false;
+      cancelMobilePeek({ clearLens: true });
+      scheduleMobilePeek(520);
+    });
   });
 
   const handleScroll = () => {
@@ -434,6 +431,13 @@ export function initHeroLens(root = document.querySelector('#heroLens')) {
     heroInView = getViewportState();
     frameRect = null;
     closePointerLens({ immediate: true, resetPosition: true });
+    if (!heroInView) {
+      wasHeroOutOfView = true;
+      mobilePeekPlayed = false;
+    } else if (wasHeroOutOfView && isMobileLensMode() && !flipped) {
+      // Wait for momentum/smooth scroll to settle at top before replaying peek
+      scheduleMobilePeek(380);
+    }
   };
 
   const handleResize = () => {
@@ -445,6 +449,16 @@ export function initHeroLens(root = document.querySelector('#heroLens')) {
 
   window.addEventListener('scroll', handleScroll, { passive: true });
   window.addEventListener('resize', handleResize, { passive: true });
+  window.addEventListener('pageshow', (event) => {
+    if (!event.persisted) return;
+    heroInView = getViewportState();
+    if (heroInView && isMobileLensMode() && !flipped) {
+      mobilePeekPlayed = false;
+      wasHeroOutOfView = false;
+      cancelMobilePeek({ clearLens: true });
+      scheduleMobilePeek(450);
+    }
+  }, { passive: true });
   window.addEventListener('blur', () => closePointerLens({ immediate: true, resetPosition: true }), { passive: true });
   document.addEventListener('visibilitychange', () => {
     if (document.hidden) {
@@ -457,10 +471,15 @@ export function initHeroLens(root = document.querySelector('#heroLens')) {
     const visibilityObserver = new IntersectionObserver(([entry]) => {
       heroInView = entry.isIntersecting;
       if (!entry.isIntersecting) {
+        wasHeroOutOfView = true;
+        mobilePeekPlayed = false;
+        cancelMobilePeek({ clearLens: true });
         closePointerLens({ immediate: true, resetPosition: true });
         finishFlipTransition();
+      } else if (wasHeroOutOfView && isMobileLensMode() && !flipped) {
+        scheduleMobilePeek(400);
       }
-    }, { threshold: 0 });
+    }, { threshold: 0.35 });
     visibilityObserver.observe(root);
   }
 
