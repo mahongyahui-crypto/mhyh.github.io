@@ -4509,7 +4509,15 @@ main > section#work.featured-work-section.section-pad,
 
 .case-studies-content .archive-open-link,
 .case-studies-content .archive-close-link {
+  border-bottom: 0;
   font-size: 15px;
+  gap: 8px;
+  transition: opacity 160ms ease;
+}
+
+.case-studies-content .archive-open-link:hover,
+.case-studies-content .archive-close-link:hover {
+  opacity: .68;
 }
 
 .case-studies-content .poster-art--float {
