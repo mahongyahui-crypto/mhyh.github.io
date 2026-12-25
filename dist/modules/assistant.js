@@ -52,6 +52,8 @@ function draw(){
   log.replaceChildren();
   const follow=current===job;
   $('aiTitle').textContent=follow?'岗位追问':'雅卉的 AI 分身';
+  const sub=$('aiSubtitle');
+  if(sub) sub.textContent=follow?'已带入当前岗位 JD 上下文，支持继续追问':'基于公开作品集与真实经历回答';
   $('aiIntro').hidden=follow||current.turns.length>0;
   $('aiSwap').hidden=!follow;
   $('aiPrivacy').textContent=follow?'追问时会把岗位描述和近期对话发给 DeepSeek。回答仅供参考。':'问题与近期对话将发送给 DeepSeek，请勿填写隐私信息。回答仅供参考。';
@@ -171,13 +173,20 @@ function reset(next){
   job=newThread();
   jd=next;
   report=null;
+  $('matchResult')?.classList.remove('has-ai-report');
+  const badge=$('reportModeBadge');
+  if(badge) badge.textContent='本地五维';
   $('aiReport').hidden=!jd;
   output.replaceChildren();
+  $('aiReportSources')?.replaceChildren();
+  const footer=$('aiReportFooter');
+  if(footer) footer.hidden=true;
   reportStatus.textContent='';
   $('aiFollow').hidden=true;
+  generate.hidden=!jd;
   generate.disabled=false;
   generate.textContent='生成 AI 解读';
-  $('aiNotice').textContent='生成时会把岗位描述和匹配摘要发给 DeepSeek。请先移除敏感信息。';
+  $('aiNotice').textContent='点击右上角「生成 AI 解读」，由 DeepSeek 结合公开作品集输出匹配依据、待核实项与面试追问（发送前请移除敏感信息）。';
 }
 $('matchResult').addEventListener('portfolio:matched',e=>reset(e.detail.jd));
 $('jdInput').addEventListener('input',()=>{
@@ -189,19 +198,32 @@ generate.onclick=async()=>{
   const controller=reportRequest=new AbortController();
   generate.disabled=true;
   generate.textContent='正在解读…';
-  reportStatus.textContent='正在对照岗位要求和项目经历…';
+  reportStatus.textContent='DeepSeek 正在对照岗位要求与项目经历…';
   try{
     const data=await request({mode:'report',jd},controller.signal);
     if(controller.signal.aborted) return;
     report=data;
     job=newThread();
     output.replaceChildren();
-    for(const [k,label] of [['strength','匹配依据'],['gap','需要核实'],['question','建议面试时这样问']]) {
-      output.append(create('h4',label),create('p',data[k]));
+    for(const [k,label] of [['strength','匹配依据'],['gap','需要核实'],['question','面试追问']]) {
+      const row=create('div','','ai-verdict-row');
+      row.append(create('h4',label),create('p',data[k]));
+      output.append(row);
     }
-    sources(output,data.sources);
+    const sourcesBox=$('aiReportSources');
+    if(sourcesBox) {
+      sourcesBox.replaceChildren();
+      sources(sourcesBox,data.sources);
+    } else {
+      sources(output,data.sources);
+    }
+    const footer=$('aiReportFooter');
+    if(footer) footer.hidden=false;
     $('aiFollow').hidden=false;
-    $('aiNotice').textContent='DeepSeek 根据公开资料生成，仅供参考。重新生成会再次发送岗位描述。';
+    $('matchResult')?.classList.add('has-ai-report');
+    const badge=$('reportModeBadge');
+    if(badge) badge.textContent='DeepSeek AI · 五维';
+    $('aiNotice').textContent='DeepSeek 基于公开资料生成，仅供参考。';
     reportStatus.textContent='';
     generate.textContent='重新解读';
   }catch(err){
@@ -220,3 +242,29 @@ const heroAction=document.querySelector('.hero-lens-actions');
 if(heroAction) new IntersectionObserver(([entry])=>{
   $('aiLaunch').classList.toggle('ai-compact',!entry.isIntersecting);
 },{rootMargin:'0px 0px 120px'}).observe(heroAction);
+
+// Gently rotate recruiter hook questions on the frosted-glass launcher pill.
+const LAUNCHER_HOOKS=[
+  '30 秒速览核心优势？',
+  '怎么把设计规范做成 AI Skill？',
+  '万机小程序 1 周是怎么改完的？',
+  '聊聊从 0 到 1 的项目经验？'
+];
+const hookEl=$('aiHookText');
+const launchBtn=$('aiLaunch');
+if(hookEl&&launchBtn&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+  let hookIdx=0, hookPaused=false;
+  launchBtn.addEventListener('mouseenter',()=>{hookPaused=true;});
+  launchBtn.addEventListener('mouseleave',()=>{hookPaused=false;});
+  launchBtn.addEventListener('focus',()=>{hookPaused=true;});
+  launchBtn.addEventListener('blur',()=>{hookPaused=false;});
+  setInterval(()=>{
+    if(hookPaused||chat.open||document.visibilityState!=='visible') return;
+    hookEl.classList.add('is-fading');
+    setTimeout(()=>{
+      hookIdx=(hookIdx+1)%LAUNCHER_HOOKS.length;
+      hookEl.textContent=LAUNCHER_HOOKS[hookIdx];
+      hookEl.classList.remove('is-fading');
+    },260);
+  },4200);
+}

@@ -730,10 +730,11 @@ function renderMatchResult(jd, shouldScroll = true) {
     : scoreMeta;
   radarChart.innerHTML = renderRadar(result.dimensions);
   if (dimensionCards) dimensionCards.innerHTML = renderDimensionCards(result.dimensions);
-  matchedSkills.innerHTML = result.matchedItems.length ? result.matchedItems.map((item) => `<span class="skill-chip">${escapeHTML(item)}</span>`).join('') : '<span class="signal-empty">暂未命中显性必备项</span>';
-  gapSkills.innerHTML = result.unmetItems.map((item) => `<span class="gap-item">${escapeHTML(item)}</span>`).join('');
-  unknownSkills.innerHTML = result.unknownItems.map((item) => `<span class="gap-item is-unknown">${escapeHTML(item)}</span>`).join('');
-  const bonusItems = [...result.bonusItems.map((item) => `已支持 · ${item}`), ...result.bonusPendingItems.map((item) => `待核实 · ${item}`)];
+  const cleanChip = (item) => String(item || '').replace(/\*\*(.*?)\*\*/g, '$1').replace(/__(.*?)__/g, '$1').replace(/`([^`]+)`/g, '$1').trim();
+  matchedSkills.innerHTML = result.matchedItems.length ? result.matchedItems.map((item) => `<span class="skill-chip">${escapeHTML(cleanChip(item))}</span>`).join('') : '<span class="signal-empty">暂未命中显性必备项</span>';
+  gapSkills.innerHTML = result.unmetItems.map((item) => `<span class="gap-item">${escapeHTML(cleanChip(item))}</span>`).join('');
+  unknownSkills.innerHTML = result.unknownItems.map((item) => `<span class="gap-item is-unknown">${escapeHTML(cleanChip(item))}</span>`).join('');
+  const bonusItems = [...result.bonusItems.map((item) => `已支持 · ${cleanChip(item)}`), ...result.bonusPendingItems.map((item) => `待核实 · ${cleanChip(item)}`)];
   bonusSkills.innerHTML = bonusItems.map((item) => `<span class="skill-chip bonus-chip">${escapeHTML(item)}</span>`).join('');
   if (gapGroupUnmet) gapGroupUnmet.hidden = result.unmetItems.length === 0;
   if (gapGroupPending) gapGroupPending.hidden = result.unknownItems.length === 0;
@@ -758,7 +759,7 @@ function renderMatchResult(jd, shouldScroll = true) {
   if (hardGateSummary && hardGateList) {
     const hardItems = result.hardGates.items;
     const allSupported = hardItems.length > 0 && hardItems.every((requirement) => requirement.status === 'supported');
-    hardGateSummary.hidden = hardItems.length === 0;
+    hardGateSummary.hidden = hardItems.length === 0 || allSupported;
     hardGateSummary.classList.toggle('is-all-passed', allSupported);
     if (hardGateNote) {
       hardGateNote.textContent = allSupported
@@ -766,8 +767,8 @@ function renderMatchResult(jd, shouldScroll = true) {
         : '存在未满足或待核实项，请单独核验';
     }
     hardGateList.innerHTML = allSupported
-      ? hardItems.map((requirement) => `<span class="hard-gate-pill">${escapeHTML(requirement.normalized_requirement)}</span>`).join('')
-      : hardItems.map((requirement) => `<div class="hard-gate-item is-${escapeHTML(requirement.status)}"><b>${escapeHTML(requirement.status_label)}</b><span>${escapeHTML(requirement.normalized_requirement)}</span><p>${escapeHTML(requirement.explanation)}</p></div>`).join('');
+      ? hardItems.map((requirement) => `<span class="hard-gate-pill">${escapeHTML(cleanChip(requirement.normalized_requirement))}</span>`).join('')
+      : hardItems.map((requirement) => `<div class="hard-gate-item is-${escapeHTML(requirement.status)}"><b>${escapeHTML(requirement.status_label)}</b><span>${escapeHTML(cleanChip(requirement.normalized_requirement))}</span><p>${escapeHTML(requirement.explanation)}</p></div>`).join('');
   }
   renderTrace(result);
   $$('.result-trace > details').forEach((details) => {

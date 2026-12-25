@@ -25,7 +25,7 @@
     <link rel="stylesheet" href="styles.css?v=20261225-v60.56" />
     <link rel="stylesheet" href="case-studies-v59.css?v=20261225-v60.55" />
     <link rel="stylesheet" href="hero-about.css?v=20261201-v48-2" />
-    <link rel="stylesheet" href="assistant.css" />
+    <link rel="stylesheet" href="assistant.css?v=20261225-v60.58" />
   </head>
   <body>
     <div class="site-shell">
@@ -234,67 +234,84 @@
           </div>
           <div class="match-result is-hidden" id="matchResult" aria-live="polite">
               <div class="match-report-heading">
-                <div class="match-report-title"><span class="section-index">01 / MATCH REPORT</span><span class="report-badge">本地规则</span></div>
-              </div>
-              <section id="aiReport" class="ai-report" aria-labelledby="aiHeading" hidden>
-                <div class="ai-row">
-                  <div><h3 id="aiHeading">AI 岗位解读</h3>
-                    <p id="aiNotice">生成时会把岗位描述和匹配摘要发给 DeepSeek。请先移除敏感信息。</p>
-                  </div>
+                <div class="match-report-title">
+                  <span class="section-index">01 / MATCH REPORT</span>
+                  <span class="report-badge" id="reportModeBadge">本地五维</span>
+                </div>
+                <div class="match-report-actions">
                   <button type="button" class="ai-solid" id="aiGenerate" aria-describedby="aiNotice">生成 AI 解读</button>
                 </div>
-                <div id="aiReportStatus" role="status"></div>
-                <div id="aiAnalysis"></div>
-                <button type="button" class="ai-outline" id="aiFollow" hidden>就这个岗位继续问 ↗</button>
-              </section>
-              <div class="result-summary result-summary--compact">
-                <div class="result-summary-left">
-                  <div class="result-score-head">
+              </div>
+
+              <div class="match-unified-card">
+                <div class="match-unified-main">
+                  <div class="match-score-bar">
                     <div class="score-ring" id="scoreRing"><div><strong id="scoreValue">0</strong><span>/ 100</span></div></div>
-                    <span class="score-status" id="scoreStatus">等待分析</span>
+                    <div class="match-score-meta">
+                      <div class="match-score-line">
+                        <h3 id="scoreTitle">等待生成简报</h3>
+                        <span class="score-status" id="scoreStatus">等待分析</span>
+                      </div>
+                      <p class="match-score-desc" id="scoreDesc">一次粘贴，一次比对；结果只基于当前已有的简历与作品集资料。</p>
+                    </div>
                   </div>
-                  <div class="score-summary-copy">
-                    <h3 id="scoreTitle">等待生成简报</h3>
-                    <p id="scoreDesc">一次粘贴，一次比对；结果只基于当前已有的简历与作品集资料。</p>
-                    <span class="score-compare" id="scoreCompare">按五维加权后显示</span>
-                  </div>
+
                   <div class="result-risk result-risk--inline" id="resultRiskBox" hidden>
                     <span class="result-risk-label">重点关注</span>
                     <p id="resultRisk"></p>
                   </div>
+
+                  <div class="result-hard-gates" id="hardGateSummary" hidden>
+                    <div class="result-hard-gates-heading"><span class="result-label">硬性任职条件</span><span class="result-hard-gates-note" id="hardGateNote">单独核验，不用综合分掩盖</span></div>
+                    <div class="result-hard-gate-list" id="hardGateList"></div>
+                  </div>
+
+                  <section id="aiReport" class="ai-report" aria-labelledby="aiHeading" hidden>
+                    <div class="ai-report-head">
+                      <h3 id="aiHeading">AI 岗位解读</h3>
+                      <p id="aiNotice">点击右上角「生成 AI 解读」，由 DeepSeek 结合公开作品集输出匹配依据、待核实项与面试追问（发送前请移除敏感信息）。</p>
+                    </div>
+                    <div id="aiReportStatus" role="status"></div>
+                    <div id="aiAnalysis"></div>
+                    <div class="ai-report-footer" id="aiReportFooter" hidden>
+                      <div id="aiReportSources"></div>
+                      <button type="button" class="ai-outline" id="aiFollow" hidden>就这个岗位继续问 ↗</button>
+                    </div>
+                  </section>
                 </div>
-                <div class="result-radar-compact">
+
+                <aside class="result-radar-compact" aria-label="五维匹配概览">
                   <span class="result-label">五维概览</span>
                   <svg id="radarChart" viewBox="-26 -18 352 336" role="img" aria-label="五维初筛匹配雷达图"></svg>
+                  <span class="score-compare" id="scoreCompare">按五维加权后显示</span>
                   <p class="radar-note">专业30 · 项目25 · 职责25 · 行业10 · 条件10（未提及不计分）</p>
-                </div>
+                </aside>
               </div>
-              <div class="result-hard-gates" id="hardGateSummary" hidden>
-                <div class="result-hard-gates-heading"><span class="result-label">硬性任职条件</span><span class="result-hard-gates-note" id="hardGateNote">单独核验，不用综合分掩盖</span></div>
-                <div class="result-hard-gate-list" id="hardGateList"></div>
-              </div>
-              <div class="result-signals-card" id="resultSignalsCard">
-                <div class="signal-group" id="gapGroupUnmet" hidden>
-                  <b class="gap-heading is-critical">不满足要求</b>
-                  <div class="gap-list" id="gapSkills"></div>
-                </div>
-                <div class="signal-group" id="gapGroupPending" hidden>
-                  <b class="gap-heading is-unknown">待补充核验</b>
-                  <div class="gap-list" id="unknownSkills"></div>
-                </div>
-                <div class="signal-group" id="gapGroupMatched">
-                  <b class="gap-heading is-hit">已符合要求</b>
-                  <div class="chip-list" id="matchedSkills"></div>
-                </div>
-                <div class="signal-group" id="gapGroupBonus" hidden>
-                  <b class="gap-heading is-bonus">优先 / 加分项</b>
-                  <div class="chip-list" id="bonusSkills"></div>
-                </div>
-              </div>
+
               <div class="result-trace">
                 <details>
-                  <summary><span class="trace-summary-title">逐项证据</span><span class="trace-summary-note">查看 JD 逐条对照与关联项目原文</span><span id="resumeTraceCount"></span></summary>
-                  <div class="trace-content" id="resumeTrace"></div>
+                  <summary><span class="trace-summary-title">逐项证据与关键词对照</span><span class="trace-summary-note">查看 JD 逐条对照、需求标签与关联项目原文</span><span id="resumeTraceCount"></span></summary>
+                  <div class="trace-drawer-body">
+                    <div class="result-signals-card" id="resultSignalsCard">
+                      <div class="signal-group" id="gapGroupUnmet" hidden>
+                        <b class="gap-heading is-critical">不满足要求</b>
+                        <div class="gap-list" id="gapSkills"></div>
+                      </div>
+                      <div class="signal-group" id="gapGroupPending" hidden>
+                        <b class="gap-heading is-unknown">待补充核验</b>
+                        <div class="gap-list" id="unknownSkills"></div>
+                      </div>
+                      <div class="signal-group" id="gapGroupMatched">
+                        <b class="gap-heading is-hit">已符合要求</b>
+                        <div class="chip-list" id="matchedSkills"></div>
+                      </div>
+                      <div class="signal-group" id="gapGroupBonus" hidden>
+                        <b class="gap-heading is-bonus">优先 / 加分项</b>
+                        <div class="chip-list" id="bonusSkills"></div>
+                      </div>
+                    </div>
+                    <div class="trace-content" id="resumeTrace"></div>
+                  </div>
                 </details>
               </div>
               <div class="result-tip" id="resultTipBox" hidden><span class="tip-title">初筛提示</span><div class="result-tip-body"><p id="resultTip"></p><ul class="interview-question-list" id="interviewQuestions"></ul></div></div>
@@ -553,21 +570,42 @@
 
     <div class="toast" id="toast" role="status"></div>
     <button class="ai-launch" id="aiLaunch" type="button" aria-label="和雅卉的 AI 分身聊聊" aria-haspopup="dialog" aria-controls="aiChat">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.5 3H9a7 7 0 0 0-7 7v2a7 7 0 0 0 4 6.3V22l5.2-3H14a7 7 0 0 0 7-7v-1"/><path d="M18 1c.6 3 1.4 4 4.5 4.5C19.4 6 18.6 7 18 10c-.6-3-1.5-4-4.5-4.5C16.5 5 17.4 4 18 1Z"/><path d="M7 11h.2M11 11h.2M15 11h.2"/></svg>
-      <span>AI 分身</span>
+      <span class="ai-orb-wrap" aria-hidden="true">
+        <span class="ai-orb-ring"></span>
+        <span class="ai-orb-core"><span class="ai-orb-dot"></span></span>
+      </span>
+      <span class="ai-launch-copy">
+        <span class="ai-launch-meta"><strong>Harper AI 分身</strong><i aria-hidden="true">·</i><em>点击直问</em></span>
+        <span class="ai-launch-hook" id="aiHookText">30 秒速览核心优势？</span>
+      </span>
+      <span class="ai-launch-arrow" aria-hidden="true">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3.5 10.5 8 6 12.5"/></svg>
+      </span>
     </button>
     <dialog id="aiChat" class="ai-chat" aria-labelledby="aiTitle">
-      <header class="ai-row"><h2 id="aiTitle">雅卉的 AI 分身</h2>
+      <header class="ai-row">
+        <div class="ai-head-brand">
+          <span class="ai-orb-wrap ai-orb-wrap--sm" aria-hidden="true">
+            <span class="ai-orb-core"><span class="ai-orb-dot"></span></span>
+          </span>
+          <div class="ai-head-copy">
+            <h2 id="aiTitle">雅卉的 AI 分身</h2>
+            <p class="ai-head-sub" id="aiSubtitle">基于公开作品集与真实经历回答</p>
+          </div>
+        </div>
         <button id="aiClose" class="ai-icon" type="button" aria-label="关闭对话" autofocus><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
       </header>
       <div id="aiScroll" tabindex="0" role="region" aria-label="聊天记录">
         <div id="aiIntro">
-          <img src="assets/harper-ma-logo.webp" alt="Harper Ma" width="126" height="42">
-          <h3>想了解雅卉的哪一面？</h3>
-          <p>我可以结合她的公开经历和作品，聊聊项目细节，或帮你对照岗位要求。</p>
+          <div class="ai-welcome-card">
+            <h3>想了解雅卉的哪一面？</h3>
+            <p>我可以结合她的公开经历和作品，聊聊项目细节、设计规范与 AI 协作，或帮你对照岗位要求。</p>
+          </div>
+          <div class="ai-prompts-label">RECOMMENDED · 快捷提问</div>
           <div id="aiPrompts">
-            <button type="button">她在 ERP 改版中负责什么？</button>
-            <button type="button">她怎么用 AI 做设计？</button>
+            <button type="button">30 秒介绍她的核心优势</button>
+            <button type="button">她怎么把设计规范做成 AI Skill？</button>
+            <button type="button">万机小程序 1 周是怎么改完的？</button>
             <button type="button">介绍一个从 0 到 1 的项目</button>
           </div>
         </div>
@@ -577,14 +615,14 @@
       <div class="ai-bottom">
         <div class="ai-links"><a href="#match">岗位适配分析</a><a href="#contact">联系雅卉</a><button type="button" id="aiSwap" hidden>返回普通对话</button></div>
         <form id="aiForm">
-          <textarea id="aiInput" aria-label="向 AI 分身提问" aria-describedby="aiPrivacy" rows="1" maxlength="600" placeholder="输入你的问题…" required></textarea>
+          <textarea id="aiInput" aria-label="向 AI 分身提问" aria-describedby="aiPrivacy" rows="1" maxlength="600" placeholder="问我项目细节、研发协作或求职意向…" required></textarea>
           <button type="submit" class="ai-icon" id="aiSend" aria-label="发送问题"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></button>
         </form>
         <p id="aiPrivacy">问题与近期对话将发送给 DeepSeek，请勿填写隐私信息。回答仅供参考。</p>
       </div>
     </dialog>
-    <script type="module" src="modules/assistant.js"></script>
-    <script type="module" src="script.js?v=local-ai-1"></script>
+    <script type="module" src="modules/assistant.js?v=20261225-v60.58"></script>
+    <script type="module" src="script.js?v=20261225-v60.58"></script>
     <script type="module" src="modules/hero-about-layout.js?v=20261201-v48-2"></script>
   </body>
 </html>
