@@ -161,7 +161,7 @@ function artMarkup(project, usage) {
     const kind = project.posterMode === "float"
       ? "poster-art--float"
       : project.imageKind === "portrait" ? "poster-art--portrait" : project.imageKind === "mixed" ? "poster-art--mixed" : "";
-    return '<span class="poster-art ' + kind + '"><img src="' + escapeHTML(project.image) + '" alt="' + escapeHTML(project.imageAlt || "") + '" draggable="false"></span>';
+    return '<span class="poster-art ' + kind + '"><img src="' + escapeHTML(project.image) + '" alt="' + escapeHTML(project.imageAlt || "") + '" loading="lazy" decoding="async" draggable="false"></span>';
   }
   return '<span class="poster-art poster-art--concept"><span class="' + (project.motif === "ribbon" ? "concept-ribbon" : "concept-orbit") + '"></span><span class="concept-label">CASE STUDY / 整理中</span></span>';
 }

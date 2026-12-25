@@ -23,15 +23,22 @@
     <link rel="icon" href="favicon.svg" type="image/svg+xml" />
     <title>马弘雅卉 / Product Designer</title>
     <link rel="stylesheet" href="styles.css?v=20261225-v60.56" />
-    <link rel="stylesheet" href="case-studies-v59.css?v=20261225-v60.66" />
     <link rel="stylesheet" href="hero-about.css?v=20261225-v60.65" />
     <link rel="stylesheet" href="assistant.css?v=20261225-v60.64" />
+    <link rel="preload" href="case-studies-v59.css?v=20261225-v60.66" as="style" onload="this.onload=null;this.rel='stylesheet'" />
+    <noscript><link rel="stylesheet" href="case-studies-v59.css?v=20261225-v60.66" /></noscript>
+    <link rel="modulepreload" href="script.js?v=20261225-v60.67" />
+    <link rel="modulepreload" href="modules/hero-lens.js?v=20261225-mobile-peek-4" />
+    <link rel="modulepreload" href="modules/assistant.js?v=20261225-v60.59" />
+    <link rel="modulepreload" href="modules/chevron-icon.js?v=arrow-icons-20261130-1" />
+    <link rel="modulepreload" href="modules/reveal.js" />
+    <link rel="modulepreload" href="modules/experience.js?v=experience-hover-20261117-1" />
   </head>
   <body>
     <div class="site-shell">
       <header class="topbar" id="top">
         <a class="brand" href="#top" aria-label="返回首页">
-          <img class="brand-logo" src="assets/harper-ma-logo.webp?v=20261216" alt="Harper Ma / 马弘雅卉" width="720" height="240" decoding="async" />
+          <img class="brand-logo" src="assets/harper-ma-logo.webp?v=20261225" alt="Harper Ma / 马弘雅卉" width="360" height="120" fetchpriority="high" decoding="async" />
         </a>
         <div class="topbar-meta" aria-label="工作经验、职业定位与工作地点">
           <span class="topbar-meta-item topbar-meta-experience">5+ YEARS</span>
@@ -498,7 +505,7 @@
                   <div class="contact-wechat-column">
                     <span class="contact-detail-label">WECHAT</span>
                     <button class="contact-qr-trigger" id="contactQrTrigger" type="button" aria-haspopup="dialog" aria-controls="contactQrDialog">
-                      <img src="./assets/contact-wechat-qr.png" alt="Harper Ma 的微信好友二维码" width="426" height="426">
+                      <img src="./assets/contact-wechat-qr.png?v=20261225" alt="Harper Ma 的微信好友二维码" width="426" height="426" loading="lazy" decoding="async" />
                     </button>
                     <p class="contact-qr-caption">扫码添加微信</p>
                   </div>
@@ -522,7 +529,7 @@
                 <button class="contact-qr-dialog-close" id="contactQrDialogClose" type="button">关闭 <span aria-hidden="true">×</span></button>
               </div>
               <h2 id="contactQrDialogTitle">扫码添加微信</h2>
-              <img src="./assets/contact-wechat-qr.png" alt="Harper Ma 的微信好友二维码大图" width="426" height="426">
+              <img src="./assets/contact-wechat-qr.png?v=20261225" alt="Harper Ma 的微信好友二维码大图" width="426" height="426" loading="lazy" decoding="async" />
               <p>长按保存，或使用微信识别二维码。</p>
             </div>
           </dialog>
@@ -541,7 +548,7 @@
                 </div>
                 <div class="contact-dialog-qr">
                   <span class="contact-detail-label">WECHAT</span>
-                  <img src="./assets/contact-wechat-qr.png" alt="Harper Ma 的微信好友二维码" width="426" height="426" />
+                  <img src="./assets/contact-wechat-qr.png?v=20261225" alt="Harper Ma 的微信好友二维码" width="426" height="426" loading="lazy" decoding="async" />
                   <span>扫码添加微信</span>
                 </div>
               </div>
@@ -619,7 +626,7 @@
       </div>
     </dialog>
     <script type="module" src="modules/assistant.js?v=20261225-v60.59"></script>
-    <script type="module" src="script.js?v=20261225-v60.64"></script>
+    <script type="module" src="script.js?v=20261225-v60.67"></script>
     <script type="module" src="modules/hero-about-layout.js?v=20261201-v48-2"></script>
   </body>
 </html>

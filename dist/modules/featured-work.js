@@ -1,5 +1,21 @@
 import { DETAIL_PROJECTS, projectPath } from '../data/featured-projects.js?v=20261225-v60.42';
-import './case-reader-modal.js?v=20261225-v60.42';
+
+let modalLoaderPromise = null;
+function loadCaseReaderModal() {
+  if (!modalLoaderPromise) {
+    modalLoaderPromise = import('./case-reader-modal.js?v=20261225-v60.42');
+  }
+  return modalLoaderPromise;
+}
+if (typeof window.__OPEN_CASE_READER__ !== 'function') {
+  window.__OPEN_CASE_READER__ = async (projectIdOrSlug, options = {}) => {
+    const mod = await loadCaseReaderModal();
+    return mod.openCaseReader(projectIdOrSlug, options);
+  };
+}
+if (/^#case=/.test(window.location.hash)) {
+  loadCaseReaderModal();
+}
 
 const LOCAL_REVIEW_KEY = 'review-only';
 const LOCAL_HOSTS = new Set(['localhost', '127.0.0.1', '[::1]']);
