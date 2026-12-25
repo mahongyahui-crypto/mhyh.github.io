@@ -18,7 +18,43 @@ const icon = (direction, className = "") => {
 
 const search = new URLSearchParams(location.search);
 const qaCount = search.has("qa-count") ? Number(search.get("qa-count")) : null;
-const projects = Number.isInteger(qaCount) ? PROJECTS.slice(0, clamp(qaCount, 0, PROJECTS.length)) : PROJECTS.slice();
+const archiveAllProjects = Number.isInteger(qaCount) ? PROJECTS.slice(0, clamp(qaCount, 0, PROJECTS.length)) : PROJECTS.slice();
+const configuredFeatured = archiveAllProjects
+  .filter((project) => project.featured === true)
+  .sort((a, b) => (a.featuredOrder ?? 999) - (b.featuredOrder ?? 999));
+const carouselProjects = configuredFeatured.length ? configuredFeatured : archiveAllProjects.slice();
+// Keep at least 7 ring cards so -edge/+edge buffer slots exist for silky fade-in/out identical to the full ring.
+const ringRepeat = carouselProjects.length >= 3 && carouselProjects.length < 7 ? 2 : 1;
+const ringCards = Array.from({ length: carouselProjects.length * ringRepeat }, (_, ringIndex) => ({
+  ringIndex,
+  projectIndex: ringIndex % carouselProjects.length,
+  project: carouselProjects[ringIndex % carouselProjects.length]
+}));
+
+const CATEGORY_ORDER = ["B端系统", "App / 小程序", "交易平台", "设计系统"];
+const ALL_CATEGORY = "全部";
+const archiveCategories = (() => {
+  const counts = new Map();
+  archiveAllProjects.forEach((project) => {
+    const cat = project.category || "";
+    if (!cat) return;
+    counts.set(cat, (counts.get(cat) || 0) + 1);
+  });
+  const ordered = [];
+  CATEGORY_ORDER.forEach((cat) => {
+    if (counts.get(cat) > 0) ordered.push({ name: cat, count: counts.get(cat) });
+  });
+  counts.forEach((count, cat) => {
+    if (count > 0 && !CATEGORY_ORDER.includes(cat)) ordered.push({ name: cat, count });
+  });
+  return [{ name: ALL_CATEGORY, count: archiveAllProjects.length }, ...ordered];
+})();
+
+let activeArchiveCategory = ALL_CATEGORY;
+function getFilteredArchiveProjects() {
+  if (activeArchiveCategory === ALL_CATEGORY) return archiveAllProjects;
+  return archiveAllProjects.filter((project) => project.category === activeArchiveCategory);
+}
 const AMBIENT_COLORS = [
   "#7ba98e", "#7c9ed2", "#a287c3", "#c28f68", "#c98286", "#7faabd",
   "#b77ba8", "#9884c1", "#6daeba", "#b79a71", "#82aa7e"
@@ -40,6 +76,7 @@ const archiveCollapsed = $("[data-archive-collapsed]");
 const archiveExpander = $("[data-archive-expander]");
 const archiveFolderVisual = $("[data-archive-folder-visual]");
 const archiveExpanded = $("[data-archive-expanded]");
+const archiveFilters = $("[data-archive-filters]");
 const archiveGrid = $("[data-archive-grid]");
 const archivePreview = $("[data-archive-preview]");
 const playButton = $("[data-play-toggle]");
@@ -52,9 +89,10 @@ const finePointer = matchMedia("(hover: hover) and (pointer: fine)");
 const STORAGE_KEY = "harper-v59-demo-state";
 let savedState = {};
 try { savedState = JSON.parse(sessionStorage.getItem(STORAGE_KEY) || "{}"); } catch (_) {}
-let activeIndex = projects.length ? clamp(Number(savedState.carouselIndex) || 0, 0, projects.length - 1) : 0;
+let activeIndex = carouselProjects.length ? clamp(Number(savedState.carouselIndex) || 0, 0, carouselProjects.length - 1) : 0;
+let ringCenter = activeIndex;
 let archivePage = 0;
-let archiveSelected = projects.length ? clamp(Number(savedState.archiveSelected) || 0, 0, projects.length - 1) : 0;
+let archiveSelected = archiveAllProjects.length ? clamp(Number(savedState.archiveSelected) || 0, 0, archiveAllProjects.length - 1) : 0;
 let archiveOpen = false;
 let archiveTransitionToken = 0;
 let archiveScrollAnchors = null;
@@ -109,10 +147,10 @@ function saved() {
   } catch (_) {}
 }
 
-function modularDistance(index, center) {
-  const count = projects.length;
+function modularDistance(ringIndex, center) {
+  const count = ringCards.length;
   if (count < 2) return 0;
-  let delta = (index - center + count) % count;
+  let delta = (ringIndex - center + count) % count;
   if (delta > count / 2) delta -= count;
   if (count % 2 === 0 && delta === count / 2) delta = lastDirection > 0 ? delta : -delta;
   return delta;
@@ -120,19 +158,22 @@ function modularDistance(index, center) {
 
 function artMarkup(project, usage) {
   if (project.image) {
-    const kind = project.imageKind === "portrait" ? "poster-art--portrait" : project.imageKind === "mixed" ? "poster-art--mixed" : "";
+    const kind = project.posterMode === "float"
+      ? "poster-art--float"
+      : project.imageKind === "portrait" ? "poster-art--portrait" : project.imageKind === "mixed" ? "poster-art--mixed" : "";
     return '<span class="poster-art ' + kind + '"><img src="' + escapeHTML(project.image) + '" alt="' + escapeHTML(project.imageAlt || "") + '" draggable="false"></span>';
   }
   return '<span class="poster-art poster-art--concept"><span class="' + (project.motif === "ribbon" ? "concept-ribbon" : "concept-orbit") + '"></span><span class="concept-label">CASE STUDY / 整理中</span></span>';
 }
 
-function posterMarkup(project, index) {
+function posterMarkup(cardItem) {
+  const { ringIndex, projectIndex, project } = cardItem;
   const palette = project.palette;
   const cardCopy = project.cardSummary || project.summary;
   const footLabel = project.detailReady && project.detailHref ? "查看完整案例" : "查看项目概览";
-  return '<button class="poster" type="button" data-project-index="' + index + '" data-project-id="' + escapeHTML(project.id) + '" data-motif="' + escapeHTML(project.motif) + '" data-slot="hidden" aria-label="' + number(index + 1) + " " + escapeHTML(project.title) + (project.detailReady && project.detailHref ? "，点击进入项目详情" : "，详情内容待补充") + '" tabindex="-1" style="--tone-a:' + palette[0] + ";--tone-b:" + palette[1] + ";--tone-c:" + palette[2] + '">' +
+  return '<button class="poster" type="button" data-ring-index="' + ringIndex + '" data-project-index="' + projectIndex + '" data-project-id="' + escapeHTML(project.id) + '" data-motif="' + escapeHTML(project.motif) + '" data-slot="hidden" aria-label="' + number(projectIndex + 1) + " " + escapeHTML(project.title) + (project.detailReady && project.detailHref ? "，点击进入项目详情" : "，详情内容待补充") + '" tabindex="-1" style="--tone-a:' + palette[0] + ";--tone-b:" + palette[1] + ";--tone-c:" + palette[2] + '">' +
     '<span class="poster-paper" data-motif="' + escapeHTML(project.motif) + '">' +
-      '<span class="poster-topline"><span>' + number(index + 1) + '</span><span class="poster-type">' + escapeHTML(project.type) + '</span></span>' +
+      '<span class="poster-topline"><span>' + number(projectIndex + 1) + '</span><span class="poster-type">' + escapeHTML(project.type) + '</span></span>' +
       '<span class="poster-heading">' + escapeHTML(project.title) + '</span>' +
       '<span class="poster-summary">' + escapeHTML(cardCopy) + '</span>' +
       artMarkup(project, "poster") +
@@ -141,17 +182,17 @@ function posterMarkup(project, index) {
 }
 
 function mountProjects() {
-  posterTrack.innerHTML = projects.map(posterMarkup).join("");
-  carouselWindow.dataset.empty = projects.length ? "false" : "true";
-  carouselEmpty.hidden = projects.length > 0;
-  $$("[data-file-count], [data-copy-count], [data-files-heading-count]").forEach((node) => { node.textContent = number(projects.length) + " FILES"; });
-  const canStep = projects.length > 1;
+  posterTrack.innerHTML = ringCards.map(posterMarkup).join("");
+  carouselWindow.dataset.empty = carouselProjects.length ? "false" : "true";
+  carouselEmpty.hidden = carouselProjects.length > 0;
+  $$("[data-file-count], [data-copy-count]").forEach((node) => { node.textContent = number(archiveAllProjects.length) + " FILES"; });
+  const canStep = carouselProjects.length > 1;
   $$("[data-step]", carouselWindow).forEach((button) => { button.disabled = !canStep; });
   playButton.disabled = !canStep;
-  if (!projects.length) {
+  if (!carouselProjects.length) {
     $("[data-active-counter]").textContent = "00 / 00";
     $("[data-active-title]").textContent = "暂无项目";
-    $("[data-active-summary]").textContent = "项目公开后将在这里展示。";
+    $("[data-active-summary]").textContent = "精选项目公开后将在这里展示。";
   }
 }
 
@@ -166,22 +207,21 @@ function openProjectDetail(project) {
 }
 
 function updatePosterPositions() {
-  if (!projects.length) return;
+  if (!carouselProjects.length) return;
   const windowRect = carouselWindow.getBoundingClientRect();
   slotStep = resizeProbe.getBoundingClientRect().width || windowRect.width * .18;
   posterTrack.style.setProperty("--drag-offset", dragOffset + "px");
   const snappedCards = [];
   $$(".poster", posterTrack).forEach((card) => {
-    const index = Number(card.dataset.projectIndex);
+    const ringIndex = Number(card.dataset.ringIndex);
     const prevDistance = card.dataset.distance !== undefined ? Number(card.dataset.distance) : null;
-    const distance = modularDistance(index, activeIndex);
+    const distance = modularDistance(ringIndex, ringCenter);
     const absolute = Math.abs(distance);
     let slot = String(distance);
     if (absolute > 2 && absolute <= 3) slot = distance < 0 ? "-edge" : "edge";
     if (absolute > 3) slot = "hidden";
 
-    // When a hidden/edge card wraps across the back of the ring (e.g. -3 <-> +3/+4),
-    // teleport it instantaneously while invisible so it never flies across the center.
+    // Identical to live ring: only hidden/edge cards (|distance| >= 3, opacity 0) teleport across the back.
     const wrappedAcrossRing = prevDistance !== null && Math.abs(distance - prevDistance) > 2 && (Math.abs(prevDistance) >= 3 || absolute >= 3);
     if (wrappedAcrossRing) {
       card.style.transition = "none";
@@ -203,9 +243,9 @@ function updatePosterPositions() {
 }
 
 function updateActiveCopy() {
-  const project = projects[activeIndex];
+  const project = carouselProjects[activeIndex];
   if (!project) return;
-  $("[data-active-counter]").textContent = number(activeIndex + 1) + " / " + number(projects.length);
+  $("[data-active-counter]").textContent = number(activeIndex + 1) + " / " + number(carouselProjects.length);
   $("[data-active-title]").textContent = project.title;
   $("[data-active-summary]").textContent = project.summary;
   const ambient = project.ambient || project.palette[2];
@@ -221,12 +261,12 @@ function updateActiveCopy() {
 }
 
 function syncIndexProgress() {
-  playbackProgress = projects.length ? (activeIndex + 1) / projects.length : 0;
+  playbackProgress = carouselProjects.length ? (activeIndex + 1) / carouselProjects.length : 0;
   posterTrack.style.setProperty("--play-progress", String(playbackProgress));
   waveClip.setAttribute("width", String(240 * playbackProgress));
   waveSvg.dataset.mode = "index";
   waveSvg.setAttribute("aria-valuenow", String(Math.round(playbackProgress * 100)));
-  waveSvg.setAttribute("aria-valuetext", number(activeIndex + 1) + " / " + number(projects.length));
+  waveSvg.setAttribute("aria-valuetext", number(activeIndex + 1) + " / " + number(carouselProjects.length));
 }
 
 function updatePlayButton() {
@@ -235,7 +275,7 @@ function updatePlayButton() {
 }
 
 function canAutoplay() {
-  return projects.length > 1 &&
+  return carouselProjects.length > 1 &&
     !reducedMotion.matches &&
     entryState === "ready" &&
     observerStageVisible &&
@@ -264,7 +304,7 @@ function autoplayFrame(now) {
   if (!autoStartedAt) autoStartedAt = now;
   const elapsed = now - autoStartedAt;
   if (elapsed >= 6000) {
-    changeActive(activeIndex + 1, "autoplay");
+    stepRingByDelta(1, "autoplay");
     autoStartedAt = now;
   }
   autoFrame = requestAnimationFrame(autoplayFrame);
@@ -292,13 +332,9 @@ function setTemporaryInteraction(ms = 900) {
   }, ms);
 }
 
-function changeActive(index, source = "manual") {
-  if (projects.length < 2) return;
-  const next = (index % projects.length + projects.length) % projects.length;
-  let delta = next - activeIndex;
-  if (delta > projects.length / 2) delta -= projects.length;
-  if (delta < -projects.length / 2) delta += projects.length;
-  if (delta) lastDirection = delta > 0 ? 1 : -1;
+function stepRingByDelta(delta, source = "manual") {
+  if (carouselProjects.length < 2 || !delta) return;
+  lastDirection = delta > 0 ? 1 : -1;
   clearTimeout(hoverTransitionTimer);
   hoverTransitionTimer = 0;
   if (source === "hover" && delta && !reducedMotion.matches) {
@@ -310,7 +346,8 @@ function changeActive(index, source = "manual") {
   } else {
     delete posterTrack.dataset.transitionSource;
   }
-  activeIndex = next;
+  ringCenter = ((ringCenter + delta) % ringCards.length + ringCards.length) % ringCards.length;
+  activeIndex = ringCenter % carouselProjects.length;
   updateActiveCopy();
   if (source === "autoplay") {
     autoStartedAt = performance.now();
@@ -318,6 +355,15 @@ function changeActive(index, source = "manual") {
     setTemporaryInteraction(900);
     syncAutoplay();
   }
+}
+
+function changeActive(index, source = "manual") {
+  if (carouselProjects.length < 2) return;
+  const next = (index % carouselProjects.length + carouselProjects.length) % carouselProjects.length;
+  let delta = next - activeIndex;
+  if (delta > carouselProjects.length / 2) delta -= carouselProjects.length;
+  if (delta < -carouselProjects.length / 2) delta += carouselProjects.length;
+  stepRingByDelta(delta, source);
 }
 
 let currentStageTop = 92;
@@ -398,17 +444,64 @@ function requestEntranceUpdate() {
   });
 }
 
+function renderArchiveFilters() {
+  if (!archiveFilters) return;
+  archiveFilters.innerHTML = archiveCategories.map((cat) => {
+    const isActive = cat.name === activeArchiveCategory;
+    return '<button class="archive-filter-btn" type="button" role="tab" data-archive-filter="' + escapeHTML(cat.name) + '" aria-selected="' + (isActive ? "true" : "false") + '">' +
+      '<span>' + escapeHTML(cat.name) + '</span><span class="archive-filter-count">' + cat.count + '</span></button>';
+  }).join("");
+}
+
+function setArchiveCategory(category) {
+  if (!category || category === activeArchiveCategory) return;
+  activeArchiveCategory = category;
+  archivePage = 0;
+  archiveSelected = 0;
+  renderArchiveFilters();
+  renderArchivePage(false);
+  if (archiveOpen && !archiveExpander.dataset.transitioning) {
+    archiveExpander.style.height = "auto";
+  }
+}
+
+const FILE_FOLD_SVG =
+  '<svg class="file-fold" viewBox="0 0 36 36" aria-hidden="true">' +
+    '<path class="file-fold-cut" d="M 0 -1 L 37 -1 L 37 36 L 35.5 36 L 35.5 31 Q 35.5 26.5 32.5 23.5 L 12.5 3.5 Q 9.5 0.5 5 0.5 L 0 0.5 Z" />' +
+    '<path class="file-fold-shadow" d="M 8 2.5 C 10 3.5 10.5 5 10.5 8 L 10.5 20 Q 10.5 26 16.5 26 L 28.5 26 C 31.5 26 33 26.8 34 28.5" />' +
+    '<path class="file-fold-flap" d="M 5 0.5 Q 9.5 0.5 12.5 3.5 L 32.5 23.5 Q 35.5 26.5 35.5 31 C 35.5 27.2 33.5 25.5 29.5 25.5 L 17 25.5 Q 10.5 25.5 10.5 19 L 10.5 6.5 C 10.5 2.5 8.8 0.5 5 0.5 Z" />' +
+    '<path class="file-fold-edge" d="M 0 0.5 L 5 0.5 Q 9.5 0.5 12.5 3.5 L 32.5 23.5 Q 35.5 26.5 35.5 31 L 35.5 36" />' +
+  '</svg>';
+
 function createFile(project, index) {
   const file = document.createElement("button");
   file.type = "button";
   file.className = "archive-file";
   file.dataset.fileIndex = String(index);
-  file.setAttribute("aria-label", number(index + 1) + " " + project.title + "，查看快速预览");
-  file.setAttribute("aria-current", index === archiveSelected ? "true" : "false");
+  const isSelected = index === archiveSelected;
+  file.setAttribute(
+    "aria-label",
+    project.title + "，" + (project.category || "") + "，" + (project.year || "") +
+    (isSelected ? "，再次点击打开项目详情" : "，点击查看快速预览")
+  );
+  file.setAttribute("aria-current", isSelected ? "true" : "false");
   file.style.setProperty("--tone-a", project.palette[0]);
   file.style.setProperty("--tone-b", project.palette[1]);
-  const image = project.image ? '<img src="' + escapeHTML(project.image) + '" alt="" loading="lazy">' : "";
-  file.innerHTML = '<span class="file-sheet"><span class="file-number">' + number(index + 1) + '</span><span class="file-art ' + (project.image ? "" : "file-art--concept") + '">' + image + '</span></span><span class="file-title">' + escapeHTML(project.title) + '</span>';
+  file.style.setProperty("--tone-ambient", project.ambient || project.palette[2]);
+  const thumbSrc = project.thumbnail || "";
+  const image = thumbSrc
+    ? '<img src="' + escapeHTML(thumbSrc) + '" alt="' + escapeHTML(project.thumbnailAlt || "") + '" loading="lazy">'
+    : "";
+  const featuredBadge = project.featured ? '<span class="file-featured-mark">精选</span>' : "";
+  const metaParts = [project.category, project.year].filter(Boolean).join(" · ");
+  file.innerHTML =
+    '<span class="file-sheet">' +
+      FILE_FOLD_SVG +
+      '<span class="file-sheet-top"><span class="file-number">' + number(index + 1) + '</span>' + featuredBadge + '</span>' +
+      '<span class="file-art ' + (thumbSrc ? "" : "file-art--concept") + '">' + image + '</span>' +
+    '</span>' +
+    '<span class="file-title">' + escapeHTML(project.title) + '</span>' +
+    (metaParts ? '<span class="file-meta">' + escapeHTML(metaParts) + '</span>' : "");
   return file;
 }
 
@@ -417,43 +510,65 @@ function archivePageSize() {
 }
 
 function updateArchivePreview() {
-  const project = projects[archiveSelected];
+  const filtered = getFilteredArchiveProjects();
+  const project = filtered[archiveSelected];
   if (!project) {
-    archivePreview.innerHTML = '<p class="archive-empty">当前没有可展示项目。</p>';
+    archivePreview.innerHTML = '<p class="archive-empty">当前分类暂无可展示项目。</p>';
     delete archivePreview.dataset.previewDetail;
     archivePreview.removeAttribute("role");
     archivePreview.removeAttribute("tabindex");
     archivePreview.setAttribute("aria-label", "当前项目快速预览");
     return;
   }
-  const image = project.image
-    ? '<img src="' + escapeHTML(project.image) + '" alt="' + escapeHTML(project.imageAlt || "") + '" loading="lazy">'
-    : '<span class="preview-placeholder">CASE STUDY<br>案例整理中</span>';
-  const previewAction = '<span class="preview-cta">' + (project.detailReady && project.detailHref ? '查看完整案例 ' : '查看项目概览 ') + icon("right") + '</span>';
-  archivePreview.innerHTML = '<div class="preview-image" style="--tone-a:' + project.palette[0] + ';--tone-b:' + project.palette[1] + '">' + image + '</div>' +
-    '<div class="preview-meta"><span>FILE / ' + number(archiveSelected + 1) + ' / ' + number(projects.length) + '</span><span>' + escapeHTML(project.type) + '</span></div>' +
+  const previewSrc = project.previewImage || "";
+  const image = previewSrc
+    ? '<img src="' + escapeHTML(previewSrc) + '" alt="' + escapeHTML(project.previewImageAlt || project.title) + '" loading="lazy">'
+    : '<span class="preview-placeholder">PROJECT ARCHIVE<br>案例整理中</span>';
+  const metaLeft = [project.category, project.year].filter(Boolean).join(" · ");
+  const metaRight = (project.featured ? "精选作品 · " : "") + number(archiveSelected + 1) + " / " + number(filtered.length);
+  const previewAction = '<span class="preview-cta">' + (project.detailReady && project.detailHref ? "查看完整案例 " : "查看项目概览 ") + icon("right") + "</span>";
+  const specRows = [
+    ["项目背景", project.background],
+    ["个人职责", project.role],
+    ["核心贡献", project.contribution]
+  ].filter(([, value]) => Boolean(value)).map(([label, value]) =>
+    '<div class="preview-spec"><dt>' + escapeHTML(label) + '</dt><dd>' + escapeHTML(value) + '</dd></div>'
+  ).join("");
+  archivePreview.innerHTML =
+    '<div class="preview-image ' + (previewSrc ? "" : "preview-image--concept") + '" style="--tone-a:' + project.palette[0] + ';--tone-b:' + project.palette[1] + '">' + image + '</div>' +
+    '<div class="preview-meta"><span>' + escapeHTML(metaLeft) + '</span><span>' + escapeHTML(metaRight) + '</span></div>' +
     '<h3 class="preview-title">' + escapeHTML(project.title) + '</h3>' +
-    '<p class="preview-summary">' + escapeHTML(project.summary) + '</p>' +
+    '<dl class="preview-specs">' + specRows + '</dl>' +
     '<div class="preview-foot"><span class="preview-status">' + escapeHTML(project.status) + '</span>' + previewAction + '</div>';
   archivePreview.dataset.previewDetail = "true";
   archivePreview.setAttribute("role", "button");
   archivePreview.tabIndex = 0;
-  archivePreview.setAttribute("aria-label", project.title + "，点击打开项目详情");
+  archivePreview.setAttribute("aria-label", project.title + "，点击查看完整案例");
   saved();
 }
 
 function renderArchivePage(focusSelected = false) {
+  const filtered = getFilteredArchiveProjects();
   const pageSize = archivePageSize();
-  const pageCount = Math.max(1, Math.ceil(projects.length / pageSize));
+  const pageCount = Math.max(1, Math.ceil(filtered.length / pageSize));
   archivePage = clamp(archivePage, 0, pageCount - 1);
   const start = archivePage * pageSize;
-  if (projects.length && (archiveSelected < start || archiveSelected >= Math.min(start + pageSize, projects.length))) archiveSelected = start;
+  if (filtered.length && (archiveSelected < start || archiveSelected >= Math.min(start + pageSize, filtered.length))) archiveSelected = start;
+  if (!filtered.length) archiveSelected = 0;
+
+  const headingCount = $("[data-files-heading-count]");
+  if (headingCount) {
+    headingCount.textContent = activeArchiveCategory === ALL_CATEGORY
+      ? number(filtered.length) + " FILES"
+      : number(filtered.length) + " / " + number(archiveAllProjects.length) + " FILES";
+  }
+
   archiveGrid.replaceChildren();
-  const pageProjects = projects.slice(start, start + pageSize);
+  const pageProjects = filtered.slice(start, start + pageSize);
   if (!pageProjects.length) {
     const empty = document.createElement("p");
     empty.className = "archive-empty";
-    empty.textContent = "当前没有可展示项目。";
+    empty.textContent = "当前分类暂无可展示项目。";
     archiveGrid.append(empty);
   } else {
     pageProjects.forEach((project, pageIndex) => {
@@ -461,15 +576,26 @@ function renderArchivePage(focusSelected = false) {
       file.setAttribute("aria-current", start + pageIndex === archiveSelected ? "true" : "false");
       archiveGrid.append(file);
     });
+    if (pageCount > 1 && pageProjects.length < pageSize) {
+      const missing = pageSize - pageProjects.length;
+      for (let i = 0; i < missing; i++) {
+        const spacer = document.createElement("span");
+        spacer.className = "archive-file archive-file--spacer";
+        spacer.setAttribute("aria-hidden", "true");
+        spacer.innerHTML = '<span class="file-sheet"></span><span class="file-title">&nbsp;</span><span class="file-meta">&nbsp;</span>';
+        archiveGrid.append(spacer);
+      }
+    }
   }
+  const paginationEl = $("[data-archive-pagination]");
+  if (paginationEl) paginationEl.hidden = pageCount <= 1;
   $("[data-page-label]").textContent = number(archivePage + 1) + " / " + number(pageCount);
   $$(".page-button").forEach((button) => {
     const direction = Number(button.dataset.page);
     button.disabled = pageCount <= 1 || (direction < 0 ? archivePage === 0 : archivePage === pageCount - 1);
     button.innerHTML = icon(direction < 0 ? "left" : "right");
   });
-  if (archiveSelected < projects.length) updateArchivePreview();
-  else updateArchivePreview();
+  updateArchivePreview();
   saved();
   if (focusSelected) archiveGrid.querySelector('[data-file-index="' + archiveSelected + '"]')?.focus({ preventScroll: true });
 }
@@ -595,23 +721,36 @@ function closeArchive() {
 }
 
 function changeArchivePage(direction) {
+  const filtered = getFilteredArchiveProjects();
   const pageSize = archivePageSize();
-  const pageCount = Math.max(1, Math.ceil(projects.length / pageSize));
+  const pageCount = Math.max(1, Math.ceil(filtered.length / pageSize));
   const nextPage = clamp(archivePage + direction, 0, pageCount - 1);
   if (nextPage === archivePage) return;
   archivePage = nextPage;
-  archiveSelected = Math.min(archivePage * pageSize, Math.max(0, projects.length - 1));
+  archiveSelected = Math.min(archivePage * pageSize, Math.max(0, filtered.length - 1));
   renderArchivePage(true);
 }
 
 function handleArchiveClick(event) {
+  const filterBtn = event.target.closest("[data-archive-filter]");
+  if (filterBtn) {
+    setArchiveCategory(filterBtn.dataset.archiveFilter);
+    return;
+  }
   if (event.target.closest("[data-preview-detail]")) {
-    openProjectDetail(projects[archiveSelected]);
+    const filtered = getFilteredArchiveProjects();
+    openProjectDetail(filtered[archiveSelected]);
     return;
   }
   const file = event.target.closest("[data-file-index]");
   if (file) {
-    archiveSelected = Number(file.dataset.fileIndex);
+    const clickedIndex = Number(file.dataset.fileIndex);
+    const filtered = getFilteredArchiveProjects();
+    if (clickedIndex === archiveSelected && filtered[clickedIndex]) {
+      openProjectDetail(filtered[clickedIndex]);
+      return;
+    }
+    archiveSelected = clickedIndex;
     renderArchivePage(true);
     return;
   }
@@ -635,12 +774,12 @@ function handleArchiveKeys(event) {
     file.click();
     return;
   }
-  if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+  if (event.key !== "ArrowLeft" && event.key !== "ArrowRight" && event.key !== "ArrowUp" && event.key !== "ArrowDown") return;
   const files = $$("[data-file-index]", archiveGrid);
   const current = files.indexOf(document.activeElement);
   if (current < 0) return;
   event.preventDefault();
-  const next = current + (event.key === "ArrowRight" ? 1 : -1);
+  const next = current + (event.key === "ArrowRight" || event.key === "ArrowDown" ? 1 : -1);
   if (files[next]) files[next].focus();
 }
 
@@ -658,7 +797,7 @@ function schedulePosterHover(card) {
   // Keep hover responsive; the source-specific CSS transition softens the slide.
   hoverFired = true;
   hoverTriggeredCard = card;
-  changeActive(Number(card.dataset.projectIndex), "hover");
+  stepRingByDelta(distance, "hover");
 }
 
 function onPosterPointerEnter(event) {
@@ -692,7 +831,7 @@ function setDragOffset(value) {
 }
 
 function pointerDown(event) {
-  if (!entryIsReady() || !projects.length || event.button !== undefined && event.button !== 0) return;
+  if (!entryIsReady() || !carouselProjects.length || event.button !== undefined && event.button !== 0) return;
   if (event.target.closest(".carousel-arrow, .play-toggle, a")) return;
   dragging = true;
   dragActive = false;
@@ -740,7 +879,7 @@ function pointerUp(event) {
     hoverFired = true;
     hoverTriggeredCard = null;
     suppressClick = true;
-    changeActive(activeIndex + (dx < 0 ? 1 : -1), "drag");
+    stepRingByDelta(dx < 0 ? 1 : -1, "drag");
     setTimeout(() => { suppressClick = false; }, 420);
   } else {
     setTemporaryInteraction(850);
@@ -755,13 +894,13 @@ function onWheel(event) {
   wheelLock = true;
   clearTimeout(wheelUnlockTimer);
   wheelUnlockTimer = setTimeout(() => { wheelLock = false; }, 470);
-  changeActive(activeIndex + (event.deltaX > 0 ? 1 : -1), "trackpad");
+  stepRingByDelta(event.deltaX > 0 ? 1 : -1, "trackpad");
 }
 
 function installCarouselEvents() {
   $$("[data-step]").forEach((button) => {
     button.innerHTML = icon(Number(button.dataset.step) < 0 ? "left" : "right");
-    button.addEventListener("click", () => changeActive(activeIndex + Number(button.dataset.step), "arrow"));
+    button.addEventListener("click", () => stepRingByDelta(Number(button.dataset.step), "arrow"));
   });
   $$(".poster", posterTrack).forEach((card) => {
     card.addEventListener("click", (event) => {
@@ -771,10 +910,11 @@ function installCarouselEvents() {
         suppressClick = false;
         return;
       }
+      const distance = Number(card.dataset.distance);
       const index = Number(card.dataset.projectIndex);
-      const project = projects[index];
-      if (index !== activeIndex) {
-        changeActive(index, "card");
+      const project = carouselProjects[index];
+      if (distance !== 0) {
+        stepRingByDelta(distance, "card");
         return;
       }
       openProjectDetail(project);
@@ -783,7 +923,8 @@ function installCarouselEvents() {
   archivePreview.addEventListener("keydown", (event) => {
     if ((event.key === "Enter" || event.key === " ") && archivePreview.dataset.previewDetail) {
       event.preventDefault();
-      openProjectDetail(projects[archiveSelected]);
+      const filtered = getFilteredArchiveProjects();
+      openProjectDetail(filtered[archiveSelected]);
     }
   });
   carouselWindow.addEventListener("pointerdown", pointerDown);
@@ -817,7 +958,7 @@ function installCarouselEvents() {
     if (event.altKey || event.ctrlKey || event.metaKey || event.target.matches("input, textarea, select")) return;
     if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
       event.preventDefault();
-      changeActive(activeIndex + (event.key === "ArrowRight" ? 1 : -1), "keyboard");
+      stepRingByDelta(event.key === "ArrowRight" ? 1 : -1, "keyboard");
     }
   });
   playButton.addEventListener("click", () => {
@@ -828,7 +969,7 @@ function installCarouselEvents() {
   if (activeTitleEl) {
     activeTitleEl.style.cursor = "pointer";
     activeTitleEl.addEventListener("click", () => {
-      if (entryIsReady() && projects[activeIndex]) openProjectDetail(projects[activeIndex]);
+      if (entryIsReady() && carouselProjects[activeIndex]) openProjectDetail(carouselProjects[activeIndex]);
     });
   }
 }
@@ -879,6 +1020,7 @@ function initializeObservers() {
 }
 
 function setInitialArchiveState() {
+  renderArchiveFilters();
   renderArchivePage(false);
   setFolderButtons(false);
   archive.dataset.open = "false";
@@ -902,12 +1044,16 @@ function init() {
 }
 
 window.__CASE_STUDIES_V59__ = {
-  projectCount: () => projects.length,
+  projectCount: () => carouselProjects.length,
+  featuredCount: () => carouselProjects.length,
+  archiveCount: () => archiveAllProjects.length,
+  filteredArchiveCount: () => getFilteredArchiveProjects().length,
   state: () => ({
     activeIndex,
     archivePage,
     archiveSelected,
     archiveOpen,
+    activeArchiveCategory,
     progress: currentProgress,
     entryState,
     stageMode,
@@ -934,8 +1080,10 @@ window.__CASE_STUDIES_V59__ = {
     updateEntrance();
   },
   toggleArchive: () => archiveOpen ? closeArchive() : openArchive(),
+  setArchiveCategory: (category) => setArchiveCategory(category),
   selectArchive: (index) => {
-    archiveSelected = clamp(index, 0, Math.max(0, projects.length - 1));
+    const filtered = getFilteredArchiveProjects();
+    archiveSelected = clamp(index, 0, Math.max(0, filtered.length - 1));
     archivePage = Math.floor(archiveSelected / archivePageSize());
     renderArchivePage(false);
   },

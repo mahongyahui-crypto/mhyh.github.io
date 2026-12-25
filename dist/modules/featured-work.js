@@ -1,5 +1,5 @@
-import { DETAIL_PROJECTS, projectPath } from '../data/featured-projects.js?v=20261225-v60.27';
-import './case-reader-modal.js?v=20261225-v60.27';
+import { DETAIL_PROJECTS, projectPath } from '../data/featured-projects.js?v=20261225-v60.42';
+import './case-reader-modal.js?v=20261225-v60.42';
 
 const LOCAL_REVIEW_KEY = 'review-only';
 const LOCAL_HOSTS = new Set(['localhost', '127.0.0.1', '[::1]']);
@@ -13,24 +13,25 @@ const PALETTES = [
 ];
 
 const caseMarkup = `
-  <section class="case-section" aria-label="项目案例">
+  <section class="case-section" aria-label="精选作品">
     <div class="story-track" data-story-track>
       <div class="sticky-stage" data-sticky-stage>
         <div class="stage-content" data-carousel-region>
           <div class="showcase-stack">
-            <div class="carousel-window" data-carousel-window role="region" aria-label="项目案例轮播">
+            <div class="carousel-window" data-carousel-window role="region" aria-label="精选作品轮播">
               <div class="ambient-light" aria-hidden="true"></div>
               <div class="carousel-sizer" aria-hidden="true"></div>
               <div class="poster-track" data-poster-track></div>
-              <p class="carousel-empty" data-carousel-empty hidden>当前没有可展示的项目。</p>
-              <button class="carousel-arrow carousel-arrow--prev" type="button" data-step="-1" aria-label="上一个项目"></button>
-              <button class="carousel-arrow carousel-arrow--next" type="button" data-step="1" aria-label="下一个项目"></button>
+              <p class="carousel-empty" data-carousel-empty hidden>当前没有可展示的精选项目。</p>
+              <button class="carousel-arrow carousel-arrow--prev" type="button" data-step="-1" aria-label="上一个精选项目"></button>
+              <button class="carousel-arrow carousel-arrow--next" type="button" data-step="1" aria-label="下一个精选项目"></button>
               <p class="drag-hint" aria-hidden="true"><span>拖动或横向滑动浏览</span></p>
             </div>
             <div class="case-controls">
+              <p class="controls-eyebrow">SELECTED WORKS · 精选作品</p>
               <div class="playback-row">
                 <span class="project-counter" data-active-counter aria-live="polite">00 / 00</span>
-                <svg class="wave-progress" data-mode="index" viewBox="0 0 240 16" role="progressbar" aria-label="项目轮播进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-valuetext="00 / 00" focusable="false">
+                <svg class="wave-progress" data-mode="index" viewBox="0 0 240 16" role="progressbar" aria-label="精选作品轮播进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-valuetext="00 / 00" focusable="false">
                   <defs><clipPath id="case-wave-progress-clip" clipPathUnits="userSpaceOnUse"><rect data-wave-clip x="0" y="0" width="0" height="16" /></clipPath></defs>
                   <path class="wave-track" d="M1 8H239" />
                   <path class="wave-fill" data-wave-path clip-path="url(#case-wave-progress-clip)" d="M1 8 C4 5 7 11 10 8 S16 5 19 8 S25 11 28 8 S34 5 37 8 S43 11 46 8 S52 5 55 8 S61 11 64 8 S70 5 73 8 S79 11 82 8 S88 5 91 8 S97 11 100 8 S106 5 109 8 S115 11 118 8 S124 5 127 8 S133 11 136 8 S142 5 145 8 S151 11 154 8 S160 5 163 8 S169 11 172 8 S178 5 181 8 S187 11 190 8 S196 5 199 8 S205 11 208 8 S214 5 217 8 S223 11 226 8 S232 5 235 8 S238 11 239 8" />
@@ -38,7 +39,7 @@ const caseMarkup = `
                 <button class="play-toggle" type="button" data-play-toggle aria-label="暂停自动播放" aria-pressed="false"></button>
               </div>
               <h2 class="active-title" data-active-title>暂无项目</h2>
-              <p class="active-summary" data-active-summary>项目公开后将在这里展示。</p>
+              <p class="active-summary" data-active-summary>精选项目公开后将在这里展示。</p>
             </div>
           </div>
         </div>
@@ -59,8 +60,8 @@ const caseMarkup = `
       <button class="folder-toggle folder-toggle--collapsed" type="button" data-archive-toggle aria-expanded="false" aria-controls="archive-expanded" aria-label="打开全部项目档案">
         <span class="folder-art" aria-hidden="true"><span class="folder-back"></span><span class="folder-paper folder-paper--one"></span><span class="folder-paper folder-paper--two"></span><span class="folder-paper folder-paper--three"></span><span class="folder-front"><span>ARCHIVE</span><small data-file-count>00 FILES</small></span></span>
       </button>
-      <div class="archive-copy"><span class="archive-eyebrow">02 / PROJECT ARCHIVE</span><h2 id="archive-heading">全部项目</h2><span class="archive-copy-count" data-copy-count>00 FILES</span></div>
-      <p class="archive-description">历年产品设计与业务实践。</p>
+      <div class="archive-copy"><span class="archive-eyebrow">PROJECT ARCHIVE</span><h2 id="archive-heading">全部项目档案库</h2><span class="archive-copy-count" data-copy-count>00 FILES</span></div>
+      <p class="archive-description">收录历年全部真实产品实践，按类型检索与快速查阅。</p>
       <button class="archive-open-link" type="button" data-archive-open aria-controls="archive-expanded">打开档案<svg class="chevron-svg" viewBox="0 0 14 14" aria-hidden="true"><path d="m5 3 4 4-4 4" /></svg></button>
     </div>
     <div class="archive-expander" data-archive-expander>
@@ -69,7 +70,8 @@ const caseMarkup = `
           <div class="archive-browser">
             <aside class="archive-folder-column"><div class="archive-folder-slot" aria-hidden="true"></div><button class="archive-close-link" type="button" data-archive-close>收起档案<svg class="chevron-svg" viewBox="0 0 14 14" aria-hidden="true"><path d="m3 9 4-4 4 4" /></svg></button></aside>
             <div class="archive-files-column">
-              <div class="archive-files-heading"><span>ALL PROJECTS</span><span data-files-heading-count>00 FILES</span></div>
+              <div class="archive-files-heading"><span>PROJECT INDEX</span><span data-files-heading-count>00 FILES</span></div>
+              <div class="archive-filters" data-archive-filters role="tablist" aria-label="按产品类型筛选"></div>
               <div class="archive-grid" data-archive-grid aria-label="项目文件"></div>
               <div class="archive-pagination" data-archive-pagination><button class="page-button" type="button" data-page="-1" aria-label="上一页"></button><span data-page-label>01 / 01</span><button class="page-button" type="button" data-page="1" aria-label="下一页"></button></div>
             </div>
@@ -96,24 +98,39 @@ function projectForCarousel(project, index, localReview) {
   }
   const media = project.poster || project.cover || (project.heroImage ? { src: project.heroImage, alt: project.heroImageAlt } : null);
   const motif = /orbit|glass/i.test(project.posterTheme || project.theme || '') ? 'orbit' : 'ribbon';
+  const caseUrl = project.detailReady === false ? '' : projectPath(project.slug);
   return {
     id: project.id || project.slug || String(index + 1),
     title: project.title,
-    summary: project.summary || project.description || '',
-    cardSummary: project.cardSummary || project.summary || project.description || '',
+    featured: project.featured === true,
+    featuredOrder: Number.isFinite(project.featuredOrder) ? project.featuredOrder : null,
+    summary: project.featuredSummary || project.summary || project.description || '',
+    cardSummary: project.cardSummary || project.featuredSummary || project.summary || project.description || '',
     type: project.category || project.type || 'PRODUCT DESIGN',
+    category: project.archiveCategory || project.category || '其他',
+    year: project.year || '',
+    background: project.background || project.summary || '',
+    role: project.archiveRole || project.role || '',
+    contribution: project.contribution || project.cardSummary || '',
     palette: Array.isArray(project.palette) ? project.palette : PALETTES[index % PALETTES.length],
     ambient: project.ambient || '',
     motif,
     image: media?.src || '',
     imageAlt: media?.alt || project.title,
+    poster: media?.src || '',
+    posterMode: project.posterMode || '',
+    thumbnail: project.thumbnail || '',
+    thumbnailAlt: project.thumbnailAlt || project.title,
+    previewImage: project.previewImage || '',
+    previewImageAlt: project.previewImageAlt || project.title,
     imageKind: project.imageKind || 'wide',
     published: project.published === true,
     demoVisible: true,
     publicPermission: project.publicPermission || '已公开',
     status: project.status || project.contentStatus || '',
     detailReady: project.detailReady !== false,
-    detailHref: project.detailReady === false ? '' : projectPath(project.slug)
+    detailHref: caseUrl,
+    caseUrl
   };
 }
 
@@ -135,5 +152,5 @@ export async function initFeaturedWork() {
   root.innerHTML = caseMarkup;
   root.dataset.caseReviewMode = localReview ? 'local' : 'public';
   root.style.setProperty('--case-header-height', `${Math.ceil(document.querySelector('.topbar')?.getBoundingClientRect().height || 76)}px`);
-  await import('./case-studies-v59.js?v=20261216-v59.83');
+  await import('./case-studies-v59.js?v=20261225-v60.51');
 }
