@@ -909,10 +909,18 @@ body:has(.case-reader-overlay.is-open, .nav.is-open) .ai-launch { visibility: hi
   .ai-launch-copy, .ai-launch-arrow { display: none; }
 }
 @media (max-width: 540px) {
-  .ai-launch { bottom: calc(96px + env(safe-area-inset-bottom)); }
-  .ai-launch.ai-compact { width: 48px; height: 48px; justify-content: center; padding: 0; bottom: calc(16px + env(safe-area-inset-bottom)); }
-  .ai-launch.ai-compact .ai-launch-copy,
-  .ai-launch.ai-compact .ai-launch-arrow { display: none; }
+  .ai-launch {
+    width: 48px;
+    height: 48px;
+    justify-content: center;
+    padding: 0;
+    right: 16px;
+    bottom: calc(18px + env(safe-area-inset-bottom));
+  }
+  .ai-launch .ai-launch-copy,
+  .ai-launch .ai-launch-arrow {
+    display: none;
+  }
 }
 @media (prefers-reduced-motion: reduce) {
   .ai-orb-ring, .ai-chat[open] { animation: none; }

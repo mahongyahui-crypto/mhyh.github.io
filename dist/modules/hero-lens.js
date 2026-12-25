@@ -44,6 +44,72 @@ export function initHeroLens(root = document.querySelector('#heroLens')) {
   let suppressNextClick = false;
   let flipTransitionTimer = 0;
   let isFlipTransitioning = false;
+  let mobilePeekDelay = 0;
+  let mobilePeekFrame = 0;
+  let mobilePeekActive = false;
+  let mobilePeekPlayed = false;
+
+  const isMobileLensMode = () => !finePointer.matches || window.innerWidth <= 768;
+
+  const cancelMobilePeek = ({ clearLens = false } = {}) => {
+    if (mobilePeekDelay) {
+      window.clearTimeout(mobilePeekDelay);
+      mobilePeekDelay = 0;
+    }
+    if (mobilePeekFrame) {
+      cancelFrame(mobilePeekFrame);
+      mobilePeekFrame = 0;
+    }
+    if (mobilePeekActive) {
+      mobilePeekActive = false;
+      if (clearLens && !pointerInside) closePointerLens({ immediate: false, resetPosition: true });
+    }
+  };
+
+  const scheduleMobilePeek = (delayMs = 550) => {
+    if (mobilePeekPlayed || mobilePeekActive || mobilePeekDelay) return;
+    if (!isMobileLensMode() || reducedMotion.matches || flipped || !heroInView) return;
+    mobilePeekDelay = window.setTimeout(() => {
+      mobilePeekDelay = 0;
+      if (mobilePeekPlayed || flipped || pointerInside || document.hidden || !getViewportState() || !isMobileLensMode()) return;
+      const rect = measureFrame();
+      if (!rect) return;
+      const peakRadius = Math.max(108, getResponsiveRadius(rect) * 0.96);
+      if (peakRadius <= 12) return;
+      mobilePeekPlayed = true;
+      mobilePeekActive = true;
+      const startTime = performance.now();
+      const duration = 1850;
+      const stepPeek = (now) => {
+        if (!mobilePeekActive || flipped || pointerInside || document.hidden) {
+          cancelMobilePeek({ clearLens: true });
+          return;
+        }
+        const t = clamp((now - startTime) / duration, 0, 1);
+        // Smooth S-curve sweep with a gentle visual beat right over the center title
+        const eased = t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+        const envelope = Math.sin(Math.PI * t);
+        const radius = peakRadius * Math.pow(envelope, 0.58);
+        const xPct = 18 + 64 * eased;
+        const yPct = 47 + Math.sin(Math.PI * t) * 2;
+        current.x = xPct;
+        current.y = yPct;
+        current.radius = radius;
+        current.opacity = radius > 0.5 ? 1 : 0;
+        writeLensVariables();
+        if (t < 1) {
+          mobilePeekFrame = requestFrame(stepPeek);
+        } else {
+          mobilePeekActive = false;
+          mobilePeekFrame = 0;
+          current.radius = 0;
+          current.opacity = 0;
+          writeLensVariables();
+        }
+      };
+      mobilePeekFrame = requestFrame(stepPeek);
+    }, delayMs);
+  };
 
   const writeLensVariables = () => {
     root.style.setProperty('--lens-x', `${current.x.toFixed(2)}%`);
@@ -169,6 +235,8 @@ export function initHeroLens(root = document.querySelector('#heroLens')) {
   };
 
   const beginTouchPointer = (event) => {
+    cancelMobilePeek();
+    if (event.target.closest('a, button')) return;
     if (event.pointerType !== 'touch' || flipped || reducedMotion.matches) return;
     touchPointerId = event.pointerId;
     touchStartPoint = { x: event.clientX, y: event.clientY };
@@ -285,6 +353,7 @@ export function initHeroLens(root = document.querySelector('#heroLens')) {
   const setFlipped = (nextValue) => {
     const nextFlipped = Boolean(nextValue);
     if (flipped === nextFlipped) return;
+    cancelMobilePeek();
     flipped = nextFlipped;
     closePointerLens({ immediate: true, resetPosition: true });
     flipCard.classList.toggle('is-flipped', flipped);
@@ -323,6 +392,7 @@ export function initHeroLens(root = document.querySelector('#heroLens')) {
     if (flipped && protectedBackContent && !event.target.closest('.hero-about-return-prompt')) return;
     const interactive = event.target.closest('a, button, input, textarea, select, summary');
     if (interactive?.classList.contains('hero-about-back')) setFlipped(false);
+    if (interactive?.classList.contains('hero-mobile-flip-btn')) setFlipped(true);
     if (interactive) return;
     toggleFlipped();
   });
@@ -348,6 +418,7 @@ export function initHeroLens(root = document.querySelector('#heroLens')) {
   });
 
   const handleScroll = () => {
+    cancelMobilePeek({ clearLens: true });
     heroInView = getViewportState();
     frameRect = null;
     closePointerLens({ immediate: true, resetPosition: true });
@@ -357,6 +428,7 @@ export function initHeroLens(root = document.querySelector('#heroLens')) {
     frameRect = null;
     heroInView = getViewportState();
     closePointerLens({ immediate: true, resetPosition: true });
+    if (isMobileLensMode()) scheduleMobilePeek(450);
   };
 
   window.addEventListener('scroll', handleScroll, { passive: true });
@@ -402,4 +474,8 @@ export function initHeroLens(root = document.querySelector('#heroLens')) {
   writeTitleVariables();
   frontFace.setAttribute('aria-hidden', 'false');
   aboutFace.setAttribute('aria-hidden', 'true');
+
+  // Mobile-only one-time subtle black-orb peek sweep so touch & mobile-viewport
+  // visitors immediately discover the inverted identity and flip interaction.
+  scheduleMobilePeek(550);
 }
