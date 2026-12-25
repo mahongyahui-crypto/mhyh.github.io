@@ -47,7 +47,17 @@ export function initHeroLens(root = document.querySelector('#heroLens')) {
   let mobilePeekDelay = 0;
   let mobilePeekFrame = 0;
   let mobilePeekActive = false;
-  let mobilePeekPlayed = false;
+  const PEEK_SESSION_KEY = 'hero_mobile_peek_seen';
+  const hasSeenMobilePeek = () => {
+    try { return window.sessionStorage?.getItem(PEEK_SESSION_KEY) === '1'; }
+    catch { return false; }
+  };
+  const markMobilePeekSeen = () => {
+    mobilePeekPlayed = true;
+    try { window.sessionStorage?.setItem(PEEK_SESSION_KEY, '1'); }
+    catch {}
+  };
+  let mobilePeekPlayed = hasSeenMobilePeek();
 
   const isMobileLensMode = () => !finePointer.matches || window.innerWidth <= 768;
 
@@ -76,7 +86,7 @@ export function initHeroLens(root = document.querySelector('#heroLens')) {
       if (!rect) return;
       const peakRadius = Math.max(108, getResponsiveRadius(rect) * 0.96);
       if (peakRadius <= 12) return;
-      mobilePeekPlayed = true;
+      markMobilePeekSeen();
       mobilePeekActive = true;
       const startTime = performance.now();
       const duration = 1850;
@@ -236,6 +246,7 @@ export function initHeroLens(root = document.querySelector('#heroLens')) {
 
   const beginTouchPointer = (event) => {
     cancelMobilePeek();
+    markMobilePeekSeen();
     if (event.target.closest('a, button')) return;
     if (event.pointerType !== 'touch' || flipped || reducedMotion.matches) return;
     touchPointerId = event.pointerId;
@@ -354,6 +365,7 @@ export function initHeroLens(root = document.querySelector('#heroLens')) {
     const nextFlipped = Boolean(nextValue);
     if (flipped === nextFlipped) return;
     cancelMobilePeek();
+    markMobilePeekSeen();
     flipped = nextFlipped;
     closePointerLens({ immediate: true, resetPosition: true });
     flipCard.classList.toggle('is-flipped', flipped);
