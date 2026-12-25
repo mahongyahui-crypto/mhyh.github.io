@@ -4640,9 +4640,19 @@ main > section#work.featured-work-section.section-pad,
   border-color: #e5e4df;
   border-radius: 8px 0 8px 8px;
   background: #ffffff;
-  clip-path: none;
-  box-shadow: 0 3px 10px rgb(21 22 24 / 4%);
-  transition: transform 240ms cubic-bezier(.22, 1, .36, 1), border-color 220ms ease, box-shadow 260ms ease;
+  clip-path: polygon(
+    0 0,
+    calc(100% - 31px) 0,
+    calc(100% - 26.5px) 0.8px,
+    calc(100% - 23px) 3px,
+    calc(100% - 3px) 23px,
+    calc(100% - 0.8px) 26.5px,
+    100% 31px,
+    100% 100%,
+    0 100%
+  );
+  box-shadow: none;
+  transition: transform 240ms cubic-bezier(.22, 1, .36, 1), border-color 220ms ease;
 }
 
 .case-studies-content .file-sheet::before {
@@ -4663,7 +4673,7 @@ main > section#work.featured-work-section.section-pad,
 }
 
 .case-studies-content .file-fold-cut {
-  fill: #ffffff;
+  display: none;
 }
 
 .case-studies-content .file-fold-shadow {
@@ -4692,26 +4702,29 @@ main > section#work.featured-work-section.section-pad,
 
 .case-studies-content .archive-file {
   align-content: start;
-  filter: none;
+  filter: drop-shadow(0 3px 8px rgb(21 22 24 / 5%));
+  transition: filter 260ms ease;
 }
 
 .case-studies-content .archive-file:focus {
   outline: none;
 }
 
+.case-studies-content .archive-file:focus-visible {
+  filter: drop-shadow(0 8px 14px color-mix(in srgb, var(--tone-ambient, #7fa4d8), transparent 46%));
+}
+
 .case-studies-content .archive-file:focus-visible .file-sheet {
   border-color: color-mix(in srgb, var(--tone-ambient, #7fa4d8), white 22%);
-  box-shadow:
-    0 0 0 2px color-mix(in srgb, var(--tone-ambient, #7fa4d8), transparent 74%),
-    0 10px 18px -8px color-mix(in srgb, var(--tone-ambient, #7fa4d8), transparent 44%);
+}
+
+.case-studies-content .archive-file:hover {
+  filter: drop-shadow(0 9px 14px color-mix(in srgb, var(--tone-ambient, #7fa4d8), transparent 52%));
 }
 
 .case-studies-content .archive-file:hover .file-sheet {
   transform: translateY(-4px);
   border-color: color-mix(in srgb, var(--tone-ambient, #7fa4d8), white 46%);
-  box-shadow:
-    0 10px 18px -8px color-mix(in srgb, var(--tone-ambient, #7fa4d8), transparent 48%),
-    0 3px 8px -2px rgb(21 22 24 / 6%);
 }
 
 .case-studies-content .archive-file:hover .file-fold {
@@ -4719,15 +4732,12 @@ main > section#work.featured-work-section.section-pad,
 }
 
 .case-studies-content .archive-file[aria-current="true"] {
-  filter: none;
+  filter: drop-shadow(0 10px 16px color-mix(in srgb, var(--tone-ambient, #7fa4d8), transparent 40%));
 }
 
 .case-studies-content .archive-file[aria-current="true"] .file-sheet {
   transform: translateY(-4px);
   border-color: color-mix(in srgb, var(--tone-ambient, #7fa4d8), white 30%);
-  box-shadow:
-    0 12px 20px -7px color-mix(in srgb, var(--tone-ambient, #7fa4d8), transparent 36%),
-    0 4px 10px -3px rgb(21 22 24 / 8%);
 }
 
 .case-studies-content .archive-file[aria-current="true"] .file-fold {

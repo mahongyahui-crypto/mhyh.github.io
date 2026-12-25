@@ -467,7 +467,6 @@ function setArchiveCategory(category) {
 
 const FILE_FOLD_SVG =
   '<svg class="file-fold" viewBox="0 0 36 36" aria-hidden="true">' +
-    '<path class="file-fold-cut" d="M 0 -1 L 37 -1 L 37 36 L 35.5 36 L 35.5 31 Q 35.5 26.5 32.5 23.5 L 12.5 3.5 Q 9.5 0.5 5 0.5 L 0 0.5 Z" />' +
     '<path class="file-fold-shadow" d="M 8 2.5 C 10 3.5 10.5 5 10.5 8 L 10.5 20 Q 10.5 26 16.5 26 L 28.5 26 C 31.5 26 33 26.8 34 28.5" />' +
     '<path class="file-fold-flap" d="M 5 0.5 Q 9.5 0.5 12.5 3.5 L 32.5 23.5 Q 35.5 26.5 35.5 31 C 35.5 27.2 33.5 25.5 29.5 25.5 L 17 25.5 Q 10.5 25.5 10.5 19 L 10.5 6.5 C 10.5 2.5 8.8 0.5 5 0.5 Z" />' +
     '<path class="file-fold-edge" d="M 0 0.5 L 5 0.5 Q 9.5 0.5 12.5 3.5 L 32.5 23.5 Q 35.5 26.5 35.5 31 L 35.5 36" />' +
