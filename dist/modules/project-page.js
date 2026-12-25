@@ -1,4 +1,4 @@
-import { DETAIL_PROJECTS, FEATURED_PROJECT_BY_SLUG, projectPath, projectIndexPath } from '../data/featured-projects.js?v=20261225-v60.26';
+import { DETAIL_PROJECTS, FEATURED_PROJECT_BY_SLUG, projectPath, projectIndexPath } from '../data/featured-projects.js?v=20261225-v60.27';
 import { chevronIcon, hydrateChevronIcons } from './chevron-icon.js?v=arrow-icons-20261130-1';
 import { renderWanjiDesignSystem } from './wanji-ds-renderer.js?v=20261224-v60.22';
 import { renderXftVisual } from './xiaofating-renderer.js?v=20261225-v60.26';

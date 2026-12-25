@@ -1525,7 +1525,7 @@ export const CASE_RECORDS = [
     type: 'PEER DISPUTE RESOLUTION',
     role: 'UI/UX 设计 · 3D 手机法官 IP 创意',
     scope: '约一周 · 三角色详情 / 投票交互 / 等级权益',
-    status: '2026.07 已上线（日常约 20 条/日）',
+    status: '2026.08 已上线（日常约 20 条/日）',
     contentStatus: '',
     explicitMedia: true,
     published: true,
