@@ -1065,7 +1065,7 @@ export const CASE_RECORDS = [
     slug: 'wanji-miniprogram',
     order: 5,
     number: 5,
-    title: '万机小程序｜经营体验与视觉体系升级',
+    title: '万机小程序视觉升级',
     subtitle: '二手数码 B 端经营工具，从库存记录升级为日常经营与同行协作。',
     summary: '约一周独立完成小程序 UI/UX 改版与视觉组件库，12.18 一期上线。',
     cardSummary: '经营数据前置、上下游分流与小程序设计体系。',
