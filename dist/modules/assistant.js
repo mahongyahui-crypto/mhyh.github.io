@@ -507,12 +507,12 @@ function reset(next, snap = null) {
   runEvaluation();
 }
 
-$('matchResult').addEventListener('portfolio:matched', e => reset(e.detail.jd, e.detail));
-$('jdInput').addEventListener('input', () => {
+$('matchResult')?.addEventListener('portfolio:matched', e => reset(e.detail.jd, e.detail));
+$('jdInput')?.addEventListener('input', () => {
   if (jd && $('jdInput').value.trim() !== jd) reset('');
 });
-generate.onclick = () => runEvaluation();
-$('aiFollow').onclick=()=>show(job);
+if (generate) generate.onclick = () => runEvaluation();
+if ($('aiFollow')) $('aiFollow').onclick = () => show(job);
 
 // Keep the mobile launcher clear of the portfolio's bottom hero action.
 const heroAction=document.querySelector('.hero-lens-actions');

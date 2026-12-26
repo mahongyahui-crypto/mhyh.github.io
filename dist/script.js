@@ -372,7 +372,7 @@ async function analyzeJD() {
 $('#match')?.addEventListener('pointerenter', () => { loadJobFitEngine(); }, { once: true, passive: true });
 jdInput?.addEventListener('focus', () => { loadJobFitEngine(); }, { once: true });
 
-jdInput.addEventListener('input', () => {
+jdInput?.addEventListener('input', () => {
   if (!jdError?.hidden) {
     jdError.hidden = true;
     jdInput.removeAttribute('aria-invalid');
@@ -511,7 +511,7 @@ contactQrDialog?.addEventListener('click', (event) => {
   if (event.target === contactQrDialog) contactQrDialog.close();
 });
 
-analyzeBtn.addEventListener('click', analyzeJD);
+analyzeBtn?.addEventListener('click', analyzeJD);
 
 const SAMPLE_JDS = Object.freeze({
   'saas-product': [
@@ -562,7 +562,7 @@ sampleJdButtons.forEach((chip) => {
     analyzeJD();
   });
 });
-jdInput.addEventListener('input', clearActiveSampleChips);
+jdInput?.addEventListener('input', clearActiveSampleChips);
 
 const dialog = $('#projectDialog');
 const closeDialog = $('#closeDialog');

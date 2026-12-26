@@ -4,21 +4,21 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#ffffff" />
-    <meta name="description" content="马弘雅卉的产品设计案例，涵盖复杂业务系统、移动端体验和产品方案，提供基于简历与项目证据的岗位适配分析。" />
+    <meta name="description" content="马弘雅卉的个人作品集，5年+ B 端产品设计与设计系统经验，涵盖企业级 ERP、餐饮 SaaS、多端产品与 AI 协作实践。" />
     <link rel="canonical" href="https://mahongyahui.top/" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="马弘雅卉 / Product Designer" />
     <meta property="og:locale" content="zh_CN" />
     <meta property="og:url" content="https://mahongyahui.top/" />
     <meta property="og:title" content="马弘雅卉 / UI·UX & Product Designer" />
-    <meta property="og:description" content="5年+ UI/UX 与 B 端产品设计经验（SaaS / ERP / 多端产品），支持粘贴 JD 一键生成客观的岗位适配分析报告。" />
+    <meta property="og:description" content="5年+ B 端产品设计与设计系统经验（ERP / SaaS / 多端产品），让复杂变简单。" />
     <meta property="og:image" content="https://mahongyahui.top/assets/og-cover.png?v=20261216" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="马弘雅卉个人作品集封面 - UI / UX & Product Designer" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="马弘雅卉 / UI·UX & Product Designer" />
-    <meta name="twitter:description" content="5年+ UI/UX 与 B 端产品设计经验（SaaS / ERP / 多端产品），支持粘贴 JD 一键生成客观的岗位适配分析报告。" />
+    <meta name="twitter:description" content="5年+ B 端产品设计与设计系统经验（ERP / SaaS / 多端产品），让复杂变简单。" />
     <meta name="twitter:image" content="https://mahongyahui.top/assets/og-cover.png?v=20261216" />
     <link rel="icon" href="favicon.svg" type="image/svg+xml" />
     <title>马弘雅卉 / Product Designer</title>
@@ -27,9 +27,9 @@
     <link rel="stylesheet" href="assistant.css?v=20261225-v60.64" />
     <link rel="preload" href="case-studies-v59.css?v=20261225-v60.66" as="style" onload="this.onload=null;this.rel='stylesheet'" />
     <noscript><link rel="stylesheet" href="case-studies-v59.css?v=20261225-v60.66" /></noscript>
-    <link rel="modulepreload" href="script.js?v=20261226-v60.68" />
+    <link rel="modulepreload" href="script.js?v=20261226-v60.72" />
     <link rel="modulepreload" href="modules/hero-lens.js?v=20261225-mobile-peek-4" />
-    <link rel="modulepreload" href="modules/assistant.js?v=20261226-v60.71" />
+    <link rel="modulepreload" href="modules/assistant.js?v=20261226-v60.72" />
     <link rel="modulepreload" href="modules/chevron-icon.js?v=arrow-icons-20261130-1" />
     <link rel="modulepreload" href="modules/reveal.js" />
     <link rel="modulepreload" href="modules/experience.js?v=experience-hover-20261117-1" />
@@ -57,7 +57,6 @@
           <a class="nav-link" href="#home">首页</a>
           <a class="nav-link" href="#work">项目案例</a>
           <a class="nav-link" href="#experience">经历</a>
-          <a class="nav-link" href="#match">岗位适配分析</a>
           <a class="nav-link nav-contact-mobile-link" href="#contact">联系我</a>
         </nav>
         <a class="nav-contact" href="#contact" aria-label="联系我" aria-haspopup="dialog" aria-controls="contactDialog">
@@ -335,120 +334,6 @@
           </div>
         </section>
 
-        <section class="match-section section-pad" id="match" aria-labelledby="match-title">
-          <div class="match-intro reveal">
-            <span class="section-index">03 / JOB FIT</span>
-            <h2 id="match-title">岗位适配分析</h2>
-            <p>粘贴岗位 JD，查看与我的匹配情况。</p>
-            <div class="fit-points">
-              <div><span>01</span><p><b>30秒看结论</b><br />综合分、匹配等级、一句话判断</p></div>
-              <div><span>02</span><p><b>只看客观缺口</b><br />必备技能、经验、行业与基础门槛</p></div>
-              <div><span>03</span><p><b>原文可追溯</b><br />JD内的对应原文和项目证据</p></div>
-            </div>
-          </div>
-
-          <div class="match-divider" aria-hidden="true"></div>
-
-          <div class="match-tool reveal reveal-delay">
-            <div class="tool-topline"><span>HR QUICK READ</span><span class="tool-live"><i></i> INSTANT REPORT</span></div>
-            <div class="tool-body">
-              <div class="tool-field">
-                <label for="jdInput">粘贴岗位描述 JD</label>
-                <div class="jd-sample-strip" aria-label="快速填入示例岗位描述">
-                  <span class="jd-sample-label">快速体验</span>
-                  <button class="jd-sample-chip" type="button" data-sample-jd="saas-product" aria-pressed="false">B端 SaaS 产品设计师</button>
-                  <button class="jd-sample-chip" type="button" data-sample-jd="erp-ui" aria-pressed="false">ERP / 组件库 UI 设计师</button>
-                  <button class="jd-sample-chip" type="button" data-sample-jd="game-3d" aria-pressed="false">3D / 游戏原画（低匹配对照）</button>
-                </div>
-                <textarea id="jdInput" rows="7" placeholder="将岗位招聘描述粘贴到这里，例如：岗位职责、任职要求、所需技能、加分项等……"></textarea>
-                <p class="match-input-error" id="jdError" role="alert" hidden></p>
-              </div>
-              <button class="button button-primary button-full" id="analyzeBtn" type="button"><span id="analyzeButtonLabel">开始匹配</span> <span data-chevron="right" aria-hidden="true"></span></button>
-              <div class="fit-rule-strip" aria-label="五维评分权重">
-                <span class="fit-rule-title">REPORT BASIS</span>
-                <span><b>30%</b> 专业技能</span>
-                <span><b>25%</b> 项目经验</span>
-                <span><b>25%</b> 岗位职责</span>
-                <span><b>10%</b> 行业背景</span>
-                <span><b>10%</b> 任职条件</span>
-              </div>
-            </div>
-          </div>
-          <div class="match-result is-hidden" id="matchResult" aria-live="polite">
-              <div class="match-report-heading">
-                <div class="match-report-title">
-                  <span class="section-index">03 / MATCH REPORT</span>
-                  <span class="report-badge" id="reportModeBadge">分析中</span>
-                </div>
-                <div class="match-report-actions">
-                  <span class="report-fallback-hint" id="aiReportStatus" role="status"></span>
-                  <button type="button" class="ai-solid" id="aiGenerate" aria-describedby="aiNotice">重新评估</button>
-                </div>
-              </div>
-
-              <div class="match-core-grid">
-                <aside class="match-score-col" aria-label="综合评分与五维概览">
-                  <div class="match-score-head">
-                    <div class="score-ring" id="scoreRing"><div><strong id="scoreValue">--</strong><span>/ 100</span></div></div>
-                    <span class="score-status" id="scoreStatus">分析中</span>
-                  </div>
-                  <div class="match-radar-box">
-                    <svg id="radarChart" viewBox="-26 -18 352 336" role="img" aria-label="五维匹配雷达图"></svg>
-                    <p class="radar-note">专业30 · 项目25 · 职责25 · 行业10 · 条件10（未提及不计分）</p>
-                  </div>
-                </aside>
-
-                <section id="aiReport" class="match-verdict-col" aria-labelledby="scoreTitle">
-                  <div class="match-verdict-head">
-                    <span class="match-col-kicker" id="aiHeading">核心结论</span>
-                    <h3 id="scoreTitle">正在对照岗位要求与公开经历…</h3>
-                  </div>
-                  <div id="aiAnalysis" class="match-verdict-rows"></div>
-                  <div class="ai-report-footer" id="aiReportFooter" hidden>
-                    <div id="aiReportSources"></div>
-                    <button type="button" class="ai-outline" id="aiFollow" hidden>就这个岗位继续问 ↗</button>
-                  </div>
-                  <p id="aiNotice" class="match-ai-footnote">基于公开作品集与真实经历生成，仅供参考。</p>
-                </section>
-              </div>
-
-              <section class="match-evidence-zone" aria-labelledby="evidenceZoneTitle">
-                <div class="match-evidence-head">
-                  <h4 id="evidenceZoneTitle">评估依据</h4>
-                  <span class="match-evidence-meta" id="evidenceMeta">基于岗位要求与真实项目关键对照</span>
-                </div>
-                <div class="match-evidence-list" id="unifiedEvidenceList"></div>
-
-                <div class="result-trace">
-                  <details>
-                    <summary><span class="trace-summary-title">查看完整 JD 原文逐条对照</span><span class="trace-summary-note">展开逐句拆解、需求标签与关联项目原文</span><span id="resumeTraceCount"></span></summary>
-                    <div class="trace-drawer-body">
-                      <div class="result-signals-card" id="resultSignalsCard">
-                        <div class="signal-group" id="gapGroupUnmet" hidden>
-                          <b class="gap-heading is-critical">不满足要求</b>
-                          <div class="gap-list" id="gapSkills"></div>
-                        </div>
-                        <div class="signal-group" id="gapGroupPending" hidden>
-                          <b class="gap-heading is-unknown">待补充核验</b>
-                          <div class="gap-list" id="unknownSkills"></div>
-                        </div>
-                        <div class="signal-group" id="gapGroupMatched">
-                          <b class="gap-heading is-hit">已符合要求</b>
-                          <div class="chip-list" id="matchedSkills"></div>
-                        </div>
-                        <div class="signal-group" id="gapGroupBonus" hidden>
-                          <b class="gap-heading is-bonus">优先 / 加分项</b>
-                          <div class="chip-list" id="bonusSkills"></div>
-                        </div>
-                      </div>
-                      <div class="trace-content" id="resumeTrace"></div>
-                    </div>
-                  </details>
-                </div>
-              </section>
-          </div>
-        </section>
-
         <section class="design-principle-section section-pad reveal" id="design-principle" aria-label="设计理念">
           <p class="design-principle-copy">
             <span class="design-principle-emphasis">理解业务，</span><span class="design-principle-muted">让设计落地。</span>
@@ -469,7 +354,7 @@
                     <span class="contact-toggle-arrow" data-chevron="right" aria-hidden="true"></span>
                   </button>
                   <div class="contact-quick-links" aria-label="快捷转发与简历获取">
-                    <button class="contact-quick-link contact-copy" type="button" data-copy-value="马弘雅卉｜5年+ UI/UX & B端产品设计师（SaaS / ERP / 多端产品，西安 / 成都），作品集与岗位适配分析：https://mahongyahui.top" data-copy-label="复制个人简介与链接" data-copy-toast="个人简介与作品集链接已复制">
+                    <button class="contact-quick-link contact-copy" type="button" data-copy-value="马弘雅卉｜5年+ UI/UX & B端产品设计师（SaaS / ERP / 多端产品，西安 / 成都），个人作品集：https://mahongyahui.top" data-copy-label="复制个人简介与链接" data-copy-toast="个人简介与作品集链接已复制">
                       <span class="contact-copy-label">复制个人简介与链接</span>
                       <span data-chevron="right" aria-hidden="true"></span>
                     </button>
@@ -558,7 +443,7 @@
                 </div>
               </div>
               <div class="contact-dialog-footer">
-                <button class="contact-dialog-profile-copy contact-copy" type="button" data-copy-value="马弘雅卉｜5年+ UI/UX & B端产品设计师（SaaS / ERP / 多端产品，西安 / 成都），作品集与岗位适配分析：https://mahongyahui.top" data-copy-label="复制个人简介与链接" data-copy-toast="个人简介与作品集链接已复制">
+                <button class="contact-dialog-profile-copy contact-copy" type="button" data-copy-value="马弘雅卉｜5年+ UI/UX & B端产品设计师（SaaS / ERP / 多端产品，西安 / 成都），个人作品集：https://mahongyahui.top" data-copy-label="复制个人简介与链接" data-copy-toast="个人简介与作品集链接已复制">
                   <span class="contact-copy-label">复制个人简介与链接</span>
                   <span data-chevron="right" aria-hidden="true"></span>
                 </button>
@@ -614,7 +499,7 @@
         <div id="aiIntro">
           <div class="ai-welcome-card">
             <h3>想了解雅卉的哪一面？</h3>
-            <p>我可以结合她的公开经历和作品，聊聊项目细节、设计规范与 AI 协作，或帮你对照岗位要求。</p>
+            <p>我可以结合她的公开经历和作品，聊聊项目细节、设计规范、AI 协作或求职意向。</p>
           </div>
           <div class="ai-prompts-label">RECOMMENDED · 快捷提问</div>
           <div id="aiPrompts">
@@ -628,7 +513,7 @@
         <div id="aiStatus" role="status"></div>
       </div>
       <div class="ai-bottom">
-        <div class="ai-links"><a href="#match">岗位适配分析</a><a href="#contact">联系雅卉</a><button type="button" id="aiSwap" hidden>返回普通对话</button></div>
+        <div class="ai-links"><a href="#work">精选项目</a><a href="#experience">工作经历</a><a href="#contact">联系雅卉</a><button type="button" id="aiSwap" hidden>返回普通对话</button></div>
         <form id="aiForm">
           <textarea id="aiInput" aria-label="向 AI 分身提问" aria-describedby="aiPrivacy" rows="1" maxlength="600" placeholder="问我项目细节、研发协作或求职意向…" required></textarea>
           <button type="submit" class="ai-icon" id="aiSend" aria-label="发送问题"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></button>
@@ -636,8 +521,8 @@
         <p id="aiPrivacy">问题与近期对话将发送给 DeepSeek，请勿填写隐私信息。回答仅供参考。</p>
       </div>
     </dialog>
-    <script type="module" src="modules/assistant.js?v=20261226-v60.71"></script>
-    <script type="module" src="script.js?v=20261226-v60.68"></script>
+    <script type="module" src="modules/assistant.js?v=20261226-v60.72"></script>
+    <script type="module" src="script.js?v=20261226-v60.72"></script>
     <script type="module" src="modules/hero-about-layout.js?v=20261201-v48-2"></script>
   </body>
 </html>
