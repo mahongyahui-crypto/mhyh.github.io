@@ -24,10 +24,25 @@ async function request(payload,signal) {
   const assistantEndpoint = ['127.0.0.1','localhost'].includes(location.hostname)
     ? '/api/assistant'
     : 'https://portfolio-ai.mahongyahui.workers.dev/api/assistant';
-  const res=await fetch(assistantEndpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload),signal:AbortSignal.any([signal,AbortSignal.timeout(15000)])});
-  const result=await res.json();
-  if(!res.ok) throw Object.assign(new Error(result.error),{code:res.status});
-  return result;
+  const timeoutController = new AbortController();
+  const timeoutId = setTimeout(() => timeoutController.abort(), 45000);
+  const forwardAbort = () => timeoutController.abort();
+  if (signal?.aborted) timeoutController.abort();
+  else signal?.addEventListener('abort', forwardAbort, { once: true });
+  try {
+    const res=await fetch(assistantEndpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload),signal:timeoutController.signal});
+    const result=await res.json();
+    if(!res.ok) throw Object.assign(new Error(result.error),{code:res.status});
+    return result;
+  } catch (error) {
+    if (timeoutController.signal.aborted && !signal?.aborted) {
+      throw Object.assign(new Error('AI 响应较慢，请稍后重试。'), { code: 408 });
+    }
+    throw error;
+  } finally {
+    clearTimeout(timeoutId);
+    signal?.removeEventListener('abort', forwardAbort);
+  }
 }
 function errorMessage(target,err) {
   target.textContent=err.code&&err.message?err.message:'当前网络暂时连接不上 AI，可先浏览作品案例或点击「联系我」直接沟通。';
