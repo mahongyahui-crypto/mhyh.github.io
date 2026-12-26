@@ -21,28 +21,37 @@ function sources(container,items) {
   container.append(links);
 }
 async function request(payload,signal) {
-  const assistantEndpoint = ['127.0.0.1','localhost'].includes(location.hostname)
-    ? '/api/assistant'
-    : 'https://portfolio-ai.mahongyahui.workers.dev/api/assistant';
-  const timeoutController = new AbortController();
-  const timeoutId = setTimeout(() => timeoutController.abort(), 45000);
-  const forwardAbort = () => timeoutController.abort();
-  if (signal?.aborted) timeoutController.abort();
-  else signal?.addEventListener('abort', forwardAbort, { once: true });
-  try {
-    const res=await fetch(assistantEndpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload),signal:timeoutController.signal});
-    const result=await res.json();
-    if(!res.ok) throw Object.assign(new Error(result.error),{code:res.status});
-    return result;
-  } catch (error) {
-    if (timeoutController.signal.aborted && !signal?.aborted) {
-      throw Object.assign(new Error('AI 响应较慢，请稍后重试。'), { code: 408 });
+  const assistantEndpoints = ['127.0.0.1','localhost'].includes(location.hostname)
+    ? ['/api/assistant']
+    : [
+      'https://api.mahongyahui.top/api/assistant',
+      'https://portfolio-ai.mahongyahui.workers.dev/api/assistant'
+    ];
+  let lastError;
+  for (const assistantEndpoint of assistantEndpoints) {
+    const timeoutController = new AbortController();
+    const timeoutId = setTimeout(() => timeoutController.abort(), 45000);
+    const forwardAbort = () => timeoutController.abort();
+    if (signal?.aborted) timeoutController.abort();
+    else signal?.addEventListener('abort', forwardAbort, { once: true });
+    try {
+      const res=await fetch(assistantEndpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload),signal:timeoutController.signal});
+      const result=await res.json();
+      if(!res.ok) throw Object.assign(new Error(result.error),{code:res.status});
+      return result;
+    } catch (error) {
+      if (signal?.aborted) throw error;
+      lastError = timeoutController.signal.aborted
+        ? Object.assign(new Error('AI 响应较慢，请稍后重试。'), { code: 408 })
+        : error;
+      const canTryFallback = !lastError.code || lastError.code === 408;
+      if (!canTryFallback || assistantEndpoint === assistantEndpoints[assistantEndpoints.length - 1]) throw lastError;
+    } finally {
+      clearTimeout(timeoutId);
+      signal?.removeEventListener('abort', forwardAbort);
     }
-    throw error;
-  } finally {
-    clearTimeout(timeoutId);
-    signal?.removeEventListener('abort', forwardAbort);
   }
+  throw lastError;
 }
 function errorMessage(target,err) {
   target.textContent=err.code&&err.message?err.message:'当前网络暂时连接不上 AI，可先浏览作品案例或点击「联系我」直接沟通。';
