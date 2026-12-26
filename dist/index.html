@@ -23,13 +23,13 @@
     <link rel="icon" href="favicon.svg" type="image/svg+xml" />
     <title>马弘雅卉 / Product Designer</title>
     <link rel="stylesheet" href="styles.css?v=20261225-v60.56" />
-    <link rel="stylesheet" href="hero-about.css?v=20261225-v60.65" />
+    <link rel="stylesheet" href="hero-about.css?v=20261226-v60.68" />
     <link rel="stylesheet" href="assistant.css?v=20261225-v60.64" />
     <link rel="preload" href="case-studies-v59.css?v=20261225-v60.66" as="style" onload="this.onload=null;this.rel='stylesheet'" />
     <noscript><link rel="stylesheet" href="case-studies-v59.css?v=20261225-v60.66" /></noscript>
-    <link rel="modulepreload" href="script.js?v=20261225-v60.67" />
+    <link rel="modulepreload" href="script.js?v=20261226-v60.68" />
     <link rel="modulepreload" href="modules/hero-lens.js?v=20261225-mobile-peek-4" />
-    <link rel="modulepreload" href="modules/assistant.js?v=20261225-v60.59" />
+    <link rel="modulepreload" href="modules/assistant.js?v=20261226-v60.69" />
     <link rel="modulepreload" href="modules/chevron-icon.js?v=arrow-icons-20261130-1" />
     <link rel="modulepreload" href="modules/reveal.js" />
     <link rel="modulepreload" href="modules/experience.js?v=experience-hover-20261117-1" />
@@ -55,12 +55,12 @@
         </button>
         <nav class="nav" aria-label="主导航">
           <a class="nav-link" href="#home">首页</a>
-          <a class="nav-link" href="#match">岗位适配分析</a>
           <a class="nav-link" href="#work">项目案例</a>
           <a class="nav-link" href="#experience">经历</a>
+          <a class="nav-link" href="#match">岗位适配分析</a>
           <a class="nav-link nav-contact-mobile-link" href="#contact">联系我</a>
         </nav>
-        <a class="nav-contact" href="#contact" aria-label="联系我">
+        <a class="nav-contact" href="#contact" aria-label="联系我" aria-haspopup="dialog" aria-controls="contactDialog">
           <svg class="nav-contact-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6.7 3.8 8.8 7.5 7.3 9c.8 1.7 2.2 3.1 3.9 3.9l1.5-1.5 3.7 2.1c.5.3.7.9.5 1.4l-.7 2c-.2.5-.7.8-1.3.8C8.3 17.2 2.8 11.7 2.8 5.1c0-.6.3-1.1.8-1.3l2-.7c.5-.2 1.1.1 1.4.7Z" /></svg>
           <span>联系我</span>
         </a>
@@ -82,7 +82,7 @@
                     <h1 id="hero-title" class="hero-title">
                       <span class="title-base">HELLO, </span><span class="title-middle">I'M</span><span class="title-signature"> YAHUI</span>
                     </h1>
-                    <p class="hero-role">UI / UX <span aria-hidden="true">·</span> PRODUCT DESIGN</p>
+                    <p class="hero-role">B 端产品设计 <span aria-hidden="true">·</span> 设计系统 <span aria-hidden="true">·</span> 让复杂变简单</p>
                   </div>
 
                   <div class="hero-lens-bottomline">
@@ -206,121 +206,6 @@
           <div class="signal-note"><span>继续向下探索</span><span data-chevron="down" aria-hidden="true"></span></div>
         </section>
 
-        <section class="match-section section-pad" id="match" aria-labelledby="match-title">
-          <div class="match-intro reveal">
-            <span class="section-index">01 / JOB FIT</span>
-            <h2 id="match-title">岗位适配分析</h2>
-            <p>从岗位要求出发，用真实经历回应每一项期待。</p>
-            <div class="fit-points">
-              <div><span>01</span><p><b>30秒看结论</b><br />综合分、匹配等级、一句话判断</p></div>
-              <div><span>02</span><p><b>只看客观缺口</b><br />必备技能、经验、行业与基础门槛</p></div>
-              <div><span>03</span><p><b>原文可追溯</b><br />JD内的对应原文和项目证据</p></div>
-            </div>
-          </div>
-
-          <div class="match-divider" aria-hidden="true"></div>
-
-          <div class="match-tool reveal reveal-delay">
-            <div class="tool-topline"><span>HR QUICK READ / LOCAL REPORT</span><span class="tool-live"><i></i> NO LOGIN / LOCAL</span></div>
-            <div class="tool-body">
-              <div class="tool-field">
-                <label for="jdInput">粘贴岗位描述 JD</label>
-                <div class="jd-sample-strip" aria-label="快速填入示例岗位描述">
-                  <span class="jd-sample-label">快速体验</span>
-                  <button class="jd-sample-chip" type="button" data-sample-jd="saas-product" aria-pressed="false">B端 SaaS 产品设计师</button>
-                  <button class="jd-sample-chip" type="button" data-sample-jd="erp-ui" aria-pressed="false">ERP / 组件库 UI 设计师</button>
-                  <button class="jd-sample-chip" type="button" data-sample-jd="game-3d" aria-pressed="false">3D / 游戏原画（低匹配对照）</button>
-                </div>
-                <textarea id="jdInput" rows="7" placeholder="将岗位招聘描述粘贴到这里，例如：岗位职责、任职要求、所需技能、加分项等……"></textarea>
-                <p class="match-input-error" id="jdError" role="alert" hidden></p>
-              </div>
-              <button class="button button-primary button-full" id="analyzeBtn" type="button"><span id="analyzeButtonLabel">开始匹配</span> <span data-chevron="right" aria-hidden="true"></span></button>
-              <p class="tool-caption">默认由 DeepSeek AI 综合评分与解读；若 AI 暂不可用，自动切换本地规则兜底。</p>
-              <div class="fit-rule-strip" aria-label="五维评分权重">
-                <span class="fit-rule-title">REPORT BASIS</span>
-                <span><b>30%</b> 专业技能</span>
-                <span><b>25%</b> 项目经验</span>
-                <span><b>25%</b> 岗位职责</span>
-                <span><b>10%</b> 行业背景</span>
-                <span><b>10%</b> 任职条件</span>
-              </div>
-            </div>
-          </div>
-          <div class="match-result is-hidden" id="matchResult" aria-live="polite">
-              <div class="match-report-heading">
-                <div class="match-report-title">
-                  <span class="section-index">01 / MATCH REPORT</span>
-                  <span class="report-badge" id="reportModeBadge">AI 分析中</span>
-                </div>
-                <div class="match-report-actions">
-                  <span class="report-fallback-hint" id="aiReportStatus" role="status"></span>
-                  <button type="button" class="ai-solid" id="aiGenerate" aria-describedby="aiNotice">重新评估</button>
-                </div>
-              </div>
-
-              <div class="match-core-grid">
-                <aside class="match-score-col" aria-label="综合评分与五维概览">
-                  <div class="match-score-head">
-                    <div class="score-ring" id="scoreRing"><div><strong id="scoreValue">--</strong><span>/ 100</span></div></div>
-                    <span class="score-status" id="scoreStatus">分析中</span>
-                  </div>
-                  <div class="match-radar-box">
-                    <svg id="radarChart" viewBox="-26 -18 352 336" role="img" aria-label="五维匹配雷达图"></svg>
-                    <p class="radar-note">专业30 · 项目25 · 职责25 · 行业10 · 条件10（未提及不计分）</p>
-                  </div>
-                </aside>
-
-                <section id="aiReport" class="match-verdict-col" aria-labelledby="scoreTitle">
-                  <div class="match-verdict-head">
-                    <span class="match-col-kicker" id="aiHeading">核心结论</span>
-                    <h3 id="scoreTitle">正在结合公开经历综合研判…</h3>
-                  </div>
-                  <div id="aiAnalysis" class="match-verdict-rows"></div>
-                  <div class="ai-report-footer" id="aiReportFooter" hidden>
-                    <div id="aiReportSources"></div>
-                    <button type="button" class="ai-outline" id="aiFollow" hidden>就这个岗位继续问 ↗</button>
-                  </div>
-                  <p id="aiNotice" class="match-ai-footnote">基于公开作品集与真实经历综合生成，仅供参考。</p>
-                </section>
-              </div>
-
-              <section class="match-evidence-zone" aria-labelledby="evidenceZoneTitle">
-                <div class="match-evidence-head">
-                  <h4 id="evidenceZoneTitle">评估依据</h4>
-                  <span class="match-evidence-meta" id="evidenceMeta">基于岗位要求与真实项目关键对照</span>
-                </div>
-                <div class="match-evidence-list" id="unifiedEvidenceList"></div>
-
-                <div class="result-trace">
-                  <details>
-                    <summary><span class="trace-summary-title">查看完整 JD 原文逐条对照</span><span class="trace-summary-note">展开本地逐句拆解、需求标签与关联项目原文</span><span id="resumeTraceCount"></span></summary>
-                    <div class="trace-drawer-body">
-                      <div class="result-signals-card" id="resultSignalsCard">
-                        <div class="signal-group" id="gapGroupUnmet" hidden>
-                          <b class="gap-heading is-critical">不满足要求</b>
-                          <div class="gap-list" id="gapSkills"></div>
-                        </div>
-                        <div class="signal-group" id="gapGroupPending" hidden>
-                          <b class="gap-heading is-unknown">待补充核验</b>
-                          <div class="gap-list" id="unknownSkills"></div>
-                        </div>
-                        <div class="signal-group" id="gapGroupMatched">
-                          <b class="gap-heading is-hit">已符合要求</b>
-                          <div class="chip-list" id="matchedSkills"></div>
-                        </div>
-                        <div class="signal-group" id="gapGroupBonus" hidden>
-                          <b class="gap-heading is-bonus">优先 / 加分项</b>
-                          <div class="chip-list" id="bonusSkills"></div>
-                        </div>
-                      </div>
-                      <div class="trace-content" id="resumeTrace"></div>
-                    </div>
-                  </details>
-                </div>
-              </section>
-          </div>
-        </section>
-
         <section class="section-pad work-section featured-work-section" id="work" aria-labelledby="case-entrance-title">
           <div class="case-studies-content" data-featured-work-root></div>
         </section>
@@ -328,7 +213,7 @@
         <section class="section-pad experience-section" id="experience" aria-labelledby="experience-title">
           <header class="experience-heading reveal">
             <div>
-              <span class="section-index">03 / EXPERIENCE</span>
+              <span class="section-index">02 / EXPERIENCE</span>
               <h2 id="experience-title">经历</h2>
             </div>
             <p>从业务理解、流程梳理到设计交付，逐步积累对复杂产品场景的判断与落地经验。</p>
@@ -450,6 +335,120 @@
           </div>
         </section>
 
+        <section class="match-section section-pad" id="match" aria-labelledby="match-title">
+          <div class="match-intro reveal">
+            <span class="section-index">03 / JOB FIT</span>
+            <h2 id="match-title">岗位适配分析</h2>
+            <p>粘贴岗位 JD，查看与我的匹配情况。</p>
+            <div class="fit-points">
+              <div><span>01</span><p><b>30秒看结论</b><br />综合分、匹配等级、一句话判断</p></div>
+              <div><span>02</span><p><b>只看客观缺口</b><br />必备技能、经验、行业与基础门槛</p></div>
+              <div><span>03</span><p><b>原文可追溯</b><br />JD内的对应原文和项目证据</p></div>
+            </div>
+          </div>
+
+          <div class="match-divider" aria-hidden="true"></div>
+
+          <div class="match-tool reveal reveal-delay">
+            <div class="tool-topline"><span>HR QUICK READ</span><span class="tool-live"><i></i> INSTANT REPORT</span></div>
+            <div class="tool-body">
+              <div class="tool-field">
+                <label for="jdInput">粘贴岗位描述 JD</label>
+                <div class="jd-sample-strip" aria-label="快速填入示例岗位描述">
+                  <span class="jd-sample-label">快速体验</span>
+                  <button class="jd-sample-chip" type="button" data-sample-jd="saas-product" aria-pressed="false">B端 SaaS 产品设计师</button>
+                  <button class="jd-sample-chip" type="button" data-sample-jd="erp-ui" aria-pressed="false">ERP / 组件库 UI 设计师</button>
+                  <button class="jd-sample-chip" type="button" data-sample-jd="game-3d" aria-pressed="false">3D / 游戏原画（低匹配对照）</button>
+                </div>
+                <textarea id="jdInput" rows="7" placeholder="将岗位招聘描述粘贴到这里，例如：岗位职责、任职要求、所需技能、加分项等……"></textarea>
+                <p class="match-input-error" id="jdError" role="alert" hidden></p>
+              </div>
+              <button class="button button-primary button-full" id="analyzeBtn" type="button"><span id="analyzeButtonLabel">开始匹配</span> <span data-chevron="right" aria-hidden="true"></span></button>
+              <div class="fit-rule-strip" aria-label="五维评分权重">
+                <span class="fit-rule-title">REPORT BASIS</span>
+                <span><b>30%</b> 专业技能</span>
+                <span><b>25%</b> 项目经验</span>
+                <span><b>25%</b> 岗位职责</span>
+                <span><b>10%</b> 行业背景</span>
+                <span><b>10%</b> 任职条件</span>
+              </div>
+            </div>
+          </div>
+          <div class="match-result is-hidden" id="matchResult" aria-live="polite">
+              <div class="match-report-heading">
+                <div class="match-report-title">
+                  <span class="section-index">03 / MATCH REPORT</span>
+                  <span class="report-badge" id="reportModeBadge">分析中</span>
+                </div>
+                <div class="match-report-actions">
+                  <span class="report-fallback-hint" id="aiReportStatus" role="status"></span>
+                  <button type="button" class="ai-solid" id="aiGenerate" aria-describedby="aiNotice">重新评估</button>
+                </div>
+              </div>
+
+              <div class="match-core-grid">
+                <aside class="match-score-col" aria-label="综合评分与五维概览">
+                  <div class="match-score-head">
+                    <div class="score-ring" id="scoreRing"><div><strong id="scoreValue">--</strong><span>/ 100</span></div></div>
+                    <span class="score-status" id="scoreStatus">分析中</span>
+                  </div>
+                  <div class="match-radar-box">
+                    <svg id="radarChart" viewBox="-26 -18 352 336" role="img" aria-label="五维匹配雷达图"></svg>
+                    <p class="radar-note">专业30 · 项目25 · 职责25 · 行业10 · 条件10（未提及不计分）</p>
+                  </div>
+                </aside>
+
+                <section id="aiReport" class="match-verdict-col" aria-labelledby="scoreTitle">
+                  <div class="match-verdict-head">
+                    <span class="match-col-kicker" id="aiHeading">核心结论</span>
+                    <h3 id="scoreTitle">正在对照岗位要求与公开经历…</h3>
+                  </div>
+                  <div id="aiAnalysis" class="match-verdict-rows"></div>
+                  <div class="ai-report-footer" id="aiReportFooter" hidden>
+                    <div id="aiReportSources"></div>
+                    <button type="button" class="ai-outline" id="aiFollow" hidden>就这个岗位继续问 ↗</button>
+                  </div>
+                  <p id="aiNotice" class="match-ai-footnote">基于公开作品集与真实经历生成，仅供参考。</p>
+                </section>
+              </div>
+
+              <section class="match-evidence-zone" aria-labelledby="evidenceZoneTitle">
+                <div class="match-evidence-head">
+                  <h4 id="evidenceZoneTitle">评估依据</h4>
+                  <span class="match-evidence-meta" id="evidenceMeta">基于岗位要求与真实项目关键对照</span>
+                </div>
+                <div class="match-evidence-list" id="unifiedEvidenceList"></div>
+
+                <div class="result-trace">
+                  <details>
+                    <summary><span class="trace-summary-title">查看完整 JD 原文逐条对照</span><span class="trace-summary-note">展开逐句拆解、需求标签与关联项目原文</span><span id="resumeTraceCount"></span></summary>
+                    <div class="trace-drawer-body">
+                      <div class="result-signals-card" id="resultSignalsCard">
+                        <div class="signal-group" id="gapGroupUnmet" hidden>
+                          <b class="gap-heading is-critical">不满足要求</b>
+                          <div class="gap-list" id="gapSkills"></div>
+                        </div>
+                        <div class="signal-group" id="gapGroupPending" hidden>
+                          <b class="gap-heading is-unknown">待补充核验</b>
+                          <div class="gap-list" id="unknownSkills"></div>
+                        </div>
+                        <div class="signal-group" id="gapGroupMatched">
+                          <b class="gap-heading is-hit">已符合要求</b>
+                          <div class="chip-list" id="matchedSkills"></div>
+                        </div>
+                        <div class="signal-group" id="gapGroupBonus" hidden>
+                          <b class="gap-heading is-bonus">优先 / 加分项</b>
+                          <div class="chip-list" id="bonusSkills"></div>
+                        </div>
+                      </div>
+                      <div class="trace-content" id="resumeTrace"></div>
+                    </div>
+                  </details>
+                </div>
+              </section>
+          </div>
+        </section>
+
         <section class="design-principle-section section-pad reveal" id="design-principle" aria-label="设计理念">
           <p class="design-principle-copy">
             <span class="design-principle-emphasis">理解业务，</span><span class="design-principle-muted">让设计落地。</span>
@@ -543,14 +542,26 @@
               <h2 id="contactDialogTitle">保持联系。</h2>
               <div class="contact-dialog-grid">
                 <div class="contact-dialog-links">
-                  <a href="mailto:947252422@qq.com"><span>EMAIL</span><strong>947252422@qq.com</strong></a>
-                  <a href="tel:13259719293"><span>PHONE</span><strong>13259719293</strong></a>
+                  <div class="contact-dialog-row">
+                    <a href="mailto:947252422@qq.com"><span>EMAIL</span><strong>947252422@qq.com</strong></a>
+                    <button class="contact-dialog-copy contact-copy" type="button" data-copy-value="947252422@qq.com" data-copy-label="复制" data-copy-toast="邮箱已复制"><span class="contact-copy-label">复制</span></button>
+                  </div>
+                  <div class="contact-dialog-row">
+                    <a href="tel:13259719293"><span>PHONE</span><strong>13259719293</strong></a>
+                    <button class="contact-dialog-copy contact-copy" type="button" data-copy-value="13259719293" data-copy-label="复制" data-copy-toast="手机号已复制"><span class="contact-copy-label">复制</span></button>
+                  </div>
                 </div>
                 <div class="contact-dialog-qr">
                   <span class="contact-detail-label">WECHAT</span>
                   <img src="./assets/contact-wechat-qr.png?v=20261225" alt="Harper Ma 的微信好友二维码" width="426" height="426" loading="lazy" decoding="async" />
                   <span>扫码添加微信</span>
                 </div>
+              </div>
+              <div class="contact-dialog-footer">
+                <button class="contact-dialog-profile-copy contact-copy" type="button" data-copy-value="马弘雅卉｜5年+ UI/UX & B端产品设计师（SaaS / ERP / 多端产品，西安 / 成都），作品集与岗位适配分析：https://mahongyahui.top" data-copy-label="复制个人简介与链接" data-copy-toast="个人简介与作品集链接已复制">
+                  <span class="contact-copy-label">复制个人简介与链接</span>
+                  <span data-chevron="right" aria-hidden="true"></span>
+                </button>
               </div>
             </div>
           </dialog>
@@ -625,8 +636,8 @@
         <p id="aiPrivacy">问题与近期对话将发送给 DeepSeek，请勿填写隐私信息。回答仅供参考。</p>
       </div>
     </dialog>
-    <script type="module" src="modules/assistant.js?v=20261225-v60.59"></script>
-    <script type="module" src="script.js?v=20261225-v60.67"></script>
+    <script type="module" src="modules/assistant.js?v=20261226-v60.69"></script>
+    <script type="module" src="script.js?v=20261226-v60.68"></script>
     <script type="module" src="modules/hero-about-layout.js?v=20261201-v48-2"></script>
   </body>
 </html>

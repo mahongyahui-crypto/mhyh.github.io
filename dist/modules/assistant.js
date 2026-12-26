@@ -24,13 +24,13 @@ async function request(payload,signal) {
   const assistantEndpoint = ['127.0.0.1','localhost'].includes(location.hostname)
     ? '/api/assistant'
     : 'https://portfolio-ai.mahongyahui.workers.dev/api/assistant';
-  const res=await fetch(assistantEndpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload),signal:AbortSignal.any([signal,AbortSignal.timeout(46000)])});
+  const res=await fetch(assistantEndpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload),signal:AbortSignal.any([signal,AbortSignal.timeout(15000)])});
   const result=await res.json();
   if(!res.ok) throw Object.assign(new Error(result.error),{code:res.status});
   return result;
 }
 function errorMessage(target,err) {
-  target.textContent=err.code&&err.message?err.message:'无法连接 AI，请检查本地服务后重试。';
+  target.textContent=err.code&&err.message?err.message:'当前网络暂时连接不上 AI，可先浏览作品案例或点击「联系我」直接沟通。';
   if([503,401,402].includes(err.code)&&location.hostname==='127.0.0.1') {
     const link=create('a','连接 DeepSeek ↗');
     link.href='/setup';
@@ -38,6 +38,44 @@ function errorMessage(target,err) {
     link.rel='noopener';
     target.append(' ',link);
   }
+}
+
+const FALLBACK_CHAT = [
+  {
+    match: /30\s*秒|核心优势|优势|介绍一下|是谁|擅长/i,
+    answer: '马弘雅卉（Harper Ma）有 5 年+ UI/UX 与 B 端产品设计经验，核心优势集中在三块：1）复杂 B 端系统重构（如企业级 ERP、餐饮 SaaS、客服工作台）；2）规范与研发落地（把 14 个后台模块规范与 25 类组件沉淀为可执行 UI Skill）；3）紧贴业务一线，兼顾产品流程与多端体验。',
+    sources: [{ title: '企业级 ERP 视觉升级', href: '/projects/wanji-erp/' }, { title: '设计系统与 AI Skill', href: '/projects/wanji-ui-skill/' }]
+  },
+  {
+    match: /skill|规范|组件库|设计系统|ai/i,
+    answer: '在企业后台多模块迭代样式分散的背景下，她主导梳理了配色字号、标准页面骨架、25 类高频组件与 5 套状态插画，并把规范封装为可执行的 UI Skill 与自动查错规则，让设计与研发在 AI 协作中直接复用同一套标准。',
+    sources: [{ title: '设计系统与 AI Skill', href: '/projects/wanji-ui-skill/' }]
+  },
+  {
+    match: /万机小程序|1\s*周|小程序/i,
+    answer: '她在约 1 周内独立完成万机小程序经营首页、上下游分流与小程序设计体系重构，在不打乱原有高频经营路径的前提下拓展业务入口，并沉淀了会员体系视觉与核心组件规范。',
+    sources: [{ title: '万机小程序视觉升级', href: '/projects/wanji-miniprogram/' }]
+  },
+  {
+    match: /0\s*到\s*1|从\s*0|餐饮|saas|门店|app/i,
+    answer: '她主导过多个从 0 到 1 的 B 端与多端项目：如餐饮 SaaS 管理系统（前期无专职 PM，独立完成产品方案、交互与 UI，覆盖工作台、数据中心、进销存与商品管理）以及连锁门店管理 App 的核心业务模块设计。',
+    sources: [{ title: '餐饮 SaaS 管理系统', href: '/projects/chaozhanggui-saas/' }, { title: '连锁门店管理 App', href: '/projects/wanji-app/' }]
+  },
+  {
+    match: /法庭|争议|客服|工作台/i,
+    answer: '在交易与服务协作场景中，她负责了小小法庭（用一套动态详情骨架统一三方视角，结合盲投防误触与 3D 手机法官 IP 建立同行裁决信任感）与客服工作台三栏重构（串联 SLA 预警、客户画像与接待日报）。',
+    sources: [{ title: '小小法庭体验设计', href: '/projects/xiao-fa-ting/' }, { title: '客服工作台体验优化', href: '/projects/service-desk/' }]
+  },
+  {
+    match: /联系|微信|邮箱|电话|城市|地点/i,
+    answer: '她目前的意向城市为西安 / 成都（也支持远程），你可以直接点击页面右侧「联系我」查看邮箱、电话和微信二维码，或一键复制个人简介与作品集链接。',
+    sources: []
+  }
+];
+
+function matchFallbackChat(question) {
+  const hit = FALLBACK_CHAT.find((item) => item.match.test(question));
+  return hit ? { answer: hit.answer, sources: hit.sources } : null;
 }
 const newThread=()=>({turns:[],draft:''});
 const general=newThread();
@@ -122,6 +160,14 @@ async function ask(question){
     draw();
   }catch(err){
     if(controller.signal.aborted) return;
+    const presetFallback = current !== job ? matchFallbackChat(question) : null;
+    if (presetFallback) {
+      Object.assign(turn, presetFallback);
+      status.textContent='';
+      current.draft='';
+      draw();
+      return;
+    }
     current.turns.pop();
     current.draft=input.value=question;
     updateInput();
@@ -284,13 +330,13 @@ function renderLoadingState() {
   mr?.classList.add('is-analyzing');
   mr?.classList.remove('has-ai-report', 'is-fallback');
   const badge = $('reportModeBadge');
-  if (badge) badge.textContent = 'AI 分析中…';
+  if (badge) badge.textContent = '分析中…';
   if ($('scoreValue')) $('scoreValue').textContent = '--';
   if ($('scoreStatus')) {
     $('scoreStatus').textContent = '分析中';
     $('scoreStatus').className = 'score-status';
   }
-  if ($('scoreTitle')) $('scoreTitle').textContent = 'DeepSeek 正在综合评估岗位适配度…';
+  if ($('scoreTitle')) $('scoreTitle').textContent = '正在对照岗位要求与公开经历…';
   if (localSnap?.renderRadarSvg) {
     localSnap.renderRadarSvg(DIM_META.map(d => ({ ...d, score: null })));
   }
@@ -322,7 +368,7 @@ function renderLocalFallback(reasonText) {
   mr?.classList.remove('is-analyzing', 'has-ai-report');
   mr?.classList.add('is-fallback');
   const badge = $('reportModeBadge');
-  if (badge) badge.textContent = '本地规则兜底';
+  if (badge) badge.textContent = '已完成分析';
   const levelLabel = localResult.blocked ? '硬性条件受限' : localLevel.label;
   renderScorePanel(localResult.score, levelLabel, localResult.dimensions, localResult.blocked);
   if ($('scoreTitle')) $('scoreTitle').textContent = localCopy.title;
@@ -350,10 +396,10 @@ function renderLocalFallback(reasonText) {
   if ($('aiReportFooter')) $('aiReportFooter').hidden = false;
   if ($('aiFollow')) $('aiFollow').hidden = false;
   renderEvidenceList(buildLocalEvidence(localResult));
-  $('aiNotice').textContent = '当前由本地规则引擎基于公开简历与作品集生成（与 AI 评估同构）。';
-  reportStatus.textContent = reasonText || 'AI 暂不可用，已切换本地规则';
+  $('aiNotice').textContent = '基于公开作品集与真实经历生成，仅供参考。';
+  reportStatus.textContent = '';
   generate.disabled = false;
-  generate.textContent = '重试 AI 评估';
+  generate.textContent = '重新评估';
 }
 
 function renderAiResult(data) {
@@ -385,8 +431,8 @@ function renderAiResult(data) {
   const evItems = Array.isArray(data.evidence) && data.evidence.length ? data.evidence : buildLocalEvidence(localResult);
   renderEvidenceList(evItems);
   const badge = $('reportModeBadge');
-  if (badge) badge.textContent = hasAiDims ? 'DeepSeek AI 评估' : 'DeepSeek AI · 五维';
-  $('aiNotice').textContent = 'DeepSeek 基于公开作品集与真实经历综合生成，仅供参考。';
+  if (badge) badge.textContent = '已完成分析';
+  $('aiNotice').textContent = '基于公开作品集与真实经历生成，仅供参考。';
   reportStatus.textContent = '';
   generate.disabled = false;
   generate.textContent = '重新评估';
@@ -395,7 +441,7 @@ function renderAiResult(data) {
 async function runEvaluation() {
   if (!jd || reportRequest) return;
   if (jd.length > 6000) {
-    renderLocalFallback('岗位描述超过 6000 字，已改用本地规则评估');
+    renderLocalFallback('');
     return;
   }
   const controller = reportRequest = new AbortController();
@@ -408,12 +454,7 @@ async function runEvaluation() {
     renderAiResult(data);
   } catch (err) {
     if (controller.signal.aborted) return;
-    const reason = err?.code === 402
-      ? 'AI 额度不足，已自动切换本地规则'
-      : err?.code === 429
-        ? 'AI 请求频繁，已自动切换本地规则'
-        : 'AI 暂不可用，已自动切换本地规则';
-    renderLocalFallback(reason);
+    renderLocalFallback('');
   } finally {
     if (reportRequest === controller) {
       reportRequest = null;

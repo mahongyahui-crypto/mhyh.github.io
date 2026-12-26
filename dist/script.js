@@ -360,11 +360,11 @@ async function analyzeJD() {
   } catch (error) {
     trackEvent('jd_analysis_error', { page_id: 'portfolio', section_id: 'match', error_type: error?.name || 'unknown' });
     if (jdError) {
-      jdError.textContent = '本地分析暂时失败，请检查 JD 文本后重试。';
+      jdError.textContent = '分析暂时失败，请检查岗位描述后重试。';
       jdError.hidden = false;
       jdInput.setAttribute('aria-invalid', 'true');
     }
-    showToast('本地分析暂时失败，请稍后重试。');
+    showToast('分析暂时失败，请稍后重试。');
     console.error(error);
   }
 }
@@ -707,7 +707,12 @@ navLinks.forEach((link) => link.addEventListener('click', () => {
 }));
 $$('a[href="#contact"]').forEach((link) => link.addEventListener('click', (event) => {
   event.preventDefault();
-  scrollToContact();
+  closeMobileNav();
+  if (contactDialog) {
+    openContactDialog(link);
+  } else {
+    scrollToContact();
+  }
 }));
 $$('.contact-footer a, a[href="#top"]').forEach((link) => link.addEventListener('click', scrollToTop));
 const getInitialNavId = () => {
@@ -776,7 +781,7 @@ let featuredWorkMounted = false;
 const mountFeaturedWork = () => {
   if (featuredWorkMounted) return;
   featuredWorkMounted = true;
-  import('./modules/featured-work.js?v=20261225-v60.67').then(({ initFeaturedWork }) => initFeaturedWork());
+  import('./modules/featured-work.js?v=20261226-v60.68').then(({ initFeaturedWork }) => initFeaturedWork());
 };
 const workSection = $('#work');
 if (/#(?:work|case=)/.test(window.location.hash)) {

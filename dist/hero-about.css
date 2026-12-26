@@ -490,3 +490,166 @@
     transform: scale(.97);
   }
 }
+
+/* Updated section visual order: Hero → Work → Experience → Job Fit → Contact */
+main > #work { order: 2; }
+main > #experience { order: 3; }
+main > #match { order: 4; }
+main > #design-principle { order: 5; }
+main > #contact { order: 6; }
+
+/* Fix flex-stripped spaces in English Hero title ("HELLO, I'M YAHUI") without affecting Chinese inverted title */
+@media (min-width: 681px) {
+  #home #heroLens .hero-front-face .hero-title {
+    font-size: clamp(50px, 8vw, 132px);
+  }
+}
+
+#home #heroLens .hero-front-face .hero-title .title-base {
+  margin-right: .20em;
+}
+
+#home #heroLens .hero-front-face .hero-title .title-signature {
+  margin-left: .20em;
+}
+
+/* Crisp single-line Hero positioning tagline */
+#home #heroLens .hero-front-face .hero-role {
+  letter-spacing: .12em;
+  color: #555550;
+  font-weight: 500;
+}
+
+@media (max-width: 680px) {
+  #home #heroLens .hero-front-face .hero-role {
+    font-size: 13px;
+    letter-spacing: .06em;
+    line-height: 1.6;
+    max-width: 92%;
+    margin-inline: auto;
+  }
+}
+
+/* Prevent fixed frosted topbar from covering section headings on anchor jumps */
+#work,
+#experience,
+#match,
+#contact {
+  scroll-margin-top: 96px;
+}
+
+@media (max-width: 680px) {
+  #work,
+  #experience,
+  #match,
+  #contact {
+    scroll-margin-top: 84px;
+  }
+}
+
+/* Refined direct-contact modal opened by the right floating "联系我" button */
+.contact-dialog {
+  width: min(92vw, 680px);
+  border: 1px solid rgb(17 17 17 / 10%);
+  border-radius: 24px;
+  box-shadow: 0 28px 72px -18px rgb(17 20 28 / 28%);
+}
+
+.contact-dialog-close {
+  border-bottom: 0;
+  padding: 6px 12px;
+  border-radius: 999px;
+  color: #555550;
+  transition: background-color 160ms ease, color 160ms ease;
+}
+
+.contact-dialog-close:hover {
+  background: #f3f2ee;
+  color: #121212;
+}
+
+.contact-dialog-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid #ecebe6;
+}
+
+.contact-dialog-row:last-of-type {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+.contact-dialog-links a {
+  min-width: 0;
+}
+
+.contact-dialog-links a strong {
+  border-bottom: 0;
+  padding-bottom: 0;
+  font-size: clamp(19px, 1.9vw, 24px);
+  letter-spacing: -.02em;
+}
+
+.contact-dialog-copy {
+  flex: none;
+  padding: 6px 12px;
+  border: 1px solid #dfded9;
+  border-radius: 999px;
+  background: #ffffff;
+  color: #2b2b28;
+  font-size: 12.5px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease;
+}
+
+.contact-dialog-copy:hover {
+  background: #141414;
+  border-color: #141414;
+  color: #ffffff;
+}
+
+.contact-dialog-qr {
+  justify-items: center;
+  text-align: center;
+}
+
+.contact-dialog-qr img {
+  width: min(100%, 176px);
+  aspect-ratio: 1 / 1;
+  border-radius: 12px;
+  padding: 6px;
+  background: #ffffff;
+}
+
+.contact-dialog-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 26px;
+  padding-top: 18px;
+  border-top: 1px solid #ecebe6;
+}
+
+.contact-dialog-profile-copy {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #4a4944;
+  font-size: 13.5px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: color 160ms ease;
+}
+
+.contact-dialog-profile-copy:hover {
+  color: #121212;
+}

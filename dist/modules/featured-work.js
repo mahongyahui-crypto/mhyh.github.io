@@ -163,7 +163,8 @@ export async function initFeaturedWork() {
       console.error('Unable to load local V5.9.31 review projects.', error);
     }
   }
-  const projects = source.map((project, index) => projectForCarousel(project, index, localReview));
+  const visibleSource = localReview ? source : source.filter((project) => project.detailReady !== false);
+  const projects = visibleSource.map((project, index) => projectForCarousel(project, index, localReview));
   window.__CASE_V59_PROJECTS__ = projects;
   root.innerHTML = caseMarkup;
   root.dataset.caseReviewMode = localReview ? 'local' : 'public';
