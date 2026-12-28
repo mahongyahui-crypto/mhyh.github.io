@@ -104,6 +104,48 @@ function matchFallbackChat(question) {
 const newThread=()=>({turns:[],draft:''});
 const general=newThread();
 let job=newThread(), current=general, jd='', report=null, reportRequest, chatRequest;
+const launchBtn=$('aiLaunch');
+const chatAvatar=$('aiChatAvatar');
+if (launchBtn && chatAvatar && !chatAvatar.firstElementChild) {
+  const fullSvg = launchBtn.querySelector('.harper-svg--full');
+  if (fullSvg) chatAvatar.append(fullSvg.cloneNode(true));
+}
+let avatarTimer=0;
+function setAvatarState(nextState, revertAfterMs=0) {
+  clearTimeout(avatarTimer);
+  avatarTimer=0;
+  if (launchBtn) launchBtn.dataset.state=nextState;
+  if (chatAvatar) chatAvatar.dataset.state=nextState;
+  if (revertAfterMs>0) {
+    avatarTimer=setTimeout(()=>{
+      const base=chat.open?'listening':'idle';
+      if (launchBtn) launchBtn.dataset.state=base;
+      if (chatAvatar) chatAvatar.dataset.state=base;
+    }, revertAfterMs);
+  }
+}
+if (launchBtn) {
+  launchBtn.addEventListener('pointerenter', (e) => {
+    if (e.pointerType !== 'touch' && !chat.open && launchBtn.dataset.state === 'idle') {
+      setAvatarState('hover');
+    }
+  });
+  launchBtn.addEventListener('pointerleave', () => {
+    if (!chat.open && launchBtn.dataset.state === 'hover') {
+      setAvatarState('idle');
+    }
+  });
+  launchBtn.addEventListener('focus', () => {
+    if (!chat.open && launchBtn.dataset.state === 'idle') {
+      setAvatarState('hover');
+    }
+  });
+  launchBtn.addEventListener('blur', () => {
+    if (!chat.open && launchBtn.dataset.state === 'hover') {
+      setAvatarState('idle');
+    }
+  });
+}
 function updateInput(){
   input.style.height='auto';
   input.style.height=input.scrollHeight+'px';
@@ -150,13 +192,17 @@ function show(thread) {
   input.value=current.draft;
   updateInput();
   draw();
+  setAvatarState('listening');
   if(!current.turns.length) scroll.scrollTop=0;
   $('aiClose').focus({preventScroll:true});
 }
 $('aiLaunch').onclick=()=>show(general);
 $('aiSwap').onclick=()=>show(general);
 $('aiClose').onclick=()=>chat.close();
-chat.addEventListener('close',cancelChat);
+chat.addEventListener('close',()=>{
+  cancelChat();
+  setAvatarState('idle');
+});
 chat.addEventListener('click',e=>{
   if(e.target!==chat) return;
   const r=chat.getBoundingClientRect();
@@ -174,6 +220,7 @@ async function ask(question){
   $('aiSend').disabled=true;
   updateInput();
   status.textContent='正在查阅公开资料…';
+  setAvatarState('thinking');
   draw();
   try{
     const data=await request({mode:'chat',message:question,history,...(current===job?{jd,report}:{jd:''})},controller.signal);
@@ -182,6 +229,7 @@ async function ask(question){
     status.textContent='';
     current.draft='';
     draw();
+    setAvatarState('answering', 2800);
   }catch(err){
     if(controller.signal.aborted) return;
     const presetFallback = current !== job ? matchFallbackChat(question) : null;
@@ -190,12 +238,14 @@ async function ask(question){
       status.textContent='';
       current.draft='';
       draw();
+      setAvatarState('answering', 2800);
       return;
     }
     current.turns.pop();
     current.draft=input.value=question;
     updateInput();
     draw();
+    setAvatarState('error');
     errorMessage(status,err);
     const retry=create('button','重试','ai-retry');
     retry.type='button';
@@ -217,7 +267,10 @@ $('aiForm').onsubmit=e=>{
 };
 input.oninput=()=>{
   updateInput();
-  if(!chatRequest)status.replaceChildren();
+  if(!chatRequest) {
+    status.replaceChildren();
+    if(chat.open) setAvatarState('listening');
+  }
 };
 function fitKeyboard(){
   const vp=window.visualViewport;
@@ -514,34 +567,20 @@ $('jdInput')?.addEventListener('input', () => {
 if (generate) generate.onclick = () => runEvaluation();
 if ($('aiFollow')) $('aiFollow').onclick = () => show(job);
 
-// Keep the mobile launcher clear of the portfolio's bottom hero action.
-const heroAction=document.querySelector('.hero-lens-actions');
-if(heroAction) new IntersectionObserver(([entry])=>{
-  $('aiLaunch').classList.toggle('ai-compact',!entry.isIntersecting);
-},{rootMargin:'0px 0px 120px'}).observe(heroAction);
-
-// Gently rotate recruiter hook questions on the frosted-glass launcher pill.
-const LAUNCHER_HOOKS=[
-  '30 秒速览核心优势？',
-  '怎么把设计规范做成 AI Skill？',
-  '万机小程序 1 周是怎么改完的？',
-  '聊聊从 0 到 1 的项目经验？'
-];
-const hookEl=$('aiHookText');
-const launchBtn=$('aiLaunch');
-if(hookEl&&launchBtn&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
-  let hookIdx=0, hookPaused=false;
-  launchBtn.addEventListener('mouseenter',()=>{hookPaused=true;});
-  launchBtn.addEventListener('mouseleave',()=>{hookPaused=false;});
-  launchBtn.addEventListener('focus',()=>{hookPaused=true;});
-  launchBtn.addEventListener('blur',()=>{hookPaused=false;});
-  setInterval(()=>{
-    if(hookPaused||chat.open||document.visibilityState!=='visible') return;
-    hookEl.classList.add('is-fading');
-    setTimeout(()=>{
-      hookIdx=(hookIdx+1)%LAUNCHER_HOOKS.length;
-      hookEl.textContent=LAUNCHER_HOOKS[hookIdx];
-      hookEl.classList.remove('is-fading');
-    },260);
-  },4200);
+// Wire hover / focus wave state on the bottom-right seated chibi launcher.
+if (launchBtn) {
+  const enterHover = () => {
+    if (!chat.open && launchBtn.dataset.state !== 'thinking' && launchBtn.dataset.state !== 'error') {
+      setAvatarState('hover');
+    }
+  };
+  const leaveHover = () => {
+    if (!chat.open && launchBtn.dataset.state === 'hover') {
+      setAvatarState('idle');
+    }
+  };
+  launchBtn.addEventListener('mouseenter', enterHover);
+  launchBtn.addEventListener('mouseleave', leaveHover);
+  launchBtn.addEventListener('focus', enterHover);
+  launchBtn.addEventListener('blur', leaveHover);
 }

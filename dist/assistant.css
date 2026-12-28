@@ -21,151 +21,339 @@
 }
 
 /* ============================================================
-   Breathing Hero-inspired Micro Orb
-   ============================================================ */
-.ai-orb-wrap {
-  position: relative;
-  width: 34px;
-  height: 34px;
-  flex: none;
-  display: grid;
-  place-items: center;
-}
-.ai-orb-wrap--sm {
-  width: 30px;
-  height: 30px;
-}
-.ai-orb-ring {
-  position: absolute;
-  inset: -3px;
-  border-radius: 999px;
-  border: 1px solid rgb(17 17 17 / 14%);
-  animation: aiOrbBreath 3.2s ease-in-out infinite;
-  pointer-events: none;
-}
-.ai-orb-core {
-  position: relative;
-  width: 32px;
-  height: 32px;
-  border-radius: 999px;
-  background:
-    radial-gradient(circle at 32% 28%, rgb(255 255 255 / 56%) 0%, rgb(255 255 255 / 12%) 22%, transparent 45%),
-    radial-gradient(circle at 68% 76%, rgb(168 195 232 / 36%) 0%, transparent 48%),
-    linear-gradient(145deg, #2b2c30 0%, #0d0e10 72%, #1a1b1f 100%);
-  box-shadow:
-    inset 0 1px 2px rgb(255 255 255 / 38%),
-    0 4px 12px rgb(17 17 17 / 20%);
-}
-.ai-orb-wrap--sm .ai-orb-core {
-  width: 28px;
-  height: 28px;
-}
-.ai-orb-dot {
-  position: absolute;
-  right: -1px;
-  bottom: 0;
-  width: 9px;
-  height: 9px;
-  border-radius: 999px;
-  background: #22c55e;
-  border: 2px solid #ffffff;
-  box-shadow: 0 0 0 1px rgb(34 197 94 / 22%);
-}
-.ai-orb-wrap--sm .ai-orb-dot {
-  width: 8px;
-  height: 8px;
-}
-@keyframes aiOrbBreath {
-  0%, 100% { transform: scale(1); opacity: .45; }
-  50% { transform: scale(1.16); opacity: .1; }
-}
-
-/* ============================================================
-   Frosted Glass Launcher Pill (Distinct from solid-black Contact)
+   Harper Chibi Mascot Launcher (Flat Swiss Editorial SVG)
+   80% B/W/Gray · Black-orb bun · Round glasses · Warm star pin
+   Zero gradients · Zero halo glow · Zero sticker border
+   Six states: idle | hover | listening | thinking | answering | error
    ============================================================ */
 .ai-launch {
   position: fixed;
   z-index: 60;
-  right: var(--ai-gap);
-  bottom: calc(var(--ai-gap) + env(safe-area-inset-bottom));
+  right: clamp(14px, 2vw, 24px);
+  bottom: calc(clamp(12px, 1.8vw, 20px) + env(safe-area-inset-bottom));
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  color: var(--ink);
+  overflow: visible;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 220ms cubic-bezier(.22, 1, .36, 1), opacity 180ms ease;
+}
+
+/* Speech bubble upper-left of chibi: default "问我", hover expands to "Harper AI 分身，点击直问" */
+.ai-speech {
+  position: relative;
   display: inline-flex;
   align-items: center;
-  gap: 11px;
-  max-width: calc(100vw - 32px);
-  padding: 8px 14px 8px 10px;
+  align-self: flex-start;
+  margin-top: 0;
+  margin-right: -8px;
+  height: 30px;
+  padding: 0 13px;
   border-radius: 999px;
-  border: 1px solid rgb(17 17 17 / 10%);
-  background: rgb(255 255 255 / 90%);
-  backdrop-filter: blur(20px) saturate(1.35);
-  -webkit-backdrop-filter: blur(20px) saturate(1.35);
-  color: var(--ink);
-  box-shadow:
-    0 14px 36px -8px rgb(17 20 28 / 14%),
-    0 4px 12px -2px rgb(17 20 28 / 6%),
-    inset 0 1px 0 rgb(255 255 255 / 95%);
-  transition: transform 240ms cubic-bezier(.22, 1, .36, 1), box-shadow 240ms ease, border-color 220ms ease, opacity 180ms ease;
+  border: 1px solid #D9D9D9;
+  background: #FFFFFF;
+  color: #0A0A0A;
+  box-shadow: 0 4px 12px rgb(10 10 10 / 6%);
+  font-size: 12.5px;
+  font-weight: 550;
+  line-height: 1;
+  letter-spacing: .01em;
+  white-space: nowrap;
+  transition: transform 220ms cubic-bezier(.22, 1, .36, 1), margin-right 220ms cubic-bezier(.22, 1, .36, 1), border-color 200ms ease, box-shadow 200ms ease, padding 220ms cubic-bezier(.22, 1, .36, 1);
 }
-.ai-launch-bubble {
+.ai-speech::after {
+  content: '';
+  position: absolute;
+  right: 10px;
+  bottom: -4px;
+  width: 7px;
+  height: 7px;
+  background: #FFFFFF;
+  border-right: 1px solid #D9D9D9;
+  border-bottom: 1px solid #D9D9D9;
+  transform: rotate(45deg);
+  transition: border-color 200ms ease;
+}
+.ai-speech-short {
+  display: inline-block;
+  overflow: hidden;
+  max-width: 48px;
+  opacity: 1;
+  transition: max-width 240ms cubic-bezier(.22, 1, .36, 1), opacity 160ms ease;
+}
+.ai-speech-full {
+  display: inline-block;
+  overflow: hidden;
+  max-width: 0;
+  opacity: 0;
+  transition: max-width 280ms cubic-bezier(.22, 1, .36, 1), opacity 180ms ease;
+}
+.ai-launch:is(:hover, :focus-visible, [data-state="hover"]) .ai-speech {
+  transform: translateY(-2px);
+  margin-right: 4px;
+  border-color: #BFBFBA;
+  box-shadow: 0 6px 16px rgb(10 10 10 / 9%);
+  padding: 0 14px;
+}
+.ai-launch:is(:hover, :focus-visible, [data-state="hover"]) .ai-speech::after {
+  border-color: #BFBFBA;
+}
+.ai-launch:is(:hover, :focus-visible, [data-state="hover"]) .ai-speech-short {
+  max-width: 0;
+  opacity: 0;
+}
+.ai-launch:is(:hover, :focus-visible, [data-state="hover"]) .ai-speech-full {
+  max-width: 210px;
+  opacity: 1;
+}
+
+/* Chibi stage sizing: desktop ~84px tall; mobile switches to 48px head avatar */
+.harper-stage {
+  position: relative;
+  display: inline-flex;
+  align-items: flex-end;
+  justify-content: center;
+  height: 84px;
+  width: 98px;
+  flex: none;
+}
+.harper-svg {
+  display: block;
+  overflow: visible;
+}
+.harper-svg--full {
+  height: 84px;
+  width: auto;
+}
+.harper-svg--head {
+  display: none;
+  width: 48px;
+  height: 48px;
+}
+.harper-chat-avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 46px;
+  flex: none;
+}
+.harper-chat-avatar .harper-svg--full {
+  height: 46px;
+  width: auto;
+}
+
+/* ============================================================
+   Layered SVG Six-State Rig (Strict Pose Switching + CSS Transform)
+   01 idle      : 闭眼微笑 + 呼吸起伏 2px (4s) + 4-6s 轻眨微动
+   02 hover     : 睁眼挥手一次 + 气泡展开轻微上浮 2px
+   03 listening : 侧耳手托耳 + 头微倾 + 声波弧线
+   04 thinking  : 托腮咬笔头 + 头顶三黑点依次浮现
+   05 answering : 张嘴小幅开合 + 右手说话手势轻摆 (克制不弹跳)
+   06 error     : 举小牌子友好提示 (无红色警告)
+   ============================================================ */
+.harper-pose,
+.harper-eyes,
+.harper-mouth,
+.harper-think-dots,
+.harper-sound-waves,
+.harper-error-ticks {
   display: none;
 }
-.ai-launch-copy {
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 3px;
+
+.harper-body {
+  transform-box: fill-box;
+  transform-origin: 50% 98%;
 }
-.ai-launch-meta {
-  display: flex;
-  align-items: center;
-  gap: 5px;
-  font-size: 11.5px;
-  line-height: 1.1;
-  color: #5f5f5a;
+.harper-head {
+  transform-origin: 62px 64px;
+  transition: transform 240ms cubic-bezier(.22, 1, .36, 1);
 }
-.ai-launch-meta strong {
-  color: #121212;
-  font-weight: 640;
+.harper-svg--head .harper-head {
+  transform-origin: 38px 62px;
 }
-.ai-launch-meta i {
-  font-style: normal;
-  color: #bcbab4;
+.harper-eyes {
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
 }
-.ai-launch-meta em {
-  font-style: normal;
-  color: #666560;
+.harper-mouth-speak {
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
 }
-.ai-launch-hook {
-  display: block;
-  max-width: 220px;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  font-size: 13.5px;
-  font-weight: 520;
-  line-height: 1.3;
-  color: #1f1f1d;
-  transition: opacity 260ms ease, transform 260ms cubic-bezier(.22, 1, .36, 1);
+.harper-wave-arm {
+  transform-origin: 39px 71px;
 }
-.ai-launch-hook.is-fading {
-  opacity: 0;
-  transform: translateY(4px);
+.harper-speak-arm {
+  transform-origin: 83px 76px;
 }
-.ai-launch-arrow {
-  width: 26px;
-  height: 26px;
-  flex: none;
-  border-radius: 999px;
-  display: grid;
-  place-items: center;
-  background: #f3f2ee;
-  color: #121212;
-  transition: background-color 180ms ease, color 180ms ease, transform 180ms ease;
+.harper-error-sign {
+  transform-origin: 86px 86px;
 }
-.ai-launch-arrow svg {
-  width: 14px;
-  height: 14px;
+
+/* --- 01 IDLE: 闭眼微笑 + 呼吸起伏 2px (4s 循环) + 每 5s 眨眼微动 --- */
+[data-state="idle"] .harper-pose-idle,
+[data-state="idle"] .harper-eyes-closed,
+[data-state="idle"] .harper-mouth-smile {
+  display: inline;
 }
-.ai-launch:focus-visible, :is(.ai-chat, .ai-report) :is(a, button, textarea, [tabindex]):focus-visible {
+@keyframes harperBreathe {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-2px); }
+}
+@keyframes harperClosedFlutter {
+  0%, 44%, 49%, 94%, 99%, 100% { transform: scaleY(1); }
+  46.5%, 96.5% { transform: scaleY(.72); }
+}
+@keyframes harperOpenBlink {
+  0%, 45%, 49%, 94%, 98%, 100% { transform: scaleY(1); }
+  47%, 96% { transform: scaleY(.12); }
+}
+[data-state="idle"] .harper-body {
+  animation: harperBreathe 4s ease-in-out infinite;
+}
+[data-state="idle"] .harper-eyes-closed {
+  animation: harperClosedFlutter 5s ease-in-out infinite;
+}
+
+/* Hide lanyard badge in states where folded front hand rests cleanly across chest (matches reference sheet) */
+[data-state="hover"] .harper-badge,
+[data-state="listening"] .harper-badge,
+[data-state="thinking"] .harper-badge,
+.ai-launch:is(:hover, :focus-visible)[data-state="idle"] .harper-badge {
+  display: none;
+}
+
+/* --- 02 HOVER: 睁眼挥手一次 + 气泡上浮 2px --- */
+[data-state="hover"] .harper-pose-hover,
+[data-state="hover"] .harper-eyes-open,
+[data-state="hover"] .harper-mouth-smile,
+.ai-launch:is(:hover, :focus-visible)[data-state="idle"] .harper-pose-hover,
+.ai-launch:is(:hover, :focus-visible)[data-state="idle"] .harper-eyes-open,
+.ai-launch:is(:hover, :focus-visible)[data-state="idle"] .harper-mouth-smile {
+  display: inline;
+}
+.ai-launch:is(:hover, :focus-visible)[data-state="idle"] .harper-pose-idle,
+.ai-launch:is(:hover, :focus-visible)[data-state="idle"] .harper-eyes-closed {
+  display: none;
+}
+@keyframes harperWaveOnce {
+  0% { transform: rotate(0deg); }
+  24% { transform: rotate(-11deg); }
+  52% { transform: rotate(8deg); }
+  78% { transform: rotate(-7deg); }
+  100% { transform: rotate(0deg); }
+}
+[data-state="hover"] .harper-wave-arm,
+.ai-launch:is(:hover, :focus-visible)[data-state="idle"] .harper-wave-arm {
+  animation: harperWaveOnce 880ms cubic-bezier(.34, 1.2, .64, 1) 1;
+}
+[data-state="hover"] .harper-head,
+.ai-launch:is(:hover, :focus-visible)[data-state="idle"] .harper-head {
+  transform: rotate(-2.5deg) translateY(-1px);
+}
+[data-state="hover"] .harper-eyes-open {
+  animation: harperOpenBlink 5s ease-in-out infinite;
+}
+
+/* --- 03 LISTENING: 侧耳手托耳 + 头微倾 + 声波弧线 --- */
+[data-state="listening"] .harper-pose-listening,
+[data-state="listening"] .harper-eyes-open,
+[data-state="listening"] .harper-mouth-smile,
+[data-state="listening"] .harper-sound-waves {
+  display: inline;
+}
+[data-state="listening"] .harper-head {
+  transform: rotate(4deg);
+}
+[data-state="listening"] .harper-eyes-open {
+  animation: harperOpenBlink 5.2s ease-in-out infinite;
+}
+@keyframes harperSoundWave {
+  0%, 100% { opacity: .28; }
+  45% { opacity: 1; }
+}
+[data-state="listening"] .harper-wave-arc {
+  animation: harperSoundWave 1.5s ease-in-out infinite;
+}
+[data-state="listening"] .harper-wave-arc--2 { animation-delay: .22s; }
+[data-state="listening"] .harper-wave-arc--3 { animation-delay: .44s; }
+
+/* --- 04 THINKING: 托腮咬笔头 + 头顶黑点依次浮现 --- */
+[data-state="thinking"] .harper-pose-thinking,
+[data-state="thinking"] .harper-eyes-think,
+[data-state="thinking"] .harper-mouth-think,
+[data-state="thinking"] .harper-think-dots {
+  display: inline;
+}
+[data-state="thinking"] .harper-head {
+  transform: rotate(-3deg);
+}
+@keyframes harperDotPulse {
+  0%, 76%, 100% { opacity: .18; transform: scale(.85); }
+  38% { opacity: 1; transform: scale(1.06); }
+}
+[data-state="thinking"] .harper-dot {
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+  animation: harperDotPulse 1.2s ease-in-out infinite;
+}
+[data-state="thinking"] .harper-dot--2 { animation-delay: .22s; }
+[data-state="thinking"] .harper-dot--3 { animation-delay: .44s; }
+
+/* --- 05 ANSWERING: 张嘴小幅开合 + 右手说话手势轻摆 (克制不弹跳) --- */
+[data-state="answering"] .harper-pose-answering,
+[data-state="answering"] .harper-eyes-open,
+[data-state="answering"] .harper-mouth-speak {
+  display: inline;
+}
+@keyframes harperMouthTalk {
+  0%, 100% { transform: scaleY(.42); }
+  50% { transform: scaleY(1.05); }
+}
+@keyframes harperSpeakSway {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(-6deg); }
+}
+[data-state="answering"] .harper-mouth-speak {
+  animation: harperMouthTalk 420ms ease-in-out infinite;
+}
+[data-state="answering"] .harper-speak-arm {
+  animation: harperSpeakSway 1.1s ease-in-out infinite;
+}
+[data-state="answering"] .harper-eyes-open {
+  animation: harperOpenBlink 5s ease-in-out infinite;
+}
+
+/* --- 06 ERROR: 举小牌子友好提示 (无红色警告) --- */
+[data-state="error"] .harper-pose-error,
+[data-state="error"] .harper-eyes-open,
+[data-state="error"] .harper-mouth-smile,
+[data-state="error"] .harper-error-ticks {
+  display: inline;
+}
+@keyframes harperSignLift {
+  0% { transform: rotate(8deg) translateY(3px); }
+  100% { transform: rotate(0deg) translateY(0); }
+}
+[data-state="error"] .harper-error-sign {
+  animation: harperSignLift 280ms cubic-bezier(.22, 1, .36, 1) 1;
+}
+[data-state="error"] .harper-head {
+  transform: rotate(-3deg);
+}
+
+.ai-launch:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 4px;
+  border-radius: 12px;
+}
+:is(.ai-chat, .ai-report) :is(a, button, textarea, [tabindex]):focus-visible {
   outline: 2px solid var(--ink);
   outline-offset: 3px;
   box-shadow: 0 0 0 3px white;
@@ -806,17 +994,7 @@ html:has(#aiChat[open]) { overflow: hidden; }
 
 @media (hover: hover) {
   .ai-launch:hover {
-    transform: translateY(-3px);
-    border-color: rgb(17 17 17 / 20%);
-    box-shadow:
-      0 20px 44px -8px rgb(17 20 28 / 18%),
-      0 6px 14px -2px rgb(17 20 28 / 8%),
-      inset 0 1px 0 #ffffff;
-  }
-  .ai-launch:hover .ai-launch-arrow {
-    background: #121212;
-    color: #ffffff;
-    transform: translateX(1px);
+    transform: translateY(-2px);
   }
   #aiPrompts button:hover {
     background: #141414;
@@ -879,8 +1057,26 @@ html:has(#aiChat[open]) { overflow: hidden; }
     grid-template-columns: 1fr;
     gap: 4px;
   }
-  .ai-launch { padding: 7px 12px 7px 9px; gap: 9px; }
-  .ai-launch-hook { max-width: 175px; font-size: 12.5px; }
+  .ai-launch {
+    right: 16px;
+    bottom: calc(16px + env(safe-area-inset-bottom));
+    gap: 0;
+  }
+  .ai-speech {
+    display: none;
+  }
+  .harper-stage {
+    width: 48px;
+    height: 48px;
+  }
+  .harper-svg--full {
+    display: none;
+  }
+  .harper-svg--head {
+    display: block;
+    width: 48px;
+    height: 48px;
+  }
   .ai-chat { inset: auto 0 0; width: 100%; height: min(90dvh, 720px); border: 0; border-radius: 22px 22px 0 0; }
   .ai-bottom { padding-bottom: calc(12px + env(safe-area-inset-bottom)); }
   .ai-chat header { padding-block: 11px; }
@@ -908,59 +1104,28 @@ body:has(.case-reader-overlay.is-open, .nav.is-open) .ai-launch { visibility: hi
   .ai-prompts-label { margin: 12px 0 8px; }
   #aiPrompts { gap: 6px; }
   #aiPrompts button { padding-block: 8px; }
-  .ai-launch { width: 48px; height: 48px; justify-content: center; padding: 0; }
-  .ai-launch-copy, .ai-launch-arrow { display: none; }
-}
-@media (max-width: 540px) {
-  .ai-launch {
-    width: 48px;
-    height: 48px;
-    justify-content: center;
-    padding: 0;
-    right: 16px;
-    bottom: calc(18px + env(safe-area-inset-bottom));
-    overflow: visible;
-  }
-  .ai-launch .ai-launch-copy,
-  .ai-launch .ai-launch-arrow {
-    display: none;
-  }
-  .ai-launch-bubble {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    position: absolute;
-    right: -2px;
-    bottom: calc(100% + 9px);
-    padding: 4px 10px;
-    border-radius: 999px;
-    background: rgb(255 255 255 / 94%);
-    backdrop-filter: blur(16px) saturate(1.2);
-    -webkit-backdrop-filter: blur(16px) saturate(1.2);
-    border: 1px solid rgb(17 17 17 / 12%);
-    box-shadow: 0 6px 18px -4px rgb(17 20 28 / 14%), 0 2px 4px rgb(17 20 28 / 5%);
-    color: #141414;
-    font-size: 11px;
-    font-weight: 600;
-    line-height: 1.25;
-    letter-spacing: .02em;
-    white-space: nowrap;
-    pointer-events: auto;
-  }
-  .ai-launch-bubble::after {
-    content: '';
-    position: absolute;
-    right: 19px;
-    bottom: -4px;
-    width: 7px;
-    height: 7px;
-    background: rgb(255 255 255 / 96%);
-    border-right: 1px solid rgb(17 17 17 / 12%);
-    border-bottom: 1px solid rgb(17 17 17 / 12%);
-    transform: rotate(45deg);
-  }
 }
 @media (prefers-reduced-motion: reduce) {
-  .ai-orb-ring, .ai-chat[open] { animation: none; }
-  .ai-launch, .ai-launch-hook, #aiPrompts button { transition: none; }
+  .ai-chat[open],
+  .harper-body,
+  .harper-eyes,
+  .harper-eyes-closed,
+  .harper-eyes-open,
+  .harper-wave-arm,
+  .harper-wave-arc,
+  .harper-speak-arm,
+  .harper-mouth-speak,
+  .harper-head,
+  .harper-dot,
+  .harper-error-sign {
+    animation: none !important;
+  }
+  .ai-launch,
+  .ai-speech,
+  .ai-speech-short,
+  .ai-speech-full,
+  .harper-head,
+  #aiPrompts button {
+    transition: none !important;
+  }
 }

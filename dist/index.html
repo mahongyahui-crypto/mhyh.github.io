@@ -24,12 +24,12 @@
     <title>马弘雅卉 / Product Designer</title>
     <link rel="stylesheet" href="styles.css?v=20261225-v60.56" />
     <link rel="stylesheet" href="hero-about.css?v=20261226-v60.68" />
-    <link rel="stylesheet" href="assistant.css?v=20261225-v60.64" />
+    <link rel="stylesheet" href="assistant.css?v=20261228-v62.0" />
     <link rel="preload" href="case-studies-v59.css?v=20261225-v60.66" as="style" onload="this.onload=null;this.rel='stylesheet'" />
     <noscript><link rel="stylesheet" href="case-studies-v59.css?v=20261225-v60.66" /></noscript>
     <link rel="modulepreload" href="script.js?v=20261226-v60.72" />
     <link rel="modulepreload" href="modules/hero-lens.js?v=20261225-mobile-peek-4" />
-    <link rel="modulepreload" href="modules/assistant.js?v=20261226-v60.72" />
+    <link rel="modulepreload" href="modules/assistant.js?v=20261228-v62.0" />
     <link rel="modulepreload" href="modules/chevron-icon.js?v=arrow-icons-20261130-1" />
     <link rel="modulepreload" href="modules/reveal.js" />
     <link rel="modulepreload" href="modules/experience.js?v=experience-hover-20261117-1" />
@@ -468,26 +468,309 @@
     </dialog>
 
     <div class="toast" id="toast" role="status"></div>
-    <button class="ai-launch" id="aiLaunch" type="button" aria-label="和雅卉的 AI 分身聊聊" aria-haspopup="dialog" aria-controls="aiChat">
-      <span class="ai-launch-bubble" aria-hidden="true">AI 分身</span>
-      <span class="ai-orb-wrap" aria-hidden="true">
-        <span class="ai-orb-ring"></span>
-        <span class="ai-orb-core"><span class="ai-orb-dot"></span></span>
+    <button class="ai-launch" id="aiLaunch" type="button" data-state="idle" aria-label="Harper AI 分身，点击直问" aria-haspopup="dialog" aria-controls="aiChat">
+      <span class="ai-speech" aria-hidden="true">
+        <span class="ai-speech-short">问我</span>
+        <span class="ai-speech-full">Harper AI 分身，点击直问</span>
       </span>
-      <span class="ai-launch-copy">
-        <span class="ai-launch-meta"><strong>Harper AI 分身</strong><i aria-hidden="true">·</i><em>点击直问</em></span>
-        <span class="ai-launch-hook" id="aiHookText">30 秒速览核心优势？</span>
-      </span>
-      <span class="ai-launch-arrow" aria-hidden="true">
-        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3.5 10.5 8 6 12.5"/></svg>
+      <span class="harper-stage" aria-hidden="true">
+        <svg class="harper-svg harper-svg--full" viewBox="0 0 124 106" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- State 04: Thinking black dots ascending diagonally (echoes Hero black ball) -->
+          <g class="harper-think-dots">
+            <circle class="harper-dot harper-dot--1" cx="95" cy="24" r="1.9" fill="#0A0A0A" />
+            <circle class="harper-dot harper-dot--2" cx="101" cy="16.5" r="2.8" fill="#0A0A0A" />
+            <circle class="harper-dot harper-dot--3" cx="108.5" cy="8.5" r="3.9" fill="#0A0A0A" />
+          </g>
+
+          <!-- State 03: Listening concentric sound-wave arcs -->
+          <g class="harper-sound-waves" stroke="#0A0A0A" stroke-linecap="round" fill="none">
+            <path class="harper-wave-arc harper-wave-arc--1" d="M94 42.5C96.4 45.5 96.4 50 94 53" stroke-width="2" />
+            <path class="harper-wave-arc harper-wave-arc--2" d="M99.5 38.5C103.2 43.2 103.2 51.8 99.5 56.8" stroke-width="2" />
+            <path class="harper-wave-arc harper-wave-arc--3" d="M105.2 34.5C110.2 41 110.2 53.8 105.2 60.5" stroke-width="2" />
+          </g>
+
+          <!-- State 06: Error friendly attention ticks upper-left -->
+          <g class="harper-error-ticks" stroke="#0A0A0A" stroke-width="2.1" stroke-linecap="round">
+            <line x1="25" y1="22" x2="29" y2="27" />
+            <line x1="20" y1="27.5" x2="25.5" y2="30.5" />
+            <line x1="18.5" y1="34" x2="24" y2="35" />
+          </g>
+
+          <g class="harper-body">
+            <!-- Long flowing black hair back silhouette -->
+            <path class="harper-hair-back" d="M36 42C33.5 56 33 70 30.5 84C29.2 91 31.8 98 37.5 100.5H87.5C93.8 100.5 97.2 94.5 95.2 87C92.8 78.5 91.5 67 90 52C89 41 85.5 31 78.5 27.5H45.5C39 30 37 36 36 42Z" fill="#0A0A0A" />
+            <path d="M33.2 87.5C29.5 91.5 28.8 96 31.8 99.5" stroke="#0A0A0A" stroke-width="2.2" stroke-linecap="round" />
+            <path d="M91.5 86.5C95.5 90.5 96.8 95.5 94 99.5" stroke="#0A0A0A" stroke-width="2.2" stroke-linecap="round" />
+
+            <!-- Tailored black blazer & crisp white V-neck shirt -->
+            <g class="harper-torso">
+              <path d="M40.5 72C42 66.8 47 64 53.5 64H70.5C77 64 82 66.8 83.5 72L87.5 96.5C88 99.5 85.8 102 82.8 102H41.2C38.2 102 36 99.5 36.5 96.5L40.5 72Z" fill="#0A0A0A" stroke="#0A0A0A" stroke-width="1.6" stroke-linejoin="round" />
+              <!-- Crisp white shirt V-neck -->
+              <path d="M53.5 64.8H70.5L62 85.5L53.5 64.8Z" fill="#FFFFFF" />
+              <!-- Subtle shirt collar lines -->
+              <path d="M55.5 65.5L59 73L62 70.5L65 73L68.5 65.5" stroke="#D9D9D9" stroke-width="1.4" stroke-linejoin="round" fill="none" />
+              <!-- Flat charcoal lapel outlines -->
+              <path d="M52.8 65.2L48.2 71.8L52.8 75.5L50.8 78.2L61.2 87" stroke="#2B2B2B" stroke-width="1.5" stroke-linejoin="round" fill="none" />
+              <path d="M71.2 65.2L75.8 71.8L71.2 75.5L73.2 78.2L62.8 87" stroke="#2B2B2B" stroke-width="1.5" stroke-linejoin="round" fill="none" />
+              <!-- Minimal blazer buttons -->
+              <circle cx="71.2" cy="85.8" r="1.15" fill="#EDEDEA" />
+              <circle cx="71.2" cy="91.2" r="1.15" fill="#EDEDEA" />
+              <!-- Warm 4-point star brooch (#F2B84B ONLY warm accent) -->
+              <path class="harper-brooch" d="M48.4 76.2L49.5 79.1L52.4 80.2L49.5 81.3L48.4 84.2L47.3 81.3L44.4 80.2L47.3 79.1L48.4 76.2Z" fill="#F2B84B" />
+              <!-- Black V-lanyard + flat white AI badge -->
+              <g class="harper-badge">
+                <path d="M56.8 66.5L62 86.5L67.2 66.5" stroke="#0A0A0A" stroke-width="1.5" stroke-linejoin="round" fill="none" />
+                <rect x="55.6" y="88.2" width="12.8" height="14.2" rx="2.2" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="1.7" />
+                <rect x="59.4" y="90.4" width="5.2" height="1.6" rx="0.8" fill="#0A0A0A" />
+                <path d="M58.4 99.6L60.4 94L62.4 99.6M59 98H61.8M65 94V99.6" stroke="#0A0A0A" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" />
+              </g>
+            </g>
+
+            <!-- Back-layer arms for Hover (raised left waving arm) -->
+            <g class="harper-pose harper-pose-hover">
+              <g class="harper-wave-arm">
+                <!-- Motion arcs above waving hand -->
+                <path d="M13 24C16.5 19.5 22.5 17 28 17.5" stroke="#0A0A0A" stroke-width="1.8" stroke-linecap="round" />
+                <path d="M16.5 28.5C19.5 25 23.8 23.2 28 23.5" stroke="#0A0A0A" stroke-width="1.5" stroke-linecap="round" />
+                <!-- Raised black sleeve -->
+                <path d="M41.5 73.5C34 71.5 27.5 64 25.2 52.5L23.2 42.5L32.8 40.5L35.2 52.2C36.6 58.5 39.8 62.2 44.5 64.2L41.5 73.5Z" fill="#0A0A0A" stroke="#0A0A0A" stroke-width="1.6" stroke-linejoin="round" />
+                <!-- White cuff peek -->
+                <path d="M23.5 43.2L32.5 41.2" stroke="#FFFFFF" stroke-width="2.1" stroke-linecap="round" />
+                <!-- Cute open waving hand -->
+                <path d="M22.5 42C20.2 39.5 18.8 35.8 18.8 32.5C18.8 31 20.6 30.8 21.4 32.2L22.5 34.4L22.2 29.8C22.1 28.3 24 28.1 24.6 29.6L25.5 33.8L26.2 29.2C26.4 27.8 28.3 28 28.5 29.5L28.6 34.4L30.2 31.4C30.9 30.2 32.5 31 32 32.6C31.4 35 30.8 38.2 31.8 40.8C30 42.5 25 43 22.5 42Z" fill="#F5EFE9" stroke="#0A0A0A" stroke-width="1.8" stroke-linejoin="round" />
+              </g>
+              <!-- Right calm folded arm -->
+              <path d="M82.5 72.5C87.2 76.5 89.2 84 88 92.5C87 98.5 82.8 102 76.2 102H65.5V94H75.2C77.8 94 79.4 92 79.2 89L78.2 76.5L82.5 72.5Z" fill="#0A0A0A" stroke="#0A0A0A" stroke-width="1.6" stroke-linejoin="round" />
+              <ellipse cx="64.5" cy="97.8" rx="5.2" ry="3.8" fill="#F5EFE9" stroke="#0A0A0A" stroke-width="1.8" />
+            </g>
+
+            <!-- Back-layer arms for Answering (extended speaking palm) -->
+            <g class="harper-pose harper-pose-answering">
+              <!-- Left calm arm -->
+              <path d="M41.5 72.5C36.8 76.8 34.8 84 36 92.5C37 98.5 41.2 102 47.8 102H53.5V94H48.2C45.8 94 44.4 92 44.6 89L45.6 76.5L41.5 72.5Z" fill="#0A0A0A" stroke="#0A0A0A" stroke-width="1.6" stroke-linejoin="round" />
+              <!-- Right speaking gesture arm -->
+              <g class="harper-speak-arm">
+                <path d="M82.5 73C88.5 76.8 92.2 83.2 94.2 88.8L101.8 80.5L108.5 85.2L97.8 98.5C95 101.5 91.2 102 87.5 99.8L80.2 84.2L82.5 73Z" fill="#0A0A0A" stroke="#0A0A0A" stroke-width="1.6" stroke-linejoin="round" />
+                <path d="M101.6 81.2L107.6 85.5" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" />
+                <!-- Open explaining palm -->
+                <path d="M102.5 81.2C104.2 78.2 106.8 74.8 109.2 73.2C110.5 72.4 111.8 73.8 110.8 75L109.2 76.8L113.5 74.6C114.9 73.9 115.8 75.5 114.6 76.5L111 79L114.8 78.2C116.2 77.9 116.6 79.7 115.2 80.4L110.6 82.2L113.6 82.8C114.8 83.1 114.4 84.8 113 84.9C110.2 85.1 107.4 85.6 105.5 85.2C103.8 84.8 102.2 83 102.5 81.2Z" fill="#F5EFE9" stroke="#0A0A0A" stroke-width="1.75" stroke-linejoin="round" />
+                <!-- Minimal speaking accent dashes -->
+                <line x1="108" y1="64.5" x2="115.5" y2="60.5" stroke="#0A0A0A" stroke-width="1.9" stroke-linecap="round" />
+                <line x1="110.5" y1="69" x2="117.5" y2="69.5" stroke="#0A0A0A" stroke-width="1.9" stroke-linecap="round" />
+              </g>
+            </g>
+
+            <!-- Back-layer left arm for Error -->
+            <g class="harper-pose harper-pose-error">
+              <path d="M41.5 72.5C36.8 76.8 34.8 84 36 92.5C37 98.5 41.2 102 47.8 102H53.5V94H48.2C45.8 94 44.4 92 44.6 89L45.6 76.5L41.5 72.5Z" fill="#0A0A0A" stroke="#0A0A0A" stroke-width="1.6" stroke-linejoin="round" />
+            </g>
+
+            <!-- Head group (round black bun + ribbon + bangs + geometric glasses + multi-state face) -->
+            <g class="harper-head">
+              <!-- High round black bun (echoes Hero black-ball lens) -->
+              <circle class="harper-bun" cx="78.5" cy="18.5" r="10.2" fill="#0A0A0A" />
+              <!-- Flat subtle charcoal arc (solid flat fill, zero gradient) -->
+              <path d="M73 14.5C75.5 11.8 80.2 11.4 83.5 13.4" stroke="#2B2B2B" stroke-width="2" stroke-linecap="round" />
+              <!-- Crisp black ribbon tails + gray hairband -->
+              <path d="M71 26.8L87.5 31.2L84.4 35.8L72 30.2Z" fill="#0A0A0A" />
+              <path d="M85.2 31.8L95.8 36.2L92.6 40.6L83.8 35.2Z" fill="#0A0A0A" />
+              <rect x="71.6" y="25.6" width="13.8" height="3.2" rx="1.6" transform="rotate(17 71.6 25.6)" fill="#D9D9D9" />
+
+              <!-- Head hair crown -->
+              <path d="M36.5 47.5C36.5 31.8 48 22.5 62 22.5C76 22.5 87.5 31.8 87.5 47.5V58C87.5 63 83.5 66.5 78.5 66.5H45.5C40.5 66.5 36.5 63 36.5 58V47.5Z" fill="#0A0A0A" />
+
+              <!-- Cute ears -->
+              <path d="M39.5 47.8C36.4 47.8 34.8 50.2 35.5 53C36 55.4 38 56.6 40.4 55.8" fill="#F5EFE9" stroke="#0A0A0A" stroke-width="1.9" stroke-linecap="round" />
+              <path d="M84.5 47.8C87.6 47.8 89.2 50.2 88.5 53C88 55.4 86 56.6 83.6 55.8" fill="#F5EFE9" stroke="#0A0A0A" stroke-width="1.9" stroke-linecap="round" />
+
+              <!-- Rounded chibi face -->
+              <path d="M40 46.5C40 35.2 49.2 29.5 62 29.5C74.8 29.5 84 35.2 84 46.5C84 58.2 74.8 66.2 62 66.2C49.2 66.2 40 58.2 40 46.5Z" fill="#F5EFE9" stroke="#0A0A0A" stroke-width="2.1" />
+
+              <!-- Parted bangs + framing cheek locks -->
+              <path d="M38.5 46.5C39 33.8 48.8 25.2 62 25.2C75.2 25.2 85 33.8 85.5 46.5C81.8 42.2 77.6 38 73.5 35.2L72.2 43.2L66.8 34.8C63.5 38.2 60.5 41.8 58 44.8L56.2 35.5C50.6 38.6 44.8 42.2 38.5 46.5Z" fill="#0A0A0A" />
+              <path d="M38.5 45C36.8 52.5 37.5 60 41 65.8C42.8 60.8 42.8 53.8 43.2 46.8Z" fill="#0A0A0A" />
+              <path d="M85.5 45C87.2 52.5 86.5 60 83 65.8C81.2 60.8 81.2 53.8 80.8 46.8Z" fill="#0A0A0A" />
+
+              <!-- Eyebrows -->
+              <path d="M47.8 42.4Q52.2 40.6 56.5 42.2" stroke="#0A0A0A" stroke-width="1.6" stroke-linecap="round" />
+              <path d="M67.5 42.2Q71.8 40.6 76.2 42.4" stroke="#0A0A0A" stroke-width="1.6" stroke-linecap="round" />
+
+              <!-- Eyes Layer A: Closed smiling eyes (State 01: IDLE ONLY) -->
+              <g class="harper-eyes harper-eyes-closed">
+                <path d="M47.2 50.6Q52.5 53.8 57.8 50.6" stroke="#0A0A0A" stroke-width="2.3" stroke-linecap="round" fill="none" />
+                <path d="M46.4 50.2L47.6 51.2" stroke="#0A0A0A" stroke-width="1.7" stroke-linecap="round" />
+                <path d="M66.2 50.6Q71.5 53.8 76.8 50.6" stroke="#0A0A0A" stroke-width="2.3" stroke-linecap="round" fill="none" />
+                <path d="M77.6 50.2L76.4 51.2" stroke="#0A0A0A" stroke-width="1.7" stroke-linecap="round" />
+              </g>
+
+              <!-- Eyes Layer B: Open bright round eyes (States 02/03/05/06) -->
+              <g class="harper-eyes harper-eyes-open">
+                <ellipse cx="52.5" cy="50.4" rx="3.4" ry="3.7" fill="#0A0A0A" />
+                <circle cx="51.2" cy="49.1" r="1.25" fill="#FFFFFF" />
+                <ellipse cx="71.5" cy="50.4" rx="3.4" ry="3.7" fill="#0A0A0A" />
+                <circle cx="70.2" cy="49.1" r="1.25" fill="#FFFFFF" />
+              </g>
+
+              <!-- Eyes Layer C: Thoughtful upward-right gaze (State 04: THINKING ONLY) -->
+              <g class="harper-eyes harper-eyes-think">
+                <ellipse cx="54" cy="48.5" rx="3.3" ry="3.6" fill="#0A0A0A" />
+                <circle cx="52.9" cy="47.3" r="1.2" fill="#FFFFFF" />
+                <ellipse cx="73" cy="48.5" rx="3.3" ry="3.6" fill="#0A0A0A" />
+                <circle cx="71.9" cy="47.3" r="1.2" fill="#FFFFFF" />
+              </g>
+
+              <!-- Geometric round black glasses (bold, unmistakable at 48/64/84px) -->
+              <g class="harper-glasses">
+                <circle cx="52.5" cy="50.2" r="8.2" fill="none" stroke="#0A0A0A" stroke-width="2.45" />
+                <circle cx="71.5" cy="50.2" r="8.2" fill="none" stroke="#0A0A0A" stroke-width="2.45" />
+                <line x1="60.7" y1="50.2" x2="63.3" y2="50.2" stroke="#0A0A0A" stroke-width="2.45" />
+                <line x1="39.8" y1="49" x2="44.3" y2="50.2" stroke="#0A0A0A" stroke-width="2.1" stroke-linecap="round" />
+                <line x1="79.7" y1="50.2" x2="84.2" y2="49" stroke="#0A0A0A" stroke-width="2.1" stroke-linecap="round" />
+              </g>
+
+              <!-- Mouth Layer A: Gentle smile (idle / hover / listening / error) -->
+              <path class="harper-mouth harper-mouth-smile" d="M59.2 59.8Q62 62.2 64.8 59.8" stroke="#0A0A0A" stroke-width="1.8" stroke-linecap="round" fill="none" />
+
+              <!-- Mouth Layer B: Pursed thoughtful lip for pencil tip (thinking) -->
+              <path class="harper-mouth harper-mouth-think" d="M60.2 60.4Q62 59.4 63.8 60.4" stroke="#0A0A0A" stroke-width="1.8" stroke-linecap="round" fill="none" />
+
+              <!-- Mouth Layer C: Open speaking mouth (answering) -->
+              <g class="harper-mouth harper-mouth-speak">
+                <path d="M58.8 59.4C58.8 58.8 65.2 58.8 65.2 59.4C65.2 62.2 63.8 63.6 62 63.6C60.2 63.6 58.8 62.2 58.8 59.4Z" fill="#0A0A0A" />
+                <path d="M60.2 61.9Q62 63.1 63.8 61.9" stroke="#D9D9D9" stroke-width="1.2" stroke-linecap="round" fill="none" />
+              </g>
+            </g>
+
+            <!-- Foreground Pose 01: IDLE — Both hands softly resting under cheeks, framing star brooch & AI badge -->
+            <g class="harper-pose harper-pose-idle">
+              <path d="M39.5 73.5C34.2 77 32.8 84.5 34.8 92C36.4 98 41 101.5 47.6 101.5H53.5V93.8H47.8C44.6 93.8 42.6 91.5 42.8 88L43.8 75L39.5 73.5Z" fill="#0A0A0A" stroke="#0A0A0A" stroke-width="1.6" stroke-linejoin="round" />
+              <path d="M84.5 73.5C89.8 77 91.2 84.5 89.2 92C87.6 98 83 101.5 76.4 101.5H70.5V93.8H76.2C79.4 93.8 81.4 91.5 81.2 88L80.2 75L84.5 73.5Z" fill="#0A0A0A" stroke="#0A0A0A" stroke-width="1.6" stroke-linejoin="round" />
+              <ellipse cx="47.8" cy="68.2" rx="5.5" ry="3.9" transform="rotate(14 47.8 68.2)" fill="#F5EFE9" stroke="#0A0A0A" stroke-width="1.8" />
+              <ellipse cx="76.2" cy="68.2" rx="5.5" ry="3.9" transform="rotate(-14 76.2 68.2)" fill="#F5EFE9" stroke="#0A0A0A" stroke-width="1.8" />
+            </g>
+
+            <!-- Foreground Pose 03: LISTENING — Left hand cupped tightly behind ear (侧耳 · 手托耳), right arm calm -->
+            <g class="harper-pose harper-pose-listening">
+              <!-- Raised left sleeve up to ear -->
+              <path d="M41.5 73C35 74.5 30.5 80.5 31.2 88.8C32 96.2 36.5 101.5 43.2 101.5H50L47.2 92.8H43.2C40.8 92.8 39.4 90.8 39.6 87.5L41.2 68.5L34.5 68L35.8 78.5L41.5 73Z" fill="#0A0A0A" stroke="#0A0A0A" stroke-width="1.5" stroke-linejoin="round" />
+              <path d="M36.8 74.5L34.6 63.5L41.8 62.5L44 73.5Z" fill="#0A0A0A" stroke="#0A0A0A" stroke-width="1.5" stroke-linejoin="round" />
+              <path d="M35 63.8L41.4 62.8" stroke="#FFFFFF" stroke-width="1.9" stroke-linecap="round" />
+              <!-- Hand cupping snugly behind left ear -->
+              <path d="M34.8 63.2C32.2 60.5 31 56.2 31.8 52C32.4 48.8 35.4 48.2 36.6 51.2L37.4 54.5L38.2 50.8C38.8 49.2 40.8 49.8 40.8 52L40.6 56.5C41.8 58 42.4 60.5 41.6 62.5C40 64.2 36.6 64.5 34.8 63.2Z" fill="#F5EFE9" stroke="#0A0A0A" stroke-width="1.8" stroke-linejoin="round" />
+              <!-- Right calm folded arm -->
+              <path d="M82.5 72.5C87.2 76.5 89.2 84 88 92.5C87 98.5 82.8 102 76.2 102H65.5V94H75.2C77.8 94 79.4 92 79.2 89L78.2 76.5L82.5 72.5Z" fill="#0A0A0A" stroke="#0A0A0A" stroke-width="1.6" stroke-linejoin="round" />
+              <ellipse cx="64.5" cy="97.8" rx="5.2" ry="3.8" fill="#F5EFE9" stroke="#0A0A0A" stroke-width="1.8" />
+            </g>
+
+            <!-- Foreground Pose 04: THINKING — Chin-rest + crisp high-contrast black designer pencil (托腮 · 咬笔思考中) -->
+            <g class="harper-pose harper-pose-thinking">
+              <!-- Left sleeve bent to prop chin -->
+              <path d="M40 73.5C34.2 77 32.8 84.8 34.8 92.5C36.4 98.2 41.2 101.8 48.2 101.8H54.8V93.8H48.6C45.8 93.8 44.2 91.5 44.6 88L46.2 74L40 73.5Z" fill="#0A0A0A" stroke="#0A0A0A" stroke-width="1.6" stroke-linejoin="round" />
+              <!-- Right arm folded calmly across front -->
+              <path d="M82.5 72.5C87.2 76.5 89.2 84 88 92.5C87 98.5 82.8 102 76.2 102H65.5V94H75.2C77.8 94 79.4 92 79.2 89L78.2 76.5L82.5 72.5Z" fill="#0A0A0A" stroke="#0A0A0A" stroke-width="1.6" stroke-linejoin="round" />
+              <ellipse cx="64.5" cy="97.8" rx="5.2" ry="3.8" fill="#F5EFE9" stroke="#0A0A0A" stroke-width="1.8" />
+              <!-- Chin-propping hand -->
+              <ellipse cx="47.2" cy="68.5" rx="5.6" ry="4" transform="rotate(14 47.2 68.5)" fill="#F5EFE9" stroke="#0A0A0A" stroke-width="1.8" />
+              <!-- Crisp minimalist designer pencil angled diagonally across white V-neck up to lip -->
+              <g class="harper-pencil">
+                <!-- Thin white outer keyline so black pencil reads unmistakably over black blazer -->
+                <line x1="45.2" y1="88" x2="60.4" y2="63.8" stroke="#FFFFFF" stroke-width="5.2" stroke-linecap="round" />
+                <line x1="45.2" y1="88" x2="58.6" y2="66.6" stroke="#0A0A0A" stroke-width="3.4" stroke-linecap="round" />
+                <!-- Light gray ferrule band near base -->
+                <line x1="46.4" y1="86.1" x2="48.2" y2="83.2" stroke="#D9D9D9" stroke-width="3.2" stroke-linecap="butt" />
+                <!-- Sharpened wood/ivory cone + dark graphite tip right at pursed lip -->
+                <polygon points="57.2,66.2 61.6,60.4 60.2,68" fill="#F5EFE9" stroke="#0A0A0A" stroke-width="1.35" stroke-linejoin="round" />
+                <circle cx="61.2" cy="61" r="1.15" fill="#0A0A0A" />
+              </g>
+            </g>
+
+            <!-- Foreground Pose 06: ERROR — Holding crisp flat white sign with (!) icon (no red warning) -->
+            <g class="harper-pose harper-pose-error">
+              <g class="harper-error-sign">
+                <!-- Raised right arm holding stick -->
+                <path d="M82.5 73C88 76.5 91.5 83.5 92.8 91.8C93.8 97.5 98.2 98.2 100.2 91.5L103 77.5L95 75.5L92.5 86.2L85.8 73.5L82.5 73Z" fill="#0A0A0A" stroke="#0A0A0A" stroke-width="1.6" stroke-linejoin="round" />
+                <!-- Sign stick -->
+                <line x1="99.2" y1="81.5" x2="101.8" y2="61.5" stroke="#0A0A0A" stroke-width="2.4" stroke-linecap="round" />
+                <!-- Hand gripping stick -->
+                <ellipse cx="99.5" cy="75.2" rx="4.4" ry="4.1" fill="#F5EFE9" stroke="#0A0A0A" stroke-width="1.8" />
+                <!-- Flat white tilted signboard with crisp (!) + two lines -->
+                <g transform="rotate(7 103 48)">
+                  <rect x="89" y="34" width="27" height="27.5" rx="4" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="2.1" />
+                  <circle cx="102.5" cy="43.5" r="5.2" fill="none" stroke="#0A0A0A" stroke-width="1.85" />
+                  <line x1="102.5" y1="40.8" x2="102.5" y2="44.2" stroke="#0A0A0A" stroke-width="1.85" stroke-linecap="round" />
+                  <circle cx="102.5" cy="46.4" r="0.95" fill="#0A0A0A" />
+                  <line x1="94.5" y1="52.6" x2="110.5" y2="52.6" stroke="#0A0A0A" stroke-width="1.75" stroke-linecap="round" />
+                  <line x1="94.5" y1="56.4" x2="106.5" y2="56.4" stroke="#0A0A0A" stroke-width="1.75" stroke-linecap="round" />
+                </g>
+              </g>
+            </g>
+          </g>
+        </svg>
+
+        <!-- Mobile-only 48px head avatar (enlarged head, zero suit clutter for razor-sharp 48px legibility) -->
+        <svg class="harper-svg harper-svg--head" viewBox="0 0 76 76" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <g class="harper-head">
+            <!-- High round black bun (echoes Hero black-ball lens) -->
+            <circle class="harper-bun" cx="53.5" cy="14.5" r="10.2" fill="#0A0A0A" />
+            <path d="M48.2 10.8C50.6 8.4 55 8 58 9.8" stroke="#2B2B2B" stroke-width="1.9" stroke-linecap="round" />
+            <path d="M46.5 22.5L62 26.8L59 31.2L47.5 25.8Z" fill="#0A0A0A" />
+            <path d="M59.8 27.4L69.5 31.5L66.8 35.6L58.5 30.6Z" fill="#0A0A0A" />
+            <rect x="47.2" y="21.4" width="13.2" height="3.2" rx="1.6" transform="rotate(16 47.2 21.4)" fill="#D9D9D9" />
+
+            <!-- Hair crown + organically rounded cheek framing -->
+            <path d="M12.5 43.5C12.5 27.5 23.8 18.2 38 18.2C52.2 18.2 63.5 27.5 63.5 43.5C63.5 55.2 58.2 65.5 46.5 66.8C43.5 67.2 32.5 67.2 29.5 66.8C17.8 65.5 12.5 55.2 12.5 43.5Z" fill="#0A0A0A" />
+
+            <!-- Ears -->
+            <path d="M15.2 44.5C12.2 44.5 10.8 46.8 11.4 49.6C12 52 14 53 16.2 52.2" fill="#F5EFE9" stroke="#0A0A0A" stroke-width="2" stroke-linecap="round" />
+            <path d="M60.8 44.5C63.8 44.5 65.2 46.8 64.6 49.6C64 52 62 53 59.8 52.2" fill="#F5EFE9" stroke="#0A0A0A" stroke-width="2" stroke-linecap="round" />
+
+            <!-- Face -->
+            <path d="M15.5 43.5C15.5 31.8 24.8 25.8 38 25.8C51.2 25.8 60.5 31.8 60.5 43.5C60.5 55.5 51.2 63.8 38 63.8C24.8 63.8 15.5 55.5 15.5 43.5Z" fill="#F5EFE9" stroke="#0A0A0A" stroke-width="2.3" />
+
+            <!-- Parted bangs -->
+            <path d="M14 43.5C14.5 30.5 24.5 21.5 38 21.5C51.5 21.5 61.5 30.5 62 43.5C58.2 39 54 34.8 49.8 32L48.5 40L43 31.4C39.6 34.8 36.6 38.5 34 41.5L32.2 32.2C26.5 35.4 20.5 39 14 43.5Z" fill="#0A0A0A" />
+            <path d="M14 42C12.2 50 13 58 16.8 64C18.5 58.8 18.5 51.5 19 44Z" fill="#0A0A0A" />
+            <path d="M62 42C63.8 50 63 58 59.2 64C57.5 58.8 57.5 51.5 57 44Z" fill="#0A0A0A" />
+
+            <!-- Eyes (closed smiling in idle, open in active states) -->
+            <g class="harper-eyes harper-eyes-closed">
+              <path d="M22.8 47.4Q28.2 50.8 33.6 47.4" stroke="#0A0A0A" stroke-width="2.5" stroke-linecap="round" fill="none" />
+              <path d="M42.4 47.4Q47.8 50.8 53.2 47.4" stroke="#0A0A0A" stroke-width="2.5" stroke-linecap="round" fill="none" />
+            </g>
+            <g class="harper-eyes harper-eyes-open">
+              <ellipse cx="28.2" cy="47.2" rx="3.5" ry="3.8" fill="#0A0A0A" />
+              <circle cx="26.9" cy="45.8" r="1.3" fill="#FFFFFF" />
+              <ellipse cx="47.8" cy="47.2" rx="3.5" ry="3.8" fill="#0A0A0A" />
+              <circle cx="46.5" cy="45.8" r="1.3" fill="#FFFFFF" />
+            </g>
+            <g class="harper-eyes harper-eyes-think">
+              <ellipse cx="29.6" cy="45.4" rx="3.4" ry="3.7" fill="#0A0A0A" />
+              <circle cx="28.4" cy="44.1" r="1.25" fill="#FFFFFF" />
+              <ellipse cx="49.2" cy="45.4" rx="3.4" ry="3.7" fill="#0A0A0A" />
+              <circle cx="48" cy="44.1" r="1.25" fill="#FFFFFF" />
+            </g>
+
+            <!-- Bold geometric round glasses -->
+            <g class="harper-glasses">
+              <circle cx="28.2" cy="47" r="8.6" fill="none" stroke="#0A0A0A" stroke-width="2.7" />
+              <circle cx="47.8" cy="47" r="8.6" fill="none" stroke="#0A0A0A" stroke-width="2.7" />
+              <line x1="36.8" y1="47" x2="39.2" y2="47" stroke="#0A0A0A" stroke-width="2.7" />
+              <line x1="15.2" y1="45.8" x2="19.6" y2="47" stroke="#0A0A0A" stroke-width="2.2" stroke-linecap="round" />
+              <line x1="56.4" y1="47" x2="60.8" y2="45.8" stroke="#0A0A0A" stroke-width="2.2" stroke-linecap="round" />
+            </g>
+
+            <!-- Smile -->
+            <path class="harper-mouth harper-mouth-smile" d="M35 56.8Q38 59.4 41 56.8" stroke="#0A0A0A" stroke-width="2" stroke-linecap="round" fill="none" />
+            <path class="harper-mouth harper-mouth-think" d="M36 57.5Q38 56.5 40 57.5" stroke="#0A0A0A" stroke-width="2" stroke-linecap="round" fill="none" />
+            <ellipse class="harper-mouth harper-mouth-speak" cx="38" cy="57.6" rx="3.1" ry="2.7" fill="#0A0A0A" />
+          </g>
+        </svg>
       </span>
     </button>
     <dialog id="aiChat" class="ai-chat" aria-labelledby="aiTitle">
       <header class="ai-row">
         <div class="ai-head-brand">
-          <span class="ai-orb-wrap ai-orb-wrap--sm" aria-hidden="true">
-            <span class="ai-orb-core"><span class="ai-orb-dot"></span></span>
-          </span>
+          <span class="harper-chat-avatar" id="aiChatAvatar" data-state="listening" aria-hidden="true"></span>
           <div class="ai-head-copy">
             <h2 id="aiTitle">雅卉的 AI 分身</h2>
             <p class="ai-head-sub" id="aiSubtitle">基于公开作品集与真实经历回答</p>
@@ -521,7 +804,7 @@
         <p id="aiPrivacy">问题与近期对话将发送给 DeepSeek，请勿填写隐私信息。回答仅供参考。</p>
       </div>
     </dialog>
-    <script type="module" src="modules/assistant.js?v=20261226-v60.72"></script>
+    <script type="module" src="modules/assistant.js?v=20261228-v62.0"></script>
     <script type="module" src="script.js?v=20261226-v60.72"></script>
     <script type="module" src="modules/hero-about-layout.js?v=20261201-v48-2"></script>
   </body>
