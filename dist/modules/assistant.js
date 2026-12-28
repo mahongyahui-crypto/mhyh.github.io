@@ -64,16 +64,33 @@ function errorMessage(target,err) {
   }
 }
 
-const FALLBACK_CHAT = [
+const FALLBACK_UNKNOWN = '这个公开资料里没有写，你可以直接联系雅卉问。';
+
+const CONFIRMED_CHAT = [
   {
-    match: /30\s*秒|核心优势|优势|介绍一下|是谁|擅长/i,
+    match: /^(?:请)?(?:用\s*)?30\s*秒.*(?:核心)?优势|(?:她的?|雅卉的?)?核心优势(?:是什么|有哪些)?[？?]?$|30\s*秒介绍/i,
     answer: '马弘雅卉有 5 年+ UI/UX 设计经验，三段正式职位均为 UI 设计师，兼做部分产品设计。核心优势是 B 端与多端产品设计：做过 2000+ 存量企业客户的 PC 端 ERP 视觉升级，1 周内搭出 UI 基线供研发复用；沉淀约 25 类组件的设计系统与 AI 辅助设计协作实践；也参与连锁门店 App、餐饮 SaaS 后台与点餐端、小程序等从 0 到 1 或视觉升级项目。',
     sources: [{ title: '企业级 ERP 视觉升级', href: '/projects/wanji-erp/' }, { title: '设计系统与 AI Skill', href: '/projects/wanji-ui-skill/' }]
   },
   {
-    match: /skill|规范|组件库|设计系统|ai/i,
+    match: /(?:设计规范|规范|组件库|设计系统).*(?:ai\s*skill|ui\s*skill|skill)|(?:ai\s*skill|ui\s*skill|skill).*(?:设计规范|规范|怎么做|怎么做出来|如何|搭建|封装|落地|使用率|组件)|怎么把.*(?:做成|封装成|变成).*skill|组件使用率/i,
     answer: '雅卉先自主建立 Figma 设计基线与组件库，将基础、组件、布局及交互规范整理成结构化规则，再借助 AI 封装为 Skill。\n\n她使用真实业务页面验证生成效果，将发现的问题反向沉淀到 Skill，同时补齐组件库，形成双向迭代机制。最终打包交付研发并组织培训，目前已应用于多个内部平台，组件使用率达到 85%。',
     sources: [{ title: '设计系统与 AI Skill', href: '/projects/wanji-ui-skill/' }]
+  }
+];
+
+const RESTRICTED_CHAT_RE = /薪资|月薪|年薪|年包|期望薪资|待遇|现公司内部|公司内部信息|未公开项目|未公开.*细节/i;
+
+const FALLBACK_CHAT = [
+  {
+    match: /30\s*秒|核心优势|优势|介绍一下|是谁|擅长/i,
+    answer: CONFIRMED_CHAT[0].answer,
+    sources: CONFIRMED_CHAT[0].sources
+  },
+  {
+    match: /skill|规范|组件库|设计系统|ai/i,
+    answer: CONFIRMED_CHAT[1].answer,
+    sources: CONFIRMED_CHAT[1].sources
   },
   {
     match: /万机小程序|1\s*周|小程序/i,
@@ -96,8 +113,8 @@ const FALLBACK_CHAT = [
     sources: []
   },
   {
-    match: /薪资|待遇|期望月薪|年包|现公司内部|内部信息|未公开/i,
-    answer: '这个公开资料里没有写，你可以直接联系雅卉问。',
+    match: RESTRICTED_CHAT_RE,
+    answer: FALLBACK_UNKNOWN,
     sources: []
   }
 ];
@@ -105,6 +122,26 @@ const FALLBACK_CHAT = [
 function matchFallbackChat(question) {
   const hit = FALLBACK_CHAT.find((item) => item.match.test(question));
   return hit ? { answer: hit.answer, sources: hit.sources } : null;
+}
+
+function normalizeChatResponse(question, data) {
+  if (current === job) return data;
+  const confirmed = CONFIRMED_CHAT.find((item) => item.match.test(question));
+  if (confirmed) return { answer: confirmed.answer, sources: confirmed.sources };
+  if (RESTRICTED_CHAT_RE.test(question)) return { answer: FALLBACK_UNKNOWN, sources: [] };
+  const answer = typeof data?.answer === 'string' ? data.answer.trim() : '';
+  if (!answer) return data;
+  if (/公开资料未说明/.test(answer)) {
+    const noSources = !Array.isArray(data?.sources) || data.sources.length === 0;
+    if (noSources || /^(?:关于[^，。！？]*[，,])?公开资料未说明/.test(answer)) {
+      return { answer: FALLBACK_UNKNOWN, sources: [] };
+    }
+    return {
+      ...data,
+      answer: answer.replace(/公开资料未说明/g, '公开资料里没有写，你可以直接联系雅卉问')
+    };
+  }
+  return data;
 }
 const newThread=()=>({turns:[],draft:''});
 const general=newThread();
@@ -280,7 +317,7 @@ async function ask(question){
   try{
     const data=await request({mode:'chat',message:question,history,...(current===job?{jd,report}:{jd:''})},controller.signal);
     if(controller.signal.aborted) return;
-    Object.assign(turn,data);
+    Object.assign(turn,normalizeChatResponse(question,data));
     status.textContent='';
     current.draft='';
     chatRequest=null;
