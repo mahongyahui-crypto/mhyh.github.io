@@ -204,12 +204,12 @@ function renderBlock(block, project, mediaById) {
     const note = block.note || '';
     const href = assetUrl(block.src);
     const chips = Array.isArray(block.chips) ? block.chips : [];
-    return `<a class="cr-card" href="${escapeHTML(href)}" target="_blank" rel="noopener" style="display:block;text-decoration:none;border-color:rgba(0,0,0,0.12);padding:24px;">
-      <span class="cr-card-tag">${escapeHTML(block.eyebrow || 'INTERACTIVE PROTOTYPE · DESKTOP FULL VIEW')}</span>
-      <h4 style="font-size:18px;margin-bottom:8px;">${escapeHTML(title)}</h4>
-      ${note ? `<p style="margin-bottom:12px;">${escapeHTML(note)}</p>` : ''}
-      ${chips.length ? `<div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px;">${chips.map((c) => `<span style="padding:4px 10px;border-radius:999px;border:1px solid rgba(0,0,0,0.08);font-size:12px;color:#475569;background:#f8f8f6;">${escapeHTML(c)}</span>`).join('')}</div>` : ''}
-      <span style="display:inline-flex;align-items:center;gap:6px;padding:10px 18px;border-radius:999px;background:#161616;color:#ffffff;font-size:13.5px;font-weight:560;">${escapeHTML(block.ctaLabel || '全屏体验交互原型')}${chevronIcon('right')}</span>
+    return `<a class="cr-card" href="${escapeHTML(href)}" target="_blank" rel="noopener" style="display:block;text-decoration:none;border:1px solid #e5e5e0;border-radius:18px;background:#fafaf8;padding:26px 28px;">
+      <span class="cr-card-tag" style="color:#70706b;">${escapeHTML(block.eyebrow || 'INTERACTIVE PROTOTYPE · DESKTOP FULL VIEW')}</span>
+      <h4 style="font-size:19px;margin:6px 0 8px;color:#111111;">${escapeHTML(title)}</h4>
+      ${note ? `<p style="margin:0 0 14px;color:#555550;">${escapeHTML(note)}</p>` : ''}
+      ${chips.length ? `<div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px;">${chips.map((c) => `<span style="padding:4px 10px;border-radius:999px;border:1px solid #e4e4df;font-size:12px;color:#4a4a46;background:#ffffff;">${escapeHTML(c)}</span>`).join('')}</div>` : ''}
+      <span style="display:inline-flex;align-items:center;gap:6px;padding:10px 18px;border-radius:999px;border:1px solid #0a0a0a;background:#0a0a0a;color:#ffffff;font-size:13.5px;font-weight:560;">${escapeHTML(block.ctaLabel || '全屏体验交互原型')}${chevronIcon('right')}</span>
     </a>`;
   }
   if (block.type === 'summary') {
