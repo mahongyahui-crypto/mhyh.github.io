@@ -106,10 +106,6 @@ const general=newThread();
 let job=newThread(), current=general, jd='', report=null, reportRequest, chatRequest;
 const launchBtn=$('aiLaunch');
 const chatAvatar=$('aiChatAvatar');
-if (launchBtn && chatAvatar && !chatAvatar.firstElementChild) {
-  const fullSvg = launchBtn.querySelector('.harper-svg--full');
-  if (fullSvg) chatAvatar.append(fullSvg.cloneNode(true));
-}
 let avatarTimer=0;
 function setAvatarState(nextState, revertAfterMs=0) {
   clearTimeout(avatarTimer);
@@ -131,16 +127,6 @@ if (launchBtn) {
     }
   });
   launchBtn.addEventListener('pointerleave', () => {
-    if (!chat.open && launchBtn.dataset.state === 'hover') {
-      setAvatarState('idle');
-    }
-  });
-  launchBtn.addEventListener('focus', () => {
-    if (!chat.open && launchBtn.dataset.state === 'idle') {
-      setAvatarState('hover');
-    }
-  });
-  launchBtn.addEventListener('blur', () => {
     if (!chat.open && launchBtn.dataset.state === 'hover') {
       setAvatarState('idle');
     }
