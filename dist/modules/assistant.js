@@ -104,6 +104,9 @@ function matchFallbackChat(question) {
 const newThread=()=>({turns:[],draft:''});
 const general=newThread();
 let job=newThread(), current=general, jd='', report=null, reportRequest, chatRequest;
+let viewingPrompts=false, inlinePromptsOpen=false;
+const QUICK_PROMPTS=[...($('aiPrompts')?.querySelectorAll('button')||[])].map(b=>b.textContent.trim()).filter(Boolean);
+const promptListBtn=$('aiPromptListBtn');
 const launchBtn=$('aiLaunch');
 const chatAvatar=$('aiChatAvatar');
 let avatarTimer=0;
@@ -141,16 +144,24 @@ function draw(){
   const log=$('aiThread');
   log.replaceChildren();
   const follow=current===job;
+  const hasTurns=current.turns.length>0;
+  const showIntro=!follow&&(!hasTurns||viewingPrompts);
   $('aiTitle').textContent=follow?'岗位追问':'雅卉的 AI 分身';
   const sub=$('aiSubtitle');
   if(sub) sub.textContent=follow?'已带入当前岗位 JD 上下文，支持继续追问':'基于公开作品集与真实经历回答';
-  $('aiIntro').hidden=follow||current.turns.length>0;
+  $('aiIntro').hidden=!showIntro;
+  log.hidden=showIntro;
   $('aiSwap').hidden=!follow;
+  if(promptListBtn) {
+    promptListBtn.hidden=follow||!hasTurns;
+    promptListBtn.textContent=viewingPrompts?'返回对话':'快捷问题';
+  }
   $('aiPrivacy').textContent=follow?'追问时会把岗位描述和近期对话发给 DeepSeek。回答仅供参考。':'问题与近期对话将发送给 DeepSeek，请勿填写隐私信息。回答仅供参考。';
   if(follow&&report) {
     log.append(create('p','这份岗位的匹配依据','ai-message'),create('p',report.strength+'\n\n待核实：'+report.gap+'\n\n建议追问：'+report.question,'ai-message'));
     sources(log,report.sources);
   }
+  const askedSet=new Set(current.turns.map(t=>t.question));
   for(const turn of current.turns) {
     log.append(create('p',turn.question,'ai-message ai-mine'));
     if(turn.answer) {
@@ -158,7 +169,48 @@ function draw(){
       sources(log,turn.sources);
     }
   }
-  bottom();
+  const lastTurn=current.turns[current.turns.length-1];
+  if(!follow&&!showIntro&&lastTurn?.answer&&!chatRequest&&QUICK_PROMPTS.length) {
+    const actions=create('div','','ai-thread-actions');
+    const toggleBtn=create('button',inlinePromptsOpen?'收起快捷问题 ▴':'换个问题 ▾','ai-action-chip');
+    toggleBtn.type='button';
+    toggleBtn.setAttribute('aria-expanded',String(inlinePromptsOpen));
+    const backBtn=create('button','返回问题列表','ai-action-chip');
+    backBtn.type='button';
+    const panel=create('div','','ai-quick-panel');
+    panel.hidden=!inlinePromptsOpen;
+    const head=create('div','QUICK PROMPTS · 换个问题','ai-quick-panel-head');
+    panel.append(head);
+    for(const q of QUICK_PROMPTS) {
+      const btn=create('button',q,askedSet.has(q)?'is-asked':'');
+      btn.type='button';
+      btn.onclick=()=>{
+        inlinePromptsOpen=false;
+        viewingPrompts=false;
+        ask(q);
+      };
+      panel.append(btn);
+    }
+    toggleBtn.onclick=()=>{
+      inlinePromptsOpen=!inlinePromptsOpen;
+      panel.hidden=!inlinePromptsOpen;
+      toggleBtn.textContent=inlinePromptsOpen?'收起快捷问题 ▴':'换个问题 ▾';
+      toggleBtn.setAttribute('aria-expanded',String(inlinePromptsOpen));
+      if(inlinePromptsOpen) bottom();
+    };
+    backBtn.onclick=()=>{
+      inlinePromptsOpen=false;
+      viewingPrompts=true;
+      status.replaceChildren();
+      draw();
+      scroll.scrollTop=0;
+      setAvatarState('listening');
+    };
+    actions.append(toggleBtn,backBtn);
+    log.append(actions,panel);
+  }
+  if(showIntro) scroll.scrollTop=0;
+  else bottom();
 }
 function cancelChat(){
   if(chatRequest){
@@ -184,6 +236,16 @@ function show(thread) {
 }
 $('aiLaunch').onclick=()=>show(general);
 $('aiSwap').onclick=()=>show(general);
+if(promptListBtn) {
+  promptListBtn.onclick=()=>{
+    if(chatRequest) cancelChat();
+    inlinePromptsOpen=false;
+    viewingPrompts=!viewingPrompts;
+    status.replaceChildren();
+    draw();
+    setAvatarState('listening');
+  };
+}
 $('aiClose').onclick=()=>chat.close();
 chat.addEventListener('close',()=>{
   cancelChat();
@@ -197,6 +259,8 @@ chat.addEventListener('click',e=>{
 chat.querySelectorAll('.ai-links a').forEach(a=>a.addEventListener('click',()=>chat.close()));
 async function ask(question){
   if(!question||chatRequest) return;
+  viewingPrompts=false;
+  inlinePromptsOpen=false;
   const controller=chatRequest=new AbortController();
   const history=current.turns.slice(-4).map(({question,answer})=>({question,answer}));
   const turn={question};
@@ -214,6 +278,9 @@ async function ask(question){
     Object.assign(turn,data);
     status.textContent='';
     current.draft='';
+    chatRequest=null;
+    input.readOnly=false;
+    $('aiSend').disabled=false;
     draw();
     setAvatarState('answering', 2800);
   }catch(err){
@@ -223,6 +290,9 @@ async function ask(question){
       Object.assign(turn, presetFallback);
       status.textContent='';
       current.draft='';
+      chatRequest=null;
+      input.readOnly=false;
+      $('aiSend').disabled=false;
       draw();
       setAvatarState('answering', 2800);
       return;
@@ -552,21 +622,3 @@ $('jdInput')?.addEventListener('input', () => {
 });
 if (generate) generate.onclick = () => runEvaluation();
 if ($('aiFollow')) $('aiFollow').onclick = () => show(job);
-
-// Wire hover / focus wave state on the bottom-right seated chibi launcher.
-if (launchBtn) {
-  const enterHover = () => {
-    if (!chat.open && launchBtn.dataset.state !== 'thinking' && launchBtn.dataset.state !== 'error') {
-      setAvatarState('hover');
-    }
-  };
-  const leaveHover = () => {
-    if (!chat.open && launchBtn.dataset.state === 'hover') {
-      setAvatarState('idle');
-    }
-  };
-  launchBtn.addEventListener('mouseenter', enterHover);
-  launchBtn.addEventListener('mouseleave', leaveHover);
-  launchBtn.addEventListener('focus', enterHover);
-  launchBtn.addEventListener('blur', leaveHover);
-}

@@ -1845,5 +1845,253 @@ export const CASE_RECORDS = [
         ]
       }
     ]
+  },
+  {
+    id: 'ai-ticket-platform',
+    slug: 'ai-ticket-platform',
+    order: 0,
+    number: 10,
+    featured: false,
+    featuredOrder: null,
+    archiveCategory: 'B端系统',
+    year: '2026.12',
+    title: 'AI 需求工单平台',
+    subtitle: '一个 Agent 管所有 AI，跑通需求全流程闭环。',
+    summary: '把软件团队的工单流程搬给多 AI 协作：一句话派单、双 AI 执行与并排视觉验收、返工留痕与断点一键恢复。',
+    cardSummary: '一个 Agent 管所有 AI，跑通派单、执行、双验收与返工闭环。',
+    background: '多款 AI 工具并行工作时全靠复制粘贴协作，任务状态不可见、验收无标准、返工无记录且异常状态混杂。',
+    archiveRole: 'B 端产品设计 · AI 工作流 · 2026.12 个人项目',
+    contribution: '设计派单→执行→技术验收→人工验收→完成闭环，定义返工合并留痕、视觉并排比对与五类独立异常一键恢复机制。',
+    thumbnail: 'assets/cases/ai-ticket-platform/01-group-chat-overview.webp?v=20261228-v64.0',
+    thumbnailAlt: 'AI 需求工单平台群聊视图全景（脱敏）',
+    previewImage: 'assets/cases/ai-ticket-platform/02-ticket-state-flow.webp?v=20261228-v64.0',
+    previewImageAlt: 'AI 需求工单平台工单状态流转图',
+    category: 'B 端产品设计 · AI 工作流',
+    type: 'AI WORKFLOW · 2026.12',
+    role: 'B 端产品设计 · AI 工作流',
+    scope: '2026.12 个人项目 · 派单 / 验收 / 返工 / 异常恢复',
+    status: '3 小时从 0 搭起并跑通闭环（真实任务验证）',
+    contentStatus: '',
+    explicitMedia: true,
+    published: true,
+    detailReady: true,
+    publicPermission: '已公开',
+    palette: ['#ecece8', '#f6f6f3', '#dfdfd9'],
+    ambient: '#9e9e98',
+    posterTheme: 'ribbon',
+    imageKind: 'wide',
+    heroImage: 'assets/cases/ai-ticket-platform/01-group-chat-overview.webp?v=20261228-v64.0',
+    heroImageAlt: '群聊视图全景（脱敏示意图）',
+    heroCaption: '群聊视图全景（脱敏）：@ 谁派活，任务卡贴群里，各 AI 报数回帖。',
+    media: [
+      {
+        id: 'group-chat',
+        src: 'assets/cases/ai-ticket-platform/01-group-chat-overview.webp?v=20261228-v64.0',
+        alt: '群聊视图全景（脱敏示意图）',
+        caption: '群聊视图全景（脱敏）'
+      },
+      {
+        id: 'state-flow',
+        src: 'assets/cases/ai-ticket-platform/02-ticket-state-flow.webp?v=20261228-v64.0',
+        alt: '工单状态流转图：派单、执行、技术验收、人工验收、完成与返工异常回路',
+        caption: '工单状态流转图'
+      },
+      {
+        id: 'rework-row',
+        src: 'assets/cases/ai-ticket-platform/03-rework-record-row.webp?v=20261228-v64.0',
+        alt: '返工记录行特写：返工合并回原指派，记录轮次、原因、修改要求与验收结论',
+        caption: '返工记录行特写'
+      },
+      {
+        id: 'demo-site',
+        src: 'assets/cases/ai-ticket-platform/04-demo-site-showcase.webp?v=20261228-v64.0',
+        alt: '演示站成品：从派单到完成全流程录制验证',
+        caption: '演示站成品'
+      }
+    ],
+    sections: [
+      {
+        id: 'problem',
+        number: '01',
+        title: '问题',
+        description: '电脑里有 Gemini、Codex、ChatGPT，各干各的，协作靠复制粘贴。',
+        blocks: [
+          {
+            type: 'cards',
+            columns: 2,
+            items: [
+              {
+                tag: '01 状态黑盒',
+                title: '任务状态不可见',
+                text: '不知道跑到哪一步。'
+              },
+              {
+                tag: '02 验收失焦',
+                title: '验收没标准',
+                text: 'AI 说做完了不等于做对了。'
+              },
+              {
+                tag: '03 返工断层',
+                title: '返工没记录',
+                text: '改了几轮、为什么改，全靠记忆。'
+              },
+              {
+                tag: '04 异常混杂',
+                title: '卡住了没人知道',
+                text: '离线、超时、等授权都混在一起。'
+              }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'solution',
+        number: '02',
+        title: '方案',
+        description: '把软件团队的工单流程搬给 AI：派单 → 执行 → 技术验收 → 人工验收 → 完成。',
+        blocks: [
+          {
+            type: 'image',
+            mediaId: 'state-flow'
+          },
+          {
+            type: 'cards',
+            columns: 2,
+            items: [
+              {
+                tag: '一句话派单',
+                title: '上下文拆解与附参考图',
+                text: '派活只写一句话，调度 Agent 结合上下文拆解、附参考图派给对应 AI。'
+              },
+              {
+                tag: '双 AI 验收',
+                title: '截图与参考图并排比对',
+                text: '执行 AI 实现，另一 AI 技术验收：截图与参考图并排比对，不像就退回。'
+              },
+              {
+                tag: '返工留痕',
+                title: '回退执行并独立记录',
+                text: '返工回退到执行阶段，独立记录次数、原因、修改要求、执行人、验收结果。'
+              },
+              {
+                tag: '人工把关',
+                title: '设计类默认人工验收',
+                text: '设计类任务默认人工验收，技术通过不等于定版。'
+              },
+              {
+                tag: '真实进度',
+                title: '按子任务算，不虚构百分比',
+                text: '子任务拆解算真实进度，算不出就显示执行中，不虚构百分比。'
+              },
+              {
+                tag: '异常分治',
+                title: '五类异常状态独立呈现',
+                text: 'Agent 离线、额度耗尽、等待授权、执行失败、任务超时各自独立。'
+              },
+              {
+                tag: '断点续跑',
+                title: '卡住一键恢复同一轮',
+                text: '卡住一键恢复，从断点续跑同一轮，不新开任务。'
+              },
+              {
+                tag: '群聊门面',
+                title: '@ 派活、任务卡与报数回帖',
+                text: '群聊视图当门面：@ 谁派活，任务卡贴群里，各 AI 报数回帖。'
+              }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'tradeoffs',
+        number: '03',
+        title: '取舍',
+        description: '四项核心设计取舍，让流程真实可用而非形式完整。',
+        blocks: [
+          {
+            type: 'cards',
+            columns: 2,
+            items: [
+              {
+                tag: '取舍 01',
+                title: '返工合并回原指派，不拆新单',
+                text: '保住完整流水，代价是单任务记录变长，用收起解决。'
+              },
+              {
+                tag: '取舍 02',
+                title: '视觉验收必须并排比对参考图',
+                text: '功能通过不算通过。起因：入口小人功能全对但与参考图毫无关系。'
+              },
+              {
+                tag: '取舍 03',
+                title: '进度不虚构',
+                text: '宁可显示「执行中」，不给假百分比。'
+              },
+              {
+                tag: '取舍 04',
+                title: '设计类停人工确认',
+                text: 'AI 验收管对错，人管好不好看。'
+              }
+            ]
+          },
+          {
+            type: 'image',
+            mediaId: 'rework-row'
+          }
+        ]
+      },
+      {
+        id: 'results',
+        number: '04',
+        title: '结果',
+        description: '真实任务验证，3 小时从 0 搭起并跑通闭环。',
+        blocks: [
+          {
+            type: 'cards',
+            columns: 2,
+            items: [
+              {
+                tag: '真实任务 01',
+                title: '个人站改版',
+                text: '入口形象返工 1 轮对齐参考图，客服 CTA 与封面统一一次通过。'
+              },
+              {
+                tag: '真实任务 02',
+                title: 'Figma 宣传图',
+                text: '文案、截图更新，手机框返工 2 轮。'
+              },
+              {
+                tag: '真实任务 03',
+                title: '演示站',
+                text: '派单到完成全流程录制。'
+              },
+              {
+                tag: '搭建实测',
+                title: '3 小时跑通闭环',
+                text: '3 小时从 0 搭起并跑通完整需求闭环。'
+              }
+            ]
+          },
+          {
+            type: 'image',
+            mediaId: 'demo-site'
+          }
+        ]
+      },
+      {
+        id: 'next-step',
+        number: '05',
+        title: '下一步',
+        description: '将单次跑通的多 AI 协作流程固化为可复用能力。',
+        blocks: [
+          {
+            type: 'text',
+            paragraphs: [
+              '提纯为 Skill：将角色分工、闭环规则、验收标准与汇报格式固化复用。'
+            ]
+          }
+        ]
+      }
+    ]
   }
 ];

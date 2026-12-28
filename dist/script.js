@@ -781,7 +781,7 @@ let featuredWorkMounted = false;
 const mountFeaturedWork = () => {
   if (featuredWorkMounted) return;
   featuredWorkMounted = true;
-  import('./modules/featured-work.js?v=20261226-v60.68').then(({ initFeaturedWork }) => initFeaturedWork());
+  import('./modules/featured-work.js?v=20261228-v64.0').then(({ initFeaturedWork }) => initFeaturedWork());
 };
 const workSection = $('#work');
 if (/#(?:work|case=)/.test(window.location.hash)) {
