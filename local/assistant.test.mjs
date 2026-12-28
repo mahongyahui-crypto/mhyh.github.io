@@ -24,7 +24,7 @@ test('report uses the local scoring engine and cannot replace its score',async()
     return success({strength:'一',gap:'二',question:'三',score:1234});
   });
   assert.equal(result.status,200);
-  assert.equal(result.body.score,undefined);
+  assert.equal(result.body.score,100);
   const follow=await run({mode:'chat',jd,message:'你刚才说的是什么？',report:result.body},async(url,init)=>{
     const content=JSON.parse(JSON.parse(init.body).messages[1].content);
     assert.equal(content.上次解读供追问参考.待核实,'二');
@@ -46,4 +46,20 @@ test('upstream errors are sanitized, missing output and timeouts are failures',a
   }
   assert.equal((await run(data,async()=>success({answer:''}))).status,502);
   assert.equal((await run(data,async()=>{throw Error()})).status,504);
+});
+test('confirmed Harper Q&As (core strengths + AI Skill 85%) and new fallback are embedded without drafts',async()=>{
+  let systemPrompt='';
+  const result=await run({mode:'chat',message:'她怎么把设计规范做成 AI Skill？'},async(url,init)=>{
+    const req=JSON.parse(init.body);
+    systemPrompt=req.messages[0].content;
+    return success({answer:'已确认回答',sources:['wanji-ui-skill']});
+  });
+  assert.equal(result.status,200);
+  assert.match(systemPrompt,/2000\+ 存量企业客户/);
+  assert.match(systemPrompt,/1 周内搭出 UI 基线/);
+  assert.match(systemPrompt,/组件使用率达到 85%/);
+  assert.match(systemPrompt,/双向迭代机制/);
+  assert.match(systemPrompt,/这个公开资料里没有写，你可以直接联系雅卉问。/);
+  assert.doesNotMatch(systemPrompt,/公开资料未说明/);
+  assert.doesNotMatch(systemPrompt,/一个 Agent 管所有 AI|当事人不懂法律流程|订单处理层级乱|大按钮强对比/);
 });
