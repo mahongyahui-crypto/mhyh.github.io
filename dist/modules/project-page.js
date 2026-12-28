@@ -571,12 +571,13 @@ function initCompare(root) {
 
 function initLightbox(root) {
   const lightbox = $('#projectLightbox', root);
-  const stage = $('[data-lightbox-stage]', root);
-  const image = $('[data-lightbox-image]', root);
-  const caption = $('[data-lightbox-caption]', root);
-  const error = $('[data-lightbox-error]', root);
-  const zoomStatus = $('[data-lightbox-zoom-status]', root);
-  if (!lightbox || !stage || !image) return;
+  if (!lightbox) return;
+  const stage = $('[data-lightbox-stage]', lightbox);
+  const image = $('[data-lightbox-image]', lightbox);
+  const caption = $('.project-lightbox-caption[data-lightbox-caption]', lightbox);
+  const error = $('[data-lightbox-error]', lightbox);
+  const zoomStatus = $('[data-lightbox-zoom-status]', lightbox);
+  if (!stage || !image) return;
 
   let activeTrigger = null;
   let scale = 1;
