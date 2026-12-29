@@ -59,7 +59,7 @@ test('confirmed Harper Q&As (core strengths + AI Skill 85%) and new fallback are
   assert.match(systemPrompt,/1 周内搭出 UI 基线/);
   assert.match(systemPrompt,/组件使用率达到 85%/);
   assert.match(systemPrompt,/双向迭代机制/);
-  assert.match(systemPrompt,/这个公开资料里没有写，你可以直接联系雅卉问。/);
+  assert.match(systemPrompt,/这部分在作品集里没有写，你可以直接联系雅卉问。/);
   assert.doesNotMatch(systemPrompt,/公开资料未说明/);
   assert.doesNotMatch(systemPrompt,/当事人不懂法律流程|订单处理层级乱|大按钮强对比/);
 });

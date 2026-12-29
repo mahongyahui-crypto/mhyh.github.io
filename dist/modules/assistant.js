@@ -64,7 +64,7 @@ function errorMessage(target,err) {
   }
 }
 
-const FALLBACK_UNKNOWN = '这个公开资料里没有写，你可以直接联系雅卉问。';
+const FALLBACK_UNKNOWN = '这部分在作品集里没有写，你可以直接联系雅卉问。';
 
 const ORCHESTRATION_SOURCE = [{ title: 'AI 协作与任务调度平台', href: '/projects/ai-ticket-platform/' }];
 const RECYCLING_SOURCE = [{ title: '二手数码线索交易平台', href: '/projects/recycling-order-app/' }];
@@ -82,7 +82,7 @@ const RECYCLING_QA = [
   },
   {
     match: /(?:回收接单侠|二手数码|线索交易).*(?:用户|数据|上线|效果|转化|增长|多少人)/i,
-    answer: '「二手数码线索交易平台（回收接单侠）」是面向二手数码商家的 B 端移动端产品，已正式上线，该新业务功能的实际使用人数为 3,000+（非原有 APP 总用户数），2 天完成完整设计交付。公开资料不包含增长率、转化率或效率提升比例。',
+    answer: '「二手数码线索交易平台（回收接单侠）」是面向二手数码商家的 B 端移动端产品，已正式上线，该新业务功能的实际使用人数为 3,000+（非原有 APP 总用户数），2 天完成完整设计交付。目前作品集中不含增长率、转化率或效率提升比例。',
     sources: RECYCLING_SOURCE
   },
   {
@@ -334,8 +334,14 @@ function normalizeChatResponse(question, data) {
     }
     return {
       ...data,
-      answer: answer.replace(/公开资料未说明/g, '公开资料里没有写，你可以直接联系雅卉问')
+      answer: answer.replace(/公开资料未说明/g, '这部分在作品集里没有写，你可以直接联系雅卉问')
     };
+  }
+  if (/公开资料/.test(answer)) {
+    answer = answer
+      .replace(/这个公开资料里没有写/g, '这部分在作品集里没有写')
+      .replace(/公开资料里没有写/g, '作品集里没有写')
+      .replace(/公开资料/g, '作品集资料');
   }
   return { ...data, answer };
 }
@@ -386,7 +392,7 @@ function draw(){
   const showIntro=!follow&&(!hasTurns||viewingPrompts);
   $('aiTitle').textContent=follow?'岗位追问':'雅卉的 AI 分身';
   const sub=$('aiSubtitle');
-  if(sub) sub.textContent=follow?'已带入当前岗位 JD 上下文，支持继续追问':'基于公开作品集与真实经历回答';
+  if(sub) sub.textContent=follow?'已带入当前岗位 JD 上下文，支持继续追问':'基于作品集与真实经历回答';
   $('aiIntro').hidden=!showIntro;
   log.hidden=showIntro;
   $('aiSwap').hidden=!follow;
@@ -519,7 +525,7 @@ async function ask(question){
   input.readOnly=true;
   $('aiSend').disabled=true;
   updateInput();
-  status.textContent='正在查阅公开资料…';
+  status.textContent='正在查阅作品集…';
   setAvatarState('thinking');
   draw();
   try{
@@ -670,13 +676,13 @@ function buildLocalEvidence(localResult) {
   };
   const reqs = localResult.requirements || [];
   for (const r of reqs.filter(x => x.status === 'unmet')) {
-    push('unmet', r.normalized_requirement || r.raw_text, r.explanation || '公开资料中未满足该项要求。');
+    push('unmet', r.normalized_requirement || r.raw_text, r.explanation || '作品集资料中未满足该项要求。');
   }
   for (const r of reqs.filter(x => x.status === 'pending')) {
-    push('pending', r.normalized_requirement || r.raw_text, r.explanation || '公开资料未明确说明，建议面试核实。');
+    push('pending', r.normalized_requirement || r.raw_text, r.explanation || '作品集未明确说明，建议面试核实。');
   }
   for (const r of reqs.filter(x => x.status === 'supported')) {
-    const firstProof = r.matched_evidence?.[0]?.title ? `关联经历：${r.matched_evidence[0].title}。${r.explanation || ''}` : (r.explanation || '公开作品集与经历中有对应实践支持。');
+    const firstProof = r.matched_evidence?.[0]?.title ? `关联经历：${r.matched_evidence[0].title}。${r.explanation || ''}` : (r.explanation || '作品集与经历中有对应实践支持。');
     push('supported', r.normalized_requirement || r.raw_text, firstProof);
   }
   return items;
@@ -754,7 +760,7 @@ function renderLoadingState() {
       evList.append(create('div', '', 'match-evidence-skeleton'));
     }
   }
-  if ($('evidenceMeta')) $('evidenceMeta').textContent = '正在对照公开作品集与真实经历…';
+  if ($('evidenceMeta')) $('evidenceMeta').textContent = '正在对照作品集与真实经历…';
   if ($('aiReportFooter')) $('aiReportFooter').hidden = true;
   if ($('aiFollow')) $('aiFollow').hidden = true;
   reportStatus.textContent = '';
@@ -774,7 +780,7 @@ function renderLocalFallback(reasonText) {
   renderScorePanel(localResult.score, levelLabel, localResult.dimensions, localResult.blocked);
   if ($('scoreTitle')) $('scoreTitle').textContent = localCopy.title;
   const hitSummary = localResult.matchedItems.length
-    ? `公开资料支持 ${localResult.matchedItems.length} 项岗位要求，涵盖：${localResult.matchedItems.slice(0, 4).map(cleanMd).join('、')}${localResult.matchedItems.length > 4 ? '等' : ''}。`
+    ? `作品集资料支持 ${localResult.matchedItems.length} 项岗位要求，涵盖：${localResult.matchedItems.slice(0, 4).map(cleanMd).join('、')}${localResult.matchedItems.length > 4 ? '等' : ''}。`
     : '当前岗位描述与公开经历的显性重合较少，建议结合下方逐条对照进一步确认。';
   const gapParts = [];
   if (localResult.blocked && localResult.gateReasons?.[0]) gapParts.push(cleanMd(localResult.gateReasons[0]));
@@ -797,7 +803,7 @@ function renderLocalFallback(reasonText) {
   if ($('aiReportFooter')) $('aiReportFooter').hidden = false;
   if ($('aiFollow')) $('aiFollow').hidden = false;
   renderEvidenceList(buildLocalEvidence(localResult));
-  $('aiNotice').textContent = '基于公开作品集与真实经历生成，仅供参考。';
+  $('aiNotice').textContent = '基于作品集与真实经历生成，仅供参考。';
   reportStatus.textContent = '';
   generate.disabled = false;
   generate.textContent = '重新评估';
@@ -833,7 +839,7 @@ function renderAiResult(data) {
   renderEvidenceList(evItems);
   const badge = $('reportModeBadge');
   if (badge) badge.textContent = '已完成分析';
-  $('aiNotice').textContent = '基于公开作品集与真实经历生成，仅供参考。';
+  $('aiNotice').textContent = '基于作品集与真实经历生成，仅供参考。';
   reportStatus.textContent = '';
   generate.disabled = false;
   generate.textContent = '重新评估';
