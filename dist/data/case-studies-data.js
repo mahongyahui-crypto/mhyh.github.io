@@ -1244,6 +1244,11 @@ export const CASE_RECORDS = [
     published: true,
     detailReady: true,
     explicitMedia: true,
+    heroMetrics: [
+      { value: '20+', label: '合作商家', note: '当时整体产品运营规模参考' },
+      { value: '20–25', label: '服务门店', note: '覆盖商家门店经营与扫码点餐场景' },
+      { value: '约 120 单', label: '日均订单', note: '历史整体产品运营规模参考' }
+    ],
     palette: ['#eef2fb', '#f6f8fc', '#e2e9f8'],
     ambient: '#5c8df6',
     posterTheme: 'orbit',

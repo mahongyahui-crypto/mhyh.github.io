@@ -1,7 +1,7 @@
-import { mountStandaloneCaseReader } from './case-reader-modal.js?v=20261229-v68.9';
+import { mountStandaloneCaseReader } from './case-reader-modal.js?v=20261229-v69.0';
 
 const ROOT_PREFIX = '../../';
-const CASE_CSS_HREF = `${ROOT_PREFIX}case-studies-v59.css?v=20261229-v68.0`;
+const CASE_CSS_HREF = `${ROOT_PREFIX}case-studies-v59.css?v=20261229-v69.0`;
 
 function ensureCaseReaderStylesheet() {
   const existing = document.querySelector('link[rel="stylesheet"][href*="case-studies-v59.css"]');
