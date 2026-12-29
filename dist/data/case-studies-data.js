@@ -1232,9 +1232,9 @@ export const CASE_RECORDS = [
     background: '超掌柜餐饮 SaaS 移动端双端产品，与 PC ERP 后台协同，承接门店经营执行与消费者扫码点餐体验。',
     archiveRole: 'UI 设计主管（需求共梳 · UI 基线 · 带两名设计师审核交付）',
     contribution: '与老板共同梳理业务需求及产品方案；制定 UI 设计基线，带领两名设计师完成设计与审核；参与研发沟通、上线验收及问题跟进。',
-    thumbnail: 'assets/cases/yinshouke-miniprogram/thumbnail.webp?v=20261229-v67.6',
+    thumbnail: 'assets/cases/yinshouke-miniprogram/thumbnail.webp?v=20261229-v69.1',
     thumbnailAlt: '银收客餐饮双端小程序真实上线界面：商家工作台、桌台管理与消费者扫码点餐',
-    previewImage: 'assets/cases/yinshouke-miniprogram/02-store-trade.webp?v=20261229-v68.9',
+    previewImage: 'assets/cases/yinshouke-miniprogram/02-store-trade.webp?v=20261229-v69.1',
     previewImageAlt: '银收客门店交易双端协同路径：商家端经营与消费者端扫码点餐',
     category: 'DUAL MINI PROGRAM',
     type: 'DUAL MINI PROGRAM',
@@ -1253,59 +1253,59 @@ export const CASE_RECORDS = [
     ambient: '#5c8df6',
     posterTheme: 'orbit',
     imageKind: 'wide',
-    heroImage: 'assets/cases/yinshouke-miniprogram/hero-cover.webp?v=20261229-v67.6',
+    heroImage: 'assets/cases/yinshouke-miniprogram/hero-cover.webp?v=20261229-v69.1',
     heroImageAlt: '银收客餐饮双端小程序真实上线界面：商家工作台、桌台管理与消费者扫码点餐',
     poster: {
-      src: 'assets/cases/yinshouke-miniprogram/hero-cover.webp?v=20261229-v67.6',
+      src: 'assets/cases/yinshouke-miniprogram/hero-cover.webp?v=20261229-v69.1',
       alt: '银收客餐饮双端小程序总览'
     },
     media: [
       {
         id: 'hero-cover',
-        src: 'assets/cases/yinshouke-miniprogram/hero-cover.webp?v=20261229-v67.6',
+        src: 'assets/cases/yinshouke-miniprogram/hero-cover.webp?v=20261229-v69.1',
         alt: '银收客餐饮双端小程序真实历史上线界面：商家工作台、桌台管理与消费者扫码点餐',
         caption: ''
       },
       {
         id: '01-synergy',
-        src: 'assets/cases/yinshouke-miniprogram/01-synergy.webp?v=20261229-v67.6',
+        src: 'assets/cases/yinshouke-miniprogram/01-synergy.webp?v=20261229-v69.1',
         alt: 'PC ERP 业务背景与商家小程序、消费者小程序双端协同关系',
         caption: ''
       },
       {
         id: '02-store-trade',
-        src: 'assets/cases/yinshouke-miniprogram/02-store-trade.webp?v=20261229-v68.9',
+        src: 'assets/cases/yinshouke-miniprogram/02-store-trade.webp?v=20261229-v69.1',
         alt: '门店交易双端路径：商家端工作台、桌台管理、代客下单、拍照数签与消费者端扫码点餐、加菜、结算',
         caption: ''
       },
       {
         id: '03-bom-focus',
-        src: 'assets/cases/yinshouke-miniprogram/03-bom-focus.webp?v=20261229-v67.6',
+        src: 'assets/cases/yinshouke-miniprogram/03-bom-focus.webp?v=20261229-v69.1',
         alt: '商品与耗材 BOM 关系图、商品管理与编辑界面及关键配置区域局部放大',
         caption: ''
       },
       {
         id: '04-marketing-paired',
-        src: 'assets/cases/yinshouke-miniprogram/04-marketing-paired.webp?v=20261229-v67.9',
+        src: 'assets/cases/yinshouke-miniprogram/04-marketing-paired.webp?v=20261229-v69.1',
         alt: '按新客转化、会员复购、用户推广三类经营目标组织的商家配置与消费者体验对照',
         caption: ''
       },
       {
         id: '05-inventory-grid',
-        src: 'assets/cases/yinshouke-miniprogram/05-inventory-grid.webp?v=20261229-v67.6',
+        src: 'assets/cases/yinshouke-miniprogram/05-inventory-grid.webp?v=20261229-v69.1',
         alt: '门店日常库存四类独立操作（入库、出库、盘点、报损）与库存变动记录',
         caption: ''
       },
       {
         id: '06-workbench-sidebyside',
-        src: 'assets/cases/yinshouke-miniprogram/06-workbench-sidebyside.webp?v=20261229-v67.6',
+        src: 'assets/cases/yinshouke-miniprogram/06-workbench-sidebyside.webp?v=20261229-v69.1',
         alt: '商家工作台完整双屏并排对比：历史设计（已上线原稿）与现阶段设计复盘（未上线）',
         caption: ''
       },
       {
         id: 'workbench-compare',
-        beforeImage: 'assets/cases/yinshouke-miniprogram/compare-before.webp?v=20261229-v67.6',
-        afterImage: 'assets/cases/yinshouke-miniprogram/compare-after.webp?v=20261229-v67.6',
+        beforeImage: 'assets/cases/yinshouke-miniprogram/compare-before.webp?v=20261229-v69.1',
+        afterImage: 'assets/cases/yinshouke-miniprogram/compare-after.webp?v=20261229-v69.1',
         beforeLabel: '历史设计 · 已上线原稿',
         afterLabel: '现阶段设计复盘 · 未上线',
         alt: '商家工作台历史原稿与现阶段复盘设计交互对比'
