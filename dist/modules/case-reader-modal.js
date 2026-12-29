@@ -1,4 +1,4 @@
-import { DETAIL_PROJECTS, projectPath } from '../data/featured-projects.js?v=20261229-v68.3';
+import { DETAIL_PROJECTS, projectPath } from '../data/featured-projects.js?v=20261229-v68.4';
 import { chevronIcon, hydrateChevronIcons } from './chevron-icon.js?v=arrow-icons-20261130-1';
 
 const NAV_PROJECTS = DETAIL_PROJECTS.filter((p) => p.detailReady !== false);
@@ -686,7 +686,7 @@ export function openCaseReader(projectIdOrSlug, options = {}) {
     else delete topNextBtn.dataset.crOpen;
   }
 
-  const fullCase = project.slug === 'wanji-app';
+  const fullCase = false;
   bodyEl.hidden = fullCase;
   const reader = bodyEl.parentElement;
   reader.querySelector('[data-store-case]')?.remove();
@@ -795,7 +795,7 @@ export function mountStandaloneCaseReader(root, slug, options = {}) {
   document.title = `${project.title} / 项目案例 · 马弘雅卉`;
   const prev = navIndex > 0 ? NAV_PROJECTS[navIndex - 1] : null;
   const next = navIndex >= 0 && navIndex < totalCount - 1 ? NAV_PROJECTS[navIndex + 1] : null;
-  const fullCase = project.slug === 'wanji-app';
+  const fullCase = false;
 
   root.innerHTML = `<div class="case-reader-overlay case-reader-page is-open is-standalone" id="caseReaderOverlay" data-active-case="${escapeHTML(project.slug || project.id || '')}">
     <div class="cr-sheet" role="region" aria-labelledby="caseReaderTitle">
