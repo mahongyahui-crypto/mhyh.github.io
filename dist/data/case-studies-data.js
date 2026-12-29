@@ -124,8 +124,24 @@ export const CASE_RECORDS = [
         id: 'workbench-compare',
         number: '02',
         title: '首页工作台：新旧视觉对比',
-        description: '拖动滑块，对比顶栏降噪与指标层级变化。',
+        description: '拖动滑块，对比顶栏与指标层级。',
         blocks: [
+          {
+            type: 'cards',
+            columns: 2,
+            items: [
+              {
+                tag: '导航降噪',
+                title: '浅色顶栏 + 胶囊激活',
+                text: '去深蓝压迫感，独立质检与维修入口。'
+              },
+              {
+                tag: '指标重构',
+                title: '15 项入口 + 环比趋势卡',
+                text: '统一图标规范，指标升级为数值加趋势。'
+              }
+            ]
+          },
           {
             type: 'compare',
             mediaId: 'compare-home'
@@ -141,8 +157,24 @@ export const CASE_RECORDS = [
         id: 'data-viz',
         number: '03',
         title: '库存看板：双环分布与预警',
-        description: '在库/在途双环分布与三类语义预警（演示测试数据）。',
+        description: '双环结构与语义预警（演示测试数据）。',
         blocks: [
+          {
+            type: 'cards',
+            columns: 2,
+            items: [
+              {
+                tag: '占比分布',
+                title: '在库 / 在途双环图',
+                text: '顶部总览成本，双环直出库存结构。'
+              },
+              {
+                tag: '风险前置',
+                title: '三类语义预警卡',
+                text: '按风险分色提示，点击直达处理。'
+              }
+            ]
+          },
           {
             type: 'image',
             mediaId: 'workbench-charts',
@@ -154,8 +186,24 @@ export const CASE_RECORDS = [
         id: 'inventory-table',
         number: '04',
         title: '库存列表：筛选展开与收起',
-        description: '兼顾多条件检索与大屏核对，支持一键折叠筛选。',
+        description: '兼顾多条件检索与大屏核对。',
         blocks: [
+          {
+            type: 'cards',
+            columns: 2,
+            items: [
+              {
+                tag: '高频检索',
+                title: '暖橙突出「串号极速查」',
+                text: '12 项条件中强化串号直达入口。'
+              },
+              {
+                tag: '大屏核对',
+                title: '固定汇总 + 一键折叠',
+                text: '汇总常驻，收起筛选后可视行翻倍。'
+              }
+            ]
+          },
           {
             type: 'metrics',
             items: [
@@ -431,14 +479,23 @@ export const CASE_RECORDS = [
             type: 'evidence',
             items: [
               {
-                title: '真实源文件结构（V2.2.0 · 仅 PC Web 中后台）',
+                title: '真实源文件目录（V2.2.0）',
                 tag: 'SKILL ARCHITECTURE',
                 code: `wanji-design-baseline/
-├── SKILL.md                  # 适用边界、事实表、硬约束与工作流
-├── references/               # 14 模块 366 路由 IA · 8 类蓝图 · 10 类业务组件 · 11 项验收
-├── assets/                   # examples（含需求管理 14 页）/ templates / 5 套状态插图
-├── scripts/                  # check_baseline.py（机检）/ read_figma_dump.py
+├── SKILL.md                  # 边界、事实表、硬约束与工作流
+├── references/               # IA 路由、8 蓝图、10 业务组件、11 验收
+├── assets/                   # examples / templates / illustrations
+├── scripts/                  # check_baseline.py / read_figma_dump.py
 └── CHANGELOG.md              # V1.0 → V2.2.0 演进记录`
+              },
+              {
+                title: '核心边界与真实口径',
+                tag: 'FACTUAL SCOPE',
+                code: `• 范围：仅 PC Web 中后台，不覆盖移动端
+• 技术：AntD 4 设计母体 + AntD 5 实现主题
+• 路由：14 模块 366 路由（107 已建 / 244 占位 / 15 待确认）
+• 组件：25 核心 / 36 常用 / 10 类业务组件
+• 蓝图：已建按字段出规格，待建按 8 类蓝图起稿`
               }
             ]
           }
@@ -448,12 +505,33 @@ export const CASE_RECORDS = [
         id: 'rd-application',
         number: '04',
         title: '研发应用',
-        description: '主题复用、标准页型起稿与培训交付（以需求管理为例）。',
+        description: '以需求管理为例，串联规范、规格与脱敏业务界面。',
         blocks: [
           {
             type: 'image',
             mediaId: 'req-case-chain',
             hideCaption: true
+          },
+          {
+            type: 'cards',
+            columns: 3,
+            items: [
+              {
+                tag: '01 / 主题复用',
+                title: '主题配置直接复用',
+                text: '提供 CSS 变量与 AntD 5 theme token。'
+              },
+              {
+                tag: '02 / 标准起稿',
+                title: '按标准页型实现',
+                text: '对齐规格示例，待建页按 8 类蓝图落地。'
+              },
+              {
+                tag: '03 / 交付培训',
+                title: '打包交付与培训',
+                text: '面向研发培训调用方式，统一落地口径。'
+              }
+            ]
           }
         ]
       },
@@ -474,12 +552,33 @@ export const CASE_RECORDS = [
         id: 'outcomes',
         number: '06',
         title: '应用成果',
-        description: '已落地内部经营管理平台、监管平台等多个系统，规范组件使用率 85%。',
+        description: '已落地经营管理平台、监管平台等多个内部系统。',
         blocks: [
           {
             type: 'image',
             mediaId: 'shell-overview',
             hideCaption: true
+          },
+          {
+            type: 'cards',
+            columns: 3,
+            items: [
+              {
+                tag: '01 / 组件复用',
+                title: '85% 规范组件使用率',
+                text: '真实业务页使用率，非生成准确率。'
+              },
+              {
+                tag: '02 / 研发落地',
+                title: '多系统统一基线',
+                text: '已落地经营管理、监管等多个中后台。'
+              },
+              {
+                tag: '03 / 持续维护',
+                title: 'Figma 与 Skill 同步',
+                text: '依托 V2.2.0 与变更记录持续迭代。'
+              }
+            ]
           }
         ]
       }
