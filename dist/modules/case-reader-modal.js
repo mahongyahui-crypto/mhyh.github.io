@@ -1,4 +1,4 @@
-import { DETAIL_PROJECTS, projectPath } from '../data/featured-projects.js?v=20261228-v64.0';
+import { DETAIL_PROJECTS, projectPath } from '../data/featured-projects.js?v=20261229-v66.7';
 import { chevronIcon, hydrateChevronIcons } from './chevron-icon.js?v=arrow-icons-20261130-1';
 import { renderWanjiDesignSystem } from './wanji-ds-renderer.js?v=20261224-v60.23';
 import { renderXftVisual } from './xiaofating-renderer.js?v=20261225-v60.26';
@@ -32,12 +32,16 @@ function resolveAsset(src, prefix = '') {
 
 function renderFigure(media, extraClass = '', hideCaption = false, prefix = '') {
   if (!media?.src) return '';
+  const resolved = resolveAsset(media.src, prefix);
   const alt = media.alt || '项目设计素材';
   const caption = hideCaption ? '' : (media.caption || '');
+  const fullCaption = caption || alt;
   return `<figure class="cr-figure ${extraClass}">
     <div class="cr-stage">
       <div class="cr-media-frame">
-        <img src="${escapeHTML(resolveAsset(media.src, prefix))}" alt="${escapeHTML(alt)}" loading="eager" decoding="async" />
+        <button class="cr-media-trigger" type="button" data-lightbox-trigger data-lightbox-src="${escapeHTML(resolved)}" data-lightbox-alt="${escapeHTML(alt)}" data-lightbox-caption="${escapeHTML(fullCaption)}" aria-label="点击查看大图：${escapeHTML(alt)}">
+          <img src="${escapeHTML(resolved)}" alt="${escapeHTML(alt)}" loading="eager" decoding="async" />
+        </button>
       </div>
     </div>
     ${caption ? `<figcaption>${escapeHTML(caption)}</figcaption>` : ''}
@@ -326,6 +330,153 @@ function initInteractiveTogglesIn(root) {
   });
 }
 
+function renderLightboxMarkup() {
+  return `<div class="project-lightbox" id="projectLightbox" hidden aria-hidden="true">
+    <div class="project-lightbox-backdrop" data-lightbox-backdrop aria-hidden="true"></div>
+    <div class="project-lightbox-dialog" role="dialog" aria-modal="true" aria-labelledby="projectLightboxTitle" tabindex="-1">
+      <div class="project-lightbox-toolbar">
+        <strong id="projectLightboxTitle">图片查看</strong>
+        <div class="project-lightbox-actions">
+          <button type="button" data-lightbox-zoom-out aria-label="缩小">缩小</button>
+          <button type="button" data-lightbox-fit aria-label="恢复适屏">适屏</button>
+          <button type="button" data-lightbox-zoom-in aria-label="放大">放大</button>
+          <button type="button" data-lightbox-close aria-label="关闭图片查看器">关闭</button>
+        </div>
+      </div>
+      <div class="project-lightbox-stage" data-lightbox-stage>
+        <img class="project-lightbox-image" data-lightbox-image alt="" draggable="false" />
+        <p class="project-lightbox-error" data-lightbox-error hidden>图片暂时无法加载，请稍后检查素材路径。</p>
+      </div>
+      <p class="project-lightbox-caption" data-lightbox-caption></p>
+      <span class="project-lightbox-zoom-status" data-lightbox-zoom-status aria-live="polite">100%</span>
+    </div>
+  </div>`;
+}
+
+function initReaderLightbox(container) {
+  let lightbox = $('#projectLightbox', container);
+  if (!lightbox) {
+    container.insertAdjacentHTML('beforeend', renderLightboxMarkup());
+    lightbox = $('#projectLightbox', container);
+  }
+  if (!lightbox || lightbox.dataset.bound === '1') return;
+  lightbox.dataset.bound = '1';
+  const backdrop = $('[data-lightbox-backdrop]', lightbox);
+  const dialog = $('.project-lightbox-dialog', lightbox);
+  const stage = $('[data-lightbox-stage]', lightbox);
+  const image = $('[data-lightbox-image]', lightbox);
+  const caption = $('.project-lightbox-caption[data-lightbox-caption]', lightbox);
+  const error = $('[data-lightbox-error]', lightbox);
+  const zoomStatus = $('[data-lightbox-zoom-status]', lightbox);
+  if (!stage || !image) return;
+
+  let activeTrigger = null;
+  let scale = 1;
+  let lastClosedAt = 0;
+  const applyZoom = () => {
+    image.style.transform = `scale(${scale})`;
+    if (zoomStatus) zoomStatus.textContent = `${Math.round(scale * 100)}%`;
+  };
+  const close = (event) => {
+    if (event) {
+      event.preventDefault();
+      event.stopPropagation();
+    }
+    if (lightbox.hidden) return;
+    lastClosedAt = Date.now();
+    lightbox.hidden = true;
+    lightbox.setAttribute('aria-hidden', 'true');
+    document.documentElement.classList.remove('project-lightbox-open');
+    const triggerToRestore = activeTrigger;
+    activeTrigger = null;
+    if (triggerToRestore && typeof triggerToRestore.focus === 'function') {
+      requestAnimationFrame(() => triggerToRestore.focus({ preventScroll: true }));
+    }
+  };
+  const open = (triggerEl, imgEl) => {
+    if (Date.now() - lastClosedAt < 350) return;
+    const src = triggerEl?.dataset?.lightboxSrc || imgEl?.getAttribute('src') || imgEl?.currentSrc || '';
+    if (!src) return;
+    activeTrigger = triggerEl || imgEl || null;
+    image.hidden = false;
+    if (error) error.hidden = true;
+    image.src = src;
+    image.alt = triggerEl?.dataset?.lightboxAlt || imgEl?.alt || '项目设计素材';
+    const figCap = triggerEl?.dataset?.lightboxCaption
+      || (triggerEl || imgEl)?.closest('figure')?.querySelector('figcaption')?.textContent?.trim()
+      || image.alt;
+    if (caption) caption.textContent = figCap;
+    scale = 1;
+    applyZoom();
+    document.documentElement.classList.add('project-lightbox-open');
+    lightbox.hidden = false;
+    lightbox.setAttribute('aria-hidden', 'false');
+    dialog?.focus({ preventScroll: true });
+  };
+
+  container.addEventListener('click', (event) => {
+    if (event.target.closest('#projectLightbox')) return;
+    const triggerEl = event.target.closest('[data-lightbox-trigger]');
+    if (triggerEl && container.contains(triggerEl)) {
+      open(triggerEl, triggerEl.querySelector('img'));
+      return;
+    }
+    const imgEl = event.target.closest('.cr-media-frame img');
+    if (imgEl && container.contains(imgEl)) {
+      open(imgEl.closest('[data-lightbox-trigger]'), imgEl);
+    }
+  });
+
+  lightbox.addEventListener('click', (event) => {
+    const target = event.target;
+    if (!target) return;
+    if (target.closest('[data-lightbox-close]')) {
+      close(event);
+      return;
+    }
+    if (target.closest('[data-lightbox-zoom-in]')) {
+      event.stopPropagation();
+      scale = Math.min(4, +(scale + 0.25).toFixed(2));
+      applyZoom();
+      return;
+    }
+    if (target.closest('[data-lightbox-zoom-out]')) {
+      event.stopPropagation();
+      scale = Math.max(1, +(scale - 0.25).toFixed(2));
+      applyZoom();
+      return;
+    }
+    if (target.closest('[data-lightbox-fit]')) {
+      event.stopPropagation();
+      scale = 1;
+      applyZoom();
+      return;
+    }
+    if (
+      target === lightbox
+      || target === backdrop
+      || target.closest('[data-lightbox-backdrop]')
+      || target === stage
+      || target === dialog
+    ) {
+      close(event);
+    }
+  });
+
+  image.addEventListener('dblclick', (event) => {
+    event.preventDefault();
+    event.stopPropagation();
+    scale = scale > 1.05 ? 1 : 2;
+    applyZoom();
+  });
+  image.addEventListener('error', () => { image.hidden = true; if (error) error.hidden = false; });
+  document.addEventListener('keydown', (event) => {
+    if (!lightbox.hidden && event.key === 'Escape') {
+      close(event);
+    }
+  }, true);
+}
+
 function initCompareIn(root) {
   $$('[data-compare]', root).forEach((compare) => {
     const stage = $('[data-compare-stage]', compare);
@@ -442,11 +593,14 @@ function ensureModalMounted() {
 
   document.addEventListener('keydown', (event) => {
     if (!overlay || overlay.hidden) return;
+    const lb = $('#projectLightbox', overlay);
+    if (lb && !lb.hidden) return;
     if (event.key === 'Escape') {
       event.preventDefault();
       closeCaseReader();
     }
   });
+  initReaderLightbox(overlay);
 
   window.addEventListener('popstate', () => {
     const match = window.location.hash.match(/^#case[\/=]([^/?#]+)/);
@@ -640,6 +794,7 @@ export function mountStandaloneCaseReader(root, slug, options = {}) {
   hydrateChevronIcons(shell);
   initCompareIn(crBody);
   initInteractiveTogglesIn(crBody);
+  initReaderLightbox(shell);
 
   shell.addEventListener('click', (event) => {
     const jumpBtn = event.target.closest('[data-cr-jump]');

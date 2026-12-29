@@ -61,5 +61,24 @@ test('confirmed Harper Q&As (core strengths + AI Skill 85%) and new fallback are
   assert.match(systemPrompt,/双向迭代机制/);
   assert.match(systemPrompt,/这个公开资料里没有写，你可以直接联系雅卉问。/);
   assert.doesNotMatch(systemPrompt,/公开资料未说明/);
-  assert.doesNotMatch(systemPrompt,/一个 Agent 管所有 AI|当事人不懂法律流程|订单处理层级乱|大按钮强对比/);
+  assert.doesNotMatch(systemPrompt,/当事人不懂法律流程|订单处理层级乱|大按钮强对比/);
+});
+test('AI orchestration platform Q&As and factual boundaries are merged and source-allowlisted',async()=>{
+  let systemPrompt='';
+  const result=await run({mode:'chat',message:'这个平台已经完全自动化了吗？'},async(url,init)=>{
+    const req=JSON.parse(init.body);
+    systemPrompt=req.messages[0].content;
+    return success({answer:'没有。',sources:['ai-ticket-platform']});
+  });
+  assert.equal(result.status,200);
+  assert.deepEqual(result.body.sources,[{title:'AI 协作与任务调度平台',href:'/projects/ai-ticket-platform/'}]);
+  assert.match(systemPrompt,/AI 协作与任务调度平台/);
+  assert.match(systemPrompt,/Muse 的电脑控制能力/);
+  assert.match(systemPrompt,/并非自研独立模型 API 调度框架/);
+  assert.match(systemPrompt,/没有完全自动化/);
+  assert.match(systemPrompt,/没有经过长期统计的量化效率数据/);
+  assert.match(systemPrompt,/电脑控制需要频繁授权/);
+  assert.match(systemPrompt,/这些并非已实现功能/);
+  assert.match(systemPrompt,/程序实现由 AI 辅助完成/);
+  assert.match(systemPrompt,/暂无更精确工时统计/);
 });

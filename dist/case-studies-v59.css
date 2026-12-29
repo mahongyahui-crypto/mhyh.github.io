@@ -2782,11 +2782,162 @@ main > section#work.featured-work-section.section-pad,
   box-shadow: 0 10px 28px -22px rgba(0, 0, 0, 0.16);
 }
 
+.case-reader-overlay .cr-media-trigger {
+  display: block;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: zoom-in;
+  text-align: left;
+}
+
+.case-reader-overlay .cr-media-trigger:focus-visible {
+  outline: 2px solid #111111;
+  outline-offset: 2px;
+}
+
+.case-reader-overlay .project-lightbox[hidden] {
+  display: none !important;
+}
+
+.case-reader-overlay .project-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 960;
+  padding: clamp(20px, 3vw, 40px);
+}
+
+.case-reader-overlay .project-lightbox-backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  cursor: zoom-out;
+  touch-action: manipulation;
+}
+
+.case-reader-overlay .project-lightbox-dialog {
+  position: relative;
+  z-index: 1;
+  width: min(1220px, 100%);
+  height: min(820px, 100%);
+}
+
+.case-reader-overlay .project-lightbox-toolbar {
+  position: relative;
+  z-index: 3;
+}
+
+.case-reader-overlay .project-lightbox-actions button {
+  position: relative;
+  z-index: 4;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.case-reader-overlay .project-lightbox-stage {
+  cursor: zoom-out;
+  touch-action: manipulation;
+}
+
+.case-reader-overlay .project-lightbox-image {
+  cursor: zoom-in;
+  touch-action: manipulation;
+}
+
+@media (max-width: 760px) {
+  .case-reader-overlay .project-lightbox {
+    padding: 16px 12px;
+  }
+
+  .case-reader-overlay .project-lightbox-dialog {
+    width: 100%;
+    height: 100%;
+    border: 1px solid rgba(255, 255, 255, .18);
+    border-radius: 14px;
+  }
+
+  .case-reader-overlay .project-lightbox-actions button {
+    min-height: 38px;
+    padding: 6px 10px;
+    font-size: 12px;
+  }
+}
+
 .case-reader-overlay .cr-media-frame img {
   display: block;
   width: 100%;
   height: auto;
   object-fit: contain;
+}
+
+/* High-contrast crisp pure-white refinement scoped strictly to ai-ticket-platform */
+.case-reader-overlay[data-active-case="ai-ticket-platform"],
+.case-reader-overlay[data-active-case="ai-ticket-platform"] .cr-sheet {
+  background: #ffffff;
+  color: #0a0a0a;
+}
+
+.case-reader-overlay[data-active-case="ai-ticket-platform"] .cr-topbar {
+  background: rgb(255 255 255 / 98%);
+  border-bottom-color: rgba(0, 0, 0, 0.1);
+}
+
+.case-reader-overlay[data-active-case="ai-ticket-platform"] .cr-topbar-counter,
+.case-reader-overlay[data-active-case="ai-ticket-platform"] .cr-eyebrow,
+.case-reader-overlay[data-active-case="ai-ticket-platform"] .cr-chapter-num,
+.case-reader-overlay[data-active-case="ai-ticket-platform"] .cr-meta dt,
+.case-reader-overlay[data-active-case="ai-ticket-platform"] .cr-card-tag,
+.case-reader-overlay[data-active-case="ai-ticket-platform"] .cr-flow-step {
+  color: #484848;
+}
+
+.case-reader-overlay[data-active-case="ai-ticket-platform"] .cr-hero-copy h1,
+.case-reader-overlay[data-active-case="ai-ticket-platform"] .cr-hero-copy h2,
+.case-reader-overlay[data-active-case="ai-ticket-platform"] .cr-chapter-head h3,
+.case-reader-overlay[data-active-case="ai-ticket-platform"] .cr-card h4,
+.case-reader-overlay[data-active-case="ai-ticket-platform"] .cr-flow strong,
+.case-reader-overlay[data-active-case="ai-ticket-platform"] .cr-meta dd {
+  color: #0a0a0a;
+}
+
+.case-reader-overlay[data-active-case="ai-ticket-platform"] .cr-subtitle,
+.case-reader-overlay[data-active-case="ai-ticket-platform"] .cr-chapter-desc,
+.case-reader-overlay[data-active-case="ai-ticket-platform"] .cr-card p,
+.case-reader-overlay[data-active-case="ai-ticket-platform"] .cr-flow p,
+.case-reader-overlay[data-active-case="ai-ticket-platform"] .cr-figure figcaption {
+  color: #242424;
+}
+
+.case-reader-overlay[data-active-case="ai-ticket-platform"] .cr-meta,
+.case-reader-overlay[data-active-case="ai-ticket-platform"] .cr-meta > div + div,
+.case-reader-overlay[data-active-case="ai-ticket-platform"] .cr-chapter {
+  border-color: rgba(0, 0, 0, 0.12);
+}
+
+.case-reader-overlay[data-active-case="ai-ticket-platform"] .cr-card,
+.case-reader-overlay[data-active-case="ai-ticket-platform"] .cr-flow li {
+  background: #ffffff;
+  border-color: rgba(0, 0, 0, 0.14);
+}
+
+.case-reader-overlay[data-active-case="ai-ticket-platform"] .cr-media-frame {
+  background: #ffffff;
+  border: 1px solid rgba(0, 0, 0, 0.14);
+  box-shadow: 0 8px 26px -20px rgba(0, 0, 0, 0.2);
+}
+
+.case-reader-overlay[data-active-case="ai-ticket-platform"] .cr-media-frame img {
+  filter: contrast(1.03);
+}
+
+.case-reader-overlay[data-active-case="ai-ticket-platform"] .cr-pager-btn,
+.case-reader-overlay[data-active-case="ai-ticket-platform"] .cr-back-btn {
+  background: #ffffff;
+  border-color: rgba(0, 0, 0, 0.18);
+  color: #0a0a0a;
 }
 
 .case-reader-overlay .cr-stage--interactive .cr-it-tabs {

@@ -29,8 +29,8 @@ export const ANALYSIS_AS_OF = getTodayISO();
 
 export const CAREER_TIMELINE = Object.freeze([
   Object.freeze({ company: '西安腾宇网络科技有限公司', role: 'UI 设计师', start: '2021-06-01', end: '2022-05-31', display: '2021.06—2022.05' }),
-  Object.freeze({ company: '陕西超掌柜科技有限公司', role: 'UI 设计师', start: '2022-05-01', end: '2026-07-28', display: '2022.05—2026.07' }),
-  Object.freeze({ company: '西安腾为计算机系统有限责任公司', role: 'UI 设计师', start: '2026-07-29', end: null, display: '2026.07—至今' })
+  Object.freeze({ company: '陕西超掌柜科技有限公司', role: 'UI 设计师 → UI 设计主管', start: '2022-05-01', end: '2026-07-28', display: '2022.05—2026.07' }),
+  Object.freeze({ company: '西安腾为计算机系统有限责任公司', role: 'UI/UX 设计师 → FDE', start: '2026-07-29', end: null, display: '2026.07—至今' })
 ]);
 
 function asUtcDate(value) {
