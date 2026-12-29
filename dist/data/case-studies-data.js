@@ -1118,21 +1118,21 @@ export const CASE_RECORDS = [
     archiveCategory: 'App / 小程序',
     year: '2022–2026',
     title: '银收客 · 餐饮双端小程序',
-    subtitle: '商家经营与消费者点餐双端协同设计',
-    summary: '2022.05—2026.07 任超掌柜 UI 设计主管期间主导推进的餐饮双端小程序，覆盖桌台数签、商品耗材 BOM、营销会员与门店进销存。',
-    cardSummary: '商家经营 + 消费者点餐双端协同 · 桌台数签 · 商品 BOM · 门店进销存。',
-    background: '超掌柜餐饮 SaaS 的移动端核心载体，与 PC 端协同承接门店一线移动经营与顾客扫码点餐复购。',
-    archiveRole: 'UI 设计主管（前期兼交互 · 后期带队交付）',
-    contribution: '梳理双端业务闭环，主导桌台与拍照数签、商品耗材 BOM、优惠规则、门店进销存及团队评审走查（93 条 Figma 批注）。',
-    thumbnail: 'assets/cases/yinshouke-miniprogram/thumbnail.webp?v=20261229-v67.4',
-    thumbnailAlt: '银收客餐饮双端小程序封面：商家桌台管理、工作台复盘版与消费者扫码点餐',
-    previewImage: 'assets/cases/yinshouke-miniprogram/02-merchant-ops.webp?v=20261229-v67.4',
-    previewImageAlt: '银收客商家端核心经营场景：工作台、桌台管理与拍照数签',
+    subtitle: '连接商家门店经营与消费者点餐体验。',
+    summary: '与老板共同梳理业务需求与产品方案，制定 UI 设计基线并带领两名设计师完成商家端与消费者端双端小程序设计、审核与上线跟进。',
+    cardSummary: '连接商家门店经营与消费者点餐体验 · 商品 BOM · 营销与进销存。',
+    background: '超掌柜餐饮 SaaS 移动端双端产品，与 PC ERP 后台协同，承接门店经营执行与消费者扫码点餐体验。',
+    archiveRole: 'UI 设计主管（需求共梳 · UI 基线 · 带两名设计师审核交付）',
+    contribution: '与老板共同梳理业务需求及产品方案；制定 UI 设计基线，带领两名设计师完成设计与审核；参与研发沟通、上线验收及问题跟进。',
+    thumbnail: 'assets/cases/yinshouke-miniprogram/thumbnail.webp?v=20261229-v67.6',
+    thumbnailAlt: '银收客餐饮双端小程序真实上线界面：商家工作台、桌台管理与消费者扫码点餐',
+    previewImage: 'assets/cases/yinshouke-miniprogram/02-store-trade.webp?v=20261229-v67.6',
+    previewImageAlt: '银收客门店交易双端协同路径：商家端经营与消费者端扫码点餐',
     category: 'DUAL MINI PROGRAM',
     type: 'DUAL MINI PROGRAM',
-    role: 'UI 设计主管（前期兼交互 · 后期带队交付）',
-    scope: '商家端 · 消费者端 · 商品 BOM · 营销与进销存',
-    status: '多轮迭代已上线 · 含 1 组未上线工作台复盘',
+    role: '与老板共梳需求方案 · 制定 UI 基线并带 2 名设计师设计与审核 · 研发沟通与上线验收',
+    scope: '商家小程序 · 消费者小程序 · 商品与耗材 BOM · 营销与进销存',
+    status: '真实历史上线设计稿（第 06 章含未上线工作台复盘）',
     published: true,
     detailReady: true,
     explicitMedia: true,
@@ -1140,117 +1140,98 @@ export const CASE_RECORDS = [
     ambient: '#5c8df6',
     posterTheme: 'orbit',
     imageKind: 'wide',
-    heroImage: 'assets/cases/yinshouke-miniprogram/hero-cover.webp?v=20261229-v67.4',
-    heroImageAlt: '银收客餐饮双端小程序总览：桌台管理、商家工作台复盘版与消费者端扫码点餐',
+    heroImage: 'assets/cases/yinshouke-miniprogram/hero-cover.webp?v=20261229-v67.6',
+    heroImageAlt: '银收客餐饮双端小程序真实上线界面：商家工作台、桌台管理与消费者扫码点餐',
     poster: {
-      src: 'assets/cases/yinshouke-miniprogram/hero-cover.webp?v=20261229-v67.4',
+      src: 'assets/cases/yinshouke-miniprogram/hero-cover.webp?v=20261229-v67.6',
       alt: '银收客餐饮双端小程序总览'
     },
     media: [
       {
         id: 'hero-cover',
-        src: 'assets/cases/yinshouke-miniprogram/hero-cover.webp?v=20261229-v67.4',
-        alt: '银收客餐饮双端小程序总览',
+        src: 'assets/cases/yinshouke-miniprogram/hero-cover.webp?v=20261229-v67.6',
+        alt: '银收客餐饮双端小程序真实历史上线界面：商家工作台、桌台管理与消费者扫码点餐',
         caption: ''
       },
       {
-        id: '02-merchant-ops',
-        src: 'assets/cases/yinshouke-miniprogram/02-merchant-ops.webp?v=20261229-v67.4',
-        alt: '商家端核心场景：工作台、桌台管理、代客下单与拍照数签',
+        id: '01-synergy',
+        src: 'assets/cases/yinshouke-miniprogram/01-synergy.webp?v=20261229-v67.6',
+        alt: 'PC ERP 业务背景与商家小程序、消费者小程序双端协同关系',
         caption: ''
       },
       {
-        id: '02-consumer-order',
-        src: 'assets/cases/yinshouke-miniprogram/02-consumer-order.webp?v=20261229-v67.4',
-        alt: '消费者端核心场景：扫码点餐、加菜下单与订单结算',
+        id: '02-store-trade',
+        src: 'assets/cases/yinshouke-miniprogram/02-store-trade.webp?v=20261229-v67.6',
+        alt: '门店交易双端路径：商家端工作台、桌台管理、代客下单、拍照数签与消费者端扫码点餐、加菜、结算',
         caption: ''
       },
       {
-        id: '03-mobile-prod',
-        src: 'assets/cases/yinshouke-miniprogram/03-mobile-prod.webp?v=20261229-v67.4',
-        alt: '商家端小程序商品管理与多规格耗材 BOM 绑定',
+        id: '03-bom-focus',
+        src: 'assets/cases/yinshouke-miniprogram/03-bom-focus.webp?v=20261229-v67.6',
+        alt: '商品与耗材 BOM 关系图、商品管理与编辑界面及关键配置区域局部放大',
         caption: ''
       },
       {
-        id: '04-marketing-a',
-        src: 'assets/cases/yinshouke-miniprogram/04-marketing-a.webp?v=20261229-v67.4',
-        alt: '营销中心、新客立减、阶梯满减、会员中心与储值充值',
+        id: '04-marketing-paired',
+        src: 'assets/cases/yinshouke-miniprogram/04-marketing-paired.webp?v=20261229-v67.6',
+        alt: '按新客转化、会员复购、用户推广三类经营目标组织的商家配置与消费者体验对照',
         caption: ''
       },
       {
-        id: '04-marketing-b',
-        src: 'assets/cases/yinshouke-miniprogram/04-marketing-b.webp?v=20261229-v67.4',
-        alt: '分销配置、分销中心、套餐助力与拼团特惠',
+        id: '05-inventory-grid',
+        src: 'assets/cases/yinshouke-miniprogram/05-inventory-grid.webp?v=20261229-v67.6',
+        alt: '门店日常库存四类独立操作（入库、出库、盘点、报损）与库存变动记录',
         caption: ''
       },
       {
-        id: '05-mobile-inventory',
-        src: 'assets/cases/yinshouke-miniprogram/05-mobile-inventory.webp?v=20261229-v67.4',
-        alt: '商家端库存五步闭环：入库、出库、盘点、商品报损与库存记录',
+        id: '06-workbench-sidebyside',
+        src: 'assets/cases/yinshouke-miniprogram/06-workbench-sidebyside.webp?v=20261229-v67.6',
+        alt: '商家工作台完整双屏并排对比：历史设计（已上线原稿）与现阶段设计复盘（未上线）',
         caption: ''
       },
       {
         id: 'workbench-compare',
-        beforeImage: 'assets/cases/yinshouke-miniprogram/compare-before.webp?v=20261229-v67.4',
-        afterImage: 'assets/cases/yinshouke-miniprogram/compare-after.webp?v=20261229-v67.4',
-        alt: '商家工作台「历史原稿」与「现阶段复盘设计（未上线）」对比'
+        beforeImage: 'assets/cases/yinshouke-miniprogram/compare-before.webp?v=20261229-v67.6',
+        afterImage: 'assets/cases/yinshouke-miniprogram/compare-after.webp?v=20261229-v67.6',
+        beforeLabel: '历史设计 · 已上线原稿',
+        afterLabel: '现阶段设计复盘 · 未上线',
+        alt: '商家工作台历史原稿与现阶段复盘设计交互对比'
       }
     ],
     sections: [
       {
         id: 'dual-architecture',
         number: '01',
-        title: '三端协同架构',
-        description: 'PC 配规则，商家端做执行，消费者端做点餐复购。',
+        title: '双端业务协同',
+        description: 'PC ERP 负责后台管理与规则配置，双端小程序承接一线执行与顾客点餐。',
         blocks: [
           {
-            type: 'cards',
-            columns: 3,
-            items: [
-              {
-                tag: '商家端小程序',
-                title: '一线高频营运',
-                text: '桌台管理 · 拍照数签 · 商品上下架 · 门店进销存'
-              },
-              {
-                tag: '消费者端小程序',
-                title: '堂食点餐与复购',
-                text: '扫码点餐 · 加菜结算 · 会员储值 · 分销拼团'
-              },
-              {
-                tag: '角色与交付',
-                title: '从 0→1 到带队交付',
-                text: '前期兼交互原型 · 后期带队走查（93 条 Figma 批注）'
-              }
-            ]
+            type: 'image',
+            mediaId: '01-synergy'
           }
         ]
       },
       {
         id: 'store-dining-scenes',
         number: '02',
-        title: '双端核心场景',
-        description: '商家前厅执行（含已上线拍照数签）与顾客扫码点餐闭环。',
+        title: '门店交易体验',
+        description: '按真实门店业务路径组织商家端执行与消费者端点餐协同。',
         blocks: [
           {
             type: 'image',
-            mediaId: '02-merchant-ops'
-          },
-          {
-            type: 'image',
-            mediaId: '02-consumer-order'
+            mediaId: '02-store-trade'
           }
         ]
       },
       {
         id: 'product-bom-model',
         number: '03',
-        title: '商品与耗材 BOM',
-        description: '支持四类餐饮商品，规格级耗材出单自动扣库存。',
+        title: '商品与耗材管理',
+        description: '多规格商品与商品级/规格级耗材 BOM 绑定，联动耗材库存与商品可售状态。',
         blocks: [
           {
             type: 'image',
-            mediaId: '03-mobile-prod'
+            mediaId: '03-bom-focus'
           }
         ]
       },
@@ -1258,55 +1239,44 @@ export const CASE_RECORDS = [
         id: 'marketing-membership',
         number: '04',
         title: '营销与会员经营',
-        description: '围绕新客转化、会员复购与用户推广串联双端优惠规则。',
+        description: '按新客转化、会员复购与用户推广分组，呈现商家配置与消费者体验对应关系。',
         blocks: [
           {
             type: 'image',
-            mediaId: '04-marketing-a'
-          },
-          {
-            type: 'image',
-            mediaId: '04-marketing-b'
+            mediaId: '04-marketing-paired'
           }
         ]
       },
       {
         id: 'mobile-inventory',
         number: '05',
-        title: '门店移动进销存',
-        description: '入库、出库、盘点、报损与记录五步账实闭环。',
+        title: '移动进销存',
+        description: '覆盖门店日常库存操作与库存变动记录。',
         blocks: [
           {
             type: 'image',
-            mediaId: '05-mobile-inventory'
+            mediaId: '05-inventory-grid'
           }
         ]
       },
       {
         id: 'delivery-and-redesign',
         number: '06',
-        title: '商家工作台复盘',
-        description: '历史上线原稿 vs 现阶段结构重构（未上线），聚焦信息层级与高频路径。',
+        title: '商家工作台设计复盘',
+        description: '历史上线原稿与现阶段复盘方案（未上线）完整双屏对照。',
         blocks: [
           {
-            type: 'cards',
-            columns: 2,
-            items: [
-              {
-                tag: '历史设计 · 已上线原稿',
-                title: '主次模糊、九宫格平铺',
-                text: '营业额与退款并列，低频「退出登录」占用底部热区。'
-              },
-              {
-                tag: '复盘设计 · 未上线',
-                title: '前置异常与高频大卡',
-                text: '突出净实收与待办告警，前置桌台/数签大卡，收敛低频入口。'
-              }
-            ]
+            type: 'image',
+            mediaId: '06-workbench-sidebyside'
           },
           {
             type: 'compare',
             mediaId: 'workbench-compare'
+          },
+          {
+            type: 'related',
+            slug: 'chaozhanggui-saas',
+            label: '关联项目：餐饮 SaaS 管理系统（PC ERP）'
           }
         ]
       }

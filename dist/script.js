@@ -781,7 +781,7 @@ let featuredWorkMounted = false;
 const mountFeaturedWork = () => {
   if (featuredWorkMounted) return;
   featuredWorkMounted = true;
-  import('./modules/featured-work.js?v=20261229-v67.5').then(({ initFeaturedWork }) => initFeaturedWork());
+  import('./modules/featured-work.js?v=20261229-v67.6').then(({ initFeaturedWork }) => initFeaturedWork());
 };
 const workSection = $('#work');
 const hasQueryOnlyCase = !window.location.hash && Boolean(new URLSearchParams(window.location.search).get('case')?.trim());

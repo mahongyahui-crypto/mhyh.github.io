@@ -2980,6 +2980,41 @@ html.case-reader-open {
   color: #0a0a0a;
 }
 
+/* Borderless clean editorial media presentation for yinshouke-miniprogram (no double nested boxes) */
+.case-reader-overlay[data-active-case="yinshouke-miniprogram"] .cr-media-frame {
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  background: transparent;
+}
+
+.case-reader-overlay .cr-related-wrap {
+  margin-top: 8px;
+  padding-top: 24px;
+  border-top: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.case-reader-overlay .cr-related-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  border: 1px solid rgba(0, 0, 0, 0.16);
+  border-radius: 999px;
+  background: #ffffff;
+  color: #0a0a0a;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease;
+}
+
+.case-reader-overlay .cr-related-btn:hover {
+  background: #0a0a0a;
+  border-color: #0a0a0a;
+  color: #ffffff;
+}
+
 .case-reader-overlay .cr-stage--interactive .cr-it-tabs {
   background: #ffffff;
   border-color: rgba(0, 0, 0, 0.08);

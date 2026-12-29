@@ -1,4 +1,4 @@
-import { DETAIL_PROJECTS, projectPath } from '../data/featured-projects.js?v=20261229-v67.5';
+import { DETAIL_PROJECTS, projectPath } from '../data/featured-projects.js?v=20261229-v67.6';
 import { chevronIcon, hydrateChevronIcons } from './chevron-icon.js?v=arrow-icons-20261130-1';
 
 const NAV_PROJECTS = DETAIL_PROJECTS.filter((p) => p.detailReady !== false);
@@ -52,25 +52,27 @@ function renderFigure(media, extraClass = '', hideCaption = false, prefix = '') 
 
 function renderCompare(media, prefix = '') {
   if (!media?.beforeImage || !media?.afterImage) return '';
+  const beforeLabel = media.beforeLabel || '改版前';
+  const afterLabel = media.afterLabel || '改版后';
   return `<div class="cr-stage cr-stage--compare">
     <div class="project-compare" data-compare style="--compare-position: 50%;" aria-label="新旧页面拖拽对比">
       <div class="project-compare-stage" data-compare-stage>
         <div class="project-compare-layer project-compare-after">
-          <img class="project-compare-image" src="${escapeHTML(resolveAsset(media.afterImage, prefix))}" alt="改版后页面" loading="lazy" decoding="async" />
+          <img class="project-compare-image" src="${escapeHTML(resolveAsset(media.afterImage, prefix))}" alt="${escapeHTML(afterLabel)}" loading="lazy" decoding="async" />
         </div>
         <div class="project-compare-layer project-compare-before">
-          <img class="project-compare-image" src="${escapeHTML(resolveAsset(media.beforeImage, prefix))}" alt="改版前页面" loading="lazy" decoding="async" />
+          <img class="project-compare-image" src="${escapeHTML(resolveAsset(media.beforeImage, prefix))}" alt="${escapeHTML(beforeLabel)}" loading="lazy" decoding="async" />
         </div>
-        <span class="project-compare-label project-compare-label--before">改版前</span>
-        <span class="project-compare-label project-compare-label--after">改版后</span>
+        <span class="project-compare-label project-compare-label--before">${escapeHTML(beforeLabel)}</span>
+        <span class="project-compare-label project-compare-label--after">${escapeHTML(afterLabel)}</span>
         <div class="project-compare-divider" aria-hidden="true">
           <button class="project-compare-handle" type="button" role="slider" aria-label="调整新旧页面分割位置" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" aria-valuetext="50%" data-compare-handle><span></span></button>
         </div>
       </div>
       <div class="project-compare-controls" aria-label="对比显示控制">
-        <button type="button" data-compare-set="0">完整改版前</button>
+        <button type="button" data-compare-set="100">完整改版前</button>
         <button type="button" data-compare-set="50">居中 50%</button>
-        <button type="button" data-compare-set="100">完整改版后</button>
+        <button type="button" data-compare-set="0">完整改版后</button>
       </div>
     </div>
   </div>`;
@@ -178,6 +180,14 @@ function renderBlock(block, mediaById, prefix = '') {
     const items = (block.mediaIds || []).map((id) => mediaById.get(id)).filter(Boolean);
     if (!items.length) return '';
     return `<div class="cr-gallery">${items.map((m) => renderFigure(m, '', block.hideCaption === true, prefix)).join('')}</div>${block.caption ? `<p class="cr-caption">${escapeHTML(block.caption)}</p>` : ''}`;
+  }
+  if (block.type === 'related' && block.slug) {
+    return `<div class="cr-related-wrap">
+      <button type="button" class="cr-related-btn" data-cr-open="${escapeHTML(block.slug)}">
+        <span>${escapeHTML(block.label || '关联项目')}</span>
+        ${chevronIcon('right')}
+      </button>
+    </div>`;
   }
   if (block.type === 'metrics' && Array.isArray(block.items)) {
     return `<div class="cr-metrics">${block.items
