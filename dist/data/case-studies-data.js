@@ -309,30 +309,30 @@ export const CASE_RECORDS = [
     archiveCategory: '设计系统',
     year: '2026',
     title: '设计系统与 AI Skill',
-    subtitle: '让设计规范可以被 AI 执行：将 Figma 设计规范封装为可复用的 UI Skill。',
-    summary: '针对 14 个后台模块、300+ 页面，基于 Ant Design 定制视觉基线与 25 类业务组件，封装为 AI 可执行 UI Skill 并交付研发培训落地，组件使用率达 85%。',
-    cardSummary: '14 模块 · 25 类组件 · 85% 规范组件使用率，双向迭代落地多个内部平台。',
-    featuredSummary: '主导将 14 个后台模块的 Figma 视觉规范与 25 类组件封装为可执行 UI Skill，交付研发并组织培训，组件使用率达 85%。',
-    background: '企业后台跨 14 个模块、300+ 页面长期迭代后样式分散，静态 Figma 规范文档难以直接约束研发与 AI 产出。',
-    archiveRole: '主导设计基线制定、组件沉淀、AI Skill 封装与研发培训',
-    contribution: '自主建立 Figma 设计基线与组件库，整理基础/组件/布局/交互结构化规则并借助 AI 封装为 Skill，用真实业务页面双向验证迭代并交付研发培训，组件使用率达到 85%。',
+    subtitle: '将 Figma 设计规范转化为 AI 与研发可执行的设计体系。',
+    summary: '面向 PC Web 中后台，覆盖 14 个业务模块与 366 个菜单路由（107 已建 / 244 占位 / 15 待确认），基于 AntD 4 设计母体与 AntD 5 实现主题封装 V2.2.0 可执行 UI Skill 并培训交付，规范组件使用率达 85%。',
+    cardSummary: '14 模块 · V2.2.0 交付 · 85% 规范组件使用率，落地多个内部中后台。',
+    featuredSummary: '将 14 个中后台模块的 Figma 设计规范封装为 V2.2.0 可执行 UI Skill 并培训交付，规范组件使用率达 85%。',
+    background: '企业 PC Web 中后台跨 14 个业务模块长期迭代，静态 Figma 规范依赖人工理解执行，AI 生成页面易偏离已有设计体系。',
+    archiveRole: '独立制定设计规范、借助 AI 封装 Skill 及研发培训',
+    contribution: '独立制定 Figma 设计规范与组件基线，结合线上 14 个模块与 366 个路由实测封装 V2.2.0 可执行 UI Skill，组织研发培训并建立双轨验收与双向迭代闭环，规范组件使用率达 85%。',
     thumbnail: 'assets/cases/wanji-ui-skill/foundation-color-type.webp?v=20261216-v59.67',
     thumbnailAlt: '后台设计系统配色与字号规范缩略图',
     previewImage: 'assets/cases/wanji-ui-skill/shell-overview.webp?v=20261216-v59.89',
     previewImageAlt: '后台设计系统落地后的经营概览主界面',
     category: 'DESIGN SYSTEM · AI SKILL',
     type: 'DESIGN SYSTEM · AI SKILL',
-    role: '主导 Figma 设计基线、组件库定制、UI Skill 封装与研发培训',
-    scope: '视觉基线 · 25 类业务组件 · AI Skill 封装 · 双向迭代落地',
-    status: '已应用于多个内部后台系统（v2.2.0）',
+    role: '独立制定设计规范、借助 AI 完成 Skill 封装及研发培训',
+    scope: 'PC Web 中后台 · 25 核心/36 常用组件 · 8 类蓝图 · 11 项验收规则',
+    status: '已在多个内部系统落地',
     contentStatus: '',
     published: true,
     detailReady: true,
     publicPermission: '已公开',
     heroMetrics: [
-      { value: '14', label: '覆盖模块', note: '覆盖 300+ 后台页面，统一多端视觉与交互基线' },
-      { value: '25', label: '组件类别', note: '基于 Ant Design 定制的 B 端高频业务组件' },
-      { value: '85%', label: '规范组件使用率', note: 'AI Skill 对规范组件的实际使用率（非生成准确率）' }
+      { value: '14 个', label: '业务模块', note: '覆盖 366 个菜单路由（107 已建 / 244 占位 / 15 待确认）' },
+      { value: '85%', label: '规范组件使用率', note: '真实业务页面对规范组件的使用率，非生成准确率' },
+      { value: 'V2.2.0', label: '实际交付版本', note: '面向 PC Web 中后台，不覆盖移动端' }
     ],
     palette: ['#e6def0', '#f2edf6', '#d6c9e8'],
     ambient: '#a589cc',
@@ -349,45 +349,51 @@ export const CASE_RECORDS = [
     posterMode: 'float',
     media: [
       {
-        id: 'skill-architecture',
-        src: 'assets/cases/wanji-ui-skill/skill-architecture.webp?v=20261216-v59.67',
-        alt: '从 Figma 设计基线到 AI UI Skill 与真实页面验证的闭环图',
-        caption: ''
-      },
-      {
         id: 'foundation-color-type',
         src: 'assets/cases/wanji-ui-skill/foundation-color-type.webp?v=20261216-v59.67',
-        alt: '全站配色体系与清晰字阶排版规范',
+        alt: '全站配色体系与六级字阶排版规范',
         caption: ''
       },
       {
         id: 'foundation-spacing-shell',
         src: 'assets/cases/wanji-ui-skill/foundation-spacing-shell.webp?v=20261216-v59.67',
-        alt: '间距圆角体系、后台框架尺寸与三大视觉原则',
-        caption: ''
-      },
-      {
-        id: 'shell-overview',
-        src: 'assets/cases/wanji-ui-skill/shell-overview.webp?v=20261216-v59.89',
-        alt: '企业经营管理平台真实落地界面（经营概览）',
-        caption: ''
-      },
-      {
-        id: 'components-inputs-nav',
-        src: 'assets/cases/wanji-ui-skill/components-inputs-nav.webp?v=20261216-v59.67',
-        alt: '基于 Ant Design 定制的筛选、表单与导航组件规范',
+        alt: '间距圆角体系与 64/266/56 标准中后台页面骨架',
         caption: ''
       },
       {
         id: 'components-data-table',
         src: 'assets/cases/wanji-ui-skill/components-data-table.webp?v=20261216-v59.67',
-        alt: '面向 B 端高频业务的数据卡片、标签与表格组件规范',
+        alt: '基于 AntD 4 母体定制的业务数据卡片与标准表格规范',
+        caption: ''
+      },
+      {
+        id: 'components-inputs-nav',
+        src: 'assets/cases/wanji-ui-skill/components-inputs-nav.webp?v=20261216-v59.67',
+        alt: '面向中后台高频场景的筛选、表单与导航组件规范',
         caption: ''
       },
       {
         id: 'status-illustrations',
         src: 'assets/cases/wanji-ui-skill/status-illustrations.webp?v=20261216-v59.67',
-        alt: '全平台 5 套统一蓝白 3D 状态页插画',
+        alt: '全平台 5 套统一状态页插画（空数据 / 无结果 / 建设中 / 无权限 / 异常）',
+        caption: ''
+      },
+      {
+        id: 'req-case-chain',
+        src: 'assets/cases/wanji-ui-skill/04-requirements-case-chain.webp?v=20261229-v68.5',
+        alt: '以需求管理模块为例：从 Figma 规范、Skill 规则、页面规格到脱敏实际业务界面的对应关系',
+        caption: ''
+      },
+      {
+        id: 'dual-review-changelog',
+        src: 'assets/cases/wanji-ui-skill/05-dual-review-changelog.webp?v=20261229-v68.5',
+        alt: '自动化机检与 11 项人工硬检查双轨验收机制及 V1.0 到 V2.2.0 真实演进记录',
+        caption: ''
+      },
+      {
+        id: 'shell-overview',
+        src: 'assets/cases/wanji-ui-skill/shell-overview.webp?v=20261216-v59.89',
+        alt: '内部经营管理平台实际落地界面（经营概览）',
         caption: ''
       }
     ],
@@ -396,81 +402,62 @@ export const CASE_RECORDS = [
         id: 'background',
         number: '01',
         title: '项目背景',
-        description: '静态设计规范容易吃灰，需要将规则转化为 AI 与研发可直接执行的语言。',
+        description: '让规范能够被直接执行，而不仅是供人查阅。',
         blocks: [
           {
             type: 'cards',
             columns: 3,
             items: [
               {
-                tag: '01 / 痛点',
-                title: '300+ 页面样式难统一',
-                text: '跨 14 个后台模块长期迭代，开发与 AI 写页面常出现色值、圆角与间距不一致。'
+                tag: '01 / 样式分散',
+                title: '多模块长期迭代难统一',
+                text: 'PC Web 中后台跨 14 个业务模块持续演进，色值、圆角、表头与间距易产生漂移。'
               },
               {
-                tag: '02 / 思路',
-                title: '把 Figma 规范做成 Skill',
-                text: '将基础、组件、布局及交互规范结构化，封装为 AI 可直接读取执行的规则包。'
+                tag: '02 / 执行成本高',
+                title: '静态规范依赖人工理解',
+                text: '传统 Figma 文档停留在查阅层，研发落地时仍需反复对照、口头沟通。'
               },
               {
-                tag: '03 / 边界',
-                title: '双向迭代，而非替代验收',
-                text: '用真实页面验证产出并反向补齐 Skill 与组件库，人工设计走查仍是最终把关。'
+                tag: '03 / AI 易偏离',
+                title: '生成页面脱离已有体系',
+                text: '缺少结构化上下文与约束时，AI 产出的页面容易混入默认色与非标布局。'
               }
             ]
           }
         ]
       },
       {
-        id: 'foundations',
+        id: 'design-system',
         number: '02',
-        title: '设计基线',
-        description: '白底降噪、清晰字阶、固定 4px 间距与标准页面骨架。',
+        title: '设计体系',
+        description: 'Figma 以 Ant Design 4 官方组件为设计母体，前端通过 Ant Design 5 theme token 对齐视觉实现。',
         blocks: [
           {
             type: 'interactive-toggle',
             states: [
               {
-                id: 'color-type',
-                label: '配色与字阶',
-                badge: '语义主色 · 清晰字阶体系',
+                id: 'tokens',
+                label: '基础 Token',
+                badge: '12 基础色 · 壳层色 · 8 数据色 · 六级字阶',
                 mediaId: 'foundation-color-type'
               },
               {
-                id: 'spacing-shell',
-                label: '间距与标准壳层',
-                badge: '4px 栅格 · 6/8px 圆角 · 固定顶栏与侧栏',
+                id: 'shell',
+                label: '标准页面骨架',
+                badge: 'Header 64 · Sidebar 266/56 · 无页面大标题 (C6)',
                 mediaId: 'foundation-spacing-shell'
-              }
-            ]
-          }
-        ]
-      },
-      {
-        id: 'components-states',
-        number: '03',
-        title: '组件体系',
-        description: '基于 Ant Design 定制，优先沉淀 B 端高频表格、筛选器、布局与异常状态规范。',
-        blocks: [
-          {
-            type: 'interactive-toggle',
-            states: [
+              },
               {
-                id: 'data-table',
-                label: '业务数据与表格',
-                badge: '基于 Ant Design 定制 · 浅灰表头 · 紧凑多字段核对',
+                id: 'components',
+                label: '高频组件',
+                badge: '25 核心组件 · 36 类常用组件 · 10 类业务组件规范',
                 mediaId: 'components-data-table'
               },
               {
-                id: 'inputs-nav',
-                label: '筛选与导航控件',
-                badge: '业务筛选器 · 表单状态 · 标签页与分页规范',
-                mediaId: 'components-inputs-nav'
-              },
-              {
                 id: 'status-art',
-                label: '5 套异常与空态',
-                badge: '空数据 · 无结果 · 建设中 · 无权限 · 系统异常',
+                label: '异常与空状态',
+                badge: '5 套统一状态插画 · 覆盖空态 / 建设中 / 无权限',
                 mediaId: 'status-illustrations'
               }
             ]
@@ -478,85 +465,104 @@ export const CASE_RECORDS = [
         ]
       },
       {
-        id: 'skill-packaging',
-        number: '04',
-        title: 'Skill 封装',
-        description: '不是一次性生成，而是经过五步构建与真实页面验证的双向迭代闭环。',
+        id: 'skill-construction',
+        number: '03',
+        title: 'Skill 构建',
+        description: '不仅包含视觉规范，还封装了 14 模块业务上下文、8 类页面蓝图、组件选用规则与 11 项验收标准。',
         blocks: [
           {
             type: 'flow',
             steps: [
-              { step: '01', title: '建立 Figma 规范', text: '基础、组件、布局与交互说明' },
-              { step: '02', title: '分析研发环境', text: '对齐前端组件库与主题配置' },
-              { step: '03', title: 'AI 封装 Skill', text: '沉淀为可执行的结构化规则' },
-              { step: '04', title: '打包交付研发', text: '交付主题配置与规则并培训' },
-              { step: '05', title: '真实页面迭代', text: '发现问题反向补齐 Skill 与组件' }
+              { step: '01', title: '制定 Figma 规范', text: '基础 Token、壳层与组件母体' },
+              { step: '02', title: 'AI 分析已有系统', text: '盘点 14 模块与 366 路由状态' },
+              { step: '03', title: '封装可执行规则', text: '结构化规则、蓝图与主题配置' },
+              { step: '04', title: '打包交付研发', text: '输出 V2.2.0 规范包并培训' },
+              { step: '05', title: '实际使用反馈', text: '业务问题反哺 Skill 与组件库' }
             ]
-          },
-          {
-            type: 'image',
-            mediaId: 'skill-architecture',
-            hideCaption: true
           },
           {
             type: 'evidence',
             items: [
               {
-                title: 'UI Skill 结构化目录（脱敏示意）',
-                tag: 'SKILL STRUCTURE',
-                code: `ui-design-skill/
-├── SKILL.md            # 壳层、排版、组件选用与避坑规则
-├── tokens/
-│   ├── theme-antd.ts   # 基于 Ant Design 的主题 Token 配置
-│   └── chart-theme.ts  # 看板图表色板与语义映射
-└── templates/          # 后台常见列表、看板与详情页骨架说明`
+                title: '真实源文件目录结构（V2.2.0）',
+                tag: 'SKILL ARCHITECTURE',
+                code: `wanji-design-baseline/
+├── SKILL.md                  # 适用边界、30 秒事实表、三条硬约束与三大工作流
+├── references/               # IA 路由、8 类页面蓝图、10 类业务组件、11 项验收清单
+├── assets/
+│   ├── examples/             # 页面规格示例（含需求管理 14 页逐页规格）
+│   ├── templates/            # 1440 标准壳层与通用状态页 HTML 模板
+│   └── illustrations/        # 5 套统一状态页插图资产
+├── scripts/
+│   ├── check_baseline.py     # 颜色 / AntD 默认色 / 圆角 / 字号机检脚本
+│   └── read_figma_dump.py    # 读取 Figma 导出快照提取骨架与组件清单
+└── CHANGELOG.md              # V1.0 → V2.2.0 真实版本演进记录`
               },
               {
-                title: '核心约束规则摘要（脱敏示意）',
-                tag: 'RULE HIGHLIGHTS',
-                code: `[Rule 01] 颜色严格引用主题 Token，禁止随意硬编码色值
-[Rule 02] 卡片与容器圆角限定 6px / 8px，间距采用 4px 倍数
-[Rule 03] 列表页保留侧栏高亮与面包屑，不叠冗余页面大标题
-[Rule 04] 异常与空态统一调用组件库内 5 套标准状态插画`
+                title: '核心规范边界与口径摘要',
+                tag: 'FACTUAL SCOPE',
+                code: `• 适用范围：仅面向 PC Web 中后台，不覆盖移动端 / 小程序 / 品牌 VI
+• 技术对齐：Ant Design 4 设计母体（Figma）+ Ant Design 5 实现主题
+• 路由实测：14 个业务模块、366 个菜单路由（107 已建 / 244 占位 / 15 待确认）
+• 组件覆盖：25 个核心组件、36 类常用组件、10 类高频业务组件规格
+• 页面起稿：已建页面按真实字段出规格，待建占位页按 8 类标准蓝图起稿`
               }
             ]
           }
         ]
       },
       {
-        id: 'dev-collaboration',
-        number: '05',
-        title: '研发协作',
-        description: '从文档交付升级为 Skill 打包、团队培训与双向反馈迭代。',
+        id: 'rd-application',
+        number: '04',
+        title: '研发应用',
+        description: '以需求管理模块为例，串联设计规范、Skill 规则、页面规格与脱敏业务界面的对应关系。',
         blocks: [
+          {
+            type: 'image',
+            mediaId: 'req-case-chain',
+            hideCaption: true
+          },
           {
             type: 'cards',
             columns: 3,
             items: [
               {
-                tag: '01 / 交付打包',
-                title: '主题配置 + Skill 一体交付',
-                text: '将 Figma Token 与 Ant Design 主题配置对齐打包，研发直接复用基线。'
+                tag: '01 / 主题复用',
+                title: '主题配置直接复用',
+                text: '提供 CSS 变量与 AntD 5 theme token 配置，研发直接接入，减少硬编码色值。'
               },
               {
-                tag: '02 / 组织培训',
-                title: '拉齐设计与研发调用方式',
-                text: '面向研发团队演示 Skill 调用与页面骨架约定，降低跨端理解偏差。'
+                tag: '02 / 标准起稿',
+                title: '基于标准页型实现',
+                text: '已建模块对齐页面规格示例，待建页面按 8 类蓝图与 10 类业务组件规范落地。'
               },
               {
-                tag: '03 / 双向迭代',
-                title: '真实业务反向补齐组件库',
-                text: '在新页面生成与人工走查中发现规则盲区，同步反哺更新 Skill 与 Figma 组件库。'
+                tag: '03 / 交付培训',
+                title: '打包交付与研发培训',
+                text: '面向研发团队打包交付规范包并开展使用培训，拉齐设计与前端调用方式。'
               }
             ]
+          }
+        ]
+      },
+      {
+        id: 'review-and-iteration',
+        number: '05',
+        title: '验收与迭代',
+        description: '机检脚本辅助初筛，11 项人工硬检查最终把关；真实页面问题同步反哺 Skill 与 Figma 组件库。',
+        blocks: [
+          {
+            type: 'image',
+            mediaId: 'dual-review-changelog',
+            hideCaption: true
           }
         ]
       },
       {
         id: 'outcomes',
         number: '06',
-        title: '应用结果',
-        description: '已应用于企业经营管理平台、监管平台等多个内部系统，组件使用率达 85%。',
+        title: '应用成果',
+        description: '已落地内部经营管理平台、监管平台等多个 PC Web 中后台系统。',
         blocks: [
           {
             type: 'image',
@@ -564,9 +570,30 @@ export const CASE_RECORDS = [
             hideCaption: true
           },
           {
+            type: 'cards',
+            columns: 3,
+            items: [
+              {
+                tag: '01 / 组件复用',
+                title: '85% 规范组件使用率',
+                text: '真实业务页面对规范组件的实际使用率达到 85%，非 AI 生成准确率或效率提升比例。'
+              },
+              {
+                tag: '02 / 研发落地',
+                title: '研发复用统一设计基线',
+                text: '已在内部经营管理平台、监管平台等多个中后台系统中复用统一主题与页面骨架。'
+              },
+              {
+                tag: '03 / 持续演进',
+                title: '设计规范持续维护',
+                text: '依托 V2.2.0 版本与变更记录持续同步新业务场景，保持 Figma 与 Skill 口径一致。'
+              }
+            ]
+          },
+          {
             type: 'summary',
-            label: '落地口径说明',
-            text: '目前该设计系统与 UI Skill 已实际应用于内部企业经营管理平台、监管平台等多个系统；「85%」为真实业务页面中对规范组件的实际使用率，不作为 AI 生成准确率或研发提效比例。'
+            label: '真实口径说明',
+            text: '本 Skill 当前仅适用于 PC Web 中后台，不宣称覆盖移动端；366 个菜单/路由中包含 107 个已建页面、244 个占位页面与 15 个待确认项；自动化脚本仅用于颜色/字号/圆角辅助初筛，不替代人工验收，亦不宣称已接入 CI 自动化。'
           }
         ]
       }
