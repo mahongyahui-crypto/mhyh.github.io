@@ -2331,21 +2331,6 @@ main > section#work.featured-work-section.section-pad,
   background: #ffffff;
 }
 
-.case-reader-overlay.project-route-page {
-  overflow-y: auto;
-  overflow-x: clip;
-  overscroll-behavior: contain;
-  -webkit-overflow-scrolling: touch;
-}
-
-.case-reader-overlay.project-route-page .project-page-shell .topbar .nav-contact {
-  z-index: 910;
-}
-
-.case-reader-overlay.project-route-page .project-lightbox {
-  z-index: 960;
-}
-
 .case-reader-overlay .cr-sheet {
   position: relative;
   display: flex;

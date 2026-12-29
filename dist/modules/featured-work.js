@@ -3,7 +3,7 @@ import { DETAIL_PROJECTS, projectPath } from '../data/featured-projects.js?v=202
 let modalLoaderPromise = null;
 function loadCaseReaderModal() {
   if (!modalLoaderPromise) {
-    modalLoaderPromise = import('./case-reader-modal.js?v=20261229-v66.2');
+    modalLoaderPromise = import('./case-reader-modal.js?v=20261229-v66.3');
   }
   return modalLoaderPromise;
 }
