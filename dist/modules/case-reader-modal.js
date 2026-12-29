@@ -688,7 +688,7 @@ export function openCaseReader(projectIdOrSlug, options = {}) {
   overlay.hidden = false;
   requestAnimationFrame(() => {
     overlay.classList.add('is-open');
-    if (wasHidden) $('.cr-back-btn', overlay)?.focus({ preventScroll: true });
+    if (wasHidden) $('.cr-sheet', overlay)?.focus({ preventScroll: true });
   });
   return true;
 }

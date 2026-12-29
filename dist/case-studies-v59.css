@@ -2318,6 +2318,10 @@ main > section#work.featured-work-section.section-pad,
 
 /* V5.9.85: Full-screen in-tab Case Study Secondary Page (no popup modal, no new tabs,
    instant return to portfolio + browser Back button support). */
+html.case-reader-open {
+  overflow: hidden;
+}
+
 .case-reader-overlay[hidden] {
   display: none !important;
 }
@@ -2329,6 +2333,10 @@ main > section#work.featured-work-section.section-pad,
   display: block;
   padding: 0;
   background: #ffffff;
+}
+
+.case-reader-overlay .cr-sheet:focus {
+  outline: none;
 }
 
 .case-reader-overlay .cr-sheet {
