@@ -1206,6 +1206,11 @@ export const CASE_RECORDS = [
                 text: 'PC ERP 负责后台规则与进销存配置，门店执行与扫码点餐由独立的「银收客 · 餐饮双端小程序」案例承接。'
               }
             ]
+          },
+          {
+            type: 'related',
+            slug: 'yinshouke-miniprogram',
+            label: '关联项目：银收客 · 餐饮双端小程序'
           }
         ]
       }
