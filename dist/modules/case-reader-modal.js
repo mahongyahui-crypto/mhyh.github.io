@@ -1,4 +1,4 @@
-import { DETAIL_PROJECTS, projectPath } from '../data/featured-projects.js?v=20261229-v67.6';
+import { DETAIL_PROJECTS, projectPath } from '../data/featured-projects.js?v=20261229-v67.7';
 import { chevronIcon, hydrateChevronIcons } from './chevron-icon.js?v=arrow-icons-20261130-1';
 
 const NAV_PROJECTS = DETAIL_PROJECTS.filter((p) => p.detailReady !== false);
@@ -297,6 +297,18 @@ function renderProjectBody(project, index, total, options = {}) {
   const prev = index > 0 ? NAV_PROJECTS[index - 1] : null;
   const next = index >= 0 && index < total - 1 ? NAV_PROJECTS[index + 1] : null;
 
+  const heroMetricsMarkup = Array.isArray(project.heroMetrics) && project.heroMetrics.length
+    ? `<div class="cr-metrics cr-hero-metrics">${project.heroMetrics
+        .map(
+          (item) => `<div class="cr-metric">
+            <strong class="cr-metric-val">${escapeHTML(item.value || '')}</strong>
+            <span class="cr-metric-label">${escapeHTML(item.label || '')}</span>
+            ${item.note ? `<small class="cr-metric-note">${escapeHTML(item.note)}</small>` : ''}
+          </div>`
+        )
+        .join('')}</div>`
+    : '';
+
   return `<div class="cr-hero">
       <div class="cr-hero-copy">
         <span class="cr-eyebrow">${pad2(index + 1)} / ${escapeHTML(project.category || project.type || 'CASE STUDY')}</span>
@@ -304,6 +316,7 @@ function renderProjectBody(project, index, total, options = {}) {
         <p class="cr-subtitle">${escapeHTML(project.subtitle || project.summary || '')}</p>
         ${project.contentStatus ? `<p class="cr-boundary">${escapeHTML(project.contentStatus)}</p>` : ''}
       </div>
+      ${heroMetricsMarkup}
       ${metaRows.length ? `<dl class="cr-meta">${metaRows.map(([k, v]) => `<div><dt>${k}</dt><dd>${escapeHTML(v)}</dd></div>`).join('')}</dl>` : ''}
       ${coverMarkup}
     </div>
