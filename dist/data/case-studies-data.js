@@ -16,7 +16,7 @@ export const CASE_RECORDS = [
     background: '面向 2000+ 存量企业客户的 PC 端核心 ERP 界面老化，需在不改动熟悉操作路径的前提下完成视觉升级。',
     archiveRole: 'UI 设计师（1 周搭建基线并输出核心范本）',
     contribution: '重构首页工作台、双环库存看板与可折叠筛选列表，并设计老客户平滑切换引导方案交由研发复用落地。',
-    thumbnail: 'assets/cases/wanji-erp/workbench-charts-v2.webp?v=20261229-v68.0',
+    thumbnail: 'assets/cases/wanji-erp/workbench-charts-v2.webp?v=20261229-v68.3',
     thumbnailAlt: '企业级 ERP 库存双环数据看板缩略图',
     previewImage: 'assets/cases/wanji-erp/compare-after.webp?v=20261216-v59.88',
     previewImageAlt: '企业级 ERP 视觉升级后的核心工作台界面',
@@ -61,7 +61,7 @@ export const CASE_RECORDS = [
       },
       {
         id: 'workbench-charts',
-        src: 'assets/cases/wanji-erp/workbench-charts-v2.webp?v=20261229-v68.0',
+        src: 'assets/cases/wanji-erp/workbench-charts-v2.webp?v=20261229-v68.3',
         alt: '库存预警与在库在途双环形数据看板（演示测试数据）',
         caption: ''
       },
