@@ -1385,30 +1385,199 @@ export const CASE_RECORDS = [
     featured: false,
     featuredOrder: null,
     archiveCategory: '交易平台',
-    year: '归档',
-    title: '二手回收交易平台',
-    summary: '独立负责从 0 到 1 移动端 UI，梳理发布线索、接单上门、结算与超时状态链。',
-    cardSummary: '回收线索、接单、上门与订单状态设计。',
-    background: '面向二手回收履约场景的移动端接单工具，需清晰衔接线索分发、上门回收与超时结算节点。',
-    archiveRole: '独立负责 0→1 移动端 UI 与履约状态设计',
-    contribution: '梳理线索大厅、指派接单、上门核验到结算及超时提醒的完整移动端状态反馈与页面视觉。',
-    thumbnail: '',
-    thumbnailAlt: '',
-    previewImage: '',
-    previewImageAlt: '',
+    year: '2026',
+    title: '二手数码线索交易平台',
+    subtitle: '交易全生命周期设计与 AI 辅助交付',
+    summary: '面向二手数码回收商家的 B 端移动端线索交易平台，2 天完成完整 UI/UX 设计交付，上线后已有 3,000+ 实际使用用户。',
+    cardSummary: '交易全生命周期设计与 AI 辅助交付 · 2 天交付 · 3,000+ 用户。',
+    background: '面向二手数码回收商家的线索交易功能模块（回收接单侠）。产品经理提供基础业务方案与原型，本人负责完善交互逻辑、页面状态、异常场景，制定视觉方向并借助 AI 在 2 天内完成完整设计交付。',
+    archiveRole: 'UI/UX 设计（交互完善 · 状态与异常补齐 · 视觉方向 · AI 辅助交付）',
+    contribution: '统一订单详情五态骨架，主动提出成交与 ERP 入库解耦、实际回收机型差异核对两项业务级交互优化，并借助 AI 在 2 天内沉淀业务组件库完成定稿交付。',
+    thumbnail: 'assets/cases/recycling-order-app/01-hero-three-screens.webp?v=20261229-v66.9',
+    thumbnailAlt: '二手数码线索交易平台三核心界面：线索大厅 2.0、订单详情与发布线索',
+    previewImage: 'assets/cases/recycling-order-app/03-order-lifecycle-5states.webp?v=20261229-v66.9',
+    previewImageAlt: '二手数码线索交易平台五种核心订单状态横向对照',
     category: 'MOBILE PRODUCT',
-    type: 'MOBILE PRODUCT',
-    role: 'UI / 交互设计（独立负责从 0 到 1 移动端视觉与状态设计）',
-    scope: '线索大厅 · 指派与接单 · 上门回收 · 结算与超时提醒',
-    status: '已上线 · 案例整理中',
+    type: 'B 端移动端产品',
+    role: 'UI/UX 设计（基于产品原型完善交互与视觉交付）',
+    scope: '线索大厅 · 订单五态 · 业务优化 · 组件库',
+    status: '已上线 · 2 天交付 · 3,000+ 实际使用用户',
     published: true,
-    detailReady: false,
-    palette: ['#d8e8ee', '#edf4f4', '#c6dce2'],
-    ambient: '#75b2c2',
+    detailReady: true,
+    palette: ['#fff6d6', '#fffdf5', '#f5e2a4'],
+    ambient: '#e5b82a',
     posterTheme: 'orbit',
-    imageKind: 'portrait',
-    media: [],
-    sections: []
+    imageKind: 'landscape',
+    heroImage: 'assets/cases/recycling-order-app/01-hero-three-screens.webp?v=20261229-v66.9',
+    heroImageAlt: '回收接单侠 2.0 核心界面：线索大厅、订单详情、发布求购/回收线索',
+    media: [
+      {
+        id: 'hero-three-screens',
+        src: 'assets/cases/recycling-order-app/01-hero-three-screens.webp?v=20261229-v66.9',
+        alt: '回收接单侠 2.0 核心三界面：线索大厅、订单详情（待上门）、发布求购与回收线索',
+        caption: ''
+      },
+      {
+        id: 'business-flow',
+        src: 'assets/cases/recycling-order-app/02-business-flow.webp?v=20261229-v66.9',
+        alt: '二手数码线索交易平台 7 步交易全生命周期流程图',
+        caption: ''
+      },
+      {
+        id: 'order-lifecycle-5states',
+        src: 'assets/cases/recycling-order-app/03-order-lifecycle-5states.webp?v=20261229-v66.9',
+        alt: '同一订单详情页骨架在待接单、待联系、待上门、已成交、已取消五种状态下的横向对照',
+        caption: ''
+      },
+      {
+        id: 'order-exceptions',
+        src: 'assets/cases/recycling-order-app/04-order-exceptions.webp?v=20261229-v66.9',
+        alt: '代表性异常场景界面：联系/接单超时、电话未打通、线索已被他人接单',
+        caption: ''
+      },
+      {
+        id: 'decouple-stocking',
+        src: 'assets/cases/recycling-order-app/05-decouple-stocking.webp?v=20261229-v66.9',
+        alt: '成交与 ERP 入库解耦流程对比与已成交未入库、已成交已入库真实界面局部放大',
+        caption: ''
+      },
+      {
+        id: 'model-mismatch-verify',
+        src: 'assets/cases/recycling-order-app/06-model-mismatch-verify.webp?v=20261229-v66.9',
+        alt: '实际回收机型差异核对三步闭环：核对实际机型、差异二次确认弹窗、订单留存双型号记录',
+        caption: ''
+      },
+      {
+        id: 'visual-incentive-system',
+        src: 'assets/cases/recycling-order-app/07-visual-incentive-system.webp?v=20261229-v66.9',
+        alt: '金黄色经营激励视觉体系：APP 上线宣传弹窗、平台补贴券、品牌功能色与 AI 辅助生成的四态 3D 头部插画',
+        caption: ''
+      },
+      {
+        id: 'components-library',
+        src: 'assets/cases/recycling-order-app/08-components-library.webp?v=20261229-v66.9',
+        alt: 'Figma 业务组件库真实导出：订单卡片、客户信息模块、倒计时状态、费用与补贴结算、表单状态与按钮变体',
+        caption: ''
+      }
+    ],
+    sections: [
+      {
+        id: 'overview',
+        number: '01',
+        title: '二手数码线索交易平台',
+        description: '核心成果与交易全链路。',
+        blocks: [
+          {
+            type: 'cards',
+            columns: 2,
+            items: [
+              {
+                tag: '交付周期',
+                title: '2 天完整设计交付',
+                text: '含设计、产品评审、修改及定稿。'
+              },
+              {
+                tag: '上线规模',
+                title: '3,000+ 实际使用用户',
+                text: '该新业务功能实际使用商家数（非原 APP 总用户数）。'
+              }
+            ]
+          },
+          {
+            type: 'image',
+            mediaId: 'business-flow'
+          }
+        ]
+      },
+      {
+        id: 'order-lifecycle',
+        number: '02',
+        title: '订单全生命周期设计',
+        description: '统一订单详情骨架，按五种状态动态切换信息与操作。',
+        blocks: [
+          {
+            type: 'image',
+            mediaId: 'order-lifecycle-5states'
+          },
+          {
+            type: 'image',
+            mediaId: 'order-exceptions'
+          }
+        ]
+      },
+      {
+        id: 'business-optimization',
+        number: '03',
+        title: '从交互设计到业务优化',
+        description: '围绕上门回收现场痛点，主动提出并落地两项业务决策。',
+        blocks: [
+          {
+            type: 'cards',
+            columns: 2,
+            items: [
+              {
+                tag: '01 · 成交与入库解耦',
+                title: '支持立即入库或订单详情后补',
+                text: '「将成交与入库解耦，减少上门回收场景下的现场操作负担。」'
+              },
+              {
+                tag: '02 · 实际回收机型差异核对',
+                title: '重选实收机型并触发差异二次确认',
+                text: '「补齐实际机型核对与差异确认，保留原始交易信息及真实回收记录。」'
+              }
+            ]
+          },
+          {
+            type: 'image',
+            mediaId: 'decouple-stocking'
+          },
+          {
+            type: 'image',
+            mediaId: 'model-mismatch-verify'
+          }
+        ]
+      },
+      {
+        id: 'visual-incentive',
+        number: '04',
+        title: '经营激励与视觉体系',
+        description: '金黄色主色营造接单收益氛围；3D 插画由 AI 辅助生成。',
+        blocks: [
+          {
+            type: 'image',
+            mediaId: 'visual-incentive-system'
+          }
+        ]
+      },
+      {
+        id: 'ai-collab-components',
+        number: '05',
+        title: 'AI 协作与组件沉淀',
+        description: '参考图约束 + 固定规范 + 组件复用收敛风格，2 天完成交付。',
+        blocks: [
+          {
+            type: 'cards',
+            columns: 2,
+            items: [
+              {
+                tag: '本人负责',
+                title: '交互、页面骨架与设计规范',
+                text: '理解需求 · 补齐状态与异常 · 统一骨架 · 视觉方向与规范'
+              },
+              {
+                tag: 'AI 辅助',
+                title: '初版 UI、3D 插画与组件变体',
+                text: '原型转初版 UI · 生成 3D 插画与图标 · 搭建 Figma 组件库'
+              }
+            ]
+          },
+          {
+            type: 'image',
+            mediaId: 'components-library'
+          }
+        ]
+      }
+    ]
   },
   {
     id: 'enterprise-finance',

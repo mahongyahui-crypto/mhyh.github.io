@@ -2531,8 +2531,8 @@ html.case-reader-open {
 
 .case-reader-overlay .cr-meta dd {
   margin: 0;
-  color: #181818;
-  font-size: 13.5px;
+  color: #0a0a0a;
+  font-size: 14px;
   font-weight: 500;
   line-height: 1.55;
 }
@@ -2630,8 +2630,8 @@ html.case-reader-open {
   text-align: right;
   max-width: none;
   white-space: nowrap;
-  color: #52555a;
-  font-size: 14.5px;
+  color: #242424;
+  font-size: 14px;
   line-height: 1.65;
 }
 
@@ -2651,9 +2651,9 @@ html.case-reader-open {
 .case-reader-overlay .cr-text p {
   margin: 0;
   max-width: 68ch;
-  color: #3a3a36;
-  font-size: 15px;
-  line-height: 1.72;
+  color: #242424;
+  font-size: 14px;
+  line-height: 1.65;
   text-wrap: pretty;
 }
 
@@ -2677,15 +2677,16 @@ html.case-reader-open {
 
 .case-reader-overlay .cr-card {
   padding: 16px 18px;
-  border: 1px solid rgba(0, 0, 0, 0.08);
-  border-radius: 10px;
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  border-radius: 12px;
   background: #ffffff;
+  box-shadow: 0 4px 16px -14px rgba(0, 0, 0, 0.12);
 }
 
 .case-reader-overlay .cr-card-tag {
   display: block;
   margin-bottom: 6px;
-  color: #6b6e74;
+  color: #484848;
   font: 600 11px/1.2 var(--mono, monospace);
   font-variant-numeric: tabular-nums;
   letter-spacing: .06em;
@@ -2693,17 +2694,17 @@ html.case-reader-open {
 
 .case-reader-overlay .cr-card h4 {
   margin: 0 0 6px;
-  color: #111111;
-  font-size: 15.5px;
+  color: #0a0a0a;
+  font-size: 15px;
   font-weight: 650;
-  line-height: 1.35;
+  line-height: 1.38;
   letter-spacing: -.015em;
   text-wrap: balance;
 }
 
 .case-reader-overlay .cr-card p {
   margin: 0;
-  color: #4f5258;
+  color: #242424;
   font-size: 14px;
   line-height: 1.65;
   text-wrap: pretty;
@@ -2711,7 +2712,7 @@ html.case-reader-open {
 
 .case-reader-overlay .cr-callout {
   padding: 18px 22px;
-  border-left: 2px solid #111111;
+  border-left: 2px solid #0a0a0a;
   border-radius: 0 12px 12px 0;
   background: #f6f6f3;
 }
@@ -2719,19 +2720,19 @@ html.case-reader-open {
 .case-reader-overlay .cr-callout span {
   display: block;
   margin-bottom: 4px;
-  color: #666661;
+  color: #484848;
   font: 600 11px var(--mono, monospace);
   letter-spacing: .06em;
 }
 
 .case-reader-overlay .cr-callout p {
   margin: 0;
-  color: #111111;
-  font-size: 14.5px;
+  color: #0a0a0a;
+  font-size: 14px;
   line-height: 1.65;
 }
 
-/* Clean Editorial Showcase Stage — white ground, neutral hairline, no double gray frames */
+/* Clean Editorial Showcase Stage — unified radius, hairline & shadow across all projects */
 .case-reader-overlay .cr-stage {
   padding: 0;
   border: 0;
@@ -2741,9 +2742,10 @@ html.case-reader-open {
 
 .case-reader-overlay .cr-stage--interactive {
   padding: 12px;
-  border: 1px solid rgba(0, 0, 0, 0.06);
-  border-radius: 20px;
-  background: #f8f8f6;
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  border-radius: 12px;
+  background: #ffffff;
+  box-shadow: 0 8px 24px -18px rgba(0, 0, 0, 0.16);
 }
 
 .case-reader-overlay .cr-stage--compare {
@@ -2761,8 +2763,8 @@ html.case-reader-open {
 
 .case-reader-overlay .cr-stage--compare .project-compare-stage {
   border-radius: 12px;
-  border: 1px solid rgba(0, 0, 0, 0.08);
-  box-shadow: 0 10px 28px -22px rgba(0, 0, 0, 0.16);
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  box-shadow: 0 8px 24px -18px rgba(0, 0, 0, 0.16);
 }
 
 .case-reader-overlay .cr-stage--compare .project-compare-controls {
@@ -2772,7 +2774,7 @@ html.case-reader-open {
 
 .case-reader-overlay .cr-stage--compare .project-compare-controls button {
   background: #ffffff;
-  border-color: rgba(0, 0, 0, 0.1);
+  border-color: rgba(0, 0, 0, 0.12);
 }
 
 .case-reader-overlay .cr-figure {
@@ -2783,11 +2785,11 @@ html.case-reader-open {
   position: relative;
   display: block;
   width: 100%;
-  border: 1px solid rgba(0, 0, 0, 0.08);
+  border: 1px solid rgba(0, 0, 0, 0.12);
   border-radius: 12px;
   overflow: hidden;
   background: #ffffff;
-  box-shadow: 0 10px 28px -22px rgba(0, 0, 0, 0.16);
+  box-shadow: 0 8px 24px -18px rgba(0, 0, 0, 0.16);
 }
 
 .case-reader-overlay .cr-media-trigger {
@@ -2881,68 +2883,52 @@ html.case-reader-open {
   object-fit: contain;
 }
 
-/* High-contrast crisp pure-white refinement scoped strictly to ai-ticket-platform */
-.case-reader-overlay[data-active-case="ai-ticket-platform"],
-.case-reader-overlay[data-active-case="ai-ticket-platform"] .cr-sheet {
+/* Unified pure-white high-contrast system applied consistently to ALL case studies */
+.case-reader-overlay,
+.case-reader-overlay .cr-sheet {
   background: #ffffff;
   color: #0a0a0a;
 }
 
-.case-reader-overlay[data-active-case="ai-ticket-platform"] .cr-topbar {
+.case-reader-overlay .cr-topbar {
   background: rgb(255 255 255 / 98%);
   border-bottom-color: rgba(0, 0, 0, 0.1);
 }
 
-.case-reader-overlay[data-active-case="ai-ticket-platform"] .cr-topbar-counter,
-.case-reader-overlay[data-active-case="ai-ticket-platform"] .cr-eyebrow,
-.case-reader-overlay[data-active-case="ai-ticket-platform"] .cr-chapter-num,
-.case-reader-overlay[data-active-case="ai-ticket-platform"] .cr-meta dt,
-.case-reader-overlay[data-active-case="ai-ticket-platform"] .cr-card-tag,
-.case-reader-overlay[data-active-case="ai-ticket-platform"] .cr-flow-step {
+.case-reader-overlay .cr-topbar-counter,
+.case-reader-overlay .cr-eyebrow,
+.case-reader-overlay .cr-chapter-num,
+.case-reader-overlay .cr-meta dt,
+.case-reader-overlay .cr-card-tag,
+.case-reader-overlay .cr-flow-step {
   color: #484848;
 }
 
-.case-reader-overlay[data-active-case="ai-ticket-platform"] .cr-hero-copy h1,
-.case-reader-overlay[data-active-case="ai-ticket-platform"] .cr-hero-copy h2,
-.case-reader-overlay[data-active-case="ai-ticket-platform"] .cr-chapter-head h3,
-.case-reader-overlay[data-active-case="ai-ticket-platform"] .cr-card h4,
-.case-reader-overlay[data-active-case="ai-ticket-platform"] .cr-flow strong,
-.case-reader-overlay[data-active-case="ai-ticket-platform"] .cr-meta dd {
+.case-reader-overlay .cr-hero-copy h1,
+.case-reader-overlay .cr-hero-copy h2,
+.case-reader-overlay .cr-chapter-head h3,
+.case-reader-overlay .cr-card h4,
+.case-reader-overlay .cr-flow strong,
+.case-reader-overlay .cr-meta dd {
   color: #0a0a0a;
 }
 
-.case-reader-overlay[data-active-case="ai-ticket-platform"] .cr-subtitle,
-.case-reader-overlay[data-active-case="ai-ticket-platform"] .cr-chapter-desc,
-.case-reader-overlay[data-active-case="ai-ticket-platform"] .cr-card p,
-.case-reader-overlay[data-active-case="ai-ticket-platform"] .cr-flow p,
-.case-reader-overlay[data-active-case="ai-ticket-platform"] .cr-figure figcaption {
+.case-reader-overlay .cr-subtitle,
+.case-reader-overlay .cr-chapter-desc,
+.case-reader-overlay .cr-card p,
+.case-reader-overlay .cr-flow p,
+.case-reader-overlay .cr-figure figcaption {
   color: #242424;
 }
 
-.case-reader-overlay[data-active-case="ai-ticket-platform"] .cr-meta,
-.case-reader-overlay[data-active-case="ai-ticket-platform"] .cr-meta > div + div,
-.case-reader-overlay[data-active-case="ai-ticket-platform"] .cr-chapter {
+.case-reader-overlay .cr-meta,
+.case-reader-overlay .cr-meta > div + div,
+.case-reader-overlay .cr-chapter {
   border-color: rgba(0, 0, 0, 0.12);
 }
 
-.case-reader-overlay[data-active-case="ai-ticket-platform"] .cr-card,
-.case-reader-overlay[data-active-case="ai-ticket-platform"] .cr-flow li {
-  background: #ffffff;
-  border-color: rgba(0, 0, 0, 0.14);
-}
-
-.case-reader-overlay[data-active-case="ai-ticket-platform"] .cr-media-frame {
-  background: #ffffff;
-  border: 1px solid rgba(0, 0, 0, 0.14);
-  box-shadow: 0 8px 26px -20px rgba(0, 0, 0, 0.2);
-}
-
-.case-reader-overlay[data-active-case="ai-ticket-platform"] .cr-media-frame img {
-  filter: contrast(1.03);
-}
-
-.case-reader-overlay[data-active-case="ai-ticket-platform"] .cr-pager-btn,
-.case-reader-overlay[data-active-case="ai-ticket-platform"] .cr-back-btn {
+.case-reader-overlay .cr-pager-btn,
+.case-reader-overlay .cr-back-btn {
   background: #ffffff;
   border-color: rgba(0, 0, 0, 0.18);
   color: #0a0a0a;
@@ -3798,9 +3784,10 @@ html.case-reader-open {
   margin: 0;
   padding: 0;
   list-style: none;
-  border: 1px solid rgba(0, 0, 0, 0.08);
-  border-radius: 10px;
-  background: rgba(0, 0, 0, 0.08);
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  border-radius: 12px;
+  background: rgba(0, 0, 0, 0.1);
+  box-shadow: 0 4px 16px -14px rgba(0, 0, 0, 0.12);
   overflow: hidden;
 }
 
@@ -3812,7 +3799,7 @@ html.case-reader-open {
 .case-reader-overlay .cr-flow-step {
   display: block;
   margin-bottom: 6px;
-  color: #777771;
+  color: #484848;
   font: 600 11px/1.2 var(--mono, monospace);
   font-variant-numeric: tabular-nums;
   letter-spacing: 0.08em;
@@ -3820,17 +3807,17 @@ html.case-reader-open {
 
 .case-reader-overlay .cr-flow strong {
   display: block;
-  color: #111111;
-  font-size: 14.5px;
+  color: #0a0a0a;
+  font-size: 15px;
   font-weight: 650;
-  line-height: 1.35;
+  line-height: 1.38;
 }
 
 .case-reader-overlay .cr-flow p {
   margin: 6px 0 0;
-  color: #52555a;
-  font-size: 13px;
-  line-height: 1.6;
+  color: #242424;
+  font-size: 14px;
+  line-height: 1.65;
   text-wrap: pretty;
 }
 

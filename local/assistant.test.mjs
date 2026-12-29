@@ -9,7 +9,7 @@ test('only published portfolio links and public facts, never private fields or a
     const req=JSON.parse(init.body);
     assert.equal(req.model,'deepseek-flash');
     assert.equal(req.messages.length,2);
-    assert.doesNotMatch(init.body,/test-value|@qq.com|enterprise-finance|recycling-order-app|review-only/);
+    assert.doesNotMatch(init.body,/test-value|@qq.com|enterprise-finance|review-only/);
     assert.equal(JSON.parse(req.messages[1].content).过往对话.length,1);
     return success({answer:'示例',sources:['wanji-erp','private-mall','https://example.org/'],extra:'ignored'});
   });
@@ -81,4 +81,20 @@ test('AI orchestration platform Q&As and factual boundaries are merged and sourc
   assert.match(systemPrompt,/这些并非已实现功能/);
   assert.match(systemPrompt,/程序实现由 AI 辅助完成/);
   assert.match(systemPrompt,/暂无更精确工时统计/);
+});
+test('recycling-order-app Q&As and factual boundaries are merged and source-allowlisted',async()=>{
+  let systemPrompt='';
+  const result=await run({mode:'chat',message:'回收接单侠这个项目她负责什么？'},async(url,init)=>{
+    const req=JSON.parse(init.body);
+    systemPrompt=req.messages[0].content;
+    return success({answer:'由产品经理提供基础方案与原型，雅卉负责 UI/UX 设计与交互优化。',sources:['recycling-order-app']});
+  });
+  assert.equal(result.status,200);
+  assert.deepEqual(result.body.sources,[{title:'二手数码线索交易平台',href:'/projects/recycling-order-app/'}]);
+  assert.match(systemPrompt,/二手数码线索交易平台/);
+  assert.match(systemPrompt,/3,000\+/);
+  assert.match(systemPrompt,/2 天完成完整设计交付/);
+  assert.match(systemPrompt,/成交与 ERP 入库解耦/);
+  assert.match(systemPrompt,/实际回收机型差异核对/);
+  assert.match(systemPrompt,/非本人手工建模/);
 });

@@ -2,7 +2,7 @@ import { CASE_RECORDS } from '../dist/data/case-studies-data.js';
 import { CAREER_TIMELINE, RESUME_PROFILE } from '../dist/data/match-profile.js';
 import { analyzeJobDescription } from '../dist/modules/job-fit-engine.js';
 
-const allowed = new Set(['wanji-erp','wanji-ui-skill','wanji-app','chaozhanggui-saas','wanji-miniprogram','service-desk','xiao-fa-ting','ai-ticket-platform']);
+const allowed = new Set(['wanji-erp','wanji-ui-skill','wanji-app','chaozhanggui-saas','wanji-miniprogram','service-desk','xiao-fa-ting','ai-ticket-platform','recycling-order-app']);
 const projects = CASE_RECORDS.filter(p=>allowed.has(p.slug)&&p.published&&p.detailReady)
   .map(({slug,title,summary,contribution,role,status})=>({slug,title,summary,contribution,role,status}));
 const CONFIRMED_QA = [
@@ -55,6 +55,11 @@ const CONFIRMED_QA = [
     问题: '这个平台已经完全自动化了吗？当前有什么不足？后续怎么优化？体现了什么能力？',
     已确认回答: '没有完全自动化。它虽能协调调度、执行、技术验收与返工，但仍受电脑控制授权、AI 工具状态和中断恢复限制，并保留人工验收。最明确的两个不足是电脑控制需要频繁授权、任务中断后仍需手动恢复（曾尝试改善自动恢复但尚未完全实现）。后续计划方向包括改善执行连续性与安全恢复、优化群聊意图识别以区分新任务/查询/补充/返工与普通交流（这些并非已实现功能）。该项目体现了她的问题发现、产品定义、复杂流程梳理、UI/UX 设计、AI 协作及真实场景持续迭代能力。',
     sources: ['ai-ticket-platform']
+  },
+  {
+    问题: '回收接单侠（二手数码线索交易平台）是什么项目？雅卉负责什么、有哪些业务优化和真实成果？',
+    已确认回答: '二手数码线索交易平台（回收接单侠）是已正式上线的 B 端移动端产品，该新业务功能的实际使用人数为 3,000+（非原有 APP 总用户数），2 天完成完整设计交付（含设计、产品评审、修改及最终定稿）。产品经理提供基础业务方案和原型，雅卉负责 UI/UX 设计：完善交互逻辑、统一五态订单详情骨架并补齐超时/电话未打通/线索被抢走等异常场景、提出金黄色经营激励视觉方向。她主动提出两项业务级优化：一是将成交与 ERP 入库解耦，支持暂不入库后续补录，减少上门现场负担；二是补齐实际回收机型差异核对与二次确认，留存原线索与实收双型号记录。AI 辅助基于原型生成初版 UI、生成 3D 插画及图标（非本人手工建模）并搭建 Figma 组件库，她通过参考图约束、固定设计规范与组件复用解决风格一致性问题。不虚构增长率、转化率或效率提升比例。',
+    sources: ['recycling-order-app']
   }
 ];
 const profile = {

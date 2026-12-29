@@ -67,6 +67,30 @@ function errorMessage(target,err) {
 const FALLBACK_UNKNOWN = '这个公开资料里没有写，你可以直接联系雅卉问。';
 
 const ORCHESTRATION_SOURCE = [{ title: 'AI 协作与任务调度平台', href: '/projects/ai-ticket-platform/' }];
+const RECYCLING_SOURCE = [{ title: '二手数码线索交易平台', href: '/projects/recycling-order-app/' }];
+
+const RECYCLING_QA = [
+  {
+    match: /(?:回收接单侠|二手数码|线索交易).*(?:职责|负责|分工|产品经理|贡献)|(?:成交|入库).*解耦|(?:机型|型号).*差异核对/i,
+    answer: '在「二手数码线索交易平台（回收接单侠）」项目中，产品经理提供基础业务方案和原型，雅卉负责 UI/UX 设计：完善交互逻辑、补齐五种订单状态与超时/电话未打通/线索被抢等异常场景、统一订单详情骨架并确定金黄色经营激励视觉方向。她还主动提出两项业务级优化：一是将确认成交与 ERP 入库解耦，支持暂不入库后在详情补录，减轻上门现场操作负担；二是补齐实际回收机型差异核对与二次确认，同时留存原线索与实收双型号记录。',
+    sources: RECYCLING_SOURCE
+  },
+  {
+    match: /(?:回收接单侠|二手数码|线索交易).*(?:ai|AI|3D|插画|组件|一致性|2\s*天|两天|交付|周期)/i,
+    answer: '该项目在 2 天内完成了完整设计交付（含设计、产品评审、修改及定稿）。雅卉负责理解需求、完善交互、定义页面骨架与视觉规范；AI 辅助基于原型生成初版 UI、生成 3D 插画及图标（并非本人手工建模）并搭建 Figma 组件变体。针对跨页风格不统一和 3D 插画风格漂移两个问题，她通过提供参考图约束风格、固定颜色/字体/间距/圆角规范并建立统一组件库复用加以解决。',
+    sources: RECYCLING_SOURCE
+  },
+  {
+    match: /(?:回收接单侠|二手数码|线索交易).*(?:用户|数据|上线|效果|转化|增长|多少人)/i,
+    answer: '「二手数码线索交易平台（回收接单侠）」是面向二手数码商家的 B 端移动端产品，已正式上线，该新业务功能的实际使用人数为 3,000+（非原有 APP 总用户数），2 天完成完整设计交付。公开资料不包含增长率、转化率或效率提升比例。',
+    sources: RECYCLING_SOURCE
+  },
+  {
+    match: /(?:回收接单侠|二手数码线索交易平台|二手回收交易平台)/i,
+    answer: '「二手数码线索交易平台（回收接单侠）」是面向二手数码商家的 B 端移动端产品，已正式上线，实际使用用户 3,000+。产品经理提供基础业务方案与原型，雅卉负责 UI/UX 设计、统一五态订单详情骨架、提出成交与入库解耦及实际回收机型差异核对优化，并借助 AI 辅助生成初版 UI、3D 插画与组件库，2 天完成完整设计交付。',
+    sources: RECYCLING_SOURCE
+  }
+];
 
 const ORCHESTRATION_QA = [
   {
@@ -232,6 +256,7 @@ const CONFIRMED_CHAT = [
     answer: '雅卉先自主建立 Figma 设计基线与组件库，将基础、组件、布局及交互规范整理成结构化规则，再借助 AI 封装为 Skill。\n\n她使用真实业务页面验证生成效果，将发现的问题反向沉淀到 Skill，同时补齐组件库，形成双向迭代机制。最终打包交付研发并组织培训，目前已应用于多个内部平台，组件使用率达到 85%。',
     sources: [{ title: '设计系统与 AI Skill', href: '/projects/wanji-ui-skill/' }]
   },
+  ...RECYCLING_QA,
   ...ORCHESTRATION_QA,
   {
     match: /(?:工作经历|任职经历|履历|经历|目前.*职位|当前.*职位|转岗|fde|设计主管|带.*团队|管理.*设计师|腾为|超掌柜|腾宇)/i,
@@ -253,6 +278,7 @@ const FALLBACK_CHAT = [
     answer: CONFIRMED_CHAT[1].answer,
     sources: CONFIRMED_CHAT[1].sources
   },
+  ...RECYCLING_QA,
   ...ORCHESTRATION_QA,
   {
     match: /skill|规范|组件库|设计系统/i,
@@ -652,7 +678,8 @@ const LOCAL_CASE_LINKS = [
   { match: /小程序/i, title: '万机小程序视觉升级', href: '/projects/wanji-miniprogram/' },
   { match: /客服|CRM|IM/i, title: '客服工作台体验优化', href: '/projects/service-desk/' },
   { match: /法庭/i, title: '小小法庭体验设计', href: '/projects/xiao-fa-ting/' },
-  { match: /调度台|AI\s*协作|任务调度|多\s*AI/i, title: 'AI 协作与任务调度平台', href: '/projects/ai-ticket-platform/' }
+  { match: /调度台|AI\s*协作|任务调度|多\s*AI/i, title: 'AI 协作与任务调度平台', href: '/projects/ai-ticket-platform/' },
+  { match: /回收接单侠|二手数码|线索交易|二手回收/i, title: '二手数码线索交易平台', href: '/projects/recycling-order-app/' }
 ];
 
 function buildLocalSources(localResult) {
