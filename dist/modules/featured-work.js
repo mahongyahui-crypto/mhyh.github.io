@@ -3,7 +3,7 @@ import { DETAIL_PROJECTS, projectPath } from '../data/featured-projects.js?v=202
 let modalLoaderPromise = null;
 function loadCaseReaderModal() {
   if (!modalLoaderPromise) {
-    modalLoaderPromise = import('./case-reader-modal.js?v=20261228-v64.0');
+    modalLoaderPromise = import('./case-reader-modal.js?v=20261229-v66.0');
   }
   return modalLoaderPromise;
 }
@@ -13,7 +13,7 @@ if (typeof window.__OPEN_CASE_READER__ !== 'function') {
     return mod.openCaseReader(projectIdOrSlug, options);
   };
 }
-if (/^#case=/.test(window.location.hash)) {
+if (/^#case[=\/]/.test(window.location.hash)) {
   loadCaseReaderModal();
 }
 

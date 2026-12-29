@@ -781,10 +781,10 @@ let featuredWorkMounted = false;
 const mountFeaturedWork = () => {
   if (featuredWorkMounted) return;
   featuredWorkMounted = true;
-  import('./modules/featured-work.js?v=20261228-v64.0').then(({ initFeaturedWork }) => initFeaturedWork());
+  import('./modules/featured-work.js?v=20261229-v66.0').then(({ initFeaturedWork }) => initFeaturedWork());
 };
 const workSection = $('#work');
-if (/#(?:work|case=)/.test(window.location.hash)) {
+if (/#(?:work|case[=\/])/.test(window.location.hash)) {
   mountFeaturedWork();
 } else if (workSection && typeof window.IntersectionObserver === 'function') {
   const workObserver = new IntersectionObserver(([entry]) => {

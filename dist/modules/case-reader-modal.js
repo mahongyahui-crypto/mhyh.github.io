@@ -1,4 +1,4 @@
-import { DETAIL_PROJECTS } from '../data/featured-projects.js?v=20261228-v64.0';
+import { DETAIL_PROJECTS, projectPath } from '../data/featured-projects.js?v=20261228-v64.0';
 import { chevronIcon, hydrateChevronIcons } from './chevron-icon.js?v=arrow-icons-20261130-1';
 import { renderWanjiDesignSystem } from './wanji-ds-renderer.js?v=20261224-v60.23';
 import { renderXftVisual } from './xiaofating-renderer.js?v=20261225-v60.26';
@@ -24,30 +24,36 @@ function mediaMap(project) {
   return new Map((Array.isArray(project.media) ? project.media : []).map((item) => [item.id, item]));
 }
 
-function renderFigure(media, extraClass = '', hideCaption = false) {
+function resolveAsset(src, prefix = '') {
+  if (!src) return '';
+  if (/^(?:https?:|data:|blob:|\/|#)/.test(src)) return src;
+  return `${prefix}${String(src).replace(/^\.\//, '')}`;
+}
+
+function renderFigure(media, extraClass = '', hideCaption = false, prefix = '') {
   if (!media?.src) return '';
   const alt = media.alt || '项目设计素材';
   const caption = hideCaption ? '' : (media.caption || '');
   return `<figure class="cr-figure ${extraClass}">
     <div class="cr-stage">
       <div class="cr-media-frame">
-        <img src="${escapeHTML(media.src)}" alt="${escapeHTML(alt)}" loading="eager" decoding="async" />
+        <img src="${escapeHTML(resolveAsset(media.src, prefix))}" alt="${escapeHTML(alt)}" loading="eager" decoding="async" />
       </div>
     </div>
     ${caption ? `<figcaption>${escapeHTML(caption)}</figcaption>` : ''}
   </figure>`;
 }
 
-function renderCompare(media) {
+function renderCompare(media, prefix = '') {
   if (!media?.beforeImage || !media?.afterImage) return '';
   return `<div class="cr-stage cr-stage--compare">
     <div class="project-compare" data-compare style="--compare-position: 50%;" aria-label="新旧页面拖拽对比">
       <div class="project-compare-stage" data-compare-stage>
         <div class="project-compare-layer project-compare-after">
-          <img class="project-compare-image" src="${escapeHTML(media.afterImage)}" alt="改版后页面" loading="lazy" decoding="async" />
+          <img class="project-compare-image" src="${escapeHTML(resolveAsset(media.afterImage, prefix))}" alt="改版后页面" loading="lazy" decoding="async" />
         </div>
         <div class="project-compare-layer project-compare-before">
-          <img class="project-compare-image" src="${escapeHTML(media.beforeImage)}" alt="改版前页面" loading="lazy" decoding="async" />
+          <img class="project-compare-image" src="${escapeHTML(resolveAsset(media.beforeImage, prefix))}" alt="改版前页面" loading="lazy" decoding="async" />
         </div>
         <span class="project-compare-label project-compare-label--before">改版前</span>
         <span class="project-compare-label project-compare-label--after">改版后</span>
@@ -76,7 +82,7 @@ function renderCards(block) {
     </article>`).join('')}</div>`;
 }
 
-function renderInteractiveToggle(block, mediaById) {
+function renderInteractiveToggle(block, mediaById, prefix = '') {
   const states = (Array.isArray(block.states) ? block.states : [])
     .map((state) => ({ ...state, media: mediaById.get(state.mediaId) || state.media }))
     .filter((state) => state.media?.src);
@@ -91,6 +97,7 @@ function renderInteractiveToggle(block, mediaById) {
   const slidesHtml = states.map((state, idx) => {
     const hs = state.hotspot;
     const tipAlignClass = hs?.tipAlign === 'left' ? ' cr-it-hotspot--tip-left' : '';
+    const resolvedSrc = resolveAsset(state.media.src, prefix);
     const hotspotHtml = hs ? `
       <button type="button" class="cr-it-hotspot${tipAlignClass}" data-it-set="${escapeHTML(hs.target)}"
         style="left:${hs.left}%;top:${hs.top}%;width:${hs.width}%;height:${hs.height}%;"
@@ -99,8 +106,8 @@ function renderInteractiveToggle(block, mediaById) {
         ${hs.tip ? `<span class="cr-it-hotspot-tip">${escapeHTML(hs.tip)}</span>` : ''}
       </button>` : '';
 
-    return `<div class="cr-it-slide${idx === 0 ? ' is-active' : ''}" data-it-slide="${escapeHTML(state.id)}" data-it-badge="${escapeHTML(state.badge || '')}" data-it-src="${escapeHTML(state.media.src)}" data-it-alt="${escapeHTML(state.media.alt || state.label || '')}" data-it-caption="${escapeHTML(state.media.caption || state.badge || '')}"${idx === 0 ? '' : ' aria-hidden="true"'}>
-      <img src="${escapeHTML(state.media.src)}" alt="${escapeHTML(state.media.alt || state.label || '交互状态演示')}" loading="eager" decoding="async" />
+    return `<div class="cr-it-slide${idx === 0 ? ' is-active' : ''}" data-it-slide="${escapeHTML(state.id)}" data-it-badge="${escapeHTML(state.badge || '')}" data-it-src="${escapeHTML(resolvedSrc)}" data-it-alt="${escapeHTML(state.media.alt || state.label || '')}" data-it-caption="${escapeHTML(state.media.caption || state.badge || '')}"${idx === 0 ? '' : ' aria-hidden="true"'}>
+      <img src="${escapeHTML(resolvedSrc)}" alt="${escapeHTML(state.media.alt || state.label || '交互状态演示')}" loading="eager" decoding="async" />
       ${hotspotHtml}
     </div>`;
   }).join('');
@@ -119,13 +126,13 @@ function renderInteractiveToggle(block, mediaById) {
   </div>`;
 }
 
-function renderBlock(block, mediaById) {
+function renderBlock(block, mediaById, prefix = '') {
   if (!block || typeof block !== 'object') return '';
   if (block.type === 'design-system-showcase' && block.id === 'wanji-miniprogram-ds') {
-    return renderWanjiDesignSystem({ prefix: '', mode: 'modal' });
+    return renderWanjiDesignSystem({ prefix, mode: 'modal' });
   }
   if (block.type === 'custom-visual' && block.id) {
-    return renderXftVisual(block.id, { prefix: '' });
+    return renderXftVisual(block.id, { prefix });
   }
   if (block.type === 'text') {
     return `<div class="cr-text">${(block.paragraphs || []).map((p) => `<p>${escapeHTML(p)}</p>`).join('')}</div>`;
@@ -159,27 +166,28 @@ function renderBlock(block, mediaById) {
     return `<aside class="cr-callout"><span>${escapeHTML(block.label || '核心要点')}</span><p>${escapeHTML(block.text || '')}</p></aside>`;
   }
   if (block.type === 'image') {
-    return renderFigure(mediaById.get(block.mediaId) || block.media, 'cr-figure--single', block.hideCaption === true);
+    return renderFigure(mediaById.get(block.mediaId) || block.media, 'cr-figure--single', block.hideCaption === true, prefix);
   }
   if (block.type === 'gallery') {
     const items = (block.mediaIds || []).map((id) => mediaById.get(id)).filter(Boolean);
     if (!items.length) return '';
-    return `<div class="cr-gallery">${items.map((m) => renderFigure(m, '', block.hideCaption === true)).join('')}</div>${block.caption ? `<p class="cr-caption">${escapeHTML(block.caption)}</p>` : ''}`;
+    return `<div class="cr-gallery">${items.map((m) => renderFigure(m, '', block.hideCaption === true, prefix)).join('')}</div>${block.caption ? `<p class="cr-caption">${escapeHTML(block.caption)}</p>` : ''}`;
   }
   if (block.type === 'compare') {
-    return renderCompare(mediaById.get(block.mediaId) || block.media);
+    return renderCompare(mediaById.get(block.mediaId) || block.media, prefix);
   }
   if (block.type === 'interactive-toggle') {
-    return renderInteractiveToggle(block, mediaById);
+    return renderInteractiveToggle(block, mediaById, prefix);
   }
   if (block.type === 'embed' && block.src) {
     const title = block.title || '高保真可交互原型';
     const note = block.note || '';
+    const resolvedEmbedSrc = resolveAsset(block.src, prefix);
     if (block.mode === 'launch') {
       const chips = Array.isArray(block.chips) ? block.chips : [];
-      const preview = block.previewImage || '';
+      const preview = resolveAsset(block.previewImage || '', prefix);
       return `<div class="cr-stage cr-stage--launch">
-        <a class="cr-launch-card${preview ? ' cr-launch-card--split' : ''}" href="${escapeHTML(block.src)}" target="_blank" rel="noopener">
+        <a class="cr-launch-card${preview ? ' cr-launch-card--split' : ''}" href="${escapeHTML(resolvedEmbedSrc)}" target="_blank" rel="noopener">
           <div class="cr-launch-copy">
             <span class="cr-launch-eyebrow">${escapeHTML(block.eyebrow || 'INTERACTIVE PROTOTYPE · DESKTOP FULL VIEW')}</span>
             <h4>${escapeHTML(title)}</h4>
@@ -205,17 +213,18 @@ function renderBlock(block, mediaById) {
         <div class="cr-embed-dots" aria-hidden="true"><span></span><span></span><span></span></div>
         <span class="cr-embed-title">${escapeHTML(title)}</span>
         ${note ? `<span class="cr-embed-note">${escapeHTML(note)}</span>` : ''}
-        <a class="cr-embed-open" href="${escapeHTML(block.src)}" target="_blank" rel="noopener"><span>新窗口全屏体验</span>${chevronIcon('right')}</a>
+        <a class="cr-embed-open" href="${escapeHTML(resolvedEmbedSrc)}" target="_blank" rel="noopener"><span>新窗口全屏体验</span>${chevronIcon('right')}</a>
       </div>
       <div class="cr-embed-frame" style="height:${height}px">
-        <iframe src="${escapeHTML(block.src)}" title="${escapeHTML(title)}" loading="lazy" allowfullscreen></iframe>
+        <iframe src="${escapeHTML(resolvedEmbedSrc)}" title="${escapeHTML(title)}" loading="lazy" allowfullscreen></iframe>
       </div>
     </div>`;
   }
   return '';
 }
 
-function renderProjectBody(project, index, total) {
+function renderProjectBody(project, index, total, options = {}) {
+  const { prefix = '', headingTag = 'h2' } = options;
   const hasDetail = project.detailReady !== false && Array.isArray(project.sections) && project.sections.length > 0;
   const mediaById = mediaMap(project);
   const metaRows = [
@@ -226,15 +235,15 @@ function renderProjectBody(project, index, total) {
 
   const coverSrc = project.heroImage || project.poster?.src;
   const coverMarkup = coverSrc
-    ? `<div class="cr-hero-media">${renderFigure({ src: coverSrc, alt: project.heroImageAlt || project.title, caption: project.heroCaption || '' }, 'cr-figure--hero')}</div>`
+    ? `<div class="cr-hero-media">${renderFigure({ src: coverSrc, alt: project.heroImageAlt || project.title, caption: project.heroCaption || '' }, 'cr-figure--hero', false, prefix)}</div>`
     : '';
 
   let chaptersMarkup = '';
   if (hasDetail) {
     const firstExtraMedia = project.explicitMedia ? null : (project.media || []).find((m) => m?.src && m.src !== project.heroImage);
     chaptersMarkup = `<div class="cr-chapters">${project.sections.map((section, sIdx) => {
-      const lead = sIdx === 0 && firstExtraMedia ? renderFigure(firstExtraMedia, 'cr-figure--lead') : '';
-      const blocks = (section.blocks || []).map((b) => renderBlock(b, mediaById)).join('');
+      const lead = sIdx === 0 && firstExtraMedia ? renderFigure(firstExtraMedia, 'cr-figure--lead', false, prefix) : '';
+      const blocks = (section.blocks || []).map((b) => renderBlock(b, mediaById, prefix)).join('');
       return `<section class="cr-chapter" id="cr-sec-${escapeHTML(section.id)}">
         <div class="cr-chapter-head">
           <div class="cr-chapter-title-col">
@@ -264,7 +273,7 @@ function renderProjectBody(project, index, total) {
   return `<div class="cr-hero">
       <div class="cr-hero-copy">
         <span class="cr-eyebrow">${pad2(index + 1)} / ${escapeHTML(project.category || project.type || 'CASE STUDY')}</span>
-        <h2 id="caseReaderTitle">${escapeHTML(project.title)}</h2>
+        <${headingTag} id="caseReaderTitle">${escapeHTML(project.title)}</${headingTag}>
         <p class="cr-subtitle">${escapeHTML(project.subtitle || project.summary || '')}</p>
         ${project.contentStatus ? `<p class="cr-boundary">${escapeHTML(project.contentStatus)}</p>` : ''}
       </div>
@@ -274,8 +283,8 @@ function renderProjectBody(project, index, total) {
     ${chaptersMarkup}
     <footer class="cr-footer">
       <div class="cr-footer-nav">
-        ${prev ? `<button type="button" class="cr-switch-btn" data-cr-open="${escapeHTML(prev.id)}">${chevronIcon('left')}<span>上一个：${escapeHTML(prev.title)}</span></button>` : '<span></span>'}
-        ${next ? `<button type="button" class="cr-switch-btn" data-cr-open="${escapeHTML(next.id)}"><span>下一个：${escapeHTML(next.title)}</span>${chevronIcon('right')}</button>` : '<span></span>'}
+        ${prev ? `<button type="button" class="cr-switch-btn" data-cr-open="${escapeHTML(prev.slug || prev.id)}">${chevronIcon('left')}<span>上一个：${escapeHTML(prev.title)}</span></button>` : '<span></span>'}
+        ${next ? `<button type="button" class="cr-switch-btn" data-cr-open="${escapeHTML(next.slug || next.id)}"><span>下一个：${escapeHTML(next.title)}</span>${chevronIcon('right')}</button>` : '<span></span>'}
       </div>
       <button type="button" class="cr-close-bottom" data-cr-close>${chevronIcon('left')} 返回作品集</button>
     </footer>`;
@@ -440,7 +449,7 @@ function ensureModalMounted() {
   });
 
   window.addEventListener('popstate', () => {
-    const match = window.location.hash.match(/^#case\/([^/?#]+)/);
+    const match = window.location.hash.match(/^#case[\/=]([^/?#]+)/);
     if (match) {
       openCaseReader(decodeURIComponent(match[1]), { fromHistory: true });
     } else if (overlay && !overlay.hidden) {
@@ -547,9 +556,115 @@ export function closeCaseReader(options = {}) {
   lastFocused = null;
 }
 
-// Auto-open if user lands directly on a #case/<slug> hash link
-if (typeof window !== 'undefined') {
-  const initialMatch = window.location.hash.match(/^#case\/([^/?#]+)/);
+export function mountStandaloneCaseReader(root, slug, options = {}) {
+  const { prefix = '../../' } = options;
+  if (!root) return false;
+  const index = DETAIL_PROJECTS.findIndex((p) => p.slug === slug || p.id === slug);
+  const project = index >= 0 ? DETAIL_PROJECTS[index] : null;
+
+  if (!project) {
+    document.title = '未找到项目案例 / 马弘雅卉';
+    root.innerHTML = `<div class="case-reader-overlay case-reader-page is-open is-standalone">
+      <div class="cr-sheet" role="region" aria-label="未找到项目案例">
+        <header class="cr-topbar">
+          <div class="cr-topbar-inner">
+            <a class="cr-back-btn" href="${escapeHTML(prefix)}#work" style="text-decoration:none;">${chevronIcon('left')}<span>返回作品集</span></a>
+            <div class="cr-topbar-center"><strong class="cr-topbar-title">未找到项目案例</strong></div>
+            <div class="cr-topbar-pager"></div>
+          </div>
+        </header>
+        <div class="cr-scroll"><div class="cr-body">
+          <div class="cr-coming-card">
+            <span class="cr-coming-badge">CASE STUDY · 404</span>
+            <h3>未找到对应的项目案例</h3>
+            <p class="cr-coming-note">请从首页项目案例列表进入查看公开项目。</p>
+            <div class="cr-coming-actions">
+              <a class="cr-contact-btn" href="${escapeHTML(prefix)}#work" style="text-decoration:none;">返回作品集 ${chevronIcon('right')}</a>
+            </div>
+          </div>
+        </div></div>
+      </div>
+    </div>`;
+    hydrateChevronIcons(root);
+    return false;
+  }
+
+  document.title = `${project.title} / 项目案例 · 马弘雅卉`;
+  const prev = index > 0 ? DETAIL_PROJECTS[index - 1] : null;
+  const next = index < DETAIL_PROJECTS.length - 1 ? DETAIL_PROJECTS[index + 1] : null;
+  const fullCase = project.slug === 'wanji-app';
+
+  root.innerHTML = `<div class="case-reader-overlay case-reader-page is-open is-standalone" id="caseReaderOverlay" data-active-case="${escapeHTML(project.slug || project.id || '')}">
+    <div class="cr-sheet" role="region" aria-labelledby="caseReaderTitle">
+      <header class="cr-topbar">
+        <div class="cr-topbar-inner">
+          <button class="cr-back-btn" type="button" data-cr-close aria-label="返回作品集">
+            ${chevronIcon('left')}<span>返回作品集</span>
+          </button>
+          <div class="cr-topbar-center">
+            <span class="cr-topbar-counter" id="crTopCounter">${pad2(index + 1)} / ${pad2(DETAIL_PROJECTS.length)}</span>
+            <strong class="cr-topbar-title" id="crTopTitle">${escapeHTML(project.title)}</strong>
+          </div>
+          <div class="cr-topbar-pager">
+            <button class="cr-pager-btn" id="crTopPrev" type="button" aria-label="上一个项目"${prev ? ` data-cr-open="${escapeHTML(prev.slug || prev.id)}"` : ' disabled'}>${chevronIcon('left')}<span>上一个</span></button>
+            <button class="cr-pager-btn" id="crTopNext" type="button" aria-label="下一个项目"${next ? ` data-cr-open="${escapeHTML(next.slug || next.id)}"` : ' disabled'}><span>下一个</span>${chevronIcon('right')}</button>
+          </div>
+        </div>
+      </header>
+      <div class="cr-scroll" id="crScroll">
+        <div class="cr-body" id="crBody"${fullCase ? ' hidden' : ''}></div>
+      </div>
+    </div>
+  </div>`;
+
+  const shell = $('#caseReaderOverlay', root);
+  const crBody = $('#crBody', shell);
+  const crScroll = $('#crScroll', shell);
+
+  if (fullCase) {
+    const frame = document.createElement('iframe');
+    frame.dataset.storeCase = '';
+    frame.title = project.title;
+    frame.allowFullscreen = true;
+    frame.style.cssText = 'display:block;width:100%;height:100%;border:0;background:white';
+    frame.src = new URL('../assets/cases/wanji-app/case.html?v=20261224-v60.18', import.meta.url).href;
+    crScroll.append(frame);
+  } else {
+    crBody.innerHTML = renderProjectBody(project, index, DETAIL_PROJECTS.length, { prefix, headingTag: 'h1' });
+  }
+
+  hydrateChevronIcons(shell);
+  initCompareIn(crBody);
+  initInteractiveTogglesIn(crBody);
+
+  shell.addEventListener('click', (event) => {
+    const jumpBtn = event.target.closest('[data-cr-jump]');
+    if (jumpBtn) {
+      const target = $('#' + jumpBtn.dataset.crJump, shell);
+      target?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      return;
+    }
+    const openBtn = event.target.closest('[data-cr-open]');
+    if (openBtn && !openBtn.disabled) {
+      const targetSlug = openBtn.dataset.crOpen;
+      if (targetSlug) window.location.href = `${prefix}${projectPath(targetSlug)}`;
+      return;
+    }
+    if (event.target.closest('[data-cr-goto-contact]')) {
+      window.location.href = `${prefix}#contact`;
+      return;
+    }
+    if (event.target.closest('[data-cr-close]')) {
+      window.location.href = `${prefix}#work`;
+    }
+  });
+
+  return true;
+}
+
+// Auto-open if user lands directly on a #case/<slug> or #case=<slug> hash link on homepage
+if (typeof window !== 'undefined' && !document.body?.classList?.contains('project-route-page')) {
+  const initialMatch = window.location.hash.match(/^#case[\/=]([^/?#]+)/);
   if (initialMatch) {
     requestAnimationFrame(() => openCaseReader(decodeURIComponent(initialMatch[1]), { fromHistory: true }));
   }
