@@ -472,7 +472,19 @@ function show(thread) {
   if(!current.turns.length) scroll.scrollTop=0;
   $('aiClose').focus({preventScroll:true});
 }
-$('aiLaunch').onclick=()=>show(general);
+let mobilePeekTimer = 0;
+function clearMobilePeek() {
+  if (mobilePeekTimer) { clearTimeout(mobilePeekTimer); mobilePeekTimer = 0; }
+  if (launchBtn) delete launchBtn.dataset.mobilePeek;
+}
+if (launchBtn && window.matchMedia('(max-width: 760px)').matches && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  mobilePeekTimer = setTimeout(() => {
+    if (chat?.open) return;
+    launchBtn.dataset.mobilePeek = 'true';
+    mobilePeekTimer = setTimeout(clearMobilePeek, 3200);
+  }, 450);
+}
+$('aiLaunch').onclick=()=>{ clearMobilePeek(); show(general); };
 $('aiSwap').onclick=()=>show(general);
 if(promptListBtn) {
   promptListBtn.onclick=()=>{

@@ -1085,12 +1085,46 @@ html:has(#aiChat[open]) { overflow: hidden; }
     gap: 4px;
   }
   .ai-launch {
-    right: 16px;
-    bottom: calc(16px + env(safe-area-inset-bottom));
-    gap: 0;
+    right: 14px;
+    bottom: calc(14px + env(safe-area-inset-bottom));
+    align-items: center;
+    gap: 8px;
   }
   .ai-speech {
-    display: none;
+    display: inline-flex;
+    align-self: center;
+    margin: 0;
+    height: 28px;
+    padding: 0 11px;
+    font-size: 12px;
+  }
+  .ai-speech::after {
+    right: -4px;
+    top: 50%;
+    bottom: auto;
+    width: 6px;
+    height: 6px;
+    border-right: 1px solid #D9D9D9;
+    border-top: 1px solid #D9D9D9;
+    border-bottom: 0;
+    transform: translateY(-50%) rotate(45deg);
+  }
+  .ai-launch[data-mobile-peek="true"] .ai-speech {
+    margin: 0;
+    padding: 0 12px;
+    border-color: #BFBFBA;
+    box-shadow: 0 6px 16px rgb(10 10 10 / 9%);
+  }
+  .ai-launch[data-mobile-peek="true"] .ai-speech::after {
+    border-color: #BFBFBA;
+  }
+  .ai-launch[data-mobile-peek="true"] .ai-speech-short {
+    max-width: 0;
+    opacity: 0;
+  }
+  .ai-launch[data-mobile-peek="true"] .ai-speech-full {
+    max-width: 196px;
+    opacity: 1;
   }
   .harper-stage {
     width: 48px;
