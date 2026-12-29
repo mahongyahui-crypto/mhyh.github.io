@@ -2673,6 +2673,10 @@ html.case-reader-open {
   gap: 14px;
 }
 
+.case-reader-overlay .cr-metrics--2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
 .case-reader-overlay .cr-hero-metrics {
   margin-top: 24px;
 }

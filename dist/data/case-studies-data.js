@@ -16,7 +16,7 @@ export const CASE_RECORDS = [
     background: '面向 2000+ 存量企业客户的 PC 端核心 ERP 界面老化，需在不改动熟悉操作路径的前提下完成视觉升级。',
     archiveRole: 'UI 设计师（1 周搭建基线并输出核心范本）',
     contribution: '重构首页工作台、双环库存看板与可折叠筛选列表，并设计老客户平滑切换引导方案交由研发复用落地。',
-    thumbnail: 'assets/cases/wanji-erp/workbench-charts.webp?v=20261216-v59.88',
+    thumbnail: 'assets/cases/wanji-erp/workbench-charts-v2.webp?v=20261229-v68.0',
     thumbnailAlt: '企业级 ERP 库存双环数据看板缩略图',
     previewImage: 'assets/cases/wanji-erp/compare-after.webp?v=20261216-v59.88',
     previewImageAlt: '企业级 ERP 视觉升级后的核心工作台界面',
@@ -24,12 +24,17 @@ export const CASE_RECORDS = [
     type: 'ENTERPRISE ERP',
     role: 'UI 设计师（1 周搭建 UI 基线 + 核心范本输出；研发团队按基线复用）',
     scope: '工作台 · 数据看板 · 库存列表 · 升级引导',
-    status: '已交付研发按基线落地（产品原有存量客户 2000+）',
+    status: '已交付研发按基线落地',
     contentStatus: '',
     explicitMedia: true,
     published: true,
     detailReady: true,
     publicPermission: '已公开',
+    heroMetrics: [
+      { value: '2,000+', label: '原有企业客户', note: '产品既有存量企业客户规模（非本次改版新增）' },
+      { value: '1 周', label: '设计基线及核心范本交付', note: '独立完成核心页范本与视觉基线规范' },
+      { value: '研发复用', label: '统一视觉基线落地', note: '其余存量页面交由研发按基线统一复用' }
+    ],
     palette: ['#dce8f6', '#f0f5fb', '#cbdcf0'],
     ambient: '#7fa4d8',
     posterTheme: 'ribbon',
@@ -49,9 +54,15 @@ export const CASE_RECORDS = [
         caption: ''
       },
       {
+        id: 'workbench-zoom-compare',
+        src: 'assets/cases/wanji-erp/workbench-zoom-compare.webp?v=20261229-v68.0',
+        alt: '首页工作台三处局部新旧对照：顶部导航、快捷操作入口、核心经营指标',
+        caption: ''
+      },
+      {
         id: 'workbench-charts',
-        src: 'assets/cases/wanji-erp/workbench-charts.webp?v=20261216-v59.88',
-        alt: '库存预警与在库在途双环形数据看板',
+        src: 'assets/cases/wanji-erp/workbench-charts-v2.webp?v=20261229-v68.0',
+        alt: '库存预警与在库在途双环形数据看板（演示测试数据）',
         caption: ''
       },
       {
@@ -134,6 +145,11 @@ export const CASE_RECORDS = [
           {
             type: 'compare',
             mediaId: 'compare-home'
+          },
+          {
+            type: 'image',
+            mediaId: 'workbench-zoom-compare',
+            hideCaption: true
           }
         ]
       },
@@ -163,6 +179,11 @@ export const CASE_RECORDS = [
             type: 'image',
             mediaId: 'workbench-charts',
             hideCaption: true
+          },
+          {
+            type: 'summary',
+            label: '测试数据说明',
+            text: '看板界面中的数值与百分比均为设计稿脱敏演示测试数据，仅用于展示信息层级与双环分布结构，不代表真实经营成果。'
           }
         ]
       },
@@ -186,6 +207,13 @@ export const CASE_RECORDS = [
                 title: '固定汇总带 + 一键折叠筛选',
                 text: '汇总指标常驻，收起筛选后首屏行数近翻倍。'
               }
+            ]
+          },
+          {
+            type: 'metrics',
+            items: [
+              { value: '7 行', label: '展开筛选 · 首屏可视行数', note: '同时呈现 12 项完整高级检索条件与「串号极速查」' },
+              { value: '13 行', label: '收起筛选 · 首屏可视行数', note: '一键折叠筛选区并保留顶部汇总带，首屏数据行近乎翻倍' }
             ]
           },
           {

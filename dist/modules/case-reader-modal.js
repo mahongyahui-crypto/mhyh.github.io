@@ -1,4 +1,4 @@
-import { DETAIL_PROJECTS, projectPath } from '../data/featured-projects.js?v=20261229-v67.9';
+import { DETAIL_PROJECTS, projectPath } from '../data/featured-projects.js?v=20261229-v68.0';
 import { chevronIcon, hydrateChevronIcons } from './chevron-icon.js?v=arrow-icons-20261130-1';
 
 const NAV_PROJECTS = DETAIL_PROJECTS.filter((p) => p.detailReady !== false);
@@ -190,7 +190,8 @@ function renderBlock(block, mediaById, prefix = '') {
     </div>`;
   }
   if (block.type === 'metrics' && Array.isArray(block.items)) {
-    return `<div class="cr-metrics">${block.items
+    const colsClass = block.items.length === 2 ? ' cr-metrics--2' : '';
+    return `<div class="cr-metrics${colsClass}">${block.items
       .map(
         (item) => `<div class="cr-metric">
           <strong class="cr-metric-val">${escapeHTML(item.value || '')}</strong>
