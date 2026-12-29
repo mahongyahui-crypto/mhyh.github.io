@@ -2,7 +2,7 @@ import { CASE_RECORDS } from '../dist/data/case-studies-data.js';
 import { CAREER_TIMELINE, RESUME_PROFILE } from '../dist/data/match-profile.js';
 import { analyzeJobDescription } from '../dist/modules/job-fit-engine.js';
 
-const allowed = new Set(['wanji-erp','wanji-ui-skill','wanji-app','chaozhanggui-saas','wanji-miniprogram','service-desk','xiao-fa-ting','ai-ticket-platform','recycling-order-app']);
+const allowed = new Set(['wanji-erp','wanji-ui-skill','wanji-app','chaozhanggui-saas','yinshouke-miniprogram','wanji-miniprogram','service-desk','xiao-fa-ting','ai-ticket-platform','recycling-order-app']);
 const projects = CASE_RECORDS.filter(p=>allowed.has(p.slug)&&p.published&&p.detailReady)
   .map(({slug,title,summary,contribution,role,status})=>({slug,title,summary,contribution,role,status}));
 const CONFIRMED_QA = [

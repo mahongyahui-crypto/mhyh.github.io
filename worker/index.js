@@ -11,6 +11,7 @@ const PROJECTS = [
   { slug: 'wanji-ui-skill', title: '设计系统与 AI Skill', summary: '自主建立 Figma 设计基线与组件库，将基础、组件、布局及交互规范整理成结构化规则，再借助 AI 封装为 Skill；使用真实业务页面验证生成效果，将问题反向沉淀到 Skill 并补齐组件库形成双向迭代机制，最终打包交付研发并组织培训。', facts: '包含约 25 类组件和 AI 辅助设计协作实践，目前已应用于多个内部平台，组件使用率达到 85%。' },
   { slug: 'wanji-app', title: '连锁门店管理 App', summary: '参与门店管理 App 的库存、开单、出库等核心业务模块设计。', facts: '覆盖连锁门店场景和多端产品协作。' },
   { slug: 'chaozhanggui-saas', title: '餐饮 SaaS 管理系统', summary: '参与 PC 管理后台、点餐端、平板端及打印相关界面从 0 到 1 设计。', facts: '涉及库存、进销存、桌台管理、扫码点单和异常场景。' },
+  { slug: 'yinshouke-miniprogram', title: '银收客 · 餐饮双端小程序', summary: '超掌柜餐饮 SaaS 移动端双端产品（商家后台小程序 + 消费者点餐小程序），与 PC 端协同覆盖桌台与拍照数签、四类商品与耗材 BOM、营销会员与门店进销存。', facts: '2022.05—2026.07 任超掌柜 UI 设计主管期间主导推进；前期无专职 PM 兼产品交互，后期带队评审走查（累计 93 条 Figma 批注）与研发交付；含 1 组未上线商家工作台今昔复盘对比。' },
   { slug: 'wanji-miniprogram', title: '万机小程序视觉升级', summary: '参与小程序核心业务页面的视觉升级和多端设计协作。', facts: '已公开案例，具体职责以页面展示为准。' },
   { slug: 'service-desk', title: '客服工作台体验优化', summary: '围绕服务接待、快速待办和业务协作场景完成体验优化。', facts: '已上线并附可交互原型。' },
   { slug: 'xiao-fa-ting', title: '小小法庭体验设计', summary: '参与小程序产品的界面和流程体验设计。', facts: '2026.08 已上线，日常约 20 条。' },

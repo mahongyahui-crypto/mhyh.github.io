@@ -697,7 +697,8 @@ const LOCAL_CASE_LINKS = [
   { match: /客服|CRM|IM/i, title: '客服工作台体验优化', href: '/projects/service-desk/' },
   { match: /法庭/i, title: '小小法庭体验设计', href: '/projects/xiao-fa-ting/' },
   { match: /调度台|AI\s*协作|任务调度|多\s*AI/i, title: 'AI 协作与任务调度平台', href: '/projects/ai-ticket-platform/' },
-  { match: /回收接单侠|二手数码|线索交易|二手回收/i, title: '二手数码线索交易平台', href: '/projects/recycling-order-app/' }
+  { match: /回收接单侠|二手数码|线索交易|二手回收/i, title: '二手数码线索交易平台', href: '/projects/recycling-order-app/' },
+  { match: /银收客|双端小程序|拍照数签|耗材\s*BOM/i, title: '银收客 · 餐饮双端小程序', href: '/projects/yinshouke-miniprogram/' }
 ];
 
 function buildLocalSources(localResult) {
