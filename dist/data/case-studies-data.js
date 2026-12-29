@@ -950,24 +950,29 @@ export const CASE_RECORDS = [
     archiveCategory: 'B端系统',
     year: '2022–2026',
     title: '餐饮 SaaS 管理系统',
-    subtitle: '陕西超掌柜 PC 端餐饮后台从 0 到 1 设计与重构，覆盖工作台、数据、进销存与商品。',
-    summary: '在陕西超掌柜科技有限公司任职期间（前期无产品经理），独立负责餐饮 SaaS 后台从 0 到 1 产品交互及后续改版重构，协同研发推进上线。',
-    cardSummary: '从 0 到 1 搭建并主导改版：工作台、数据中心、进销存与商品管理。',
-    background: '陕西超掌柜餐饮 SaaS 后台前期无专职产品经理，需从 0 到 1 搭建门店经营管理后台并支撑长期改版迭代。',
-    archiveRole: '独立负责 0→1 产品方案、交互与 UI 及后续改版',
-    contribution: '完成双视角可配置工作台、数据中心层级重构、耗材进销存全链路与商品原位编辑分步创建体验。',
+    subtitle: '从 0 到 1 搭建餐饮商家的后台经营管理体系。',
+    summary: '陕西超掌柜 PC 端餐饮后台。前期无专职产品经理，与老板共同梳理业务并实地观察门店，通过 UI 流程稿表达方案推动研发上线；后期带队完成多模块迭代与改版复盘。',
+    cardSummary: '20+ 商家 · 20–25 门店 · 覆盖工作台、数据中心、商品 BOM 与进销存。',
+    background: '公司前期无专职产品经理，面向真实餐饮商家日常经营，与老板共同梳理需求、实地观察门店后，通过 UI 流程稿直接表达产品方案并协同研发落地。',
+    archiveRole: '与老板共梳需求 · 主导 0→1 核心模块交互与 UI · 后期带队审核交付',
+    contribution: '前期与老板共梳需求并实地观察门店，主导 PC 端工作台、数据中心、商品与耗材 BOM、进销存等核心模块的交互与 UI 方案；后期作为 UI 设计主管带领两名设计师推进设计审核与研发落地。',
     thumbnail: 'assets/cases/chaozhanggui-saas/wb-exec.webp',
     thumbnailAlt: '餐饮 SaaS 管理系统经营视角工作台缩略图',
     previewImage: 'assets/cases/chaozhanggui-saas/data-after.webp',
     previewImageAlt: '餐饮 SaaS 管理系统数据中心重构后界面',
-    category: 'SAAS SYSTEM',
-    type: 'SAAS SYSTEM',
-    role: '独立负责从 0 到 1 产品方案、交互与 UI 及后续改版（前期无产品经理，协同研发落地）',
-    scope: '可配置工作台 · 数据中心 · 进销存 · 商品管理',
-    status: '从 0 到 1 上线并完成多轮改版迭代',
+    category: 'RESTAURANT SAAS',
+    type: 'RESTAURANT SAAS',
+    role: '与老板共梳业务需求与门店调研；主导核心模块 0→1 交互与 UI 方案；后期作为 UI 设计主管带两名设计师审核交付',
+    scope: 'PC 端经营后台（工作台 · 数据中心 · 商品与耗材 · 进销存）',
+    status: '核心业务模块从 0 到 1 上线 · 含后续复盘优化方案',
     published: true,
     detailReady: true,
     explicitMedia: true,
+    heroMetrics: [
+      { value: '20+', label: '合作商家', note: '当时整体产品运营规模，非 PC 改版新增成果' },
+      { value: '20–25', label: '服务门店', note: '覆盖堂食、茶饮等多类餐饮门店日常经营' },
+      { value: '约 120 单', label: '日均订单', note: '历史整体产品运营规模参考' }
+    ],
     palette: ['#e8f0fc', '#f4f7fc', '#d7e5fb'],
     ambient: '#6c9ffc',
     posterTheme: 'orbit',
@@ -1010,64 +1015,82 @@ export const CASE_RECORDS = [
         id: 'data-compare',
         beforeImage: 'assets/cases/chaozhanggui-saas/data-before.webp',
         afterImage: 'assets/cases/chaozhanggui-saas/data-after.webp',
-        alt: '数据中心改版前与 V3.0 趋势仪表盘对比'
+        alt: '数据中心历史上线版本与复盘改版方案对比'
+      },
+      {
+        id: 'bom-relation',
+        src: 'assets/cases/chaozhanggui-saas/04-bom-relation.webp?v=20261229-v68.6',
+        alt: '商品多规格、耗材 BOM、销售扣减与双单位换算业务关联图'
+      },
+      {
+        id: 'prod-list',
+        src: 'assets/cases/chaozhanggui-saas/prod-list.webp',
+        alt: '商品列表管理：多规格售卖状态体系与原位编辑'
+      },
+      {
+        id: 'prod-form',
+        src: 'assets/cases/chaozhanggui-saas/prod-form.webp',
+        alt: '商品新建：4 步分步引导表单与多规格及耗材绑定'
       },
       {
         id: 'inv-overview',
-        src: 'assets/cases/chaozhanggui-saas/inv-overview.webp',
-        alt: '进销存管理总览：库存指标、快捷操作与风险分级预警'
+        src: 'assets/cases/chaozhanggui-saas/inv-overview-v2.webp?v=20261229-v68.6',
+        alt: '进销存管理总览：库存指标、快捷操作与风险分级预警（已校准展示数据）'
       },
       {
         id: 'inv-list',
-        src: 'assets/cases/chaozhanggui-saas/inv-list.webp',
-        alt: '耗材库存列表：组合筛选与渐进行展开关联商品消耗'
+        src: 'assets/cases/chaozhanggui-saas/inv-list-v2.webp?v=20261229-v68.6',
+        alt: '耗材库存列表：组合筛选与渐进行展开关联商品 7 日消耗（已校准展示数据）'
       },
       {
         id: 'inv-detail',
-        src: 'assets/cases/chaozhanggui-saas/inv-detail.webp',
-        alt: '耗材详情抽屉：库存概况、原位入出库报损与消耗记录',
-        caption: '耗材详情抽屉 · 聚合概况、流水与原位操作'
+        src: 'assets/cases/chaozhanggui-saas/inv-detail-v2.webp?v=20261229-v68.6',
+        alt: '耗材详情抽屉：库存概况、原位入出库报损与消耗记录（已校准展示数据）',
+        caption: '耗材详情抽屉 · 聚合概况、消耗流水与原位操作'
       },
       {
         id: 'inv-in',
         src: 'assets/cases/chaozhanggui-saas/inv-in.webp',
         alt: '耗材入库抽屉：采购/退货/其他入库动态字段与双单位自动换算',
-        caption: '动态入库抽屉 · 动态切换字段与双单位换算'
-      },
-      {
-        id: 'prod-list',
-        src: 'assets/cases/chaozhanggui-saas/prod-list.webp',
-        alt: '商品列表管理：售卖状态体系与原位编辑'
-      },
-      {
-        id: 'prod-form',
-        src: 'assets/cases/chaozhanggui-saas/prod-form.webp',
-        alt: '商品新建：4 步分步引导表单与多规格模板复用'
+        caption: '动态入库抽屉 · 采购箱与库存个双单位自动换算'
       }
     ],
     sections: [
       {
-        id: 'workbench-dual-view',
+        id: 'business-background',
         number: '01',
-        title: '可配置工作台｜双视角布局与风险前置',
-        description: '按角色拆分双视角，预约与预警前置首屏。',
+        title: '业务背景',
+        description: '前期无专职产品经理，通过门店实地观察与 UI 流程稿推动 PC 经营后台从 0 到 1 落地。',
         blocks: [
           {
             type: 'cards',
-            columns: 2,
+            columns: 3,
             items: [
               {
-                tag: '01 双视角布局',
-                title: '决策与执行按需切换',
-                text: '经营视角看预约与预警；门店视角置顶桌台、订单等高频入口。'
+                tag: '01 / 与老板协作',
+                title: '需求共梳与门店观察',
+                text: '共同梳理餐饮商家经营链路，实地观察门店点餐、备料、建品与盘点习惯。'
               },
               {
-                tag: '02 风险前置',
-                title: '异常项直出首屏',
-                text: '缺货预警与今日预约外露至工作台，减少跨菜单查找。'
+                tag: '02 / 本人主导',
+                title: '用 UI 流程稿定义方案',
+                text: '主导工作台、数据中心、商品与耗材 BOM、进销存的交互架构与高保真设计，直接对接研发。'
+              },
+              {
+                tag: '03 / 团队协作',
+                title: '设计基线与团队交付',
+                text: '后期作为 UI 设计主管制定统一组件基线，带领两名设计师分担子页面执行与走查验收。'
               }
             ]
-          },
+          }
+        ]
+      },
+      {
+        id: 'workbench-dual-view',
+        number: '02',
+        title: '经营工作台',
+        description: '按老板决策与店长执行拆分双视角，将今日预约与三级库存预警前置首屏。',
+        blocks: [
           {
             type: 'interactive-toggle',
             states: [
@@ -1093,26 +1116,10 @@ export const CASE_RECORDS = [
       },
       {
         id: 'data-center-compare',
-        number: '02',
-        title: '数据中心｜数据层级与可视化优化',
-        description: '收敛高饱和色块，按总计—趋势—明细重组。',
+        number: '03',
+        title: '数据中心',
+        description: '收敛早期高饱和色块，按总计—趋势—分域明细重组信息层级。',
         blocks: [
-          {
-            type: 'cards',
-            columns: 2,
-            items: [
-              {
-                tag: '01 视觉降噪',
-                title: '色块收敛与多维趋势',
-                text: '收敛彩色指标噪音，升级为本月与上月叠加趋势。'
-              },
-              {
-                tag: '02 渐进披露',
-                title: '分域指标按需下钻',
-                text: '订单、会员、流量与顾客分块展示，点击详情再展开明细。'
-              }
-            ]
-          },
           {
             type: 'compare',
             mediaId: 'data-compare'
@@ -1120,40 +1127,54 @@ export const CASE_RECORDS = [
         ]
       },
       {
-        id: 'inventory-lifecycle',
-        number: '03',
-        title: '进销存重构｜耗材生命周期管理',
-        description: '串联预警、展开、详情与入库，形成闭环。',
+        id: 'product-and-bom',
+        number: '04',
+        title: '商品与耗材',
+        description: '打通商品多规格、耗材 BOM 绑定与销售扣减逻辑，支持列表原位改价与 4 步分步建品。',
         blocks: [
           {
-            type: 'cards',
-            columns: 2,
-            items: [
+            type: 'image',
+            mediaId: 'bom-relation',
+            hideCaption: true
+          },
+          {
+            type: 'interactive-toggle',
+            states: [
               {
-                tag: '01 渐进展开',
-                title: '原位查看关联消耗',
-                text: '列表保持简洁，点击单行原位展开菜品与 7 日消耗比例。'
+                id: 'prod-list',
+                label: '多规格列表与原位编辑',
+                badge: '售卖/下架/售罄状态 · 展开规格原位改价调库存',
+                mediaId: 'prod-list'
               },
               {
-                tag: '02 对象聚合',
-                title: '抽屉原位入出库与换算',
-                text: '详情抽屉聚合流水与入出库报损，支持双单位自动换算。'
+                id: 'prod-form',
+                label: '4 步分步建品与 BOM 绑定',
+                badge: '基础 / 商品 / 销售 / 耗材分步录入 · 规格模板复用',
+                mediaId: 'prod-form'
               }
             ]
-          },
+          }
+        ]
+      },
+      {
+        id: 'inventory-lifecycle',
+        number: '05',
+        title: '进销存管理',
+        description: '围绕库存预警、耗材展开消耗、原位入出库及双单位换算形成管理闭环（已校准展示口径）。',
+        blocks: [
           {
             type: 'interactive-toggle',
             states: [
               {
                 id: 'inv-overview',
                 label: '进销存总览与预警',
-                badge: '库存指标 · 高频入口 · 分级预警',
+                badge: '库存指标 · 快捷入出库报损盘点 · 风险预警',
                 mediaId: 'inv-overview'
               },
               {
                 id: 'inv-list',
-                label: '耗材列表与渐进展开',
-                badge: '组合筛选 · 原位展开消耗比例',
+                label: '耗材列表与关联消耗',
+                badge: '组合筛选 · 单行原位展开关联商品与 7 日消耗比例',
                 mediaId: 'inv-list'
               }
             ]
@@ -1165,41 +1186,29 @@ export const CASE_RECORDS = [
         ]
       },
       {
-        id: 'product-management',
-        number: '04',
-        title: '商品管理｜原位编辑与分步创建',
-        description: '支持列表原位改价，复杂建品拆为 4 步。',
+        id: 'delivery-and-review',
+        number: '06',
+        title: '项目交付与复盘',
+        description: '清晰区分历史上线方案与后续复盘改版，PC 后台与移动端双端小程序保持独立协同。',
         blocks: [
           {
             type: 'cards',
-            columns: 2,
+            columns: 3,
             items: [
               {
-                tag: '01 原位编辑',
-                title: '状态清晰，行内改价调库存',
-                text: '统一售卖、下架与售罄状态，展开规格即可改价。'
+                tag: '历史上线范围',
+                title: '核心经营后台正式上线',
+                text: '商品管理、数据基础看板、桌台与进销存核心流程已随产品上线，服务 20+ 商家与 20–25 家门店。'
               },
               {
-                tag: '02 分步创建',
-                title: '4 步引导与规格模板复用',
-                text: '按基础、商品、销售、耗材分步录入，常用规格支持模板复用。'
-              }
-            ]
-          },
-          {
-            type: 'interactive-toggle',
-            states: [
-              {
-                id: 'prod-list',
-                label: '商品列表与原位编辑',
-                badge: '状态体系 · 原位修改 · 草稿与回收站',
-                mediaId: 'prod-list'
+                tag: '后续复盘方案',
+                title: '工作台与数据视觉重构',
+                text: '针对早期色块噪点、深层操作与双单位换算痛点输出改版方案，本页中数据中心对比与工作台优化包含复盘沉淀。'
               },
               {
-                id: 'prod-form',
-                label: '4 步分步创建表单',
-                badge: '分步引导 · 规格模板 · 耗材绑定',
-                mediaId: 'prod-form'
+                tag: '关联独立案例',
+                title: '协同银收客双端小程序',
+                text: 'PC ERP 负责后台规则与进销存配置，门店执行与扫码点餐由独立的「银收客 · 餐饮双端小程序」案例承接。'
               }
             ]
           }
