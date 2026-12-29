@@ -1173,7 +1173,7 @@ export const CASE_RECORDS = [
       },
       {
         id: '04-marketing-paired',
-        src: 'assets/cases/yinshouke-miniprogram/04-marketing-paired.webp?v=20261229-v67.6',
+        src: 'assets/cases/yinshouke-miniprogram/04-marketing-paired.webp?v=20261229-v67.9',
         alt: '按新客转化、会员复购、用户推广三类经营目标组织的商家配置与消费者体验对照',
         caption: ''
       },
@@ -1268,10 +1268,6 @@ export const CASE_RECORDS = [
           {
             type: 'image',
             mediaId: '06-workbench-sidebyside'
-          },
-          {
-            type: 'compare',
-            mediaId: 'workbench-compare'
           },
           {
             type: 'related',
