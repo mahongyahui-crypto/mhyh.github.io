@@ -1234,7 +1234,7 @@ export const CASE_RECORDS = [
     contribution: '与老板共同梳理业务需求及产品方案；制定 UI 设计基线，带领两名设计师完成设计与审核；参与研发沟通、上线验收及问题跟进。',
     thumbnail: 'assets/cases/yinshouke-miniprogram/thumbnail.webp?v=20261229-v67.6',
     thumbnailAlt: '银收客餐饮双端小程序真实上线界面：商家工作台、桌台管理与消费者扫码点餐',
-    previewImage: 'assets/cases/yinshouke-miniprogram/02-store-trade.webp?v=20261229-v67.6',
+    previewImage: 'assets/cases/yinshouke-miniprogram/02-store-trade.webp?v=20261229-v68.9',
     previewImageAlt: '银收客门店交易双端协同路径：商家端经营与消费者端扫码点餐',
     category: 'DUAL MINI PROGRAM',
     type: 'DUAL MINI PROGRAM',
@@ -1269,7 +1269,7 @@ export const CASE_RECORDS = [
       },
       {
         id: '02-store-trade',
-        src: 'assets/cases/yinshouke-miniprogram/02-store-trade.webp?v=20261229-v67.6',
+        src: 'assets/cases/yinshouke-miniprogram/02-store-trade.webp?v=20261229-v68.9',
         alt: '门店交易双端路径：商家端工作台、桌台管理、代客下单、拍照数签与消费者端扫码点餐、加菜、结算',
         caption: ''
       },

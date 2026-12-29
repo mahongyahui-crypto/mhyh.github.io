@@ -1,4 +1,4 @@
-import { mountStandaloneCaseReader } from './case-reader-modal.js?v=20261229-v68.8';
+import { mountStandaloneCaseReader } from './case-reader-modal.js?v=20261229-v68.9';
 
 const ROOT_PREFIX = '../../';
 const CASE_CSS_HREF = `${ROOT_PREFIX}case-studies-v59.css?v=20261229-v68.0`;
