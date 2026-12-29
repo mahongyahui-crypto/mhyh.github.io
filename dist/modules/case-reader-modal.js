@@ -1,5 +1,7 @@
-import { DETAIL_PROJECTS, projectPath } from '../data/featured-projects.js?v=20261229-v67.3';
+import { DETAIL_PROJECTS, projectPath } from '../data/featured-projects.js?v=20261229-v67.5';
 import { chevronIcon, hydrateChevronIcons } from './chevron-icon.js?v=arrow-icons-20261130-1';
+
+const NAV_PROJECTS = DETAIL_PROJECTS.filter((p) => p.detailReady !== false);
 import { renderWanjiDesignSystem } from './wanji-ds-renderer.js?v=20261224-v60.23';
 import { renderXftVisual } from './xiaofating-renderer.js?v=20261225-v60.26';
 
@@ -177,6 +179,17 @@ function renderBlock(block, mediaById, prefix = '') {
     if (!items.length) return '';
     return `<div class="cr-gallery">${items.map((m) => renderFigure(m, '', block.hideCaption === true, prefix)).join('')}</div>${block.caption ? `<p class="cr-caption">${escapeHTML(block.caption)}</p>` : ''}`;
   }
+  if (block.type === 'metrics' && Array.isArray(block.items)) {
+    return `<div class="cr-metrics">${block.items
+      .map(
+        (item) => `<div class="cr-metric">
+          <strong class="cr-metric-val">${escapeHTML(item.value || '')}</strong>
+          <span class="cr-metric-label">${escapeHTML(item.label || '')}</span>
+          ${item.note ? `<small class="cr-metric-note">${escapeHTML(item.note)}</small>` : ''}
+        </div>`
+      )
+      .join('')}</div>`;
+  }
   if (block.type === 'compare') {
     return renderCompare(mediaById.get(block.mediaId) || block.media, prefix);
   }
@@ -271,8 +284,8 @@ function renderProjectBody(project, index, total, options = {}) {
     </div>`;
   }
 
-  const prev = index > 0 ? DETAIL_PROJECTS[index - 1] : null;
-  const next = index < total - 1 ? DETAIL_PROJECTS[index + 1] : null;
+  const prev = index > 0 ? NAV_PROJECTS[index - 1] : null;
+  const next = index >= 0 && index < total - 1 ? NAV_PROJECTS[index + 1] : null;
 
   return `<div class="cr-hero">
       <div class="cr-hero-copy">
@@ -615,9 +628,13 @@ function ensureModalMounted() {
 
 export function openCaseReader(projectIdOrSlug, options = {}) {
   ensureModalMounted();
-  const index = DETAIL_PROJECTS.findIndex((p) => p.id === projectIdOrSlug || p.slug === projectIdOrSlug);
-  const project = index >= 0 ? DETAIL_PROJECTS[index] : null;
+  const navIndex = NAV_PROJECTS.findIndex((p) => p.id === projectIdOrSlug || p.slug === projectIdOrSlug);
+  const project = navIndex >= 0
+    ? NAV_PROJECTS[navIndex]
+    : DETAIL_PROJECTS.find((p) => p.id === projectIdOrSlug || p.slug === projectIdOrSlug);
   if (!project) return false;
+  const index = navIndex >= 0 ? navIndex : 0;
+  const totalCount = NAV_PROJECTS.length;
   overlay.dataset.activeCase = project.slug || project.id || '';
 
   const wasHidden = overlay.hidden;
@@ -629,10 +646,10 @@ export function openCaseReader(projectIdOrSlug, options = {}) {
     window.__CASE_STUDIES_V59__?.pause?.(true);
   }
 
-  const prev = index > 0 ? DETAIL_PROJECTS[index - 1] : null;
-  const next = index < DETAIL_PROJECTS.length - 1 ? DETAIL_PROJECTS[index + 1] : null;
+  const prev = navIndex > 0 ? NAV_PROJECTS[navIndex - 1] : null;
+  const next = navIndex >= 0 && navIndex < totalCount - 1 ? NAV_PROJECTS[navIndex + 1] : null;
 
-  topCounterEl.textContent = `${pad2(index + 1)} / ${pad2(DETAIL_PROJECTS.length)}`;
+  topCounterEl.textContent = `${pad2(index + 1)} / ${pad2(totalCount)}`;
   topTitleEl.textContent = project.title;
   if (topPrevBtn) {
     topPrevBtn.disabled = !prev;
@@ -659,7 +676,7 @@ export function openCaseReader(projectIdOrSlug, options = {}) {
     frame.src = new URL('../assets/cases/wanji-app/case.html?v=20261224-v60.18', import.meta.url).href;
     reader.append(frame);
   } else {
-    bodyEl.innerHTML = renderProjectBody(project, index, DETAIL_PROJECTS.length);
+    bodyEl.innerHTML = renderProjectBody(project, index, totalCount);
   }
   hydrateChevronIcons(bodyEl);
   initCompareIn(bodyEl);
@@ -717,8 +734,12 @@ export function closeCaseReader(options = {}) {
 export function mountStandaloneCaseReader(root, slug, options = {}) {
   const { prefix = '../../' } = options;
   if (!root) return false;
-  const index = DETAIL_PROJECTS.findIndex((p) => p.slug === slug || p.id === slug);
-  const project = index >= 0 ? DETAIL_PROJECTS[index] : null;
+  const navIndex = NAV_PROJECTS.findIndex((p) => p.slug === slug || p.id === slug);
+  const project = navIndex >= 0
+    ? NAV_PROJECTS[navIndex]
+    : DETAIL_PROJECTS.find((p) => p.slug === slug || p.id === slug);
+  const index = navIndex >= 0 ? navIndex : 0;
+  const totalCount = NAV_PROJECTS.length;
 
   if (!project) {
     document.title = '未找到项目案例 / 马弘雅卉';
@@ -748,8 +769,8 @@ export function mountStandaloneCaseReader(root, slug, options = {}) {
   }
 
   document.title = `${project.title} / 项目案例 · 马弘雅卉`;
-  const prev = index > 0 ? DETAIL_PROJECTS[index - 1] : null;
-  const next = index < DETAIL_PROJECTS.length - 1 ? DETAIL_PROJECTS[index + 1] : null;
+  const prev = navIndex > 0 ? NAV_PROJECTS[navIndex - 1] : null;
+  const next = navIndex >= 0 && navIndex < totalCount - 1 ? NAV_PROJECTS[navIndex + 1] : null;
   const fullCase = project.slug === 'wanji-app';
 
   root.innerHTML = `<div class="case-reader-overlay case-reader-page is-open is-standalone" id="caseReaderOverlay" data-active-case="${escapeHTML(project.slug || project.id || '')}">
@@ -760,7 +781,7 @@ export function mountStandaloneCaseReader(root, slug, options = {}) {
             ${chevronIcon('left')}<span>返回作品集</span>
           </button>
           <div class="cr-topbar-center">
-            <span class="cr-topbar-counter" id="crTopCounter">${pad2(index + 1)} / ${pad2(DETAIL_PROJECTS.length)}</span>
+            <span class="cr-topbar-counter" id="crTopCounter">${pad2(index + 1)} / ${pad2(totalCount)}</span>
             <strong class="cr-topbar-title" id="crTopTitle">${escapeHTML(project.title)}</strong>
           </div>
           <div class="cr-topbar-pager">
@@ -788,7 +809,7 @@ export function mountStandaloneCaseReader(root, slug, options = {}) {
     frame.src = new URL('../assets/cases/wanji-app/case.html?v=20261224-v60.18', import.meta.url).href;
     crScroll.append(frame);
   } else {
-    crBody.innerHTML = renderProjectBody(project, index, DETAIL_PROJECTS.length, { prefix, headingTag: 'h1' });
+    crBody.innerHTML = renderProjectBody(project, index, totalCount, { prefix, headingTag: 'h1' });
   }
 
   hydrateChevronIcons(shell);

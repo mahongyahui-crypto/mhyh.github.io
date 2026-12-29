@@ -1597,69 +1597,64 @@ export const CASE_RECORDS = [
     background: '面向二手数码回收商家的线索交易功能模块（回收接单侠）。产品经理提供基础业务方案与原型，本人负责完善交互逻辑、页面状态、异常场景，制定视觉方向并借助 AI 在 2 天内完成完整设计交付。',
     archiveRole: 'UI/UX 设计（交互完善 · 状态与异常补齐 · 视觉方向 · AI 辅助交付）',
     contribution: '统一订单详情五态骨架，主动提出成交与 ERP 入库解耦、实际回收机型差异核对两项业务级交互优化，并借助 AI 在 2 天内沉淀业务组件库完成定稿交付。',
-    thumbnail: 'assets/cases/recycling-order-app/01-hero-three-screens.webp?v=20261229-v66.9',
+    thumbnail: 'assets/cases/recycling-order-app/01-hero-three-screens.webp?v=20261229-v67.5',
     thumbnailAlt: '二手数码线索交易平台三核心界面：线索大厅 2.0、订单详情与发布线索',
-    previewImage: 'assets/cases/recycling-order-app/03-order-lifecycle-5states.webp?v=20261229-v66.9',
+    previewImage: 'assets/cases/recycling-order-app/03-order-lifecycle-5states.webp?v=20261229-v67.5',
     previewImageAlt: '二手数码线索交易平台五种核心订单状态横向对照',
     category: 'MOBILE PRODUCT',
     type: 'B 端移动端产品',
     role: 'UI/UX 设计（基于产品原型完善交互与视觉交付）',
     scope: '线索大厅 · 订单五态 · 业务优化 · 组件库',
-    status: '已上线 · 2 天交付 · 3,000+ 实际使用用户',
+    status: '真实商业项目 · 已正式上线',
     published: true,
     detailReady: true,
+    explicitMedia: true,
     palette: ['#fff6d6', '#fffdf5', '#f5e2a4'],
     ambient: '#e5b82a',
     posterTheme: 'orbit',
     imageKind: 'landscape',
-    heroImage: 'assets/cases/recycling-order-app/01-hero-three-screens.webp?v=20261229-v66.9',
+    heroImage: 'assets/cases/recycling-order-app/01-hero-three-screens.webp?v=20261229-v67.5',
     heroImageAlt: '回收接单侠 2.0 核心界面：线索大厅、订单详情、发布求购/回收线索',
     media: [
       {
         id: 'hero-three-screens',
-        src: 'assets/cases/recycling-order-app/01-hero-three-screens.webp?v=20261229-v66.9',
+        src: 'assets/cases/recycling-order-app/01-hero-three-screens.webp?v=20261229-v67.5',
         alt: '回收接单侠 2.0 核心三界面：线索大厅、订单详情（待上门）、发布求购与回收线索',
         caption: ''
       },
       {
-        id: 'business-flow',
-        src: 'assets/cases/recycling-order-app/02-business-flow.webp?v=20261229-v66.9',
-        alt: '二手数码线索交易平台 7 步交易全生命周期流程图',
-        caption: ''
-      },
-      {
         id: 'order-lifecycle-5states',
-        src: 'assets/cases/recycling-order-app/03-order-lifecycle-5states.webp?v=20261229-v66.9',
+        src: 'assets/cases/recycling-order-app/03-order-lifecycle-5states.webp?v=20261229-v67.5',
         alt: '同一订单详情页骨架在待接单、待联系、待上门、已成交、已取消五种状态下的横向对照',
         caption: ''
       },
       {
         id: 'order-exceptions',
-        src: 'assets/cases/recycling-order-app/04-order-exceptions.webp?v=20261229-v66.9',
+        src: 'assets/cases/recycling-order-app/04-order-exceptions.webp?v=20261229-v67.5',
         alt: '代表性异常场景界面：联系/接单超时、电话未打通、线索已被他人接单',
         caption: ''
       },
       {
         id: 'decouple-stocking',
-        src: 'assets/cases/recycling-order-app/05-decouple-stocking.webp?v=20261229-v66.9',
+        src: 'assets/cases/recycling-order-app/05-decouple-stocking.webp?v=20261229-v67.5',
         alt: '成交与 ERP 入库解耦流程对比与已成交未入库、已成交已入库真实界面局部放大',
         caption: ''
       },
       {
         id: 'model-mismatch-verify',
-        src: 'assets/cases/recycling-order-app/06-model-mismatch-verify.webp?v=20261229-v66.9',
+        src: 'assets/cases/recycling-order-app/06-model-mismatch-verify.webp?v=20261229-v67.5',
         alt: '实际回收机型差异核对三步闭环：核对实际机型、差异二次确认弹窗、订单留存双型号记录',
         caption: ''
       },
       {
         id: 'visual-incentive-system',
-        src: 'assets/cases/recycling-order-app/07-visual-incentive-system.webp?v=20261229-v66.9',
+        src: 'assets/cases/recycling-order-app/07-visual-incentive-system.webp?v=20261229-v67.5',
         alt: '金黄色经营激励视觉体系：APP 上线宣传弹窗、平台补贴券、品牌功能色与 AI 辅助生成的四态 3D 头部插画',
         caption: ''
       },
       {
         id: 'components-library',
-        src: 'assets/cases/recycling-order-app/08-components-library.webp?v=20261229-v66.9',
+        src: 'assets/cases/recycling-order-app/08-components-library.webp?v=20261229-v67.5',
         alt: 'Figma 业务组件库真实导出：订单卡片、客户信息模块、倒计时状态、费用与补贴结算、表单状态与按钮变体',
         caption: ''
       }
@@ -1668,28 +1663,40 @@ export const CASE_RECORDS = [
       {
         id: 'overview',
         number: '01',
-        title: '二手数码线索交易平台',
-        description: '核心成果与交易全链路。',
+        title: '交易全链路',
+        description: '产品经理提供基础方案与原型，本人完善交互状态与视觉交付。',
         blocks: [
           {
-            type: 'cards',
-            columns: 2,
+            type: 'metrics',
             items: [
               {
-                tag: '交付周期',
-                title: '2 天完整设计交付',
-                text: '含设计、产品评审、修改及定稿。'
+                value: '2 天',
+                label: '完整设计交付',
+                note: '含交互完善、视觉设计、评审与定稿'
               },
               {
-                tag: '上线规模',
-                title: '3,000+ 实际使用用户',
-                text: '该新业务功能实际使用商家数（非原 APP 总用户数）。'
+                value: '3,000+',
+                label: '实际使用用户',
+                note: '该新业务功能实际使用商家数（非原 APP 总用户）'
+              },
+              {
+                value: '已上线',
+                label: '真实商业项目',
+                note: '面向二手数码商家的 B 端移动端线索交易'
               }
             ]
           },
           {
-            type: 'image',
-            mediaId: 'business-flow'
+            type: 'flow',
+            steps: [
+              { step: '01', title: '线索发布', text: '商家自主定价录入' },
+              { step: '02', title: '抢单 / 指派', text: '大厅抢单或限时指派' },
+              { step: '03', title: '费用结算', text: '补贴券抵扣解锁信息' },
+              { step: '04', title: '联系客户', text: '倒计时拨号与重拨' },
+              { step: '05', title: '上门回收', text: '现场验机核对实机' },
+              { step: '06', title: '确认成交', text: '机型差异二次确认' },
+              { step: '07', title: '按需入库', text: '立即或详情后补入库' }
+            ]
           }
         ]
       },
@@ -1697,8 +1704,29 @@ export const CASE_RECORDS = [
         id: 'order-lifecycle',
         number: '02',
         title: '订单全生命周期设计',
-        description: '统一订单详情骨架，按五种状态动态切换信息与操作。',
+        description: '一套统一订单详情骨架，按五种状态动态切换关键区域。',
         blocks: [
+          {
+            type: 'cards',
+            columns: 3,
+            items: [
+              {
+                tag: '动态区域 01',
+                title: '状态头部与倒计时',
+                text: '五态 3D 插画 + 接单/拨号倒计时，超时转红标提醒。'
+              },
+              {
+                tag: '动态区域 02',
+                title: '客户信息脱敏与解锁',
+                text: '接单前隐藏手机号与地址，结算后解锁拨号与导航。'
+              },
+              {
+                tag: '动态区域 03',
+                title: '底部主操作随状态切换',
+                text: '0元接单 → 打电话 → 确认回收 → 去入库 / 查看记录。'
+              }
+            ]
+          },
           {
             type: 'image',
             mediaId: 'order-lifecycle-5states'
@@ -1713,27 +1741,21 @@ export const CASE_RECORDS = [
         id: 'business-optimization',
         number: '03',
         title: '从交互设计到业务优化',
-        description: '围绕上门回收现场痛点，主动提出并落地两项业务决策。',
+        description: '针对上门回收真实痛点，主动提出并落地两项业务级决策。',
         blocks: [
           {
-            type: 'cards',
-            columns: 2,
-            items: [
-              {
-                tag: '01 · 成交与入库解耦',
-                title: '支持立即入库或订单详情后补',
-                text: '「将成交与入库解耦，减少上门回收场景下的现场操作负担。」'
-              },
-              {
-                tag: '02 · 实际回收机型差异核对',
-                title: '重选实收机型并触发差异二次确认',
-                text: '「补齐实际机型核对与差异确认，保留原始交易信息及真实回收记录。」'
-              }
-            ]
+            type: 'summary',
+            label: '优化 01 · 成交与入库解耦',
+            text: '「将成交与入库解耦，减少上门回收场景下的现场操作负担。」'
           },
           {
             type: 'image',
             mediaId: 'decouple-stocking'
+          },
+          {
+            type: 'summary',
+            label: '优化 02 · 实际回收机型差异核对',
+            text: '「补齐实际机型核对与差异确认，保留原始交易信息及真实回收记录。」'
           },
           {
             type: 'image',
