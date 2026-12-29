@@ -31,9 +31,9 @@ export const CASE_RECORDS = [
     detailReady: true,
     publicPermission: '已公开',
     heroMetrics: [
-      { value: '2,000+', label: '原有企业客户', note: '产品既有存量企业客户规模（非本次改版新增）' },
-      { value: '1 周', label: '设计基线及核心范本交付', note: '独立完成核心页范本与视觉基线规范' },
-      { value: '研发复用', label: '统一视觉基线落地', note: '其余存量页面交由研发按基线统一复用' }
+      { value: '2,000+', label: '原有企业客户', note: '既有存量规模（非改版新增）' },
+      { value: '1 周', label: '基线与范本交付', note: '独立输出视觉基线与核心页' },
+      { value: '研发复用', label: '统一基线落地', note: '存量页面由研发按基线复用' }
     ],
     palette: ['#dce8f6', '#f0f5fb', '#cbdcf0'],
     ambient: '#7fa4d8',
@@ -127,22 +127,6 @@ export const CASE_RECORDS = [
         description: '拖动滑块，对比顶栏降噪与指标层级变化。',
         blocks: [
           {
-            type: 'cards',
-            columns: 2,
-            items: [
-              {
-                tag: '导航降噪',
-                title: '浅色顶栏 + 胶囊激活态',
-                text: '去深蓝压迫感，视觉重心回归数据，独立质检与维修入口。'
-              },
-              {
-                tag: '指标重构',
-                title: '15 项快捷入口 + 环比趋势卡',
-                text: '统一入口图标，销售指标升级为加粗数值与环比趋势。'
-              }
-            ]
-          },
-          {
             type: 'compare',
             mediaId: 'compare-home'
           },
@@ -156,64 +140,27 @@ export const CASE_RECORDS = [
       {
         id: 'data-viz',
         number: '03',
-        title: '库存看板：从平铺数字到双环分布',
-        description: '双环分布与语义预警，积压风险一眼定位。',
+        title: '库存看板：双环分布与预警',
+        description: '在库/在途双环分布与三类语义预警（演示测试数据）。',
         blocks: [
-          {
-            type: 'cards',
-            columns: 2,
-            items: [
-              {
-                tag: '占比分布',
-                title: '在库 / 在途蓝橙双环',
-                text: '顶部总览成本，下方双环与明细呈现库存结构。'
-              },
-              {
-                tag: '风险前置',
-                title: '三类语义预警卡',
-                text: '按风险等级分色提示，点击直达处理列表。'
-              }
-            ]
-          },
           {
             type: 'image',
             mediaId: 'workbench-charts',
             hideCaption: true
-          },
-          {
-            type: 'summary',
-            label: '测试数据说明',
-            text: '看板界面中的数值与百分比均为设计稿脱敏演示测试数据，仅用于展示信息层级与双环分布结构，不代表真实经营成果。'
           }
         ]
       },
       {
         id: 'inventory-table',
         number: '04',
-        title: '库存列表：筛选展开与收起交互',
-        description: '兼顾检索与大屏核对，支持一键折叠筛选。',
+        title: '库存列表：筛选展开与收起',
+        description: '兼顾多条件检索与大屏核对，支持一键折叠筛选。',
         blocks: [
-          {
-            type: 'cards',
-            columns: 2,
-            items: [
-              {
-                tag: '高频检索',
-                title: '暖橙突出「串号极速查」',
-                text: '在 12 项筛选中强化高频串号入口，减少搜寻。'
-              },
-              {
-                tag: '大屏核对',
-                title: '固定汇总带 + 一键折叠筛选',
-                text: '汇总指标常驻，收起筛选后首屏行数近翻倍。'
-              }
-            ]
-          },
           {
             type: 'metrics',
             items: [
-              { value: '7 行', label: '展开筛选 · 首屏可视行数', note: '同时呈现 12 项完整高级检索条件与「串号极速查」' },
-              { value: '13 行', label: '收起筛选 · 首屏可视行数', note: '一键折叠筛选区并保留顶部汇总带，首屏数据行近乎翻倍' }
+              { value: '7 行', label: '展开筛选 · 首屏可视', note: '12 项检索条件 + 串号极速查' },
+              { value: '13 行', label: '收起筛选 · 首屏可视', note: '保留汇总带，首屏行数近翻倍' }
             ]
           },
           {
@@ -409,19 +356,19 @@ export const CASE_RECORDS = [
             columns: 3,
             items: [
               {
-                tag: '01 / 样式分散',
-                title: '多模块长期迭代难统一',
-                text: 'PC Web 中后台跨 14 个业务模块持续演进，色值、圆角、表头与间距易产生漂移。'
+                tag: '01 / 痛点',
+                title: '多模块样式难统一',
+                text: '14 个中后台模块长期迭代，色值与间距易漂移。'
               },
               {
-                tag: '02 / 执行成本高',
-                title: '静态规范依赖人工理解',
-                text: '传统 Figma 文档停留在查阅层，研发落地时仍需反复对照、口头沟通。'
+                tag: '02 / 瓶颈',
+                title: '静态文档依赖人工',
+                text: '传统 Figma 规范停留在查阅层，落地成本高。'
               },
               {
-                tag: '03 / AI 易偏离',
-                title: '生成页面脱离已有体系',
-                text: '缺少结构化上下文与约束时，AI 产出的页面容易混入默认色与非标布局。'
+                tag: '03 / 问题',
+                title: 'AI 生成易偏离体系',
+                text: '缺少结构化约束时，AI 易混入默认色与非标布局。'
               }
             ]
           }
@@ -484,28 +431,14 @@ export const CASE_RECORDS = [
             type: 'evidence',
             items: [
               {
-                title: '真实源文件目录结构（V2.2.0）',
+                title: '真实源文件结构（V2.2.0 · 仅 PC Web 中后台）',
                 tag: 'SKILL ARCHITECTURE',
                 code: `wanji-design-baseline/
-├── SKILL.md                  # 适用边界、30 秒事实表、三条硬约束与三大工作流
-├── references/               # IA 路由、8 类页面蓝图、10 类业务组件、11 项验收清单
-├── assets/
-│   ├── examples/             # 页面规格示例（含需求管理 14 页逐页规格）
-│   ├── templates/            # 1440 标准壳层与通用状态页 HTML 模板
-│   └── illustrations/        # 5 套统一状态页插图资产
-├── scripts/
-│   ├── check_baseline.py     # 颜色 / AntD 默认色 / 圆角 / 字号机检脚本
-│   └── read_figma_dump.py    # 读取 Figma 导出快照提取骨架与组件清单
-└── CHANGELOG.md              # V1.0 → V2.2.0 真实版本演进记录`
-              },
-              {
-                title: '核心规范边界与口径摘要',
-                tag: 'FACTUAL SCOPE',
-                code: `• 适用范围：仅面向 PC Web 中后台，不覆盖移动端 / 小程序 / 品牌 VI
-• 技术对齐：Ant Design 4 设计母体（Figma）+ Ant Design 5 实现主题
-• 路由实测：14 个业务模块、366 个菜单路由（107 已建 / 244 占位 / 15 待确认）
-• 组件覆盖：25 个核心组件、36 类常用组件、10 类高频业务组件规格
-• 页面起稿：已建页面按真实字段出规格，待建占位页按 8 类标准蓝图起稿`
+├── SKILL.md                  # 适用边界、事实表、硬约束与工作流
+├── references/               # 14 模块 366 路由 IA · 8 类蓝图 · 10 类业务组件 · 11 项验收
+├── assets/                   # examples（含需求管理 14 页）/ templates / 5 套状态插图
+├── scripts/                  # check_baseline.py（机检）/ read_figma_dump.py
+└── CHANGELOG.md              # V1.0 → V2.2.0 演进记录`
               }
             ]
           }
@@ -515,33 +448,12 @@ export const CASE_RECORDS = [
         id: 'rd-application',
         number: '04',
         title: '研发应用',
-        description: '以需求管理模块为例，串联设计规范、Skill 规则、页面规格与脱敏业务界面的对应关系。',
+        description: '主题复用、标准页型起稿与培训交付（以需求管理为例）。',
         blocks: [
           {
             type: 'image',
             mediaId: 'req-case-chain',
             hideCaption: true
-          },
-          {
-            type: 'cards',
-            columns: 3,
-            items: [
-              {
-                tag: '01 / 主题复用',
-                title: '主题配置直接复用',
-                text: '提供 CSS 变量与 AntD 5 theme token 配置，研发直接接入，减少硬编码色值。'
-              },
-              {
-                tag: '02 / 标准起稿',
-                title: '基于标准页型实现',
-                text: '已建模块对齐页面规格示例，待建页面按 8 类蓝图与 10 类业务组件规范落地。'
-              },
-              {
-                tag: '03 / 交付培训',
-                title: '打包交付与研发培训',
-                text: '面向研发团队打包交付规范包并开展使用培训，拉齐设计与前端调用方式。'
-              }
-            ]
           }
         ]
       },
@@ -549,7 +461,7 @@ export const CASE_RECORDS = [
         id: 'review-and-iteration',
         number: '05',
         title: '验收与迭代',
-        description: '机检脚本辅助初筛，11 项人工硬检查最终把关；真实页面问题同步反哺 Skill 与 Figma 组件库。',
+        description: '机检初筛 + 11 项人工硬检查，问题同步反哺 Skill 与组件库。',
         blocks: [
           {
             type: 'image',
@@ -562,33 +474,12 @@ export const CASE_RECORDS = [
         id: 'outcomes',
         number: '06',
         title: '应用成果',
-        description: '已落地内部经营管理平台、监管平台等多个 PC Web 中后台系统。',
+        description: '已落地内部经营管理平台、监管平台等多个系统，规范组件使用率 85%。',
         blocks: [
           {
             type: 'image',
             mediaId: 'shell-overview',
             hideCaption: true
-          },
-          {
-            type: 'cards',
-            columns: 3,
-            items: [
-              {
-                tag: '01 / 组件复用',
-                title: '85% 规范组件使用率',
-                text: '真实业务页面对规范组件的实际使用率达到 85%，非 AI 生成准确率或效率提升比例。'
-              },
-              {
-                tag: '02 / 研发落地',
-                title: '研发复用统一设计基线',
-                text: '已在内部经营管理平台、监管平台等多个中后台系统中复用统一主题与页面骨架。'
-              },
-              {
-                tag: '03 / 持续演进',
-                title: '设计规范持续维护',
-                text: '依托 V2.2.0 版本与变更记录持续同步新业务场景，保持 Figma 与 Skill 口径一致。'
-              }
-            ]
           }
         ]
       }
@@ -756,18 +647,18 @@ export const CASE_RECORDS = [
             "items": [
               {
                 "tag": "独立负责 · 产品与交互",
-                "title": "4 大员工管理核心模块",
-                "text": "独立梳理业务规则并完成排班、考勤、门店 SOP（移动端）与员工待办的产品方案与交互设计。"
+                "title": "4 大员工管理模块",
+                "text": "排班、考勤、门店 SOP、员工待办。"
               },
               {
                 "tag": "跨端协作",
-                "title": "配合完成 PC 总部端 SOP",
-                "text": "协同同事对齐总部下发规则与门店执行口径，保证双端状态与验收凭证一致。"
+                "title": "配合 PC 总部端 SOP",
+                "text": "对齐总部规则配置与门店执行凭证。"
               },
               {
                 "tag": "0→1 UI 与设计系统",
-                "title": "组件库及配套业务界面",
-                "text": "从 0 到 1 建立全 App 设计系统，并完成客流、库存、销售与经营看板的 UI 交付。"
+                "title": "组件库与配套界面",
+                "text": "全 App 设计系统及客流/库存/销售 UI。"
               }
             ]
           }
@@ -915,19 +806,19 @@ export const CASE_RECORDS = [
             "columns": 3,
             "items": [
               {
-                "tag": "独立负责模块",
-                "title": "4 大模块完整上线",
-                "text": "排班、考勤、门店 SOP（移动端）与员工待办均从业务梳理推进至上线落地。"
+                "tag": "独立负责",
+                "title": "4 大模块上线",
+                "text": "排班、考勤、门店 SOP 与待办完整落地。"
               },
               {
                 "tag": "跨端协同",
                 "title": "总部与门店闭环",
-                "text": "配合同事完成 PC 总部端 SOP，打通规则配置、员工执行与凭证核验。"
+                "text": "配合完成 PC 总部端 SOP 与执行追溯。"
               },
               {
                 "tag": "落地范围",
-                "title": "覆盖 7 家连锁门店",
-                "text": "已投入 7 家连锁门店日常运营使用，全 App 设计系统沉淀为研发复用基线。"
+                "title": "覆盖 7 家门店",
+                "text": "已投入 7 家连锁门店日常运营使用。"
               }
             ]
           }
@@ -1055,26 +946,26 @@ export const CASE_RECORDS = [
         id: 'business-background',
         number: '01',
         title: '业务背景',
-        description: '前期无专职产品经理，通过门店实地观察与 UI 流程稿推动 PC 经营后台从 0 到 1 落地。',
+        description: '前期无专职 PM，门店观察后以 UI 流程稿推动 0→1 落地。',
         blocks: [
           {
             type: 'cards',
             columns: 3,
             items: [
               {
-                tag: '01 / 与老板协作',
+                tag: '与老板协作',
                 title: '需求共梳与门店观察',
-                text: '共同梳理餐饮商家经营链路，实地观察门店点餐、备料、建品与盘点习惯。'
+                text: '共梳经营链路，实地观察门店日常操作。'
               },
               {
-                tag: '02 / 本人主导',
-                title: '用 UI 流程稿定义方案',
-                text: '主导工作台、数据中心、商品与耗材 BOM、进销存的交互架构与高保真设计，直接对接研发。'
+                tag: '本人主导',
+                title: 'UI 流程稿定义方案',
+                text: '主导工作台、数据、商品 BOM 与进销存设计。'
               },
               {
-                tag: '03 / 团队协作',
-                title: '设计基线与团队交付',
-                text: '后期作为 UI 设计主管制定统一组件基线，带领两名设计师分担子页面执行与走查验收。'
+                tag: '团队协作',
+                title: '基线制定与带队交付',
+                text: '后期带两名设计师完成子页执行与走查。'
               }
             ]
           }
@@ -1184,26 +1075,26 @@ export const CASE_RECORDS = [
         id: 'delivery-and-review',
         number: '06',
         title: '项目交付与复盘',
-        description: '清晰区分历史上线方案与后续复盘改版，PC 后台与移动端双端小程序保持独立协同。',
+        description: '区分历史上线与复盘改版，与双端小程序保持独立协同。',
         blocks: [
           {
             type: 'cards',
             columns: 3,
             items: [
               {
-                tag: '历史上线范围',
-                title: '核心经营后台正式上线',
-                text: '商品管理、数据基础看板、桌台与进销存核心流程已随产品上线，服务 20+ 商家与 20–25 家门店。'
+                tag: '历史上线',
+                title: '核心经营后台上线',
+                text: '服务 20+ 商家、20–25 家门店日常运营。'
               },
               {
-                tag: '后续复盘方案',
-                title: '工作台与数据视觉重构',
-                text: '针对早期色块噪点、深层操作与双单位换算痛点输出改版方案，本页中数据中心对比与工作台优化包含复盘沉淀。'
+                tag: '复盘优化',
+                title: '工作台与数据重构',
+                text: '数据对比与工作台升级含后续复盘沉淀。'
               },
               {
-                tag: '关联独立案例',
-                title: '协同银收客双端小程序',
-                text: 'PC ERP 负责后台规则与进销存配置，门店执行与扫码点餐由独立的「银收客 · 餐饮双端小程序」案例承接。'
+                tag: '独立协同',
+                title: '配合银收客小程序',
+                text: 'PC 管规则与进销存，小程序管一线执行。'
               }
             ]
           },
