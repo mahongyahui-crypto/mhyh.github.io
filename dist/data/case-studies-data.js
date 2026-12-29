@@ -2225,9 +2225,9 @@ export const CASE_RECORDS = [
     background: '日常同时使用 Gemini、Antigravity、Codex、ChatGPT 与 Figma AI，重复传指令、进度黑盒、验收无标准与返工断层。',
     archiveRole: '个人项目 · 产品设计 / UI·UX / AI 协作开发 · 2026.12',
     contribution: '独立提出产品构想、八条工单流转规则、交叉验收与同单返工折叠机制，由 AI 辅助实现并在真实任务中持续迭代。',
-    thumbnail: 'assets/cases/ai-ticket-platform/01-group-chat-hero.webp?v=20261229-v66.7',
-    thumbnailAlt: 'AI 协作与任务调度平台群聊主界面（已脱敏）',
-    previewImage: 'assets/cases/ai-ticket-platform/03-task-board-real.webp?v=20261229-v66.7',
+    thumbnail: 'assets/cases/ai-ticket-platform/01-trio-hero.webp?v=20261229-v67.8',
+    thumbnailAlt: 'AI 协作与任务调度平台三模块真实界面：群聊、任务与我的 AI',
+    previewImage: 'assets/cases/ai-ticket-platform/03-task-board-real.webp?v=20261229-v67.8',
     previewImageAlt: 'AI 协作与任务调度平台任务管理与五阶段流转界面（已脱敏）',
     category: 'AI WORKFLOW & ORCHESTRATION',
     type: 'AI WORKFLOW & ORCHESTRATION',
@@ -2239,98 +2239,97 @@ export const CASE_RECORDS = [
     published: true,
     detailReady: true,
     publicPermission: '已公开',
+    heroMetrics: [
+      { value: '1 天', label: '搭建并投入使用', note: '上午搭建可用版本，下午投入真实工作' },
+      { value: '5 阶段', label: '完整调度闭环', note: '派单 → 执行 → 技术验收 → 人工验收 → 完成' },
+      { value: '个人项目', label: '自主定义 · AI 实现', note: '独立定义业务规则与交互，AI 辅助开发' }
+    ],
     palette: ['#ffffff', '#fafafa', '#f0f0ee'],
     ambient: '#888884',
     posterTheme: 'ribbon',
     imageKind: 'wide',
-    heroImage: 'assets/cases/ai-ticket-platform/01-group-chat-hero.webp?v=20261229-v66.7',
-    heroImageAlt: 'AI 协作与任务调度平台真实群聊主界面（已脱敏），展示成员角色分工、执行反馈与任务卡',
-    heroCaption: '真实群聊主界面（已脱敏）：在一个入口完成派单、AI 执行反馈、任务卡沉淀与验收状态同步。',
+    heroImage: 'assets/cases/ai-ticket-platform/01-trio-hero.webp?v=20261229-v67.8',
+    heroImageAlt: 'AI 协作与任务调度平台三模块真实界面（已脱敏）：群聊、任务与我的 AI',
+    heroCaption: '',
     media: [
       {
-        id: 'group-chat-hero',
-        src: 'assets/cases/ai-ticket-platform/01-group-chat-hero.webp?v=20261229-v66.7',
-        alt: 'AI 协作与任务调度平台真实群聊主界面（已脱敏）',
-        caption: '群聊主界面：统一收口指令、AI 执行反馈与任务卡片'
-      },
-      {
-        id: 'initial-idea',
-        src: 'assets/cases/ai-ticket-platform/02-initial-idea.webp?v=20261229-v66.7',
-        alt: '原始对话真实截图：最初提出将电脑里的多个 AI 集合到一个统一入口管理',
-        caption: '真实起点记录：最初提出把电脑里的多个 AI 集合到一个入口，初版却只能复制粘贴指令'
+        id: 'trio-hero',
+        src: 'assets/cases/ai-ticket-platform/01-trio-hero.webp?v=20261229-v67.8',
+        alt: 'AI 协作与任务调度平台三模块真实界面：群聊、任务与我的 AI',
+        caption: ''
       },
       {
         id: 'task-board',
-        src: 'assets/cases/ai-ticket-platform/03-task-board-real.webp?v=20261229-v66.7',
+        src: 'assets/cases/ai-ticket-platform/03-task-board-real.webp?v=20261229-v67.8',
         alt: '真实任务管理界面（已脱敏），展示五阶段工单统计、执行人、可验证子任务与返工历史',
-        caption: '任务：集中追踪五阶段进度、执行人、可验证子任务与返工历史'
+        caption: ''
       },
       {
         id: 'my-ai-config',
-        src: 'assets/cases/ai-ticket-platform/04-my-ai-config-real.webp?v=20261229-v66.7',
+        src: 'assets/cases/ai-ticket-platform/04-my-ai-config-real.webp?v=20261229-v67.8',
         alt: '真实我的 AI 配置界面（已脱敏），展示成员角色分工与在手任务数',
-        caption: '我的 AI：按日常使用定义成员与职责，角色分工可随任务灵活调整'
+        caption: ''
+      },
+      {
+        id: 'five-stage-flow',
+        src: 'assets/cases/ai-ticket-platform/05-five-stage-flow.webp?v=20261229-v67.8',
+        alt: '五阶段任务流转与原工单返工回路图：派单、执行、技术验收、人工验收、完成',
+        caption: ''
       },
       {
         id: 'rework-real',
-        src: 'assets/cases/ai-ticket-platform/05-rework-real.webp?v=20261229-v66.7',
-        alt: '真实多轮返工工单截图：一键代理宣传策划 Figma 修改在同一工单内沉淀六轮返工与重开记录',
-        caption: '真实多轮返工记录（一键代理宣传策划 Figma 修改）：6 轮返工与重开全部保留在同一单内'
+        src: 'assets/cases/ai-ticket-platform/05-rework-real.webp?v=20261229-v67.8',
+        alt: '真实多轮返工工单截图：同一工单内沉淀六轮返工与重开记录',
+        caption: ''
       },
       {
         id: 'evidence-eight-rules',
-        src: 'assets/cases/ai-ticket-platform/06-evidence-eight-rules.webp?v=20261229-v66.7',
-        alt: '原始对话真实截图：雅卉独立提出固定五阶段主流程与八条工单流转规则',
-        caption: '过程证据 01：独立提出固定五阶段与八条工单流转规则（核心产品定义）'
-      },
-      {
-        id: 'evidence-reject-copy',
-        src: 'assets/cases/ai-ticket-platform/07-evidence-reject-copy.webp?v=20261229-v66.7',
-        alt: '原始对话真实截图：否决仅复制指令的初版方案，提出直接操控已有 AI 工具',
-        caption: '过程证据 02：否决仅复制粘贴的初版方案，提出借助电脑控制实际调度'
+        src: 'assets/cases/ai-ticket-platform/06-evidence-eight-rules.webp?v=20261229-v67.8',
+        alt: '原始对话真实截图：独立提出固定五阶段主流程与八条工单流转规则',
+        caption: ''
       },
       {
         id: 'evidence-same-ticket',
-        src: 'assets/cases/ai-ticket-platform/08-evidence-same-ticket.webp?v=20261229-v66.7',
+        src: 'assets/cases/ai-ticket-platform/08-evidence-same-ticket.webp?v=20261229-v67.8',
         alt: '原始对话真实截图：提出同一问题合并回原工单处理并按轮次编号记录',
-        caption: '过程证据 03：确立同一问题回原工单修改，不拆新单并保留每轮编号'
-      },
-      {
-        id: 'evidence-history-structure',
-        src: 'assets/cases/ai-ticket-platform/09-evidence-history-structure.webp?v=20261229-v66.7',
-        alt: '原始对话真实截图：定义返工记录结构，每轮清晰呈现原因、状态与流转环节',
-        caption: '过程证据 04：定义单行返工记录结构，明确每轮原因、状态与流转节点'
-      },
-      {
-        id: 'evidence-rework-collapse',
-        src: 'assets/cases/ai-ticket-platform/10-evidence-rework-collapse.webp?v=20261229-v66.7',
-        alt: '原始对话真实截图：提出历史记录默认折叠、按需展开机制',
-        caption: '过程证据 05：补充历史记录默认收起机制，兼顾完整留痕与阅读清爽'
+        caption: ''
       },
       {
         id: 'auth-limitation',
-        src: 'assets/cases/ai-ticket-platform/11-auth-limitation-real.webp?v=20261229-v66.7',
+        src: 'assets/cases/ai-ticket-platform/11-auth-limitation-real.webp?v=20261229-v67.8',
         alt: '已脱敏真实授权与任务界面，左侧显示高频 Computer control 电脑控制批准记录',
-        caption: '现实约束记录（已脱敏）：依赖电脑控制带来高频授权弹窗，中断后仍需手动恢复'
+        caption: ''
       }
     ],
     sections: [
       {
         id: 'why',
         number: '01',
-        title: '为什么做：一个入口，管理多个 AI',
+        title: '项目背景',
         description: '电脑里有 Gemini、Codex、ChatGPT、Antigravity，各干各的，协作靠复制粘贴。',
         blocks: [
           {
-            type: 'image',
-            mediaId: 'initial-idea'
+            type: 'cards',
+            columns: 2,
+            items: [
+              {
+                tag: '真实痛点',
+                title: '多 AI 工具并行，协作全靠人工搬运',
+                text: '反复复制需求与反馈、进度不透明、AI 宣布完成不等于做对、多轮修改散落在不同对话里难以追溯。'
+              },
+              {
+                tag: '产品定位',
+                title: '不是多一个 AI，而是管好已有 AI',
+                text: '通过一个统一调度入口，把派单、执行、交叉验收与返工收敛在同一套可追踪的工作闭环里。'
+              }
+            ]
           }
         ]
       },
       {
         id: 'architecture',
         number: '02',
-        title: '产品架构：沟通、任务与角色',
+        title: '产品架构',
         description: '群聊收口指令，任务管进度历史，我的 AI 配成员职责。',
         blocks: [
           {
@@ -2342,32 +2341,26 @@ export const CASE_RECORDS = [
       {
         id: 'decisions',
         number: '03',
-        title: '核心设计：让 AI 交付变得可控',
-        description: '方案与取舍合一，聚焦本人独立定义的四项交付机制。',
+        title: '任务调度机制',
+        description: '固定五阶段主流程 + 交叉验收 + 同工单返工留痕。',
         blocks: [
+          {
+            type: 'image',
+            mediaId: 'five-stage-flow'
+          },
           {
             type: 'cards',
             columns: 2,
             items: [
               {
-                tag: '01 五阶段流转',
-                title: '固定五阶段，细化「进行中」',
-                text: '派单 → 执行 → 技术验收 → 人工验收 → 完成；明确卡点与责任人，返工退回执行而不无限拉长主流程。'
-              },
-              {
-                tag: '02 执行验收分离',
+                tag: '01 执行验收分离',
                 title: 'AI 做完不等于做对',
                 text: '由另一 AI 独立做技术检查，设计类默认停人工确认；简单低风险改动可按配置免人工验收，仍须过技术检查。'
               },
               {
-                tag: '03 同工单返工追溯',
-                title: '原单合并留痕，历史默认折叠',
-                text: '同一问题继续在原单内处理，每轮记录原因、要求与验收结论；已完成任务允许重开，历史按需展开不干扰阅读。'
-              },
-              {
-                tag: '04 真实进度与异常',
-                title: '不虚构百分比，五类异常分治',
-                text: '按可验证子任务算进度，算不出只显示「执行中」；离线、额度耗尽、等待授权、失败、超时各自独立呈现。'
+                tag: '02 真实进度与五类异常',
+                title: '不虚构百分比，原单返工可追溯',
+                text: '按可验证子任务算进度，算不出只显示「执行中」；离线、额度耗尽、等待授权、失败、超时独立呈现，历史记录默认折叠。'
               }
             ]
           },
@@ -2380,8 +2373,8 @@ export const CASE_RECORDS = [
       {
         id: 'process',
         number: '04',
-        title: '设计过程：从想法到可用产品',
-        description: '跳过传统 PRD，由本人提出规则并在真实任务中迭代收敛。',
+        title: '设计演进',
+        description: '跳过传统 PRD，在真实任务中迭代收敛核心规则（仅保留 2 张关键决策记录）。',
         blocks: [
           {
             type: 'flow',
@@ -2389,39 +2382,31 @@ export const CASE_RECORDS = [
               {
                 step: '01',
                 title: '否定复制指令初版',
-                text: '否决仅能生成指令手动复制的初版方案，提出借助电脑控制直接调度已有 AI 工具。'
+                text: '否决仅生成指令手动复制的初版，提出借助电脑控制直接调度已有 AI。'
               },
               {
                 step: '02',
                 title: '独立提出八条规则',
-                text: '一次性定义固定五阶段、交叉验收、人工确认、可验证子任务进度、五类异常与任务重开规则。'
+                text: '一次性定义固定五阶段、交叉验收、人工确认、真实子任务进度与五类异常。'
               },
               {
                 step: '03',
-                title: '完善返工记录折叠',
-                text: '将多次修改收敛在同一工单内按轮次留痕，并补充历史默认收起机制保持视图简洁。'
+                title: '确立同单返工与折叠',
+                text: '同一问题回原工单按轮次留痕，历史记录默认折叠、按需展开。'
               }
             ]
           },
           {
-            type: 'image',
-            mediaId: 'evidence-eight-rules'
-          },
-          {
             type: 'gallery',
-            mediaIds: ['evidence-reject-copy', 'evidence-same-ticket']
-          },
-          {
-            type: 'gallery',
-            mediaIds: ['evidence-history-structure', 'evidence-rework-collapse']
+            mediaIds: ['evidence-eight-rules', 'evidence-same-ticket']
           }
         ]
       },
       {
         id: 'outcomes',
         number: '05',
-        title: '实际成果：当天搭建，当天使用',
-        description: '上午搭出可用版本、下午投入个人工作，不虚构效率数据。',
+        title: '实际应用',
+        description: '上午搭建可用版本，下午投入个人实际工作，不虚构效率数据。',
         blocks: [
           {
             type: 'cards',
@@ -2444,8 +2429,8 @@ export const CASE_RECORDS = [
       {
         id: 'reflection',
         number: '06',
-        title: '项目复盘：自动化不等于失去控制',
-        description: '优先服务个人效率，严格区分已实现能力与后续方向。',
+        title: '复盘与局限',
+        description: '自动化不等于失去控制，严格区分当前局限与后续规划。',
         blocks: [
           {
             type: 'image',
@@ -2458,7 +2443,7 @@ export const CASE_RECORDS = [
               {
                 tag: '当前限制（已确认）',
                 title: '频繁授权 · 手动恢复 · 意图误判',
-                text: '1）依赖电脑控制需频繁批准授权；2）任务中断后仍需手动恢复（曾尝试自动恢复但尚未完全实现）；3）首屏群聊可见「@Codex 卡在哪里了？」会被误判为新工单。'
+                text: '1）依赖电脑控制需频繁批准授权；2）任务中断后仍需手动恢复（曾尝试自动恢复但尚未完全实现）；3）群聊输入「@Codex 卡在哪里了？」会被误判为新工单。'
               },
               {
                 tag: '后续方向（未实现，规划中）',
