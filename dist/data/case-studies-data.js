@@ -1280,7 +1280,7 @@ export const CASE_RECORDS = [
       },
       {
         id: '03-bom-focus',
-        src: 'assets/cases/yinshouke-miniprogram/03-bom-focus.webp?v=20261229-v69.1',
+        src: 'assets/cases/yinshouke-miniprogram/03-bom-focus.webp?v=20261229-v69.2',
         alt: '商品与耗材 BOM 关系图、商品管理与编辑界面及关键配置区域局部放大',
         caption: ''
       },
@@ -1342,6 +1342,15 @@ export const CASE_RECORDS = [
         title: '商品与耗材管理',
         description: '多规格商品与商品级/规格级耗材 BOM 绑定，联动耗材库存与商品可售状态。',
         blocks: [
+          {
+            type: 'flow',
+            steps: [
+              { step: '01', title: '商品模型', text: '单规格 / 多规格 / 称重 / 套餐' },
+              { step: '02', title: '商品级 / 规格级', text: '按商品或按规格分别配置' },
+              { step: '03', title: '耗材 BOM 绑定', text: '关联对应耗材与消耗配比' },
+              { step: '04', title: '库存与可售状态', text: '联动耗材库存与售罄/下架' }
+            ]
+          },
           {
             type: 'image',
             mediaId: '03-bom-focus'
