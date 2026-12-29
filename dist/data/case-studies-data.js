@@ -1629,7 +1629,7 @@ export const CASE_RECORDS = [
       },
       {
         id: 'order-lifecycle-5states',
-        src: 'assets/cases/recycling-order-app/03-order-lifecycle-5states.webp?v=20261229-v67.7',
+        src: 'assets/cases/recycling-order-app/03-order-lifecycle-5states.webp?v=20261229-v68.1',
         alt: '同一订单详情页骨架在待接单、待联系、待上门、已成交、已取消五种状态下的横向对照',
         caption: ''
       },

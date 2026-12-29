@@ -1,4 +1,4 @@
-import { CASE_RECORDS } from './case-studies-data.js?v=20261229-v68.0';
+import { CASE_RECORDS } from './case-studies-data.js?v=20261229-v68.1';
 
 export const DETAIL_PROJECTS = [...CASE_RECORDS].sort((a, b) => a.order - b.order || a.slug.localeCompare(b.slug));
 export const FEATURED_PROJECT_BY_SLUG = new Map(DETAIL_PROJECTS.map((project) => [project.slug, project]));
