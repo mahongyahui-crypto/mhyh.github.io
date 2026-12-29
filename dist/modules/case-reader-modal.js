@@ -105,6 +105,9 @@ export function openCaseReader(projectIdOrSlug, options = {}) {
     } else if (window.location.hash !== nextHash) {
       window.history.replaceState({ caseReader: project.id }, '', `?case=${slug}${nextHash}`);
     }
+  } else if (options.syncHash) {
+    const slug = encodeURIComponent(project.slug || project.id);
+    window.history.replaceState({ caseReader: project.id }, '', `?case=${slug}#case/${slug}`);
   }
 
   requestAnimationFrame(() => {
@@ -141,11 +144,16 @@ export function closeCaseReader(options = {}) {
   lastFocused = null;
 }
 
-// Auto-open if user lands directly on a #case/<slug> or #case=<slug> hash link on homepage
+// Auto-open if user lands directly on #case/<slug>, #case=<slug>, or query-only ?case=<slug> on homepage
 if (typeof window !== 'undefined' && !document.body?.classList?.contains('project-route-page')) {
   const initialMatch = window.location.hash.match(/^#case[\/=]([^/?#]+)/);
   if (initialMatch) {
     requestAnimationFrame(() => openCaseReader(decodeURIComponent(initialMatch[1]), { fromHistory: true }));
+  } else if (!window.location.hash) {
+    const querySlug = new URLSearchParams(window.location.search).get('case')?.trim();
+    if (querySlug) {
+      requestAnimationFrame(() => openCaseReader(querySlug, { fromHistory: true, syncHash: true }));
+    }
   }
 }
 
