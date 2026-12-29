@@ -525,7 +525,7 @@ async function ask(question){
   input.readOnly=true;
   $('aiSend').disabled=true;
   updateInput();
-  status.textContent='正在查阅作品集…';
+  status.textContent='正在 AI 分析回答…';
   setAvatarState('thinking');
   draw();
   try{
