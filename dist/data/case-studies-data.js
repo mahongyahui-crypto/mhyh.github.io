@@ -18,7 +18,7 @@ export const CASE_RECORDS = [
     contribution: '重构首页工作台、双环库存看板与可折叠筛选列表，并设计老客户平滑切换引导方案交由研发复用落地。',
     thumbnail: 'assets/cases/wanji-erp/workbench-charts-v2.webp?v=20261229-v68.3',
     thumbnailAlt: '企业级 ERP 库存双环数据看板缩略图',
-    previewImage: 'assets/cases/wanji-erp/compare-after.webp?v=20261216-v59.88',
+    previewImage: 'assets/cases/wanji-erp/compare-after.webp?v=20261230-v72.7',
     previewImageAlt: '企业级 ERP 视觉升级后的核心工作台界面',
     category: 'ENTERPRISE ERP',
     type: 'ENTERPRISE ERP',
@@ -39,19 +39,19 @@ export const CASE_RECORDS = [
     ambient: '#7fa4d8',
     posterTheme: 'ribbon',
     imageKind: 'wide',
-    heroImage: 'assets/cases/wanji-erp/cover.webp?v=20261216-v59.88',
+    heroImage: 'assets/cases/wanji-erp/cover.webp?v=20261230-v72.7',
     heroImageAlt: '企业级 ERP 系统改版后的工作台首页',
     heroCaption: '',
     poster: {
-      src: 'assets/cases/wanji-erp/poster-float.webp?v=20261230-v71.6',
+      src: 'assets/cases/wanji-erp/poster-float.webp?v=20261230-v72.7',
       alt: '企业级 ERP 视觉升级工作台与库存数据看板'
     },
     posterMode: 'float',
     media: [
       {
         id: 'compare-home',
-        beforeImage: 'assets/cases/wanji-erp/compare-before.webp?v=20261216-v59.88',
-        afterImage: 'assets/cases/wanji-erp/compare-after.webp?v=20261216-v59.88',
+        beforeImage: 'assets/cases/wanji-erp/compare-before.webp?v=20261230-v72.7',
+        afterImage: 'assets/cases/wanji-erp/compare-after.webp?v=20261230-v72.7',
         caption: ''
       },
       {
@@ -68,25 +68,25 @@ export const CASE_RECORDS = [
       },
       {
         id: 'inventory-expanded',
-        src: 'assets/cases/wanji-erp/inventory-expanded.webp?v=20261216-v59.88',
+        src: 'assets/cases/wanji-erp/inventory-expanded.webp?v=20261230-v72.7',
         alt: '库存列表展开多条件筛选状态',
         caption: ''
       },
       {
         id: 'inventory-collapsed',
-        src: 'assets/cases/wanji-erp/inventory-collapsed.webp?v=20261216-v59.88',
+        src: 'assets/cases/wanji-erp/inventory-collapsed.webp?v=20261230-v72.7',
         alt: '库存列表收起筛选后的大表格浏览状态',
         caption: ''
       },
       {
         id: 'upgrade-modal',
-        src: 'assets/cases/wanji-erp/upgrade-modal.webp?v=20261216-v59.88',
+        src: 'assets/cases/wanji-erp/upgrade-modal.webp?v=20261230-v72.7',
         alt: '工作台视觉焕新公告弹窗',
         caption: ''
       },
       {
         id: 'upgrade-guide',
-        src: 'assets/cases/wanji-erp/upgrade-guide.webp?v=20261216-v59.88',
+        src: 'assets/cases/wanji-erp/upgrade-guide.webp?v=20261230-v72.7',
         alt: '顶部返回旧版渐进式引导气泡',
         caption: ''
       }
@@ -314,7 +314,7 @@ export const CASE_RECORDS = [
     contribution: '独立制定 Figma 设计规范与组件基线，结合线上 14 个模块与 366 个路由实测封装 V2.2.0 可执行 UI Skill，组织研发培训并建立双轨验收与双向迭代闭环，规范组件使用率约 85%。',
     thumbnail: 'assets/cases/wanji-ui-skill/foundation-color-type.webp?v=20261216-v59.67',
     thumbnailAlt: '后台设计系统配色与字号规范缩略图',
-    previewImage: 'assets/cases/wanji-ui-skill/shell-overview.webp?v=20261230-v70.8',
+    previewImage: 'assets/cases/wanji-ui-skill/shell-overview.webp?v=20261230-v72.7',
     previewImageAlt: '后台设计系统落地后的经营概览主界面',
     category: 'DESIGN SYSTEM · AI SKILL',
     type: 'DESIGN SYSTEM · AI SKILL',
@@ -334,12 +334,12 @@ export const CASE_RECORDS = [
     ambient: '#a589cc',
     posterTheme: 'orbit',
     imageKind: 'wide',
-    heroImage: 'assets/cases/wanji-ui-skill/cover.webp?v=20261216-v59.89',
+    heroImage: 'assets/cases/wanji-ui-skill/cover.webp?v=20261230-v72.7',
     heroImageAlt: '企业经营平台设计基线配色与基础规范',
     heroCaption: '',
     explicitMedia: true,
     poster: {
-      src: 'assets/cases/wanji-ui-skill/poster-float.webp?v=20261230-v71.6',
+      src: 'assets/cases/wanji-ui-skill/poster-float.webp?v=20261230-v72.7',
       alt: '企业经营平台设计基线配色与真实后台页面总览'
     },
     posterMode: 'float',
@@ -376,7 +376,7 @@ export const CASE_RECORDS = [
       },
       {
         id: 'req-case-chain',
-        src: 'assets/cases/wanji-ui-skill/04-requirements-case-chain.webp?v=20261229-v68.5',
+        src: 'assets/cases/wanji-ui-skill/04-requirements-case-chain.webp?v=20261230-v72.7',
         alt: '以需求管理模块为例：从 Figma 规范、Skill 规则、页面规格到脱敏实际业务界面的对应关系',
         caption: ''
       },
@@ -388,7 +388,7 @@ export const CASE_RECORDS = [
       },
       {
         id: 'shell-overview',
-        src: 'assets/cases/wanji-ui-skill/shell-overview.webp?v=20261230-v70.8',
+        src: 'assets/cases/wanji-ui-skill/shell-overview.webp?v=20261230-v72.7',
         alt: '内部经营管理平台实际落地界面（经营概览，经营数据已脱敏）',
         caption: '内部经营管理平台实际落地界面（图中经营指标与商家信息已做脱敏处理）'
       }
@@ -604,7 +604,7 @@ export const CASE_RECORDS = [
     "contribution": "独立完成排班、考勤、门店 SOP 与员工待办四大模块的产品方案与交互设计，配合同事完成 PC 总部端 SOP，并从 0 到 1 搭建 App 设计系统与其余业务界面 UI。",
     "thumbnail": "assets/cases/wanji-app/sop-cross-device.webp?v=20261216-v59.91",
     "thumbnailAlt": "连锁门店管理 App 双端 SOP 协作界面缩略图",
-    "previewImage": "assets/cases/wanji-app/analytics-showcase.webp?v=20261216-v59.91",
+    "previewImage": "assets/cases/wanji-app/analytics-showcase.webp?v=20261230-v72.7",
     "previewImageAlt": "连锁门店管理 App 经营分析与客流视图",
     "category": "MOBILE PRODUCT",
     "type": "MOBILE PRODUCT",
@@ -623,7 +623,7 @@ export const CASE_RECORDS = [
     "ambient": "#7eb09d",
     "posterTheme": "ribbon",
     "imageKind": "wide",
-    "heroImage": "assets/cases/wanji-app/cover.webp?v=20261216-v59.91",
+    "heroImage": "assets/cases/wanji-app/cover.webp?v=20261230-v72.7",
     "heroImageAlt": "连锁门店管理 App 核心界面：门店运营 SOP、工作台首页与门店业绩看板",
     "heroCaption": "",
     "heroMetrics": [
@@ -645,7 +645,7 @@ export const CASE_RECORDS = [
     ],
     "explicitMedia": true,
     "poster": {
-      "src": "assets/cases/wanji-app/poster-float.webp?v=20261225-v60.34",
+      "src": "assets/cases/wanji-app/poster-float.webp?v=20261230-v72.7",
       "alt": "连锁门店管理 App 核心界面三联展示"
     },
     "posterMode": "float",
@@ -682,7 +682,7 @@ export const CASE_RECORDS = [
       },
       {
         "id": "home-todo-role",
-        "src": "assets/cases/wanji-app/home-todo-role.webp?v=20261216-v59.91",
+        "src": "assets/cases/wanji-app/home-todo-role.webp?v=20261230-v72.7",
         "alt": "员工待办任务列表、执行频次筛选与店长角色权限管理视图",
         "caption": ""
       },
@@ -706,7 +706,7 @@ export const CASE_RECORDS = [
       },
       {
         "id": "analytics-showcase",
-        "src": "assets/cases/wanji-app/analytics-showcase.webp?v=20261216-v59.91",
+        "src": "assets/cases/wanji-app/analytics-showcase.webp?v=20261230-v72.7",
         "alt": "门店业绩目标达成看板、经营总览与店员业绩排行（UI 交付）",
         "caption": ""
       },
@@ -1428,11 +1428,11 @@ export const CASE_RECORDS = [
     ambient: '#cfa972',
     posterTheme: 'ribbon',
     imageKind: 'wide',
-    heroImage: 'assets/cases/wanji-miniprogram/plate-hero.webp?v=20261230-v70.6',
+    heroImage: 'assets/cases/wanji-miniprogram/plate-hero.webp?v=20261230-v72.7',
     heroImageAlt: '门店小程序核心界面总览（开单 · 首页工作台 · 个人中心）',
     heroCaption: '',
     poster: {
-      src: 'assets/cases/wanji-miniprogram/poster-float.webp?v=20261225-v60.34',
+      src: 'assets/cases/wanji-miniprogram/poster-float.webp?v=20261230-v72.7',
       alt: '门店小程序核心界面总览'
     },
     posterMode: 'float',
@@ -1451,19 +1451,19 @@ export const CASE_RECORDS = [
       },
       {
         id: 'peer-guides',
-        src: 'assets/cases/wanji-miniprogram/plate-peer-guides.webp?v=20261223-v60.10',
+        src: 'assets/cases/wanji-miniprogram/plate-peer-guides.webp?v=20261230-v72.7',
         alt: '上游邀请同行与下游一键搬家操作引导海报',
         caption: ''
       },
       {
         id: 'franchise-final',
-        src: 'assets/cases/wanji-miniprogram/plate-franchise-final.webp?v=20261224-v60.20',
+        src: 'assets/cases/wanji-miniprogram/plate-franchise-final.webp?v=20261230-v72.7',
         alt: '加盟落地页最终方向设计：门店实拍首屏、四大赋能实录与留资企微（已脱敏）',
         caption: ''
       },
       {
         id: 'share-posters',
-        src: 'assets/cases/wanji-miniprogram/share-posters-3state.webp?v=20261224-v60.20',
+        src: 'assets/cases/wanji-miniprogram/share-posters-3state.webp?v=20261230-v72.7',
         alt: '晒晒经营三态海报方案（设计探索中）：出货掌柜、货架守门员、静音小掌柜',
         caption: ''
       },
@@ -1487,7 +1487,7 @@ export const CASE_RECORDS = [
       },
       {
         id: 'design-baseline',
-        src: 'assets/cases/wanji-miniprogram/design-baseline.webp?v=20261223-v60.10',
+        src: 'assets/cases/wanji-miniprogram/design-baseline.webp?v=20261230-v72.7',
         alt: '门店小程序完整 Figma 设计基线',
         caption: ''
       }

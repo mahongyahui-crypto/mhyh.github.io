@@ -185,7 +185,7 @@ export function renderWanjiDesignSystem(options = {}) {
 
       <div class="cr-ds-practice-grid">
         <figure class="cr-ds-practice-item">
-          <div class="cr-ds-practice-shot">${imgBtn('practice-order.webp', '开单页局部：分类筛选、双列录入卡片与圆角间距落地', '开单页局部：标签筛选与高频入库入口')}</div>
+          <div class="cr-ds-practice-shot">${imgBtn('practice-order.webp?v=20261230-v72.7', '开单页局部：分类筛选、双列录入卡片与圆角间距落地', '开单页局部：标签筛选与高频入库入口')}</div>
           <figcaption><b>开单页</b><span>应用 12px 圆角、标签筛选与双列操作卡</span></figcaption>
         </figure>
         <figure class="cr-ds-practice-item">
