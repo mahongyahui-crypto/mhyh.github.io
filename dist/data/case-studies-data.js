@@ -941,15 +941,15 @@ export const CASE_RECORDS = [
     background: '公司前期无专职产品经理，面向真实餐饮商家日常经营，与老板共同梳理需求、实地观察门店后，通过 UI 流程稿直接表达产品方案并协同研发落地。',
     archiveRole: '与老板共梳需求 · 主导 0→1 核心模块交互与 UI · 后期带队审核交付',
     contribution: '前期与老板共梳需求并实地观察门店，主导 PC 端工作台、数据中心、商品与耗材 BOM、进销存等核心模块的交互与 UI 方案；后期作为 UI 设计主管带领两名设计师推进设计审核与研发落地。',
-    thumbnail: 'assets/cases/chaozhanggui-saas/wb-exec.webp',
+    thumbnail: 'assets/cases/chaozhanggui-saas/wb-exec-v2.webp?v=20261230-v70.7',
     thumbnailAlt: '餐饮 SaaS 管理系统经营视角工作台缩略图',
-    previewImage: 'assets/cases/chaozhanggui-saas/data-after.webp',
+    previewImage: 'assets/cases/chaozhanggui-saas/data-after-v2.webp?v=20261230-v70.7',
     previewImageAlt: '餐饮 SaaS 管理系统数据中心重构后界面',
     category: 'RESTAURANT SAAS',
     type: 'RESTAURANT SAAS',
     role: '与老板共梳业务需求与门店调研；主导核心模块 0→1 交互与 UI 方案；后期作为 UI 设计主管带两名设计师审核交付',
-    scope: 'PC 端经营后台（工作台 · 数据中心 · 商品与耗材 · 进销存）',
-    status: '核心业务模块从 0 到 1 上线 · 含后续复盘优化方案',
+    scope: '一个多月 · PC 端独立后台（工作台 · 数据中心 · 商品与耗材 · 进销存）',
+    status: '核心业务模块从 0 到 1 上线 · 工作台与数据中心含后续复盘方案（未上线）',
     published: true,
     detailReady: true,
     explicitMedia: true,
@@ -976,31 +976,33 @@ export const CASE_RECORDS = [
       },
       {
         id: 'wb-exec',
-        src: 'assets/cases/chaozhanggui-saas/wb-exec.webp',
-        alt: '工作台：经营决策视角（预约时间轴与三级库存预警）'
+        src: 'assets/cases/chaozhanggui-saas/wb-exec-v2.webp?v=20261230-v70.7',
+        alt: '工作台（后续复盘方案 · 未上线）：经营决策视角，含示例演示数据'
       },
       {
         id: 'wb-store',
-        src: 'assets/cases/chaozhanggui-saas/wb-store.webp',
-        alt: '工作台：门店执行视角（高频快捷入口与销售排行）'
+        src: 'assets/cases/chaozhanggui-saas/wb-store-v2.webp?v=20261230-v70.7',
+        alt: '工作台（后续复盘方案 · 未上线）：门店执行视角，含示例演示数据'
       },
       {
         id: 'wb-detail-timeline',
         src: 'assets/cases/chaozhanggui-saas/wb-detail-timeline.webp',
-        alt: '工作台局部：今日预约时间轴',
-        caption: '今日预约时间轴 · 同屏查看时段与到店状态'
+        alt: '工作台局部（复盘方案 · 未上线）：今日预约时间轴',
+        caption: '后续复盘方案（未上线） · 今日预约时间轴（示例数据）'
       },
       {
         id: 'wb-detail-alert',
-        src: 'assets/cases/chaozhanggui-saas/wb-detail-alert.webp',
-        alt: '工作台局部：三级库存预警卡片',
-        caption: '三级库存预警 · 缺货、告急、补货分列前置'
+        src: 'assets/cases/chaozhanggui-saas/wb-detail-alert-v2.webp?v=20261230-v70.7',
+        alt: '工作台局部（复盘方案 · 未上线）：三级库存预警卡片',
+        caption: '后续复盘方案（未上线） · 三级库存预警与剩余比例（示例数据）'
       },
       {
         id: 'data-compare',
         beforeImage: 'assets/cases/chaozhanggui-saas/data-before.webp',
-        afterImage: 'assets/cases/chaozhanggui-saas/data-after.webp',
-        alt: '数据中心历史上线版本与复盘改版方案对比'
+        afterImage: 'assets/cases/chaozhanggui-saas/data-after-v2.webp?v=20261230-v70.7',
+        beforeLabel: '历史上线设计',
+        afterLabel: '后续复盘方案（未上线）',
+        alt: '数据中心历史上线设计与后续复盘方案对比'
       },
       {
         id: 'bom-relation',
@@ -1010,34 +1012,34 @@ export const CASE_RECORDS = [
       {
         id: 'prod-list',
         src: 'assets/cases/chaozhanggui-saas/prod-list.webp',
-        alt: '商品列表管理：多规格售卖状态体系与原位编辑'
+        alt: '商品列表管理（历史上线设计）：多规格售卖状态体系与原位编辑'
       },
       {
         id: 'prod-form',
         src: 'assets/cases/chaozhanggui-saas/prod-form.webp',
-        alt: '商品新建：4 步分步引导表单与多规格及耗材绑定'
+        alt: '商品新建（历史上线设计）：4 步分步引导表单与多规格及耗材绑定'
       },
       {
         id: 'inv-overview',
         src: 'assets/cases/chaozhanggui-saas/inv-overview-v2.webp?v=20261229-v68.6',
-        alt: '进销存管理总览：库存指标、快捷操作与风险分级预警（已校准展示数据）'
+        alt: '进销存管理总览（历史上线设计 · 示例数据）：库存指标、快捷操作与风险分级预警'
       },
       {
         id: 'inv-list',
         src: 'assets/cases/chaozhanggui-saas/inv-list-v2.webp?v=20261229-v68.6',
-        alt: '耗材库存列表：组合筛选与渐进行展开关联商品 7 日消耗（已校准展示数据）'
+        alt: '耗材库存列表（历史上线设计 · 示例数据）：组合筛选与渐进行展开关联商品 7 日消耗'
       },
       {
         id: 'inv-detail',
         src: 'assets/cases/chaozhanggui-saas/inv-detail-v2.webp?v=20261229-v68.6',
-        alt: '耗材详情抽屉：库存概况、原位入出库报损与消耗记录（已校准展示数据）',
-        caption: '耗材详情抽屉 · 聚合概况、消耗流水与原位操作'
+        alt: '耗材详情抽屉（历史上线设计 · 示例数据）：库存概况、原位入出库报损与消耗记录',
+        caption: '历史上线设计 · 耗材详情抽屉与原位操作（示例数据）'
       },
       {
         id: 'inv-in',
         src: 'assets/cases/chaozhanggui-saas/inv-in.webp',
-        alt: '耗材入库抽屉：采购/退货/其他入库动态字段与双单位自动换算',
-        caption: '动态入库抽屉 · 采购箱与库存个双单位自动换算'
+        alt: '耗材入库抽屉（历史上线设计）：采购/退货/其他入库动态字段与双单位自动换算',
+        caption: '历史上线设计 · 动态入库抽屉与双单位自动换算'
       }
     ],
     sections: [
@@ -1045,7 +1047,7 @@ export const CASE_RECORDS = [
         id: 'business-background',
         number: '01',
         title: '业务背景',
-        description: '前期无专职 PM，门店观察后以 UI 流程稿推动 0→1 落地。',
+        description: 'PC 端独立投入一个多月；前期无专职 PM，门店观察后以 UI 流程稿推动 0→1 上线。',
         blocks: [
           {
             type: 'cards',
@@ -1059,7 +1061,7 @@ export const CASE_RECORDS = [
               {
                 tag: '本人主导',
                 title: 'UI 流程稿定义方案',
-                text: '主导工作台、数据、商品 BOM 与进销存设计。'
+                text: '一个多月独立搭建 PC 后台核心模块交互与 UI。'
               },
               {
                 tag: '团队协作',
@@ -1074,7 +1076,7 @@ export const CASE_RECORDS = [
         id: 'workbench-dual-view',
         number: '02',
         title: '经营工作台',
-        description: '按老板决策与店长执行拆分双视角，将今日预约与三级库存预警前置首屏。',
+        description: '后续复盘方案（未上线） · 按老板决策与店长执行拆分双视角，界面数值均为示例演示数据。',
         blocks: [
           {
             type: 'interactive-toggle',
@@ -1082,13 +1084,13 @@ export const CASE_RECORDS = [
               {
                 id: 'exec-view',
                 label: '经营决策视角',
-                badge: '预约时间轴 · 快捷操作 · 分级预警',
+                badge: '后续复盘方案（未上线） · 预约时间轴 · 分级预警',
                 mediaId: 'wb-exec'
               },
               {
                 id: 'store-view',
                 label: '门店执行视角',
-                badge: '高频入口 · 实时预约 · 销售排行',
+                badge: '后续复盘方案（未上线） · 高频入口 · 销售排行',
                 mediaId: 'wb-store'
               }
             ]
@@ -1103,7 +1105,7 @@ export const CASE_RECORDS = [
         id: 'data-center-compare',
         number: '03',
         title: '数据中心',
-        description: '收敛早期高饱和色块，按总计—趋势—分域明细重组信息层级。',
+        description: '左为历史上线设计，右为后续复盘方案（未上线）；收敛高饱和色块，重组总计—趋势—明细层级（示例数据）。',
         blocks: [
           {
             type: 'compare',
@@ -1115,7 +1117,7 @@ export const CASE_RECORDS = [
         id: 'product-and-bom',
         number: '04',
         title: '商品与耗材',
-        description: '打通商品多规格、耗材 BOM 绑定与销售扣减逻辑，支持列表原位改价与 4 步分步建品。',
+        description: '历史上线设计 · 打通商品多规格、耗材 BOM 绑定与销售扣减，支持列表原位改价与 4 步建品。',
         blocks: [
           {
             type: 'image',
@@ -1128,13 +1130,13 @@ export const CASE_RECORDS = [
               {
                 id: 'prod-list',
                 label: '多规格列表与原位编辑',
-                badge: '售卖/下架/售罄状态 · 展开规格原位改价调库存',
+                badge: '历史上线设计 · 售卖/下架/售罄状态 · 原位改价调库存',
                 mediaId: 'prod-list'
               },
               {
                 id: 'prod-form',
                 label: '4 步分步建品与 BOM 绑定',
-                badge: '基础 / 商品 / 销售 / 耗材分步录入 · 规格模板复用',
+                badge: '历史上线设计 · 分步录入 · 规格模板复用',
                 mediaId: 'prod-form'
               }
             ]
@@ -1145,7 +1147,7 @@ export const CASE_RECORDS = [
         id: 'inventory-lifecycle',
         number: '05',
         title: '进销存管理',
-        description: '围绕库存预警、耗材展开消耗、原位入出库及双单位换算形成管理闭环（已校准展示口径）。',
+        description: '历史上线设计 · 覆盖库存预警、耗材关联消耗、原位入出库与双单位换算（界面数值为示例演示数据）。',
         blocks: [
           {
             type: 'interactive-toggle',
@@ -1153,13 +1155,13 @@ export const CASE_RECORDS = [
               {
                 id: 'inv-overview',
                 label: '进销存总览与预警',
-                badge: '库存指标 · 快捷入出库报损盘点 · 风险预警',
+                badge: '历史上线设计 · 库存指标 · 快捷操作 · 风险预警',
                 mediaId: 'inv-overview'
               },
               {
                 id: 'inv-list',
                 label: '耗材列表与关联消耗',
-                badge: '组合筛选 · 单行原位展开关联商品与 7 日消耗比例',
+                badge: '历史上线设计 · 组合筛选 · 展开关联商品 7 日消耗',
                 mediaId: 'inv-list'
               }
             ]
