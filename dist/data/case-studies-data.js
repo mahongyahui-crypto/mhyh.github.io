@@ -2708,5 +2708,242 @@ export const CASE_RECORDS = [
         ]
       }
     ]
+  },
+  {
+    id: 'enterprise-website-redesign',
+    slug: 'enterprise-website-redesign',
+    order: 11,
+    number: 11,
+    featured: false,
+    featuredOrder: null,
+    archiveCategory: '企业官网',
+    year: '2026',
+    title: '企业官网重构',
+    subtitle: '整合多元业务，建立统一的品牌展示与获客入口。',
+    summary: '多业务官网架构重构与 AI 辅助设计交付，整合经营管理、同行交易、经营培训与品牌加盟四大业务体系，2026 年 12 月 1 日完成交付，目前待上线。',
+    cardSummary: '多业务官网架构重构与 AI 辅助设计交付',
+    background: '随着公司业务从单一 ERP 系统扩展至同行交易、经营培训及品牌加盟，原官网的信息架构已无法有效承载多元业务，用户难以快速定位所需产品与服务。本次重构围绕多业务整合、统一视觉体验及商业获客入口展开。',
+    archiveRole: '主导 UI/UX 设计（与一名产品经理协作完成）',
+    contribution: '负责需求梳理与业务资料整理、官网信息架构设计、全站 UI/UX 与响应式设计、设计规范建立、AI 辅助代码实现及多轮评审修改，并负责内容管理后台中的 SEO 配置、文章管理与资料管理模块。',
+    thumbnail: 'assets/cases/enterprise-website-redesign/hero-cover.webp?v=20261230-v72.0',
+    thumbnailAlt: '企业官网重构主视觉：桌面端首页、进销存产品页与 390px 移动端响应式界面组合',
+    previewImage: 'assets/cases/enterprise-website-redesign/hero-cover.webp?v=20261230-v72.0',
+    previewImageAlt: '企业官网重构主视觉：桌面端首页、进销存产品页与 390px 移动端响应式界面组合',
+    category: 'WEB DESIGN · ENTERPRISE WEBSITE',
+    type: '企业官网 / Web Design',
+    role: '主导 UI/UX 设计',
+    scope: '信息架构、全站 UI/UX、响应式设计',
+    period: '约 2 周（设计与评审）',
+    implementation: 'AI 辅助实现',
+    status: '已交付 · 待上线',
+    published: true,
+    detailReady: true,
+    explicitMedia: true,
+    palette: ['#e9f3ff', '#f4f8fd', '#d6e7fb'],
+    ambient: '#0a5fbf',
+    posterTheme: 'ledger',
+    imageKind: 'landscape',
+    heroImage: 'assets/cases/enterprise-website-redesign/hero-cover.webp?v=20261230-v72.0',
+    heroImageAlt: '企业官网重构多端主视觉：官网首页、ERP 产品页与移动端页面真实交付截图组合',
+    media: [
+      {
+        id: 'hero-cover',
+        src: 'assets/cases/enterprise-website-redesign/hero-cover.webp?v=20261230-v72.0',
+        alt: '企业官网重构多端主视觉：官网首页、ERP 产品页与移动端页面真实交付截图组合',
+        caption: ''
+      },
+      {
+        id: 'ia-overview',
+        src: 'assets/cases/enterprise-website-redesign/01-ia-overview.webp?v=20261230-v72.0',
+        alt: '企业官网重构信息架构图：原官网瓶颈、业务化导航重组、四大业务体系与六阶段经营方案',
+        caption: ''
+      },
+      {
+        id: 'home-staged-modules',
+        src: 'assets/cases/enterprise-website-redesign/01-home-staged-modules.webp?v=20261230-v72.0',
+        alt: '官网首页四大业务切换模块与从入行到连锁六阶段经营方案真实页面截图',
+        caption: ''
+      },
+      {
+        id: 'erp-showcase',
+        src: 'assets/cases/enterprise-website-redesign/02-erp-showcase.webp?v=20261230-v72.0',
+        alt: '进销存 ERP 产品页真实页面截图：门店版与企业版切换、核心能力与入库流程展示',
+        caption: ''
+      },
+      {
+        id: 'multi-business-pages',
+        src: 'assets/cases/enterprise-website-redesign/02-multi-business-pages.webp?v=20261230-v72.0',
+        alt: '多业务页面真实截图组合：同行交易首屏与买卖家双视角切换、经营培训真实课堂场景、品牌加盟辅助承接页',
+        caption: ''
+      },
+      {
+        id: 'design-tokens',
+        src: 'assets/cases/enterprise-website-redesign/02-design-tokens.webp?v=20261230-v72.0',
+        alt: '从交付工程 tokens.css 提取的真实 Design Tokens：品牌色与中性色阶、7 级字号、间距、圆角与 1280px 版心规范',
+        caption: ''
+      },
+      {
+        id: 'responsive-pair',
+        src: 'assets/cases/enterprise-website-redesign/02-responsive-pair.webp?v=20261230-v72.0',
+        alt: '桌面端 1440px 与移动端 390px 响应式适配真实截图对照',
+        caption: ''
+      },
+      {
+        id: 'conversion-content',
+        src: 'assets/cases/enterprise-website-redesign/03-conversion-content.webp?v=20261230-v72.0',
+        alt: '免费试用留资表单与行业洞察内容中心真实页面截图（测试阅读数据已脱敏）',
+        caption: ''
+      },
+      {
+        id: 'cms-admin',
+        src: 'assets/cases/enterprise-website-redesign/03-cms-admin.webp?v=20261230-v72.0',
+        alt: '内容管理后台个人负责模块真实截图：页面 SEO 配置、文章管理与资料管理',
+        caption: ''
+      }
+    ],
+    sections: [
+      {
+        id: 'ia-redesign',
+        number: '01',
+        title: '信息架构重构 · 让复杂业务更容易被找到',
+        description: '随着业务从单一 ERP 扩展至经营管理、同行交易、经营培训与品牌加盟，原官网已无法承载多元服务。与产品经理共同讨论确定导航业务化命名与分阶段方案思路，由本人主导完成信息架构与界面落地。',
+        blocks: [
+          {
+            type: 'image',
+            mediaId: 'ia-overview'
+          },
+          {
+            type: 'image',
+            mediaId: 'home-staged-modules'
+          },
+          {
+            type: 'cards',
+            columns: 2,
+            items: [
+              {
+                tag: '导航业务化命名',
+                title: '从品牌名称转向用户需求表达',
+                text: '将顶栏导航重构为「产品服务、行业洞察、二手经营、二手交易、开多店」等业务语义入口，降低新访客识别成本（团队共创决策，本人设计落地）。'
+              },
+              {
+                tag: '分阶段方案承接',
+                title: '覆盖从入行到连锁六类客户',
+                text: '首页按「想入行、单店老板、团队工作室、连锁多店、批发同行、想加盟」拆分痛点与路径，把多业务整合为清晰可达的入口。'
+              }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'visual-system',
+        number: '02',
+        title: '统一的多业务视觉体验 · 一套规范，多种业务场景',
+        description: '围绕经营管理、同行交易、经营培训及品牌加盟四类页面，建立统一的设计变量与组件规范，既保持集团级官网一致性，又兼顾各业务场景的表达重点。',
+        blocks: [
+          {
+            type: 'image',
+            mediaId: 'erp-showcase'
+          },
+          {
+            type: 'image',
+            mediaId: 'multi-business-pages'
+          },
+          {
+            type: 'image',
+            mediaId: 'design-tokens'
+          },
+          {
+            type: 'image',
+            mediaId: 'responsive-pair'
+          }
+        ]
+      },
+      {
+        id: 'conversion-cms',
+        number: '03',
+        title: '商业转化与内容运营 · 从品牌展示到运营转化',
+        description: '打通官网各业务页至免费试用留资与行业洞察内容的转化路径，并配套设计交付内容管理后台中本人负责的 SEO 配置、文章管理与资料管理模块。',
+        blocks: [
+          {
+            type: 'image',
+            mediaId: 'conversion-content'
+          },
+          {
+            type: 'image',
+            mediaId: 'cms-admin'
+          },
+          {
+            type: 'cards',
+            columns: 3,
+            items: [
+              {
+                tag: '后台模块 01',
+                title: '页面 SEO 配置',
+                text: '集中维护 11 个核心栏目页的页面标题与描述，留空自动沿用页面默认值，支持一键保存并发布至前台。'
+              },
+              {
+                tag: '后台模块 02',
+                title: '文章管理',
+                text: '覆盖行业资讯、企业动态、产品更新与常见问题分类维护，支持草稿/发布状态切换及 Word/PDF 内容导入。'
+              },
+              {
+                tag: '后台模块 03',
+                title: '资料管理',
+                text: '面向前台行业洞察侧栏的免费资料包，支持文档上传、排序上下移、在线状态管理与下载记录导出。'
+              }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'ai-native-delivery',
+        number: '04',
+        title: 'AI 原生设计与交付 · 从设计决策到可运行网页',
+        description: '跳过传统静态稿交接，在 2026 年 11 月至 12 月约 2 周内与一名产品经理协作，结合 Codex、Claude 与 Antigravity 完成设计决策、代码实现与多轮评审迭代。',
+        blocks: [
+          {
+            type: 'flow',
+            steps: [
+              {
+                step: '01',
+                title: '需求梳理与信息架构',
+                text: '梳理四大业务资料与导航命名，确立分阶段承接与全站页面地图。'
+              },
+              {
+                step: '02',
+                title: '视觉与交互设计',
+                text: '定义品牌色阶、字号间距规范、各业务页版式与买卖家/版本等交互状态。'
+              },
+              {
+                step: '03',
+                title: 'AI 辅助代码实现',
+                text: '借助 Codex、Claude、Antigravity 将设计决策直接落为可运行的响应式网页。'
+              },
+              {
+                step: '04',
+                title: '多轮评审与交付',
+                text: '在真实浏览器中逐轮评审、修正文案与响应式细节，于 2026 年 12 月 1 日完成交付。'
+              }
+            ]
+          },
+          {
+            type: 'cards',
+            columns: 2,
+            items: [
+              {
+                tag: '人机协作边界',
+                title: '人主导设计决策，AI 辅助工程落地',
+                text: '信息架构、页面层级、视觉规范、交互细节及评审取舍由本人主导把控；AI 承担页面搭建、样式变量同步与局部迭代的辅助实现，不替代设计判断。'
+              },
+              {
+                tag: '交付清单与当前状态',
+                title: '2026.12.01 已交付 · 待上线',
+                text: '交付多业务官网前台、桌面与移动端响应式实现、统一设计规范（tokens.css）、内容管理后台相关模块（SEO / 文章 / 资料管理）及可运行工程与交付文档；项目目前待上线，暂无上线后运营数据。'
+              }
+            ]
+          }
+        ]
+      }
+    ]
   }
 ];

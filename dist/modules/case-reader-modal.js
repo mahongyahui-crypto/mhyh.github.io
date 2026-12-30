@@ -1,4 +1,4 @@
-import { DETAIL_PROJECTS, projectPath } from '../data/featured-projects.js?v=20261230-v71.1';
+import { DETAIL_PROJECTS, projectPath } from '../data/featured-projects.js?v=20261230-v72.0';
 import { chevronIcon, hydrateChevronIcons } from './chevron-icon.js?v=arrow-icons-20261130-1';
 
 const NAV_PROJECTS = DETAIL_PROJECTS.filter((p) => p.detailReady !== false);
@@ -284,6 +284,8 @@ function renderProjectBody(project, index, total, options = {}) {
   const metaRows = [
     ['我的角色', project.role],
     ['设计范围', project.scope],
+    ['项目周期', project.period],
+    ['实现方式', project.implementation],
     ['项目状态', project.status]
   ].filter(([, v]) => Boolean(v));
 
@@ -353,7 +355,7 @@ function renderProjectBody(project, index, total, options = {}) {
         ${project.contentStatus ? `<p class="cr-boundary">${escapeHTML(project.contentStatus)}</p>` : ''}
       </div>
       ${heroMetricsMarkup}
-      ${metaRows.length ? `<dl class="cr-meta">${metaRows.map(([k, v]) => `<div><dt>${k}</dt><dd>${escapeHTML(v)}</dd></div>`).join('')}</dl>` : ''}
+      ${metaRows.length ? `<dl class="cr-meta${metaRows.length > 3 ? ' cr-meta--five' : ''}">${metaRows.map(([k, v]) => `<div><dt>${k}</dt><dd>${escapeHTML(v)}</dd></div>`).join('')}</dl>` : ''}
       ${coverMarkup}
       ${heroActionMarkup}
     </div>
