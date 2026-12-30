@@ -5,8 +5,8 @@ export const CASE_RECORDS = [
     slug: 'wanji-erp',
     order: 1,
     number: 1,
-    featured: false,
-    featuredOrder: null,
+    featured: true,
+    featuredOrder: 2,
     archiveCategory: 'B端系统',
     year: '2026',
     title: '企业级 ERP 视觉升级',
@@ -43,9 +43,10 @@ export const CASE_RECORDS = [
     heroImageAlt: '企业级 ERP 系统改版后的工作台首页',
     heroCaption: '',
     poster: {
-      src: 'assets/cases/wanji-erp/cover.webp?v=20261216-v59.88',
-      alt: '企业级 ERP 系统改版后的工作台首页'
+      src: 'assets/cases/wanji-erp/poster-float.webp?v=20261230-v71.6',
+      alt: '企业级 ERP 视觉升级工作台与库存数据看板'
     },
+    posterMode: 'float',
     media: [
       {
         id: 'compare-home',
@@ -300,7 +301,7 @@ export const CASE_RECORDS = [
     order: 2,
     number: 2,
     featured: true,
-    featuredOrder: 4,
+    featuredOrder: 3,
     archiveCategory: '设计系统',
     year: '2026',
     title: '设计系统与 AI Skill',
@@ -338,7 +339,7 @@ export const CASE_RECORDS = [
     heroCaption: '',
     explicitMedia: true,
     poster: {
-      src: 'assets/cases/wanji-ui-skill/poster-float.webp?v=20261225-v60.35',
+      src: 'assets/cases/wanji-ui-skill/poster-float.webp?v=20261230-v71.6',
       alt: '企业经营平台设计基线配色与真实后台页面总览'
     },
     posterMode: 'float',
@@ -1397,8 +1398,8 @@ export const CASE_RECORDS = [
     slug: 'wanji-miniprogram',
     order: 5,
     number: 5,
-    featured: true,
-    featuredOrder: 1,
+    featured: false,
+    featuredOrder: null,
     archiveCategory: 'App / 小程序',
     year: '2026',
     title: '万机小程序视觉升级',
@@ -1921,8 +1922,8 @@ export const CASE_RECORDS = [
     slug: 'service-desk',
     order: 8,
     number: 8,
-    featured: true,
-    featuredOrder: 3,
+    featured: false,
+    featuredOrder: null,
     archiveCategory: 'B端系统',
     year: '2026',
     title: '客服工作台体验优化',
@@ -2176,7 +2177,7 @@ export const CASE_RECORDS = [
     order: 9,
     number: 9,
     featured: true,
-    featuredOrder: 2,
+    featuredOrder: 4,
     archiveCategory: '交易平台',
     year: '2026',
     title: '小小法庭体验设计',
@@ -2417,8 +2418,8 @@ export const CASE_RECORDS = [
     slug: 'ai-ticket-platform',
     order: 0,
     number: 10,
-    featured: false,
-    featuredOrder: null,
+    featured: true,
+    featuredOrder: 1,
     archiveCategory: 'B端系统',
     year: '2026.12',
     title: 'AI 协作与任务调度平台',
@@ -2454,6 +2455,11 @@ export const CASE_RECORDS = [
     heroImage: 'assets/cases/ai-ticket-platform/01-trio-hero.webp?v=20261229-v67.8',
     heroImageAlt: 'AI 协作与任务调度平台三模块真实界面（已脱敏）：群聊、任务与我的 AI',
     heroCaption: '',
+    poster: {
+      src: 'assets/cases/ai-ticket-platform/poster-float.webp?v=20261230-v71.6',
+      alt: 'AI 协作与任务调度平台群聊任务卡与子任务看板'
+    },
+    posterMode: 'float',
     media: [
       {
         id: 'trio-hero',

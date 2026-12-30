@@ -86,7 +86,7 @@ const ambientLight = $(".ambient-light");
 const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
 const finePointer = matchMedia("(hover: hover) and (pointer: fine)");
 
-const STORAGE_KEY = "harper-v59-demo-state";
+const STORAGE_KEY = "harper-v71-featured-state";
 let savedState = {};
 try { savedState = JSON.parse(sessionStorage.getItem(STORAGE_KEY) || "{}"); } catch (_) {}
 let activeIndex = carouselProjects.length ? clamp(Number(savedState.carouselIndex) || 0, 0, carouselProjects.length - 1) : 0;
@@ -191,8 +191,10 @@ function mountProjects() {
   playButton.disabled = !canStep;
   if (!carouselProjects.length) {
     $("[data-active-counter]").textContent = "00 / 00";
-    $("[data-active-title]").textContent = "暂无项目";
-    $("[data-active-summary]").textContent = "精选项目公开后将在这里展示。";
+    const emptyTitle = $("[data-active-title]");
+    const emptySummary = $("[data-active-summary]");
+    if (emptyTitle) emptyTitle.textContent = "暂无项目";
+    if (emptySummary) emptySummary.textContent = "精选项目公开后将在这里展示。";
   }
 }
 
@@ -246,8 +248,10 @@ function updateActiveCopy() {
   const project = carouselProjects[activeIndex];
   if (!project) return;
   $("[data-active-counter]").textContent = number(activeIndex + 1) + " / " + number(carouselProjects.length);
-  $("[data-active-title]").textContent = project.title;
-  $("[data-active-summary]").textContent = project.summary;
+  const activeTitleNode = $("[data-active-title]");
+  const activeSummaryNode = $("[data-active-summary]");
+  if (activeTitleNode) activeTitleNode.textContent = project.title;
+  if (activeSummaryNode) activeSummaryNode.textContent = project.summary;
   const ambient = project.ambient || project.palette[2];
   stageContent.style.setProperty("--case-tone", project.palette[0]);
   stageContent.style.setProperty("--case-accent", project.palette[2]);

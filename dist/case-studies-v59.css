@@ -5619,3 +5619,34 @@ html.case-reader-open {
     gap: 12px;
   }
 }
+
+/* =========================================================
+   Selected Works Carousel: Mid-Desktop Arrow Safe Zone
+   Prevents left fixed nav (.topbar .nav) from overlapping
+   .carousel-arrow--prev on 681px–1560px desktop viewports.
+   ========================================================= */
+@media (min-width: 681px) and (max-width: 1560px) {
+  .case-studies-content .carousel-arrow {
+    z-index: 65;
+  }
+
+  .case-studies-content .carousel-arrow--prev {
+    right: auto;
+    left: max(calc(clamp(50px, 3.5vw, 56px) + 244px), calc(50% - var(--carousel-step) * 2 - var(--poster-width) * .34 - var(--arrow-gap) - var(--arrow-size)));
+  }
+
+  .case-studies-content .carousel-arrow--next {
+    left: auto;
+    right: max(112px, calc(50% - var(--carousel-step) * 2 - var(--poster-width) * .34 - var(--arrow-gap) - var(--arrow-size)));
+  }
+}
+
+@media (min-width: 681px) and (max-width: 960px) {
+  .case-studies-content .carousel-arrow--prev {
+    left: 256px;
+  }
+
+  .case-studies-content .carousel-arrow--next {
+    right: 92px;
+  }
+}

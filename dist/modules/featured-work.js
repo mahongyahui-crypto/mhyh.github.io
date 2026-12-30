@@ -1,9 +1,9 @@
-import { DETAIL_PROJECTS, projectPath } from '../data/featured-projects.js?v=20261230-v71.1';
+import { DETAIL_PROJECTS, projectPath } from '../data/featured-projects.js?v=20261230-v71.6';
 
 let modalLoaderPromise = null;
 function loadCaseReaderModal() {
   if (!modalLoaderPromise) {
-    modalLoaderPromise = import('./case-reader-modal.js?v=20261230-v71.1');
+    modalLoaderPromise = import('./case-reader-modal.js?v=20261230-v71.6');
   }
   return modalLoaderPromise;
 }
@@ -55,8 +55,6 @@ const caseMarkup = `
                 </svg>
                 <button class="play-toggle" type="button" data-play-toggle aria-label="暂停自动播放" aria-pressed="false"></button>
               </div>
-              <h2 class="active-title" data-active-title>暂无项目</h2>
-              <p class="active-summary" data-active-summary>精选项目公开后将在这里展示。</p>
             </div>
           </div>
         </div>
@@ -170,5 +168,5 @@ export async function initFeaturedWork() {
   root.innerHTML = caseMarkup;
   root.dataset.caseReviewMode = localReview ? 'local' : 'public';
   root.style.setProperty('--case-header-height', `${Math.ceil(document.querySelector('.topbar')?.getBoundingClientRect().height || 76)}px`);
-  await import('./case-studies-v59.js?v=20261225-v60.66');
+  await import('./case-studies-v59.js?v=20261230-v71.6');
 }
