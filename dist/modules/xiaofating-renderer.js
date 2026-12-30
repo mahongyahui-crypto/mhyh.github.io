@@ -1,4 +1,4 @@
-const V = '20261225-v60.26';
+const V = '20261230-v70.1';
 
 function esc(value) {
   return String(value ?? '').replace(/[&<>"']/g, (ch) => ({
@@ -19,8 +19,8 @@ export function renderXftVisual(id, options = {}) {
       <ol class="cr-xft-main-track">
         <li>
           <span class="cr-xft-role cr-xft-role--buyer">买方</span>
-          <strong>拒绝两次发起</strong>
-          <p>选争议 · 交首证</p>
+          <strong>发起评理</strong>
+          <p>协商无果 · 交首证</p>
         </li>
         <li>
           <span class="cr-xft-role cr-xft-role--seller">卖方</span>
@@ -28,14 +28,24 @@ export function renderXftVisual(id, options = {}) {
           <p>交质检与打包视频</p>
         </li>
         <li>
-          <span class="cr-xft-role cr-xft-role--both">双边</span>
+          <span class="cr-xft-role cr-xft-role--both">双方</span>
           <strong>1h 补证</strong>
-          <p>期满自动开庭</p>
+          <p>补充材料 · 自动开庭</p>
         </li>
         <li>
           <span class="cr-xft-role cr-xft-role--judge">7 位同行</span>
           <strong>盲投评判</strong>
-          <p>填理由 · 多数票</p>
+          <p>填理由 · 提交锁定</p>
+        </li>
+        <li>
+          <span class="cr-xft-role cr-xft-role--sys">系统</span>
+          <strong>初判公布</strong>
+          <p>公布票数与意见</p>
+        </li>
+        <li>
+          <span class="cr-xft-role cr-xft-role--both">双方</span>
+          <strong>同意或 24h 申诉</strong>
+          <p>同意执行或申请复审</p>
         </li>
         <li>
           <span class="cr-xft-role cr-xft-role--sys">系统</span>
@@ -45,14 +55,48 @@ export function renderXftVisual(id, options = {}) {
       </ol>
       <div class="cr-xft-branches">
         <div class="cr-xft-branch">
-          <span class="cr-xft-branch-tag">举证超时</span>
-          <p>卖方 <b>24h</b> 未举证 → 跳过投票，自动判败。</p>
+          <span class="cr-xft-branch-tag">举证超时分支</span>
+          <p>卖家 <b>24h</b> 未提交举证 → 跳过投票环节，系统自动判败。</p>
         </div>
         <div class="cr-xft-branch">
-          <span class="cr-xft-branch-tag">唯一申诉</span>
-          <p>败诉方 <b>24h</b> 内可申诉 1 次 → 复审即终局，客服不介入。</p>
+          <span class="cr-xft-branch-tag">唯一申诉规则</span>
+          <p>初判公布后，败诉方 <b>24h</b> 内仅允许申诉 <b>1 次</b>，复审结果即为终局。</p>
         </div>
       </div>
+    </div>`;
+  }
+
+  if (id === 'xft-role-matrix') {
+    const rows = [
+      ['发起评理', '提交首证 · 可撤销', '等待通知', '—'],
+      ['卖家 24h 举证', '等待对方举证 · 倒计时', '提交质检/打包证据', '—'],
+      ['双方 1h 补证', '补充材料 · 倒计时', '补充材料 · 倒计时', '—'],
+      ['7 位同行盲投', '查看总进度', '查看总进度', '隐藏店名 · 盲审投票'],
+      ['初判公布', '红蓝 VS · 败方可申诉', '红蓝 VS · 败方可申诉', '查看完整意见复盘'],
+      ['终局执行', '查看售后执行结果', '查看售后执行结果', '只读复盘']
+    ];
+    return `<div class="cr-xft-matrix-wrap" aria-label="角色与阶段状态矩阵">
+      <div class="cr-xft-matrix-scroll">
+        <table class="cr-xft-matrix">
+          <thead>
+            <tr>
+              <th scope="col">阶段</th>
+              <th scope="col"><span class="cr-xft-role cr-xft-role--buyer">买家视角</span></th>
+              <th scope="col"><span class="cr-xft-role cr-xft-role--seller">卖家视角</span></th>
+              <th scope="col"><span class="cr-xft-role cr-xft-role--judge">法官视角</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            ${rows.map(([stage, buyer, seller, judge]) => `<tr>
+              <th scope="row">${esc(stage)}</th>
+              <td>${esc(buyer)}</td>
+              <td>${esc(seller)}</td>
+              <td>${esc(judge)}</td>
+            </tr>`).join('')}
+          </tbody>
+        </table>
+      </div>
+      <p class="cr-xft-matrix-note">统一页面骨架按「角色 × 阶段」动态切换身份脱敏、倒计时、进度与结果、投票意见及底部操作权限。</p>
     </div>`;
   }
 
@@ -61,7 +105,7 @@ export function renderXftVisual(id, options = {}) {
       {
         cls: 'trainee',
         name: '见习法官',
-        meta: '考试 100 分 · 1 项权益',
+        meta: '准入考试 100 分 · 1 项权益',
         file: 'ip-1-trainee.webp'
       },
       {
@@ -88,7 +132,7 @@ export function renderXftVisual(id, options = {}) {
       <div class="cr-xft-ip-grid">
         ${tiers.map((t) => `<article class="cr-xft-ip-card cr-xft-ip-card--${t.cls}">
           <div class="cr-xft-ip-stage">
-            <img src="${esc(`${base}${t.file}?v=${V}`)}" alt="${esc(t.name)} 3D 手机法官形象" loading="lazy" decoding="async" />
+            <img src="${esc(`${base}${t.file}?v=${V}`)}" alt="${esc(t.name)} 3D 手机法官形象" loading="eager" decoding="async" />
           </div>
           <div class="cr-xft-ip-info">
             <div class="cr-xft-ip-title"><strong>${esc(t.name)}</strong></div>
@@ -96,7 +140,7 @@ export function renderXftVisual(id, options = {}) {
           </div>
         </article>`).join('')}
       </div>
-      <p class="cr-xft-ip-note">IP 方向由本人提出并结合 AI 生成素材，随四级主题色全页联动。</p>
+      <p class="cr-xft-ip-note">3D 手机法官形象与四级头像框由本人提出设计方向，借助 AI 辅助生成并统一落地。</p>
     </div>`;
   }
 

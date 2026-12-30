@@ -2189,21 +2189,21 @@ export const CASE_RECORDS = [
     year: '2026',
     title: '小小法庭体验设计',
     subtitle: '面向二手数码交易售后争议，设计买家、卖家与同行法官的多角色裁决体验。',
-    summary: '约一周完成三方案件详情骨架、法官盲投交互、四级成长权益与 3D 手机法官 IP 视觉，已正式上线。',
-    cardSummary: '统一三角色案件详情骨架，打造盲投防误触交互与 3D 手机法官 IP。',
-    featuredSummary: '用一套动态详情骨架统一三方视角，结合盲投防误触交互与 3D 手机法官 IP 建立同行裁决信任感。',
-    background: '二手数码平台买卖双方发生售后争议时，引入 7 位同行评判员介入裁决，降低客服人工仲裁压力。',
-    archiveRole: 'UI/UX 体验设计与 3D 手机法官 IP 视觉创意',
-    contribution: '统一买家、卖家与同行法官的案件详情结构，设计证据对照、盲投确认及四级法官成长权益体系。',
-    thumbnail: 'assets/cases/xiao-fa-ting/plate-role-compare.webp?v=20261225-v60.26',
+    summary: '约一周完成三角色案件详情骨架、法官盲投交互、四级成长体系界面与 AI 辅助 3D 手机法官 IP 视觉，2026 年 7 月正式上线。',
+    cardSummary: '统一三角色案件详情骨架，设计盲投防误触交互与 AI 辅助 3D 手机法官 IP。',
+    featuredSummary: '用一套动态详情骨架统一三方视角，结合盲投防误触交互与 AI 辅助 3D 手机法官 IP 建立同行裁决信任感。',
+    background: '二手数码平台售后协商无果时，买家可发起同行评理，引入 7 位同行评判员盲投初判，降低客服人工鉴定压力。',
+    archiveRole: 'UI/UX 设计 · 交互状态设计 · IP 创意及 AI 辅助视觉制作',
+    contribution: '负责买家、卖家与法官三角色页面结构与状态流转设计、盲投交互及四级成长体系界面，提出 3D 手机法官 IP 与头像框方向并借助 AI 生成落地。',
+    thumbnail: 'assets/cases/xiao-fa-ting/plate-role-compare.webp?v=20261230-v70.1',
     thumbnailAlt: '小小法庭买家卖家与同行法官三方视角缩略图',
-    previewImage: 'assets/cases/xiao-fa-ting/plate-judge-sequence.webp?v=20261225-v60.26',
+    previewImage: 'assets/cases/xiao-fa-ting/plate-judge-sequence.webp?v=20261230-v70.1',
     previewImageAlt: '小小法庭同行盲投判断与裁决流程界面',
     category: 'PEER DISPUTE RESOLUTION',
     type: 'PEER DISPUTE RESOLUTION',
-    role: 'UI/UX 设计 · 3D 手机法官 IP 创意',
-    scope: '约一周 · 三角色详情 / 投票交互 / 等级权益',
-    status: '2026.08 已上线（日常约 20 条/日）',
+    role: 'UI/UX 设计 · 交互状态设计 · IP 创意及 AI 辅助视觉制作',
+    scope: '约一周 · 三角色详情 / 投票交互 / 视觉与成长体系',
+    status: '2026.07 已上线（日均约 20 起）',
     contentStatus: '',
     explicitMedia: true,
     published: true,
@@ -2224,20 +2224,20 @@ export const CASE_RECORDS = [
     media: [
       {
         id: 'role-compare',
-        src: 'assets/cases/xiao-fa-ting/plate-role-compare.webp?v=20261225-v60.26',
-        alt: '买家、卖家与同行法官三方视角对照',
+        src: 'assets/cases/xiao-fa-ting/plate-role-compare.webp?v=20261230-v70.1',
+        alt: '买家视角、卖家视角与法官视角三方对照',
         caption: ''
       },
       {
         id: 'stage-zoom',
-        src: 'assets/cases/xiao-fa-ting/plate-stage-zoom.webp?v=20261225-v60.26',
-        alt: '补证、投票中与结案 VS 三阶段特写',
+        src: 'assets/cases/xiao-fa-ting/plate-stage-zoom.webp?v=20261230-v70.1',
+        alt: '额外补证、投票中与初判公布三阶段特写',
         caption: ''
       },
       {
         id: 'judge-sequence',
-        src: 'assets/cases/xiao-fa-ting/plate-judge-sequence.webp?v=20261225-v60.26',
-        alt: '法官投前盲投、弹窗确认、投后解锁与结案四步时序',
+        src: 'assets/cases/xiao-fa-ting/plate-judge-sequence.webp?v=20261230-v70.1',
+        alt: '投票前盲审、理由确认、投后解锁与结果复盘四步时序',
         caption: ''
       },
       {
@@ -2258,7 +2258,7 @@ export const CASE_RECORDS = [
         id: 'background',
         number: '01',
         title: '为什么需要同行评理',
-        description: '客服难鉴定二手数码机况，引入认证同行裁决。',
+        description: '售后协商无果后引入认证同行盲投，解决客服难以鉴定二手数码机况的痛点。',
         blocks: [
           {
             type: 'cards',
@@ -2267,12 +2267,12 @@ export const CASE_RECORDS = [
               {
                 tag: '传统客服',
                 title: '鉴定难、易质疑',
-                text: '缺乏成色与拆修判断能力。'
+                text: '缺乏成色与拆修判断经验，买卖双方对人工仲裁认可度低。'
               },
               {
                 tag: '同行评理',
-                title: '7 人盲审终局',
-                text: '卖家拒绝两次触发，系统执行。'
+                title: '7 位同行盲投初判',
+                text: '售后协商无果，买家发起评理；初判公布后支持 1 次申诉复审。'
               }
             ]
           }
@@ -2282,7 +2282,7 @@ export const CASE_RECORDS = [
         id: 'business-flow',
         number: '02',
         title: '把复杂纠纷变成清晰流程',
-        description: '限时规则串联主路径、超时判败与唯一申诉。',
+        description: '完整串联 7 个阶段，并单列举证超时判败与唯一申诉规则。',
         blocks: [
           {
             type: 'custom-visual',
@@ -2294,28 +2294,11 @@ export const CASE_RECORDS = [
         id: 'unified-skeleton',
         number: '03',
         title: '一套详情骨架，适配三种角色',
-        description: '统一事实载体，按角色 × 阶段动态切换局部。',
+        description: '同一页面结构按「角色 × 阶段」动态切换身份脱敏、倒计时、进度结果与操作权限。',
         blocks: [
           {
-            type: 'cards',
-            columns: 3,
-            items: [
-              {
-                tag: '身份盲审',
-                title: '我方/对方 vs 匿名',
-                text: '法官投前隐藏双方店名。'
-              },
-              {
-                tag: '进度槽位',
-                title: '进度与 VS 切换',
-                text: '投票显总进度，结案显红蓝 VS。'
-              },
-              {
-                tag: '底部权限',
-                title: '操作栏按阶段互斥',
-                text: '举证、撤销、申诉与投票分离。'
-              }
-            ]
+            type: 'custom-visual',
+            id: 'xft-role-matrix'
           },
           {
             type: 'image',
@@ -2333,26 +2316,26 @@ export const CASE_RECORDS = [
         id: 'judge-voting',
         number: '04',
         title: '让法官独立、清楚地完成判断',
-        description: '按判案顺序分层，先盲投、锁定后再解锁意见。',
+        description: '投前盲审隐藏店名与同僚意见，两步确认提交即锁定，投后立刻解锁已投匿名意见。',
         blocks: [
           {
             type: 'cards',
             columns: 3,
             items: [
               {
-                tag: '认知顺序',
-                title: '争议 → 机器 → 证据',
-                text: '置顶成色与 IMEI，时间轴看交锋。'
+                tag: '投票前盲审',
+                title: '隐藏店名与同僚意见',
+                text: '置顶争议与机况信息，避免从众与熟人偏见。'
               },
               {
-                tag: '双色阵营',
-                title: '橙红买家 · 蓝卖家',
-                text: '标签、按钮与 VS 票条全程一致。'
+                tag: '两步锁定',
+                title: '选立场 + 填理由不可修改',
+                text: '弹窗二次确认防误触，提交后立场与理由即锁定。'
               },
               {
-                tag: '两步确认',
-                title: '选立场 + 理由提交',
-                text: '弹窗防误触，投完锁定并解意见。'
+                tag: '投后即解锁',
+                title: '立即看已投匿名意见',
+                text: '无需等结案即可参考同僚视角，结案后查看完整复盘。'
               }
             ]
           },
@@ -2367,11 +2350,32 @@ export const CASE_RECORDS = [
         id: 'growth-visual',
         number: '05',
         title: '让同行参与拥有身份与成长感',
-        description: '3D 法官 IP 仅用于激励场景，纠纷页保持冷静。',
+        description: '四级手机法官 IP 与头像框由本人提出方向并借助 AI 生成，荣誉场景强化激励、判案页保持冷静。',
         blocks: [
           {
             type: 'custom-visual',
             id: 'xft-ip-showcase'
+          },
+          {
+            type: 'cards',
+            columns: 3,
+            items: [
+              {
+                tag: '行业关联',
+                title: '手机轮廓贴合二手数码',
+                text: '以手机作为法官 IP 原型，与二手数码交易场景天然关联。'
+              },
+              {
+                tag: '四级联动',
+                title: '色系、IP、头像框同步',
+                text: '见习至核心四级在主题色、3D 形象、头像框与权益卡间一致联动。'
+              },
+              {
+                tag: '情绪匹配',
+                title: '荣誉强反馈 · 判案保克制',
+                text: '工作台与成长页强化荣誉激励，纠纷详情页回归冷静中立。'
+              }
+            ]
           },
           {
             type: 'image',
@@ -2389,26 +2393,26 @@ export const CASE_RECORDS = [
         id: 'reflection',
         number: '06',
         title: '上线观察与后续设想',
-        description: '已上线（约 20 条/日）；以下三项为后续设想。',
+        description: '2026 年 7 月已上线（日均约 20 起）；以下三项为尚未上线的后续优化设想。',
         blocks: [
           {
             type: 'cards',
             columns: 3,
             items: [
               {
-                tag: '后续设想 · 未上线',
-                title: '举证动态指引',
-                text: '按争议提示关键凭证并关联存证。'
+                tag: '后续设想 · 尚未上线',
+                title: '举证效率',
+                text: '按争议类型动态指引关键凭证，自动关联平台质检与交易存证。'
               },
               {
-                tag: '后续设想 · 未上线',
-                title: '4:3 分歧与回避',
-                text: '高分歧案不扣分，补回避换单。'
+                tag: '后续设想 · 尚未上线',
+                title: '投票机制',
+                text: '引入 4:3 高分歧复审、准确率校准与法官主动回避换单机制。'
               },
               {
-                tag: '后续设想 · 未上线',
-                title: '脱敏共识与回执',
-                text: '给双方判责摘要与结案执行回执。'
+                tag: '后续设想 · 尚未上线',
+                title: '信息透明度',
+                text: '补充脱敏判责摘要、清晰申诉规则说明与终局执行回执。'
               }
             ]
           }

@@ -1,9 +1,9 @@
-import { DETAIL_PROJECTS, projectPath } from '../data/featured-projects.js?v=20261230-v70.0';
+import { DETAIL_PROJECTS, projectPath } from '../data/featured-projects.js?v=20261230-v70.1';
 import { chevronIcon, hydrateChevronIcons } from './chevron-icon.js?v=arrow-icons-20261130-1';
 
 const NAV_PROJECTS = DETAIL_PROJECTS.filter((p) => p.detailReady !== false);
 import { renderWanjiDesignSystem } from './wanji-ds-renderer.js?v=20261224-v60.23';
-import { renderXftVisual } from './xiaofating-renderer.js?v=20261225-v60.26';
+import { renderXftVisual } from './xiaofating-renderer.js?v=20261230-v70.1';
 
 const $ = (selector, parent = document) => parent.querySelector(selector);
 const $$ = (selector, parent = document) => [...parent.querySelectorAll(selector)];
