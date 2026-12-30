@@ -612,6 +612,40 @@ main > #contact { order: 6; }
   color: #ffffff;
 }
 
+.contact-dialog-links a.contact-dialog-download {
+  display: inline-flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 6px 12px;
+  border: 1px solid #dfded9;
+  border-radius: 999px;
+  background: #ffffff;
+  color: #2b2b28;
+  font-size: 12.5px;
+  font-weight: 500;
+  line-height: 1.2;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.contact-dialog-links a.contact-dialog-download span {
+  display: inline;
+  margin: 0;
+  color: inherit;
+  font-size: inherit;
+  font-weight: inherit;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.contact-dialog-links a.contact-dialog-download:hover {
+  background: #141414;
+  border-color: #141414;
+  color: #ffffff;
+}
+
 .contact-dialog-qr {
   justify-items: center;
   text-align: center;
