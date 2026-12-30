@@ -2772,8 +2772,8 @@ export const CASE_RECORDS = [
       },
       {
         id: 'multi-business-pages',
-        src: 'assets/cases/enterprise-website-redesign/02-multi-business-pages.webp?v=20261230-v72.3',
-        alt: '多业务页面真实截图组合：同行交易首屏与买卖家双视角切换、经营培训真实课堂场景（人脸、姓名牌及品牌字段已脱敏）、品牌加盟辅助承接页',
+        src: 'assets/cases/enterprise-website-redesign/02-multi-business-pages.webp?v=20261230-v72.4',
+        alt: '多业务页面真实截图组合：同行交易首屏与买卖家双视角切换、经营培训真实课堂场景（人脸、姓名牌、示例数字及品牌字段已脱敏）、品牌加盟辅助承接页',
         caption: ''
       },
       {
