@@ -1,4 +1,4 @@
-import { DETAIL_PROJECTS, projectPath } from '../data/featured-projects.js?v=20261230-v70.1';
+import { DETAIL_PROJECTS, projectPath } from '../data/featured-projects.js?v=20261230-v70.2';
 import { chevronIcon, hydrateChevronIcons } from './chevron-icon.js?v=arrow-icons-20261130-1';
 
 const NAV_PROJECTS = DETAIL_PROJECTS.filter((p) => p.detailReady !== false);
@@ -291,6 +291,15 @@ function renderProjectBody(project, index, total, options = {}) {
   const coverMarkup = coverSrc
     ? `<div class="cr-hero-media">${renderFigure({ src: coverSrc, alt: project.heroImageAlt || project.title, caption: project.heroCaption || '' }, 'cr-figure--hero', false, prefix)}</div>`
     : '';
+  const heroActionMarkup = project.heroAction?.href
+    ? `<div class="cr-hero-action">
+        ${project.heroAction.note ? `<span class="cr-hero-action-note">${escapeHTML(project.heroAction.note)}</span>` : ''}
+        <a class="cr-hero-action-btn" href="${escapeHTML(resolveAsset(project.heroAction.href, prefix))}" target="_blank" rel="noopener">
+          <span>${escapeHTML(project.heroAction.label || '体验交互原型')}</span>
+          ${chevronIcon('right')}
+        </a>
+      </div>`
+    : '';
 
   let chaptersMarkup = '';
   if (hasDetail) {
@@ -346,6 +355,7 @@ function renderProjectBody(project, index, total, options = {}) {
       ${heroMetricsMarkup}
       ${metaRows.length ? `<dl class="cr-meta">${metaRows.map(([k, v]) => `<div><dt>${k}</dt><dd>${escapeHTML(v)}</dd></div>`).join('')}</dl>` : ''}
       ${coverMarkup}
+      ${heroActionMarkup}
     </div>
     ${chaptersMarkup}
     <footer class="cr-footer">

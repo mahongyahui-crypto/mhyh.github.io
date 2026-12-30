@@ -1925,22 +1925,22 @@ export const CASE_RECORDS = [
     year: '2026',
     title: '客服工作台体验优化',
     subtitle: '从客服一线发现问题，主动推动 B 端客服工作台体验优化。',
-    summary: '在客服、客成轮岗过程中通过实际操作发现工作台痛点，主动提出优化方案并推动落地；一期高频功能已验收培训上线，新版三栏工作台方案预计 1 月 4 日上线。',
-    cardSummary: '客服轮岗一线发现痛点，主动推动高频功能上线与新版三栏工作台重构。',
-    featuredSummary: '在客服、客成轮岗中通过实操发现痛点，主动推动 OCR 复制、快捷查询、待办等优化验收上线，并完成新版三栏工作台重构方案。',
-    background: '在客服、客成轮岗过程中，通过实际操作发现原有工作台存在信息混杂、定位低效与频繁切屏等问题，主动提出优化方案并推动落地。',
-    archiveRole: '主动发起 · 体验诊断 · 交互重构 · 验收与培训',
-    contribution: '从客服一线轮岗发现问题，推动 OCR 复制、快捷查询、聊天区高度调整、待办管理验收上线与培训，并完成新版三栏工作台重构方案及高保真原型。',
+    summary: '在客服、客成轮岗中通过实际操作发现工作台痛点，主动提出优化方案并推动一期功能验收上线与新版重构。',
+    cardSummary: '在客服轮岗中发现一线痛点，主动推动高频功能上线与新版工作台重构。',
+    featuredSummary: '在客服、客成轮岗中发现使用痛点，主动推动 OCR 复制、快捷查询、待办等功能上线，并完成新版三栏工作台设计。',
+    background: '在客服、客成轮岗过程中，通过实际操作发现工作台存在信息混杂、定位低效与频繁切屏问题，主动提出优化方案并推动落地。',
+    archiveRole: '主动发起 · 体验诊断 · 交互设计 · 验收与培训',
+    contribution: '从一线轮岗实操发现痛点，推动 OCR 复制、快捷查询、聊天区高度调整、待办管理验收上线与培训，并完成新版工作台设计及可交互原型。',
     thumbnail: 'assets/cases/service-desk/focus-sla-profile.webp',
     thumbnailAlt: '客服工作台 SLA 预警与客户画像缩略图',
     previewImage: 'assets/cases/service-desk/compare-after.webp',
-    previewImageAlt: 'B2B 客服工作台体验优化后三栏联动界面',
+    previewImageAlt: 'B2B 客服工作台新版三栏界面',
     category: 'PRODUCT & UX DESIGN',
     type: 'B2B WORKBENCH',
-    role: '主动发起 · 体验诊断 · 交互重构 · 验收与培训',
-    scope: '一线轮岗调研 · 高频体验优化 · 新版三栏工作台',
-    status: '一期优化已上线 · 新版工作台预计 1 月 4 日上线',
-    contentStatus: '上线状态说明：OCR 复制、快捷查询、聊天区高度调整、待办管理已完成研发验收与使用培训并正式上线；新版工作台整体设计方案预计 1 月 4 日上线。',
+    role: '主动发起 · 体验诊断 · 交互设计 · 验收与培训',
+    scope: '一线轮岗调研 · 一期体验优化 · 新版三栏工作台',
+    status: '一期已上线 · 新版预计 2027.01.04 上线',
+    contentStatus: '',
     published: true,
     detailReady: true,
     explicitMedia: true,
@@ -1950,6 +1950,11 @@ export const CASE_RECORDS = [
     imageKind: 'wide',
     heroImage: 'assets/cases/service-desk/hero-workbench.webp',
     heroImageAlt: '企业经营管理平台客服工作台新版设计主界面',
+    heroAction: {
+      label: '体验交互原型',
+      href: 'assets/cases/service-desk/prototype.html',
+      note: '新版工作台脱敏演示 · 支持直接点击体验'
+    },
     poster: {
       src: 'assets/cases/service-desk/poster-float.webp?v=20261225-v60.35',
       alt: '客服工作台体验优化主界面与客户画像特写'
@@ -1965,19 +1970,19 @@ export const CASE_RECORDS = [
         id: 'compare-layout',
         beforeImage: 'assets/cases/service-desk/compare-before.webp',
         afterImage: 'assets/cases/service-desk/compare-after.webp',
-        beforeLabel: '原工作台',
-        afterLabel: '新版工作台方案（预计 1 月 4 日上线）',
-        alt: '客服工作台改版前与新版设计方案对比'
+        beforeLabel: '旧版工作台',
+        afterLabel: '新版工作台方案',
+        alt: '客服工作台旧版与新版方案对比'
       },
       {
         id: 'focus-sla-profile',
         src: 'assets/cases/service-desk/focus-sla-profile.webp',
-        alt: 'SLA 实时预警条、优先级队列与右侧客户画像特写'
+        alt: '超时预警条、优先级队列与右侧客户画像特写'
       },
       {
         id: 'focus-customer-info',
         src: 'assets/cases/service-desk/focus-customer-info.webp',
-        alt: '右侧三栏上下文面板：服务记录、客户资料与群成员分组'
+        alt: '右侧客户信息面板：服务记录、客户资料与群成员分组'
       },
       {
         id: 'focus-quick-reply',
@@ -1987,7 +1992,7 @@ export const CASE_RECORDS = [
       {
         id: 'focus-daily-issues',
         src: 'assets/cases/service-desk/focus-daily-issues.webp',
-        alt: '接待日报与团队首响复盘'
+        alt: '接待日报与问题复盘'
       }
     ],
     sections: [
@@ -1995,7 +2000,7 @@ export const CASE_RECORDS = [
         id: 'frontline-discovery',
         number: '01',
         title: '从一线发现问题',
-        description: '在客服、客成轮岗中通过实际操作发现工作台体验问题，主动提出优化方案并推动落地。',
+        description: '在客服、客成轮岗中通过实际接待发现工作台体验问题，主动提出方案并推动改版。',
         blocks: [
           {
             type: 'cards',
@@ -2003,18 +2008,18 @@ export const CASE_RECORDS = [
             items: [
               {
                 tag: '01 / 信息混杂',
-                title: '群内角色辨识困难',
-                text: '多客户并行接待时，客户、客服与技术消息混在同一视觉流里，容易漏看关键提问。'
+                title: '群内角色难区分',
+                text: '多群并行接待时，客户、客服与技术消息混在一起，容易漏看提问。'
               },
               {
                 tag: '02 / 定位低效',
                 title: '超时与首问难追踪',
-                text: '等待时长分散在会话列表与长对话中，高峰期难以及时锁定临近超时的客户。'
+                text: '等待时长分散在列表与长对话中，忙时难以及时发现快超时的客户。'
               },
               {
                 tag: '03 / 频繁切屏',
-                title: '查资料与记录割裂',
-                text: '查询客户资料、抄录截图单号、记录未闭环事项需反复切页，持续打断回复节奏。'
+                title: '查资料与操作割裂',
+                text: '查客户资料、抄截图单号、记待办都要反复切页，打断回复节奏。'
               }
             ]
           }
@@ -2024,7 +2029,7 @@ export const CASE_RECORDS = [
         id: 'before-after',
         number: '02',
         title: '改版前后对比',
-        description: '新版工作台重构方案（预计 1 月 4 日上线）采用独立全屏三栏结构，拖动滑块对比信息架构与空间变化。',
+        description: '拖动滑块对比旧版工作台与新版三栏方案的布局变化。',
         blocks: [
           {
             type: 'compare',
@@ -2036,18 +2041,18 @@ export const CASE_RECORDS = [
             items: [
               {
                 tag: '01 / 空间',
-                title: '独立全屏三栏骨架',
-                text: '弱化无关后台导航，释放列表、对话与右侧上下文同屏空间。'
+                title: '独立全屏三栏布局',
+                text: '去掉多余后台导航，左列表、中对话、右资料同屏显示。'
               },
               {
                 tag: '02 / 辨识',
                 title: '左右分栏 + 身份色',
-                text: '一眼区分客户、客服与技术角色，降低长群聊扫视负担。'
+                text: '一眼区分客户、客服与技术消息，减轻长群聊扫读压力。'
               },
               {
-                tag: '03 / 协同',
-                title: '高频能力收口同屏',
-                text: '将超时预警、客户资料与快捷话术收拢至主视野，减少跳页。'
+                tag: '03 / 效率',
+                title: '高频操作集中展示',
+                text: '把超时提醒、客户资料和快捷回复放在同一屏内，减少切页。'
               }
             ]
           }
@@ -2057,7 +2062,7 @@ export const CASE_RECORDS = [
         id: 'core-decisions',
         number: '03',
         title: '核心设计决策',
-        description: '直接展开新版工作台四项核心模块设计稿（预计 1 月 4 日上线），围绕一线痛点给出对应解法。',
+        description: '新版工作台四项核心模块设计稿，按实际接待动线展开。',
         blocks: [
           {
             type: 'decision-stack',
@@ -2065,33 +2070,33 @@ export const CASE_RECORDS = [
               {
                 step: '01',
                 title: '超时预警与优先级队列',
-                badge: '新版方案 · 预计 1 月 4 日上线',
-                problem: '多群并发接待时等待时长分散在列表里，容易漏回或临近超时才察觉。',
-                solution: '顶部聚合超时状态条与等待色阶，列表按紧急度前置，支持一键定位未回复首问。',
+                badge: '新版方案',
+                problem: '多群同时接待时，等待时间分散在列表中，临近超时才容易发现。',
+                solution: '顶部汇总超时状态并用颜色区分等待时长，紧急会话排前，支持一键定位未回首问。',
                 mediaId: 'focus-sla-profile'
               },
               {
                 step: '02',
-                title: '客户画像与群成员上下文',
-                badge: '新版方案 · 预计 1 月 4 日上线',
-                problem: '接待中需频繁跨页查客户版本、权益与群内角色，打断回复节奏。',
-                solution: '右侧固定三栏上下文面板，同屏承载服务记录、客户资料与平台/客户成员分组。',
+                title: '客户画像与群成员信息',
+                badge: '新版方案',
+                problem: '回复时需要反复切页查客户版本、权益和群内角色。',
+                solution: '右侧固定客户信息面板，同屏查看服务记录、客户资料和平台/客户成员分组。',
                 mediaId: 'focus-customer-info'
               },
               {
                 step: '03',
                 title: '快捷回复与自动回执',
-                badge: '新版方案 · 预计 1 月 4 日上线',
-                problem: '高频操作指引反复手打，团队成熟话术分散在个人记录中难以复用。',
-                solution: '提供团队共享图文话术库与单群自动回复开关，插入后可按场景编辑再发送。',
+                badge: '新版方案',
+                problem: '常见操作指引反复手打，团队常用话术分散在个人记录里。',
+                solution: '提供团队共享图文话术库与单群自动回复开关，插入后可修改再发。',
                 mediaId: 'focus-quick-reply'
               },
               {
                 step: '04',
-                title: '接待日报与首响复盘',
-                badge: '新版方案 · 预计 1 月 4 日上线',
-                problem: '每日咨询分布与未闭环首问缺乏沉淀，团队难以快速复盘高频共性问题。',
-                solution: '按日汇总接待概况、问题分布与首问原文，辅助一线与管理者追踪待闭环项。',
+                title: '接待日报与问题复盘',
+                badge: '新版方案',
+                problem: '每天的咨询分类和未解决首问缺少汇总，团队难以复盘共性问题。',
+                solution: '按日统计接待量、问题分布与首问原文，方便团队追踪未处理项。',
                 mediaId: 'focus-daily-issues'
               }
             ]
@@ -2102,31 +2107,31 @@ export const CASE_RECORDS = [
         id: 'delivery-rollout',
         number: '04',
         title: '产品落地',
-        description: '优先推动高频体验优化项验收上线与使用培训，并与新版整体重构方案分阶段推进。',
+        description: '优先拆出高频实用功能完成研发验收、团队培训并上线；新版工作台同步推进。',
         blocks: [
           {
             type: 'cards',
             columns: 2,
             items: [
               {
-                tag: '已上线 · 01',
+                tag: '一期已上线',
                 title: '图片 OCR 复制',
-                text: '直接识别并复制客户截图中的单号、串号与报错文字，减少手动抄录。'
+                text: '直接识别复制客户截图中的单号、串号和报错文字，省去手动抄录。'
               },
               {
-                tag: '已上线 · 02',
+                tag: '一期已上线',
                 title: '快捷查询',
-                text: '在工作台内快速检索客户与业务信息，减少多系统来回切屏。'
+                text: '在工作台内直接查客户与业务信息，减少跨系统切屏。'
               },
               {
-                tag: '已上线 · 03',
+                tag: '一期已上线',
                 title: '聊天区高度调整',
-                text: '优化消息区与输入区高度配比，提升长对话与多图排查时的可读空间。'
+                text: '调整消息区与输入区高度比例，长对话和多图排查时看得更全。'
               },
               {
-                tag: '已上线 · 04',
+                tag: '一期已上线',
                 title: '待办管理',
-                text: '针对无法当场闭环的客户诉求沉淀待办记录，避免忙时或交接遗漏。'
+                text: '无法当场解决的问题记入待办，避免忙时或交接遗漏。'
               }
             ]
           },
@@ -2135,25 +2140,20 @@ export const CASE_RECORDS = [
             steps: [
               {
                 step: '01',
-                title: '方案拆分与排期',
-                text: '将一线高频痛点拆为可快速落地的体验优化项，与新版工作台重构分阶段推进。'
+                title: '拆分排期',
+                text: '把一线高频需求拆为一期快捷优化，与新版重构并行推进。'
               },
               {
                 step: '02',
-                title: '研发走查与验收',
-                text: '跟进 OCR 复制、快捷查询、聊天区高度调整与待办管理逐项验收，对齐交互细节。'
+                title: '研发验收',
+                text: '逐项跟进四项一期功能的交互走查与上线验收。'
               },
               {
                 step: '03',
-                title: '团队使用培训',
-                text: '面向客服与客成团队开展新功能使用培训，同步操作路径并持续回收一线反馈。'
+                title: '使用培训',
+                text: '面向客服与客成同步新功能用法，持续收集一线反馈。'
               }
             ]
-          },
-          {
-            type: 'summary',
-            label: '上线状态区分',
-            text: '已上线：图片 OCR 复制、快捷查询、聊天区高度调整、待办管理（已完成研发验收与使用培训）。待上线：新版三栏工作台整体设计方案（含超时预警、客户画像、共享快捷回复与接待日报）预计 1 月 4 日上线。'
           }
         ]
       },
@@ -2161,14 +2161,14 @@ export const CASE_RECORDS = [
         id: 'live-prototype',
         number: '05',
         title: '可交互原型',
-        description: '打开脱敏桌面原型，体验新版工作台完整接待交互。',
+        description: '新版工作台脱敏桌面端原型，可直接点击体验接待流程。',
         blocks: [
           {
             type: 'embed',
             mode: 'launch',
             eyebrow: 'INTERACTIVE PROTOTYPE · DESKTOP FULL VIEW',
             title: 'B2B 客服工作台 · 新版可交互演示',
-            note: '新版工作台方案（预计 1 月 4 日上线）脱敏桌面端原型，可直接点击体验核心接待流程。',
+            note: '脱敏桌面端原型，支持点击体验模拟来信、快捷回复与接待日报。',
             chips: ['模拟客户来信', '快捷回复共享库', '接待日报', '问题与知识中心'],
             ctaLabel: '全屏体验交互原型',
             previewImage: 'assets/cases/service-desk/compare-after.webp',
