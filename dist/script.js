@@ -475,8 +475,22 @@ const fallbackCopy = (text) => {
   return copied;
 };
 
+const COPY_PRESETS = Object.freeze({
+  profile: [
+    '马弘雅卉｜5年+ UI/UX 设计师',
+    '',
+    '专业方向：B 端产品设计 / SaaS / ERP',
+    '核心优势：独立产品方案设计、多端交互设计、设计系统搭建、AI Skill 与工作流落地',
+    '意向城市：西安 / 成都',
+    '',
+    '个人作品集：https://mahongyahui.top',
+    '支持在线查看项目案例、下载简历。'
+  ].join('\n')
+});
+
 const copyContactValue = async (button, labelNode) => {
-  const value = button?.dataset.copyValue || '';
+  const presetKey = button?.dataset.copyPreset || '';
+  const value = (presetKey && COPY_PRESETS[presetKey]) || button?.dataset.copyValue || '';
   if (!value) return;
   let copied = false;
   try {
