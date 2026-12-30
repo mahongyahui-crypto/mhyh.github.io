@@ -5672,26 +5672,51 @@ html.case-reader-open {
   }
 }
 
-[data-project-slug="enterprise-website-redesign"] .cr-media-frame {
+[data-active-case="enterprise-website-redesign"] .cr-chapter-head {
+  grid-template-columns: minmax(0, auto) minmax(0, 1fr);
+  align-items: end;
+  gap: 12px 32px;
+}
+
+[data-active-case="enterprise-website-redesign"] .cr-chapter-desc {
+  white-space: normal;
+  max-width: 56ch;
+  text-wrap: pretty;
+}
+
+@media (max-width: 820px) {
+  [data-active-case="enterprise-website-redesign"] .cr-chapter-head {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+  }
+
+  [data-active-case="enterprise-website-redesign"] .cr-chapter-desc {
+    justify-self: start;
+    text-align: left;
+    max-width: none;
+  }
+}
+
+[data-active-case="enterprise-website-redesign"] .cr-media-frame {
   border-radius: 16px;
   outline: 1px solid oklch(0 0 0 / 0.1);
   outline-offset: -1px;
   background: #ffffff;
 }
 
-[data-project-slug="enterprise-website-redesign"] .cr-media-trigger {
+[data-active-case="enterprise-website-redesign"] .cr-media-trigger {
   -webkit-tap-highlight-color: transparent;
   border-radius: 16px;
   transition: transform 180ms cubic-bezier(0.2, 0, 0, 1), opacity 180ms cubic-bezier(0.2, 0, 0, 1);
 }
 
-[data-project-slug="enterprise-website-redesign"] .cr-card {
+[data-active-case="enterprise-website-redesign"] .cr-card {
   border-radius: 14px;
   border: 1px solid oklch(0 0 0 / 0.08);
 }
 
-[data-project-slug="enterprise-website-redesign"] .cr-switch-btn,
-[data-project-slug="enterprise-website-redesign"] .cr-close-bottom {
+[data-active-case="enterprise-website-redesign"] .cr-switch-btn,
+[data-active-case="enterprise-website-redesign"] .cr-close-bottom {
   min-height: 44px;
   -webkit-tap-highlight-color: transparent;
   transition: transform 160ms cubic-bezier(0.2, 0, 0, 1), border-color 160ms cubic-bezier(0.2, 0, 0, 1), background-color 160ms cubic-bezier(0.2, 0, 0, 1);
@@ -5699,13 +5724,13 @@ html.case-reader-open {
 
 @media (prefers-reduced-motion: no-preference) {
   @media (hover: hover) {
-    [data-project-slug="enterprise-website-redesign"] .cr-media-trigger:hover {
+    [data-active-case="enterprise-website-redesign"] .cr-media-trigger:hover {
       opacity: 0.96;
     }
   }
 
-  [data-project-slug="enterprise-website-redesign"] .cr-switch-btn:not(:disabled):active,
-  [data-project-slug="enterprise-website-redesign"] .cr-close-bottom:not(:disabled):active {
+  [data-active-case="enterprise-website-redesign"] .cr-switch-btn:not(:disabled):active,
+  [data-active-case="enterprise-website-redesign"] .cr-close-bottom:not(:disabled):active {
     transform: scale(0.96);
   }
 }

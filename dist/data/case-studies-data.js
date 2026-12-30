@@ -2805,8 +2805,8 @@ export const CASE_RECORDS = [
       {
         id: 'ia-redesign',
         number: '01',
-        title: '信息架构重构 · 让复杂业务更容易被找到',
-        description: '随着业务从单一 ERP 扩展至经营管理、同行交易、经营培训与品牌加盟，原官网已无法承载多元服务。与产品经理共同讨论确定导航业务化命名与分阶段方案思路，由本人主导完成信息架构与界面落地。',
+        title: '信息架构重构',
+        description: '让复杂业务更容易被找到：重构业务化导航与六阶段经营方案。',
         blocks: [
           {
             type: 'image',
@@ -2837,8 +2837,8 @@ export const CASE_RECORDS = [
       {
         id: 'visual-system',
         number: '02',
-        title: '统一的多业务视觉体验 · 一套规范，多种业务场景',
-        description: '围绕经营管理、同行交易、经营培训及品牌加盟四类页面，建立统一的设计变量与组件规范，既保持集团级官网一致性，又兼顾各业务场景的表达重点。',
+        title: '统一的多业务视觉体验',
+        description: '一套规范，多种业务场景：统一设计变量与多端响应式体验。',
         blocks: [
           {
             type: 'image',
@@ -2861,8 +2861,8 @@ export const CASE_RECORDS = [
       {
         id: 'conversion-cms',
         number: '03',
-        title: '商业转化与内容运营 · 从品牌展示到运营转化',
-        description: '打通官网各业务页至免费试用留资与行业洞察内容的转化路径，并配套设计交付内容管理后台中本人负责的 SEO 配置、文章管理与资料管理模块。',
+        title: '商业转化与内容运营',
+        description: '从品牌展示到运营转化：打通试用留资、行业洞察与后台三模块。',
         blocks: [
           {
             type: 'image',
@@ -2898,8 +2898,8 @@ export const CASE_RECORDS = [
       {
         id: 'ai-native-delivery',
         number: '04',
-        title: 'AI 原生设计与交付 · 从设计决策到可运行网页',
-        description: '跳过传统静态稿交接，在 2026 年 11 月至 12 月约 2 周内与一名产品经理协作，结合 Codex、Claude 与 Antigravity 完成设计决策、代码实现与多轮评审迭代。',
+        title: 'AI 原生设计与交付',
+        description: '从设计决策到可运行网页：人主导设计决策，AI 辅助两周交付。',
         blocks: [
           {
             type: 'flow',
