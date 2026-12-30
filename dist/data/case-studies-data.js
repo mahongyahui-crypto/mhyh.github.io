@@ -2725,9 +2725,9 @@ export const CASE_RECORDS = [
     background: '随着公司业务从单一 ERP 系统扩展至同行交易、经营培训及品牌加盟，原官网的信息架构已无法有效承载多元业务，用户难以快速定位所需产品与服务。本次重构围绕多业务整合、统一视觉体验及商业获客入口展开。',
     archiveRole: '主导 UI/UX 设计（与一名产品经理协作完成）',
     contribution: '负责需求梳理与业务资料整理、官网信息架构设计、全站 UI/UX 与响应式设计、设计规范建立、AI 辅助代码实现及多轮评审修改，并负责内容管理后台中的 SEO 配置、文章管理与资料管理模块。',
-    thumbnail: 'assets/cases/enterprise-website-redesign/hero-cover.webp?v=20261230-v72.0',
+    thumbnail: 'assets/cases/enterprise-website-redesign/hero-cover.webp?v=20261230-v72.3',
     thumbnailAlt: '企业官网重构主视觉：桌面端首页、进销存产品页与 390px 移动端响应式界面组合',
-    previewImage: 'assets/cases/enterprise-website-redesign/hero-cover.webp?v=20261230-v72.0',
+    previewImage: 'assets/cases/enterprise-website-redesign/hero-cover.webp?v=20261230-v72.3',
     previewImageAlt: '企业官网重构主视觉：桌面端首页、进销存产品页与 390px 移动端响应式界面组合',
     category: 'WEB DESIGN · ENTERPRISE WEBSITE',
     type: '企业官网 / Web Design',
@@ -2743,61 +2743,61 @@ export const CASE_RECORDS = [
     ambient: '#0a5fbf',
     posterTheme: 'ledger',
     imageKind: 'landscape',
-    heroImage: 'assets/cases/enterprise-website-redesign/hero-cover.webp?v=20261230-v72.0',
+    heroImage: 'assets/cases/enterprise-website-redesign/hero-cover.webp?v=20261230-v72.3',
     heroImageAlt: '企业官网重构多端主视觉：官网首页、ERP 产品页与移动端页面真实交付截图组合',
     media: [
       {
         id: 'hero-cover',
-        src: 'assets/cases/enterprise-website-redesign/hero-cover.webp?v=20261230-v72.0',
+        src: 'assets/cases/enterprise-website-redesign/hero-cover.webp?v=20261230-v72.3',
         alt: '企业官网重构多端主视觉：官网首页、ERP 产品页与移动端页面真实交付截图组合',
         caption: ''
       },
       {
         id: 'ia-overview',
-        src: 'assets/cases/enterprise-website-redesign/01-ia-overview.webp?v=20261230-v72.0',
+        src: 'assets/cases/enterprise-website-redesign/01-ia-overview.webp?v=20261230-v72.3',
         alt: '企业官网重构信息架构图：原官网瓶颈、业务化导航重组、四大业务体系与六阶段经营方案',
         caption: ''
       },
       {
         id: 'home-staged-modules',
-        src: 'assets/cases/enterprise-website-redesign/01-home-staged-modules.webp?v=20261230-v72.0',
+        src: 'assets/cases/enterprise-website-redesign/01-home-staged-modules.webp?v=20261230-v72.3',
         alt: '官网首页四大业务切换模块与从入行到连锁六阶段经营方案真实页面截图',
         caption: ''
       },
       {
         id: 'erp-showcase',
-        src: 'assets/cases/enterprise-website-redesign/02-erp-showcase.webp?v=20261230-v72.0',
+        src: 'assets/cases/enterprise-website-redesign/02-erp-showcase.webp?v=20261230-v72.3',
         alt: '进销存 ERP 产品页真实页面截图：门店版与企业版切换、核心能力与入库流程展示',
         caption: ''
       },
       {
         id: 'multi-business-pages',
-        src: 'assets/cases/enterprise-website-redesign/02-multi-business-pages.webp?v=20261230-v72.2',
-        alt: '多业务页面真实截图组合：同行交易首屏与买卖家双视角切换、经营培训真实课堂场景（人脸与姓名牌已脱敏）、品牌加盟辅助承接页',
+        src: 'assets/cases/enterprise-website-redesign/02-multi-business-pages.webp?v=20261230-v72.3',
+        alt: '多业务页面真实截图组合：同行交易首屏与买卖家双视角切换、经营培训真实课堂场景（人脸、姓名牌及品牌字段已脱敏）、品牌加盟辅助承接页',
         caption: ''
       },
       {
         id: 'design-tokens',
-        src: 'assets/cases/enterprise-website-redesign/02-design-tokens.webp?v=20261230-v72.0',
+        src: 'assets/cases/enterprise-website-redesign/02-design-tokens.webp?v=20261230-v72.3',
         alt: '从交付工程 tokens.css 提取的真实 Design Tokens：品牌色与中性色阶、7 级字号、间距、圆角与 1280px 版心规范',
         caption: ''
       },
       {
         id: 'responsive-pair',
-        src: 'assets/cases/enterprise-website-redesign/02-responsive-pair.webp?v=20261230-v72.0',
+        src: 'assets/cases/enterprise-website-redesign/02-responsive-pair.webp?v=20261230-v72.3',
         alt: '桌面端 1440px 与移动端 390px 响应式适配真实截图对照',
         caption: ''
       },
       {
         id: 'conversion-content',
-        src: 'assets/cases/enterprise-website-redesign/03-conversion-content.webp?v=20261230-v72.0',
-        alt: '免费试用留资表单与行业洞察内容中心真实页面截图（测试阅读数据已脱敏）',
+        src: 'assets/cases/enterprise-website-redesign/03-conversion-content.webp?v=20261230-v72.3',
+        alt: '免费试用留资表单与行业洞察内容中心真实页面截图（测试数据与品牌字段已脱敏）',
         caption: ''
       },
       {
         id: 'cms-admin',
-        src: 'assets/cases/enterprise-website-redesign/03-cms-admin.webp?v=20261230-v72.0',
-        alt: '内容管理后台个人负责模块真实截图：页面 SEO 配置、文章管理与资料管理',
+        src: 'assets/cases/enterprise-website-redesign/03-cms-admin.webp?v=20261230-v72.3',
+        alt: '内容管理后台个人负责模块真实截图：页面 SEO 配置、文章管理与资料管理（品牌字段已脱敏）',
         caption: ''
       }
     ],

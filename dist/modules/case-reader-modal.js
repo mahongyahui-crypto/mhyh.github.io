@@ -1,4 +1,4 @@
-import { DETAIL_PROJECTS, projectPath } from '../data/featured-projects.js?v=20261230-v72.2';
+import { DETAIL_PROJECTS, projectPath } from '../data/featured-projects.js?v=20261230-v72.3';
 import { chevronIcon, hydrateChevronIcons } from './chevron-icon.js?v=arrow-icons-20261130-1';
 
 const NAV_PROJECTS = DETAIL_PROJECTS.filter((p) => p.detailReady !== false);
