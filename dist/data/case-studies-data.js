@@ -305,15 +305,15 @@ export const CASE_RECORDS = [
     year: '2026',
     title: '设计系统与 AI Skill',
     subtitle: '将 Figma 设计规范转化为 AI 与研发可执行的设计体系。',
-    summary: '面向 PC Web 中后台，覆盖 14 个业务模块与 366 个菜单路由（107 已建 / 244 占位 / 15 待确认），基于 AntD 4 设计母体与 AntD 5 实现主题封装 V2.2.0 可执行 UI Skill 并培训交付，规范组件使用率达 85%。',
-    cardSummary: '14 模块 · V2.2.0 交付 · 85% 规范组件使用率，落地多个内部中后台。',
-    featuredSummary: '将 14 个中后台模块的 Figma 设计规范封装为 V2.2.0 可执行 UI Skill 并培训交付，规范组件使用率达 85%。',
+    summary: '面向 PC Web 中后台，覆盖 14 个业务模块与 366 个菜单路由（107 已建 / 244 占位 / 15 待确认），基于 AntD 4 设计母体与 AntD 5 实现主题封装 V2.2.0 可执行 UI Skill 并培训交付，规范组件使用率约 85%。',
+    cardSummary: '14 模块 · V2.2.0 交付 · 规范组件使用率约 85%，落地多个内部中后台。',
+    featuredSummary: '将 14 个中后台模块的 Figma 设计规范封装为 V2.2.0 可执行 UI Skill 并培训交付，规范组件使用率约 85%。',
     background: '企业 PC Web 中后台跨 14 个业务模块长期迭代，静态 Figma 规范依赖人工理解执行，AI 生成页面易偏离已有设计体系。',
     archiveRole: '独立制定设计规范、借助 AI 封装 Skill 及研发培训',
-    contribution: '独立制定 Figma 设计规范与组件基线，结合线上 14 个模块与 366 个路由实测封装 V2.2.0 可执行 UI Skill，组织研发培训并建立双轨验收与双向迭代闭环，规范组件使用率达 85%。',
+    contribution: '独立制定 Figma 设计规范与组件基线，结合线上 14 个模块与 366 个路由实测封装 V2.2.0 可执行 UI Skill，组织研发培训并建立双轨验收与双向迭代闭环，规范组件使用率约 85%。',
     thumbnail: 'assets/cases/wanji-ui-skill/foundation-color-type.webp?v=20261216-v59.67',
     thumbnailAlt: '后台设计系统配色与字号规范缩略图',
-    previewImage: 'assets/cases/wanji-ui-skill/shell-overview.webp?v=20261216-v59.89',
+    previewImage: 'assets/cases/wanji-ui-skill/shell-overview.webp?v=20261230-v70.8',
     previewImageAlt: '后台设计系统落地后的经营概览主界面',
     category: 'DESIGN SYSTEM · AI SKILL',
     type: 'DESIGN SYSTEM · AI SKILL',
@@ -326,7 +326,7 @@ export const CASE_RECORDS = [
     publicPermission: '已公开',
     heroMetrics: [
       { value: '14 个', label: '业务模块', note: '覆盖 366 个菜单路由（107 已建 / 244 占位 / 15 待确认）' },
-      { value: '85%', label: '规范组件使用率', note: '真实业务页面对规范组件的使用率，非生成准确率' },
+      { value: '约 85%', label: '规范组件使用率', note: '基于实际页面落地情况估算，非生成准确率' },
       { value: 'V2.2.0', label: '实际交付版本', note: '面向 PC Web 中后台，不覆盖移动端' }
     ],
     palette: ['#e6def0', '#f2edf6', '#d6c9e8'],
@@ -387,9 +387,9 @@ export const CASE_RECORDS = [
       },
       {
         id: 'shell-overview',
-        src: 'assets/cases/wanji-ui-skill/shell-overview.webp?v=20261216-v59.89',
-        alt: '内部经营管理平台实际落地界面（经营概览）',
-        caption: ''
+        src: 'assets/cases/wanji-ui-skill/shell-overview.webp?v=20261230-v70.8',
+        alt: '内部经营管理平台实际落地界面（经营概览，经营数据已脱敏）',
+        caption: '内部经营管理平台实际落地界面（图中经营指标与商家信息已做脱敏处理）'
       }
     ],
     sections: [
@@ -557,7 +557,7 @@ export const CASE_RECORDS = [
           {
             type: 'image',
             mediaId: 'shell-overview',
-            hideCaption: true
+            hideCaption: false
           },
           {
             type: 'cards',
@@ -565,8 +565,8 @@ export const CASE_RECORDS = [
             items: [
               {
                 tag: '01 / 组件复用',
-                title: '85% 规范组件使用率',
-                text: '真实业务页使用率，非生成准确率。'
+                title: '约 85% 规范组件使用率',
+                text: '基于落地页面估算，非生成准确率。'
               },
               {
                 tag: '02 / 研发落地',
