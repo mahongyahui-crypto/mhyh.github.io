@@ -110,7 +110,7 @@ export function renderWanjiDesignSystem(options = {}) {
     <div class="cr-ds-layer">
       <div class="cr-ds-layer-head">
         <h4>通用组件体系</h4>
-        <span>Figma 真实组件库 · 按钮 / 导航 / 指标 / 业务卡片 / 图标</span>
+        <span>复用于首页工作台、开单、库存与上下游模块</span>
       </div>
 
       <div class="cr-ds-comp-layout">
@@ -146,7 +146,7 @@ export function renderWanjiDesignSystem(options = {}) {
     <div class="cr-ds-layer">
       <div class="cr-ds-layer-head">
         <h4>业务视觉体系</h4>
-        <span>六档会员视觉对应关系 · 图标体系 · 到期动效细节</span>
+        <span>应用于个人中心会员卡、等级标签与续费弹窗</span>
       </div>
 
       <div class="cr-ds-biz-grid">
@@ -180,21 +180,21 @@ export function renderWanjiDesignSystem(options = {}) {
     <div class="cr-ds-layer">
       <div class="cr-ds-layer-head">
         <h4>实际页面应用</h4>
-        <span>规范与组件在开单、统计与个人中心界面中的局部落地</span>
+        <span>规范与组件直接映射至开单、统计与个人中心</span>
       </div>
 
       <div class="cr-ds-practice-grid">
         <figure class="cr-ds-practice-item">
           <div class="cr-ds-practice-shot">${imgBtn('practice-order.webp', '开单页局部：分类筛选、双列录入卡片与圆角间距落地', '开单页局部：标签筛选与高频入库入口')}</div>
-          <figcaption><b>开单 · 筛选与双列操作卡</b><span>分类标签、12px 圆角与语义高亮落地</span></figcaption>
+          <figcaption><b>开单页</b><span>应用 12px 圆角、标签筛选与双列操作卡</span></figcaption>
         </figure>
         <figure class="cr-ds-practice-item">
           <div class="cr-ds-practice-shot">${imgBtn('practice-stats.webp', '统计页局部：实时指标卡、数字字阶与晒晒经营入口落地', '统计页局部：数据指标卡与数字层级')}</div>
-          <figcaption><b>统计 · 指标卡与数字层级</b><span>统计组件、等宽数字与暖金主色落地</span></figcaption>
+          <figcaption><b>统计页</b><span>应用等宽数字字阶、指标卡与暖金主色</span></figcaption>
         </figure>
         <figure class="cr-ds-practice-item">
           <div class="cr-ds-practice-shot">${imgBtn('practice-profile.webp', '个人中心局部：流光钻卡、业务菜单与工具图标落地', '个人中心局部：会员卡与业务图标体系落地')}</div>
-          <figcaption><b>个人中心 · 会员与图标体系</b><span>流光会员卡、列表分组与双色图标落地</span></figcaption>
+          <figcaption><b>个人中心</b><span>应用六档会员卡、等级标签与双色图标</span></figcaption>
         </figure>
       </div>
     </div>

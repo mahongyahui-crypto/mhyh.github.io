@@ -1406,15 +1406,15 @@ export const CASE_RECORDS = [
     featuredSummary: '约一周独立重构经营首页、上下游分流与小程序设计体系，在拓展经营入口的同时保持原有高频操作清晰。',
     background: '原有库存记录小程序向日常经营与同行协作升级，需在不打断商家高频操作的前提下承接新业务。',
     archiveRole: '独立 UI/UX 设计与小程序视觉组件库搭建',
-    contribution: '重构首页经营数据层级与上下游分流路径，沉淀 14 色视觉基线、通用组件及 27 角色收敛海报模板。',
+    contribution: '重构首页信息层级与上下游分流路径，沉淀 14 色视觉基线与通用组件，并探索晒晒经营动态模板方向。',
     thumbnail: 'assets/cases/wanji-miniprogram/home-final.webp',
     thumbnailAlt: '万机小程序首页工作台定稿缩略图',
-    previewImage: 'assets/cases/wanji-miniprogram/plate-peer-core.webp?v=20261223-v60.10',
+    previewImage: 'assets/cases/wanji-miniprogram/plate-peer-core.webp?v=20261230-v70.5',
     previewImageAlt: '万机小程序同行上下游分流核心界面',
     category: 'MINI PROGRAM REDESIGN',
     type: 'MINI PROGRAM REDESIGN',
     role: '独立 UI/UX 设计 · 视觉体系',
-    scope: '约一周 · 首页 / 上下游 / 设计体系 / 营销海报',
+    scope: '约一周 · 首页 / 上下游 / 设计体系 / 营销视觉',
     status: '2026.12.18 新版一期上线',
     contentStatus: '',
     explicitMedia: true,
@@ -1442,7 +1442,7 @@ export const CASE_RECORDS = [
       },
       {
         id: 'peer-core',
-        src: 'assets/cases/wanji-miniprogram/plate-peer-core.webp?v=20261223-v60.10',
+        src: 'assets/cases/wanji-miniprogram/plate-peer-core.webp?v=20261230-v70.5',
         alt: '有货管理下游同行清单与没货寻找上游货源',
         caption: ''
       },
@@ -1461,7 +1461,7 @@ export const CASE_RECORDS = [
       {
         id: 'share-posters',
         src: 'assets/cases/wanji-miniprogram/share-posters-3state.webp?v=20261224-v60.20',
-        alt: '晒晒经营最终三态海报：出货掌柜（有销售）、货架守门员（只入库）、静音小掌柜（无进销）',
+        alt: '晒晒经营三态海报方案（设计探索中）：出货掌柜、货架守门员、静音小掌柜',
         caption: ''
       },
       {
@@ -1494,7 +1494,7 @@ export const CASE_RECORDS = [
         id: 'background',
         number: '01',
         title: '从库存记录到日常经营',
-        description: '原有库存工具拓展经营与营销，保持高频操作清晰。',
+        description: '既有库存工具拓展经营与协同场景；以下为产品既有规模，非本次改版带来的增长。',
         blocks: [
           {
             type: 'cards',
@@ -1503,12 +1503,12 @@ export const CASE_RECORDS = [
               {
                 tag: '产品规模 · 2026.12.22',
                 title: '375 万+ 累计用户',
-                text: '覆盖二手数码商家与门店的既有用户基数。'
+                text: '产品既有历史规模，不代表本次视觉改版带来的用户增长。'
               },
               {
-                tag: '活跃快照 · 2026.11.30',
+                tag: '改版前快照 · 2026.11.30',
                 title: '5.25 万 单日访问人数',
-                text: '同日打开 13.82 万次、页面访问 85.22 万次。'
+                text: '同日打开 13.82 万次、页面访问 85.22 万次，仅作产品规模背景。'
               }
             ]
           }
@@ -1518,7 +1518,7 @@ export const CASE_RECORDS = [
         id: 'home-refactor',
         number: '02',
         title: '首页工作台重构',
-        description: '经营数据前置，高频出入库清晰分层。',
+        description: '经营数据前置；图标区承载高频业务操作，大卡作为快捷入口降低视觉权重。',
         blocks: [
           {
             type: 'cards',
@@ -1527,17 +1527,17 @@ export const CASE_RECORDS = [
               {
                 tag: '01 数据前置',
                 title: '经营概况置顶',
-                text: '销售、毛利、库存成本首屏直出。'
+                text: '销售、毛利与在库成本首屏直出。'
               },
               {
-                tag: '02 高频突出',
-                title: '大卡与图标分层',
-                text: '录入与出库用大卡，其余用图标。'
+                tag: '02 权重控制',
+                title: '图标承高频 · 大卡作快捷',
+                text: '下方图标区承载核心高频操作，弱化快速录入、扫码出库大卡视觉权重以突出图标。'
               },
               {
                 tag: '03 模块分组',
-                title: '清晰区分业务',
-                text: '机器管理、商城与上下游独立分组。'
+                title: '业务独立分组',
+                text: '机器管理、小店商城与上下游清晰区隔。'
               }
             ]
           },
@@ -1581,7 +1581,7 @@ export const CASE_RECORDS = [
         id: 'design-system',
         number: '04',
         title: '小程序设计体系',
-        description: '从基础规范、通用组件、业务视觉到真实页面落地。',
+        description: '以基础规范、组件与会员视觉统一首页、开单、统计与个人中心落地。',
         blocks: [
           {
             type: 'design-system-showcase',
@@ -1593,7 +1593,7 @@ export const CASE_RECORDS = [
         id: 'growth-marketing',
         number: '05',
         title: '加盟与经营海报',
-        description: '加盟页聚焦信任；经营海报 27 种角色收敛为 1 套模板。',
+        description: '加盟页聚焦门店信任表达；晒晒经营三态海报为设计探索方案。',
         blocks: [
           {
             type: 'cards',
@@ -1605,9 +1605,9 @@ export const CASE_RECORDS = [
                 text: '聚焦货源、品牌与质量信任表达。'
               },
               {
-                tag: '晒晒经营 · 27 → 1',
-                title: '1 套模板适配 3 种状态',
-                text: '兼顾包体与维护，动态切换角色数据（待发布）。'
+                tag: '晒晒经营 · 设计探索中',
+                title: '1 套模板适配 3 种状态（探索稿）',
+                text: '探索将多角色收敛为动态模板以降低维护成本，尚未最终定稿。'
               }
             ]
           },
