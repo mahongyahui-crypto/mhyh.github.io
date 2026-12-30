@@ -36,10 +36,10 @@ export function renderWanjiDesignSystem(options = {}) {
 
   const baselineSrc = `${base}design-baseline.webp?v=20261223-v60.10`;
   const baselineAction = mode === 'page'
-    ? `<button type="button" class="cr-ds-baseline-link" ${zoomAttrs(mode, baselineSrc, '万机管家小程序完整 Figma 设计基线', '完整 Figma 设计基线原图（402×874 栅格 / 14 色 / 12 套字阶 / 间距圆角阴影）')}>查看完整 Figma 设计基线原图 ↗</button>`
+    ? `<button type="button" class="cr-ds-baseline-link" ${zoomAttrs(mode, baselineSrc, '门店小程序完整 Figma 设计基线', '完整 Figma 设计基线原图（402×874 栅格 / 14 色 / 12 套字阶 / 间距圆角阴影）')}>查看完整 Figma 设计基线原图 ↗</button>`
     : `<a class="cr-ds-baseline-link" href="${esc(baselineSrc)}" target="_blank" rel="noopener">查看完整 Figma 设计基线原图 ↗</a>`;
 
-  return `<div class="cr-ds" aria-label="万机小程序设计体系四层结构">
+  return `<div class="cr-ds" aria-label="门店小程序设计体系四层结构">
 
     <!-- 1. Foundation -->
     <div class="cr-ds-layer cr-ds-layer--first">

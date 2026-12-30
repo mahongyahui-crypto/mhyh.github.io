@@ -482,7 +482,7 @@ export const CASE_RECORDS = [
               {
                 title: '真实源文件目录（V2.2.0）',
                 tag: 'SKILL ARCHITECTURE',
-                code: `wanji-design-baseline/
+                code: `enterprise-design-baseline/
 ├── SKILL.md                  # 边界、事实表、硬约束与工作流
 ├── references/               # IA 路由、8 蓝图、10 业务组件、11 验收
 ├── assets/                   # examples / templates / illustrations
@@ -1402,7 +1402,7 @@ export const CASE_RECORDS = [
     featuredOrder: null,
     archiveCategory: 'App / 小程序',
     year: '2026',
-    title: '万机小程序视觉升级',
+    title: '门店小程序视觉升级',
     subtitle: '二手数码 B 端经营工具，从库存记录升级为日常经营与同行协作。',
     summary: '约一周独立完成小程序 UI/UX 改版与视觉组件库，12.18 一期上线。',
     cardSummary: '约一周独立重构经营首页、上下游分流与小程序设计体系。',
@@ -1411,9 +1411,9 @@ export const CASE_RECORDS = [
     archiveRole: '独立 UI/UX 设计与小程序视觉组件库搭建',
     contribution: '重构首页信息层级与上下游分流路径，沉淀 14 色视觉基线与通用组件，并探索晒晒经营动态模板方向。',
     thumbnail: 'assets/cases/wanji-miniprogram/home-final.webp',
-    thumbnailAlt: '万机小程序首页工作台定稿缩略图',
+    thumbnailAlt: '门店小程序首页工作台定稿缩略图',
     previewImage: 'assets/cases/wanji-miniprogram/plate-peer-core.webp?v=20261230-v70.5',
-    previewImageAlt: '万机小程序同行上下游分流核心界面',
+    previewImageAlt: '门店小程序同行上下游分流核心界面',
     category: 'MINI PROGRAM REDESIGN',
     type: 'MINI PROGRAM REDESIGN',
     role: '独立 UI/UX 设计 · 视觉体系',
@@ -1429,11 +1429,11 @@ export const CASE_RECORDS = [
     posterTheme: 'ribbon',
     imageKind: 'wide',
     heroImage: 'assets/cases/wanji-miniprogram/plate-hero.webp?v=20261230-v70.6',
-    heroImageAlt: '万机小程序核心界面总览（开单 · 首页工作台 · 个人中心）',
+    heroImageAlt: '门店小程序核心界面总览（开单 · 首页工作台 · 个人中心）',
     heroCaption: '',
     poster: {
       src: 'assets/cases/wanji-miniprogram/poster-float.webp?v=20261225-v60.34',
-      alt: '万机小程序核心界面总览'
+      alt: '门店小程序核心界面总览'
     },
     posterMode: 'float',
     media: [
@@ -1488,7 +1488,7 @@ export const CASE_RECORDS = [
       {
         id: 'design-baseline',
         src: 'assets/cases/wanji-miniprogram/design-baseline.webp?v=20261223-v60.10',
-        alt: '万机管家小程序完整 Figma 设计基线',
+        alt: '门店小程序完整 Figma 设计基线',
         caption: ''
       }
     ],

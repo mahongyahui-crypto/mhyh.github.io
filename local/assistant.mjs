@@ -72,7 +72,7 @@ const profile = {
   学历:RESUME_PROFILE.degreeLabel+'（'+RESUME_PROFILE.major+'）',
   意向地点:RESUME_PROFILE.locations,工作类型:RESUME_PROFILE.employment,
   经历:CAREER_TIMELINE.map(({company,role,display})=>({company,role,display})),
-  说明:'5 年+ B 端与多端产品设计经验：2026.07 至今在西安腾为由 UI/UX 设计师转岗 FDE，负责 ERP、万机掌柜 App、一线业务需求分析、产品方案、Figma 规范与 UI Skill（已应用于多个内部平台，组件使用率达到 85%）及 AI 工具落地；2022.05—2026.07 在陕西超掌柜由 UI 设计师晋升 UI 设计主管，参与餐饮 SaaS 从 0 到 1 建设并管理两名设计师；2021.06—2022.05 在西安腾宇任 UI 设计师。不把经历写成正式产品经理。联系方式见网页联系区。薪资、现公司内部信息、未公开项目细节、到岗时间及出差意愿均不公布。',
+  说明:'5 年+ B 端与多端产品设计经验：2026.07 至今在西安腾为由 UI/UX 设计师转岗 FDE，负责 ERP、连锁门店管理 App、一线业务需求分析、产品方案、Figma 规范与 UI Skill（已应用于多个内部平台，组件使用率达到 85%）及 AI 工具落地；2022.05—2026.07 在陕西超掌柜由 UI 设计师晋升 UI 设计主管，参与餐饮 SaaS 从 0 到 1 建设并管理两名设计师；2019.11—2022.04 在西安腾宇任 UI 设计师。不把经历写成正式产品经理。联系方式见网页联系区。薪资、现公司内部信息、未公开项目细节、到岗时间及出差意愿均不公布。',
   已确认问答:CONFIRMED_QA,
   案例:projects
 };

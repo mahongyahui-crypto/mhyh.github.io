@@ -113,7 +113,7 @@ const ORCHESTRATION_QA = [
   },
   {
     // Q04 她负责了哪些产品设计 / 在这个项目中负责什么
-    match: /^(?!.*(?:餐饮|saas|erp|万机|小程序|法庭|客服|门店|app|skill|组件库))(?:(?:她|雅卉)负责了?(?:什么|哪些)(?:产品设计|工作|内容)?[？?]?$|(?:这个项目|这个平台|调度台|调度平台|协作平台|工单平台).*(?:负责(?:了)?(?:什么|哪些)|承担)|(?:她|雅卉)在(?:这个项目|这个平台|调度台|协作平台).*(?:负责|承担))/i,
+    match: /^(?!.*(?:餐饮|saas|erp|小程序|法庭|客服|门店|app|skill|组件库))(?:(?:她|雅卉)负责了?(?:什么|哪些)(?:产品设计|工作|内容)?[？?]?$|(?:这个项目|这个平台|调度台|调度平台|协作平台|工单平台).*(?:负责(?:了)?(?:什么|哪些)|承担)|(?:她|雅卉)在(?:这个项目|这个平台|调度台|协作平台).*(?:负责|承担))/i,
     answer: '她独立负责产品构想、信息架构、功能划分、任务流转机制、AI 角色分工、UI/UX 设计、开发指令、测试及最终验收。程序实现由 AI 辅助完成。',
     sources: ORCHESTRATION_SOURCE
   },
@@ -155,7 +155,7 @@ const ORCHESTRATION_QA = [
   },
   {
     // Q21 当前还有哪些不足 / 局限
-    match: /^(?!.*(?:餐饮|saas|erp|万机|小程序|法庭|客服|门店|app|skill|组件库))(?:当前|目前|这个项目|这个平台|调度台|协作平台).*(?:还有)?(?:哪些|什么)?(?:不足|局限|缺点|问题)(?:吗)?[？?]?$/i,
+    match: /^(?!.*(?:餐饮|saas|erp|小程序|法庭|客服|门店|app|skill|组件库))(?:当前|目前|这个项目|这个平台|调度台|协作平台).*(?:还有)?(?:哪些|什么)?(?:不足|局限|缺点|问题)(?:吗)?[？?]?$/i,
     answer: '最明确的两个问题是电脑控制需要频繁授权，以及任务中断后仍需手动恢复。她尝试过改善自动恢复，但目前尚未完全实现。',
     sources: ORCHESTRATION_SOURCE
   },
@@ -197,7 +197,7 @@ const ORCHESTRATION_QA = [
   },
   {
     // Q16 异常处理机制
-    match: /^(?!.*(?:餐饮|saas|erp|万机|小程序|法庭|客服|门店|app)).*(?:(?:这个平台|调度台|协作平台).*异常|异常(?:处理)?机制|有哪些异常状态)/i,
+    match: /^(?!.*(?:餐饮|saas|erp|小程序|法庭|客服|门店|app)).*(?:(?:这个平台|调度台|协作平台).*异常|异常(?:处理)?机制|有哪些异常状态)/i,
     answer: '任务管理中考虑了 AI 离线、额度耗尽、等待授权、执行失败及超时等状态。目标是让用户明确任务停在哪里、为什么停下。目前尚未实现所有异常的自动恢复。',
     sources: ORCHESTRATION_SOURCE
   },
@@ -286,9 +286,9 @@ const FALLBACK_CHAT = [
     sources: CONFIRMED_CHAT[1].sources
   },
   {
-    match: /万机小程序|1\s*周|小程序/i,
-    answer: '她在约 1 周内独立完成万机小程序经营首页、上下游分流与小程序设计体系重构，在不打乱原有高频经营路径的前提下拓展业务入口，并沉淀了会员体系视觉与核心组件规范。',
-    sources: [{ title: '万机小程序视觉升级', href: '/projects/wanji-miniprogram/' }]
+    match: /门店小程序|1\s*周|小程序/i,
+    answer: '她在约 1 周内独立完成门店小程序经营首页、上下游分流与小程序设计体系重构，在不打乱原有高频经营路径的前提下拓展业务入口，并沉淀了会员体系视觉与核心组件规范。',
+    sources: [{ title: '门店小程序视觉升级', href: '/projects/wanji-miniprogram/' }]
   },
   {
     match: /0\s*到\s*1|从\s*0|餐饮|saas|门店|app/i,
@@ -692,8 +692,8 @@ const LOCAL_CASE_LINKS = [
   { match: /ERP|企业版/i, title: '企业级 ERP 视觉升级', href: '/projects/wanji-erp/' },
   { match: /Skill|规范|组件库/i, title: '设计系统与 AI Skill', href: '/projects/wanji-ui-skill/' },
   { match: /餐饮|SaaS|门店进销存/i, title: '餐饮 SaaS 管理系统', href: '/projects/chaozhanggui-saas/' },
-  { match: /连锁|门店.*App|万机掌柜/i, title: '连锁门店管理 App', href: '/projects/wanji-app/' },
-  { match: /小程序/i, title: '万机小程序视觉升级', href: '/projects/wanji-miniprogram/' },
+  { match: /连锁|门店.*App/i, title: '连锁门店管理 App', href: '/projects/wanji-app/' },
+  { match: /小程序/i, title: '门店小程序视觉升级', href: '/projects/wanji-miniprogram/' },
   { match: /客服|CRM|IM/i, title: '客服工作台体验优化', href: '/projects/service-desk/' },
   { match: /法庭/i, title: '小小法庭体验设计', href: '/projects/xiao-fa-ting/' },
   { match: /调度台|AI\s*协作|任务调度|多\s*AI/i, title: 'AI 协作与任务调度平台', href: '/projects/ai-ticket-platform/' },

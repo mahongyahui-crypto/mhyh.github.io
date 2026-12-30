@@ -12,7 +12,7 @@ const PROJECTS = [
   { slug: 'wanji-app', title: '连锁门店管理 App', summary: '参与门店管理 App 的库存、开单、出库等核心业务模块设计。', facts: '覆盖连锁门店场景和多端产品协作。' },
   { slug: 'chaozhanggui-saas', title: '餐饮 SaaS 管理系统', summary: '参与 PC 管理后台、点餐端、平板端及打印相关界面从 0 到 1 设计。', facts: '涉及库存、进销存、桌台管理、扫码点单和异常场景。' },
   { slug: 'yinshouke-miniprogram', title: '银收客 · 餐饮双端小程序', summary: '超掌柜餐饮 SaaS 移动端双端产品（商家后台小程序 + 消费者点餐小程序），与 PC 端协同覆盖桌台与拍照数签、四类商品与耗材 BOM、营销会员与门店进销存。', facts: '2022.05—2026.07 任超掌柜 UI 设计主管期间主导推进；前期无专职 PM 兼产品交互，后期带队评审走查（累计 93 条 Figma 批注）与研发交付；含 1 组未上线商家工作台今昔复盘对比。' },
-  { slug: 'wanji-miniprogram', title: '万机小程序视觉升级', summary: '参与小程序核心业务页面的视觉升级和多端设计协作。', facts: '已公开案例，具体职责以页面展示为准。' },
+  { slug: 'wanji-miniprogram', title: '门店小程序视觉升级', summary: '参与小程序核心业务页面的视觉升级和多端设计协作。', facts: '已公开案例，具体职责以页面展示为准。' },
   { slug: 'service-desk', title: '客服工作台体验优化', summary: '围绕服务接待、快速待办和业务协作场景完成体验优化。', facts: '已上线并附可交互原型。' },
   { slug: 'xiao-fa-ting', title: '小小法庭体验设计', summary: '参与小程序产品的界面和流程体验设计。', facts: '2026.08 已上线，日常约 20 条。' },
   { slug: 'ai-ticket-platform', title: 'AI 协作与任务调度平台', summary: '自主构思、独立设计并借助 AI 开发的个人效率工具，将多个 AI 工具统一到一个任务调度入口，支持任务执行、技术验收、返工及人工确认。', facts: '2026.12.28 上午搭建可用版本、下午投入个人实际工作并持续迭代；依赖 Muse 电脑控制操作已有 AI 工具（非自研模型 API 框架）；未完全自动化，保留人工验收，无量化效率百分比或商业化计划。' },
