@@ -2203,7 +2203,7 @@ export const CASE_RECORDS = [
     ambient: '#cf8f87',
     posterTheme: 'ribbon',
     imageKind: 'wide',
-    heroImage: 'assets/cases/xiao-fa-ting/plate-hero.webp?v=20261225-v60.26',
+    heroImage: 'assets/cases/xiao-fa-ting/plate-hero.webp?v=20261230-v70.4',
     heroImageAlt: '小小法庭核心界面总览',
     heroCaption: '',
     poster: {
@@ -2340,7 +2340,7 @@ export const CASE_RECORDS = [
         id: 'growth-visual',
         number: '05',
         title: '让同行参与拥有身份与成长感',
-        description: '四级手机法官 IP 与头像框由本人提出方向并借助 AI 生成，荣誉场景强化激励、判案页保持冷静。',
+        description: '四级视觉随等级进阶，荣誉场景强化激励、判案页保持冷静。',
         blocks: [
           {
             type: 'custom-visual',

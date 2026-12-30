@@ -1,4 +1,4 @@
-const V = '20261230-v70.1';
+const V = '20261230-v70.4';
 
 function esc(value) {
   return String(value ?? '').replace(/[&<>"']/g, (ch) => ({
@@ -40,12 +40,12 @@ export function renderXftVisual(id, options = {}) {
         <li>
           <span class="cr-xft-role cr-xft-role--sys">系统</span>
           <strong>初判公布</strong>
-          <p>公布票数与意见</p>
+          <p>公布胜负与票数</p>
         </li>
         <li>
-          <span class="cr-xft-role cr-xft-role--both">双方</span>
+          <span class="cr-xft-role cr-xft-role--buyer">败诉方</span>
           <strong>同意或 24h 申诉</strong>
-          <p>同意执行或申请复审</p>
+          <p>超时未申诉自动执行</p>
         </li>
         <li>
           <span class="cr-xft-role cr-xft-role--sys">系统</span>
@@ -60,7 +60,7 @@ export function renderXftVisual(id, options = {}) {
         </div>
         <div class="cr-xft-branch">
           <span class="cr-xft-branch-tag">唯一申诉规则</span>
-          <p>初判公布后，败诉方 <b>24h</b> 内仅允许申诉 <b>1 次</b>，复审结果即为终局。</p>
+          <p>初判公布后，败诉方 <b>24h</b> 内仅允许申诉 <b>1 次</b>；超时未申诉自动执行，复审结果即为终局。具体投票意见仅同行法官可见。</p>
         </div>
       </div>
     </div>`;
@@ -69,11 +69,12 @@ export function renderXftVisual(id, options = {}) {
   if (id === 'xft-role-matrix') {
     const rows = [
       ['发起评理', '提交首证 · 可撤销', '等待通知', '—'],
-      ['卖家 24h 举证', '等待对方举证 · 倒计时', '提交质检/打包证据', '—'],
+      ['卖家 24h 举证', '等待对方举证 · 倒计时', '提交质检/打包证据（超时自动判败）', '—'],
       ['双方 1h 补证', '补充材料 · 倒计时', '补充材料 · 倒计时', '—'],
-      ['7 位同行盲投', '查看总进度', '查看总进度', '隐藏店名 · 盲审投票'],
-      ['初判公布', '红蓝 VS · 败方可申诉', '红蓝 VS · 败方可申诉', '查看完整意见复盘'],
-      ['终局执行', '查看售后执行结果', '查看售后执行结果', '只读复盘']
+      ['7 位同行盲投', '查看总进度', '查看总进度', '隐藏店名 · 盲审投票（投后解锁意见）'],
+      ['初判公布', '看胜负与票数 · 败方可同意/申诉', '看胜负与票数 · 败方可同意/申诉', '查看完整票数与匿名意见'],
+      ['二次申诉与复审', '败诉方 24h 内申诉 1 次', '败诉方 24h 内申诉 1 次', '复审评判（仅 1 次）'],
+      ['终局执行', '同意处理或超时自动执行', '同意处理或超时自动执行', '只读复盘']
     ];
     return `<div class="cr-xft-matrix-wrap" aria-label="角色与阶段状态矩阵">
       <div class="cr-xft-matrix-scroll">
@@ -96,7 +97,7 @@ export function renderXftVisual(id, options = {}) {
           </tbody>
         </table>
       </div>
-      <p class="cr-xft-matrix-note">统一页面骨架按「角色 × 阶段」动态切换身份脱敏、倒计时、进度与结果、投票意见及底部操作权限。</p>
+      <p class="cr-xft-matrix-note">统一页面骨架按「角色 × 阶段」动态切换身份脱敏、倒计时、进度结果与底部操作权限；具体投票意见仅同行法官可见。</p>
     </div>`;
   }
 
