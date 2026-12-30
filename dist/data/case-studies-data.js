@@ -2468,10 +2468,16 @@ export const CASE_RECORDS = [
         caption: ''
       },
       {
+        id: 'group-task-card',
+        src: 'assets/cases/ai-ticket-platform/02-group-task-card-real.webp?v=20261230-v71.1',
+        alt: '群聊任务卡与工单联动真实截图（已脱敏）：自然语言派单、指定 AI、实时任务卡与快捷验收',
+        caption: '群聊与工单联动 · 群内实时生成任务卡，同步执行人、验收人、子任务进度与快捷操作'
+      },
+      {
         id: 'task-board',
-        src: 'assets/cases/ai-ticket-platform/03-task-board-real.webp?v=20261229-v67.8',
-        alt: '真实任务管理界面（已脱敏），展示五阶段工单统计、执行人、可验证子任务与返工历史',
-        caption: ''
+        src: 'assets/cases/ai-ticket-platform/03-task-board-real.webp?v=20261230-v71.1',
+        alt: '真实任务管理界面（已脱敏），展示六类工单统计（含已关闭）与未拆子任务执行态',
+        caption: '六类任务统计（新增「已关闭」终态）· 未拆子任务仅显示执行中'
       },
       {
         id: 'my-ai-config',
@@ -2481,9 +2487,21 @@ export const CASE_RECORDS = [
       },
       {
         id: 'five-stage-flow',
-        src: 'assets/cases/ai-ticket-platform/05-five-stage-flow.webp?v=20261230-v70.9',
-        alt: '五阶段任务流转、低风险免人工验收分支与原工单返工回路图',
+        src: 'assets/cases/ai-ticket-platform/05-five-stage-flow.webp?v=20261230-v71.1',
+        alt: '五阶段任务流转、低风险免人工验收、原工单返工与独立关闭终止分支图',
         caption: ''
+      },
+      {
+        id: 'subtasks-real',
+        src: 'assets/cases/ai-ticket-platform/05-subtasks-real.webp?v=20261230-v71.1',
+        alt: '真实子任务拆解截图（已脱敏）：7 条可验证子任务、0/7 进度计算、独立执行按钮与追加需求',
+        caption: '子任务驱动进度 · 拆分为可验证子任务后按完成数算进度，支持单条执行与中途追加'
+      },
+      {
+        id: 'close-confirm-crop',
+        src: 'assets/cases/ai-ticket-platform/05-close-confirm-crop.webp?v=20261230-v71.1',
+        alt: '任务关闭二次确认局部特写：点击关闭后原地变为「确认关闭?不做了」防误触',
+        caption: '任务关闭二次确认 · 防误操作，确认后停止执行并保留历史记录'
       },
       {
         id: 'rework-real',
@@ -2539,12 +2557,17 @@ export const CASE_RECORDS = [
         id: 'architecture',
         number: '02',
         title: '产品架构',
-        description: '群聊收口指令，任务管进度历史，我的 AI 配成员职责；通过电脑控制完成调度。',
+        description: '群聊负责自然语言派单与任务卡联动，任务管六类状态与历史，我的 AI 配成员职责；通过电脑控制完成调度。',
         blocks: [
           {
             type: 'image',
             mediaId: 'dispatch-arch',
             hideCaption: true
+          },
+          {
+            type: 'image',
+            mediaId: 'group-task-card',
+            hideCaption: false
           },
           {
             type: 'gallery',
@@ -2556,27 +2579,37 @@ export const CASE_RECORDS = [
         id: 'decisions',
         number: '03',
         title: '任务调度机制',
-        description: '固定五阶段主流程 + 交叉验收 + 同工单返工留痕。',
+        description: '五阶段主流程、低风险免人工分支、独立关闭留痕与原单返工。',
         blocks: [
           {
             type: 'image',
-            mediaId: 'five-stage-flow'
+            mediaId: 'five-stage-flow',
+            hideCaption: true
           },
           {
             type: 'cards',
-            columns: 2,
+            columns: 3,
             items: [
               {
                 tag: '01 执行验收分离',
-                title: 'AI 做完不等于做对',
-                text: '由另一 AI 独立做技术检查，设计类默认停人工确认；简单低风险改动可按配置免人工验收，仍须过技术检查。'
+                title: '交叉验收 + 免人工分支',
+                text: '另一 AI 独立做技术检查，设计类默认人工确认；低风险任务可按配置免人工，仍须过技术验收。'
               },
               {
-                tag: '02 真实进度与五类异常',
-                title: '不虚构百分比，原单返工可追溯',
-                text: '按可验证子任务算进度，算不出只显示「执行中」；离线、额度耗尽、等待授权、失败、超时独立呈现，历史记录默认折叠。'
+                tag: '02 子任务驱动进度',
+                title: '可验证子任务算进度',
+                text: '未拆子任务仅显示执行中；拆解后每条可独立执行并按实际完成数算进度，支持中途追加需求。'
+              },
+              {
+                tag: '03 关闭与原单返工',
+                title: '二次确认关闭 · 留痕可追溯',
+                text: '新增独立「已关闭」终止态，内联二次确认防误触并保留记录；返工回到原工单按轮次留痕。'
               }
             ]
+          },
+          {
+            type: 'gallery',
+            mediaIds: ['subtasks-real', 'close-confirm-crop']
           },
           {
             type: 'image',
