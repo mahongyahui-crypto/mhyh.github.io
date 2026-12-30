@@ -1425,7 +1425,7 @@ export const CASE_RECORDS = [
     ambient: '#cfa972',
     posterTheme: 'ribbon',
     imageKind: 'wide',
-    heroImage: 'assets/cases/wanji-miniprogram/plate-hero.webp?v=20261223-v60.10',
+    heroImage: 'assets/cases/wanji-miniprogram/plate-hero.webp?v=20261230-v70.6',
     heroImageAlt: '万机小程序核心界面总览（开单 · 首页工作台 · 个人中心）',
     heroCaption: '',
     poster: {
