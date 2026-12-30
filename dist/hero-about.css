@@ -673,12 +673,14 @@ main > #contact { order: 6; }
 .contact-dialog-profile-copy {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  justify-self: start;
+  gap: 5px;
+  margin-top: -2px;
   padding: 0;
   border: 0;
   background: transparent;
-  color: #4a4944;
-  font-size: 13.5px;
+  color: #6b6a64;
+  font-size: 13px;
   font-weight: 500;
   cursor: pointer;
   transition: color 160ms ease;
@@ -686,4 +688,20 @@ main > #contact { order: 6; }
 
 .contact-dialog-profile-copy:hover {
   color: #121212;
+}
+
+.contact-dialog-slogan-en {
+  font-family: var(--display, var(--sans));
+  font-size: clamp(18px, 1.6vw, 22px);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  color: #111111;
+}
+
+.contact-dialog-slogan-zh {
+  font-size: 13px;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  color: #8c8c88;
 }
