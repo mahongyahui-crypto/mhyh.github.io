@@ -5632,22 +5632,12 @@ html.case-reader-open {
 
   .case-studies-content .carousel-arrow--prev {
     right: auto;
-    left: max(calc(clamp(50px, 3.5vw, 56px) + 244px), calc(50% - var(--carousel-step) * 2 - var(--poster-width) * .34 - var(--arrow-gap) - var(--arrow-size)));
+    left: max(16px, calc(50% - var(--carousel-step) * 2 - var(--poster-width) * .34 - var(--arrow-gap, 24px) - var(--arrow-size, 46px)));
   }
 
   .case-studies-content .carousel-arrow--next {
     left: auto;
-    right: max(112px, calc(50% - var(--carousel-step) * 2 - var(--poster-width) * .34 - var(--arrow-gap) - var(--arrow-size)));
-  }
-}
-
-@media (min-width: 681px) and (max-width: 960px) {
-  .case-studies-content .carousel-arrow--prev {
-    left: 256px;
-  }
-
-  .case-studies-content .carousel-arrow--next {
-    right: 92px;
+    right: max(16px, calc(50% - var(--carousel-step) * 2 - var(--poster-width) * .34 - var(--arrow-gap, 24px) - var(--arrow-size, 46px)));
   }
 }
 
