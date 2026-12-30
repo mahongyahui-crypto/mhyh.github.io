@@ -1,9 +1,9 @@
-import { DETAIL_PROJECTS, projectPath } from '../data/featured-projects.js?v=20261230-v70.9';
+import { DETAIL_PROJECTS, projectPath } from '../data/featured-projects.js?v=20261230-v71.0';
 
 let modalLoaderPromise = null;
 function loadCaseReaderModal() {
   if (!modalLoaderPromise) {
-    modalLoaderPromise = import('./case-reader-modal.js?v=20261230-v70.9');
+    modalLoaderPromise = import('./case-reader-modal.js?v=20261230-v71.0');
   }
   return modalLoaderPromise;
 }
