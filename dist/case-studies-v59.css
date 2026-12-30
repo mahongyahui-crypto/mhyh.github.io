@@ -5358,3 +5358,118 @@ html.case-reader-open {
     font-size: 19px;
   }
 }
+
+/* =========================================================
+   Expanded Decision Stack (Swiss editorial, image-first)
+   ========================================================= */
+.case-reader-overlay .cr-decision-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 44px;
+}
+
+.case-reader-overlay .cr-decision-item {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding-top: 32px;
+  border-top: 1px solid #e5e5e5;
+  background: #ffffff;
+}
+
+.case-reader-overlay .cr-decision-item:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.case-reader-overlay .cr-decision-head {
+  display: grid;
+  grid-template-columns: minmax(220px, 0.9fr) minmax(0, 1.55fr);
+  gap: 16px 36px;
+  align-items: start;
+}
+
+.case-reader-overlay .cr-decision-title {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+}
+
+.case-reader-overlay .cr-decision-num {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  color: #737373;
+}
+
+.case-reader-overlay .cr-decision-title h4 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: -0.015em;
+  color: #111111;
+}
+
+.case-reader-overlay .cr-decision-badge {
+  display: inline-flex;
+  align-items: center;
+  margin-top: 2px;
+  padding: 2px 8px;
+  font-size: 11px;
+  line-height: 1.5;
+  color: #525252;
+  background: #ffffff;
+  border: 1px solid #d4d4d4;
+  border-radius: 999px;
+}
+
+.case-reader-overlay .cr-decision-qa {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+}
+
+.case-reader-overlay .cr-decision-qa > div {
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr);
+  gap: 12px;
+  align-items: baseline;
+}
+
+.case-reader-overlay .cr-decision-qa dt {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 600;
+  color: #111111;
+}
+
+.case-reader-overlay .cr-decision-qa dd {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.65;
+  color: #404040;
+}
+
+.case-reader-overlay .cr-decision-figure {
+  margin: 0;
+}
+
+@media (max-width: 820px) {
+  .case-reader-overlay .cr-decision-stack {
+    gap: 32px;
+  }
+
+  .case-reader-overlay .cr-decision-item {
+    gap: 14px;
+    padding-top: 24px;
+  }
+
+  .case-reader-overlay .cr-decision-head {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+}

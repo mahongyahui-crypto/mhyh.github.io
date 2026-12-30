@@ -1,4 +1,4 @@
-import { DETAIL_PROJECTS, projectPath } from '../data/featured-projects.js?v=20261229-v69.5';
+import { DETAIL_PROJECTS, projectPath } from '../data/featured-projects.js?v=20261230-v70.0';
 import { chevronIcon, hydrateChevronIcons } from './chevron-icon.js?v=arrow-icons-20261130-1';
 
 const NAV_PROJECTS = DETAIL_PROJECTS.filter((p) => p.detailReady !== false);
@@ -134,8 +134,34 @@ function renderInteractiveToggle(block, mediaById, prefix = '') {
   </div>`;
 }
 
+function renderDecisionStack(block, mediaById, prefix = '') {
+  const items = Array.isArray(block.items) ? block.items : [];
+  if (!items.length) return '';
+  return `<div class="cr-decision-stack">${items.map((item, idx) => {
+    const media = mediaById.get(item.mediaId) || item.media;
+    const figureHtml = media?.src ? renderFigure(media, 'cr-figure--single cr-decision-figure', true, prefix) : '';
+    return `<article class="cr-decision-item">
+      <div class="cr-decision-head">
+        <div class="cr-decision-title">
+          <span class="cr-decision-num">${escapeHTML(item.step || pad2(idx + 1))}</span>
+          <h4>${escapeHTML(item.title || '')}</h4>
+          ${item.badge ? `<span class="cr-decision-badge">${escapeHTML(item.badge)}</span>` : ''}
+        </div>
+        <dl class="cr-decision-qa">
+          ${item.problem ? `<div><dt>问题</dt><dd>${escapeHTML(item.problem)}</dd></div>` : ''}
+          ${item.solution ? `<div><dt>方案</dt><dd>${escapeHTML(item.solution)}</dd></div>` : ''}
+        </dl>
+      </div>
+      ${figureHtml}
+    </article>`;
+  }).join('')}</div>`;
+}
+
 function renderBlock(block, mediaById, prefix = '') {
   if (!block || typeof block !== 'object') return '';
+  if (block.type === 'decision-stack') {
+    return renderDecisionStack(block, mediaById, prefix);
+  }
   if (block.type === 'design-system-showcase' && block.id === 'wanji-miniprogram-ds') {
     return renderWanjiDesignSystem({ prefix, mode: 'modal' });
   }
