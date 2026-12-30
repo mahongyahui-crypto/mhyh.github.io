@@ -2462,6 +2462,12 @@ export const CASE_RECORDS = [
         caption: ''
       },
       {
+        id: 'dispatch-arch',
+        src: 'assets/cases/ai-ticket-platform/02-ai-dispatch-arch.webp?v=20261230-v70.9',
+        alt: 'AI 调度关系图：我负责需求定义与最终验收，Muse 通过电脑控制统一调度 Gemini、Codex、ChatGPT 与 Figma AI',
+        caption: ''
+      },
+      {
         id: 'task-board',
         src: 'assets/cases/ai-ticket-platform/03-task-board-real.webp?v=20261229-v67.8',
         alt: '真实任务管理界面（已脱敏），展示五阶段工单统计、执行人、可验证子任务与返工历史',
@@ -2475,8 +2481,8 @@ export const CASE_RECORDS = [
       },
       {
         id: 'five-stage-flow',
-        src: 'assets/cases/ai-ticket-platform/05-five-stage-flow.webp?v=20261229-v67.8',
-        alt: '五阶段任务流转与原工单返工回路图：派单、执行、技术验收、人工验收、完成',
+        src: 'assets/cases/ai-ticket-platform/05-five-stage-flow.webp?v=20261230-v70.9',
+        alt: '五阶段任务流转、低风险免人工验收分支与原工单返工回路图',
         caption: ''
       },
       {
@@ -2533,8 +2539,13 @@ export const CASE_RECORDS = [
         id: 'architecture',
         number: '02',
         title: '产品架构',
-        description: '群聊收口指令，任务管进度历史，我的 AI 配成员职责。',
+        description: '群聊收口指令，任务管进度历史，我的 AI 配成员职责；通过电脑控制完成调度。',
         blocks: [
+          {
+            type: 'image',
+            mediaId: 'dispatch-arch',
+            hideCaption: true
+          },
           {
             type: 'gallery',
             mediaIds: ['task-board', 'my-ai-config']
@@ -2577,7 +2588,7 @@ export const CASE_RECORDS = [
         id: 'process',
         number: '04',
         title: '设计演进',
-        description: '跳过传统 PRD，在真实任务中迭代收敛核心规则（仅保留 2 张关键决策记录）。',
+        description: '跳过传统 PRD，在真实任务中迭代收敛核心规则。',
         blocks: [
           {
             type: 'flow',
@@ -2609,7 +2620,7 @@ export const CASE_RECORDS = [
         id: 'outcomes',
         number: '05',
         title: '实际应用',
-        description: '上午搭建可用版本，下午投入个人实际工作，不虚构效率数据。',
+        description: '上午搭建可用版本，下午已投入个人实际工作。',
         blocks: [
           {
             type: 'cards',
@@ -2622,7 +2633,7 @@ export const CASE_RECORDS = [
               },
               {
                 tag: '初期体验与边界',
-                title: '减少切换成本，不虚构数据',
+                title: '减少切换与重复沟通',
                 text: '切实减少了软件切换与重复指令传递，任务进度与返工更清晰；现阶段仅限短期个人体验，暂无长期统计或量化效率数据。'
               }
             ]
