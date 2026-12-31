@@ -24,9 +24,10 @@
     <title>马弘雅卉 / Product Designer</title>
     <link rel="stylesheet" href="styles.css?v=20261230-v71.2" />
     <link rel="stylesheet" href="hero-about.css?v=20261230-v71.4" />
+    <link rel="preload" href="assets/fonts/Montserrat-Bold.otf" as="font" type="font/otf" crossorigin />
     <link rel="preload" href="assets/fonts/Montserrat-ExtraBold.otf" as="font" type="font/otf" crossorigin />
     <link rel="preload" href="assets/fonts/AlimamaShuHeiTi-Bold.otf" as="font" type="font/otf" crossorigin />
-    <link rel="stylesheet" href="hero-refine.css?v=20261231-v83.6" />
+    <link rel="stylesheet" href="hero-refine.css?v=20261231-v85.4" />
     <link rel="stylesheet" href="assistant.css?v=20261229-v67.1" />
     <link rel="preload" href="case-studies-v59.css?v=20261231-v72.7" as="style" onload="this.onload=null;this.rel='stylesheet'" />
     <noscript><link rel="stylesheet" href="case-studies-v59.css?v=20261231-v72.7" /></noscript>
@@ -38,6 +39,36 @@
     <link rel="modulepreload" href="modules/experience.js?v=experience-hover-20261117-1" />
   </head>
   <body>
+    <div class="brand-splash" id="brandSplash" role="presentation" aria-hidden="true">
+      <div class="brand-splash-frame">
+        <div class="brand-splash-bar brand-splash-bar--top">
+          <span>PORTFOLIO / 00</span>
+          <span>XI'AN / CHENGDU</span>
+        </div>
+
+        <div class="brand-splash-stage-word" aria-hidden="true">
+          <div class="brand-splash-word-mask">
+            <span class="brand-splash-word">HARPER MA</span>
+          </div>
+          <span class="brand-splash-word-sub">PRODUCT DESIGNER · 5+ YEARS</span>
+        </div>
+
+        <div class="brand-splash-footer">
+          <div class="brand-splash-info">
+            <span class="brand-splash-role">PRODUCT DESIGN · DESIGN SYSTEM · FDE</span>
+            <span class="brand-splash-stage" id="brandSplashStage">LOADING ASSETS</span>
+          </div>
+          <div class="brand-splash-counter">
+            <span class="brand-splash-pct" id="brandSplashPct">00</span><span class="brand-splash-unit">%</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="brand-splash-track">
+        <span class="brand-splash-fill" id="brandSplashFill"></span>
+      </div>
+    </div>
+
     <div class="site-shell">
       <header class="topbar" id="top">
         <a class="brand" href="#top" aria-label="返回首页">
@@ -88,7 +119,8 @@
                   <div class="hero-name-lockup hero-content" id="heroContent">
                     <span class="hero-name-english">MA HONG YAHUI</span>
                     <h1 id="hero-title" class="hero-title" aria-label="HELLO, I'M YAHUI">
-                      <span class="title-base">HELL<span class="hero-eye-o" aria-hidden="true"><svg viewBox="0 0 100 100" focusable="false"><g class="hero-eye-lid"><circle class="hero-eye-sclera" cx="50" cy="50" r="41" /><g class="hero-eye-pupil-group"><circle class="hero-eye-pupil" cx="50" cy="50" r="18.5" /><circle class="hero-eye-glint" cx="56.5" cy="43.5" r="5" /></g></g></svg></span><span class="sr-only">O</span>, </span><span class="title-middle">I'M</span><span class="title-signature"> YAHUI</span>
+                      <span class="sr-only">HELLO, I'M YAHUI</span>
+                      <span class="title-base" aria-hidden="true"><span class="hero-char-slot"><span class="hero-char-glyph">H</span></span><span class="hero-char-slot"><span class="hero-char-glyph">E</span></span><span class="hero-char-slot"><span class="hero-char-glyph">L</span></span><span class="hero-char-slot"><span class="hero-char-glyph">L</span></span><span class="hero-char-slot hero-char-slot--eye"><span class="hero-char-glyph"><span class="hero-eye-o"><svg viewBox="0 0 100 100" focusable="false"><g class="hero-eye-lid"><circle class="hero-eye-sclera" cx="50" cy="50" r="41" /><g class="hero-eye-pupil-group"><circle class="hero-eye-pupil" cx="50" cy="50" r="18.5" /><circle class="hero-eye-glint" cx="56.5" cy="43.5" r="5" /></g></g></svg></span></span></span><span class="hero-char-slot hero-char-slot--comma"><span class="hero-char-glyph">,</span></span></span><span class="title-middle" aria-hidden="true"><span class="hero-char-slot"><span class="hero-char-glyph">I</span></span><span class="hero-char-slot hero-char-slot--apos"><span class="hero-char-glyph">'</span></span><span class="hero-char-slot"><span class="hero-char-glyph">M</span></span></span><span class="title-signature" aria-hidden="true"><span class="hero-char-slot hero-char-slot--y"><span class="hero-char-glyph">Y</span></span><span class="hero-char-slot hero-char-slot--a"><span class="hero-char-glyph">A</span></span><span class="hero-char-slot"><span class="hero-char-glyph">H</span></span><span class="hero-char-slot"><span class="hero-char-glyph">U</span></span><span class="hero-char-slot"><span class="hero-char-glyph">I</span></span></span>
                     </h1>
                     <p class="hero-role">B 端产品设计 <span aria-hidden="true">·</span> 设计系统 <span aria-hidden="true">·</span> 让复杂变简单</p>
                   </div>
@@ -587,9 +619,11 @@
         <p id="aiPrivacy">问题与近期对话将发送给 DeepSeek，请勿填写隐私信息。回答仅供参考。</p>
       </div>
     </dialog>
+    <script type="module" src="modules/brand-splash.js?v=20261231-v85.4"></script>
     <script type="module" src="modules/assistant.js?v=20261230-v72.5"></script>
     <script type="module" src="script.js?v=20261231-v80.0"></script>
     <script type="module" src="modules/hero-about-layout.js?v=20261201-v48-2"></script>
     <script type="module" src="modules/hero-eye.js?v=20261231-v78.0"></script>
+    <script type="module" src="modules/hero-wave.js?v=20261231-v85.0"></script>
   </body>
 </html>
