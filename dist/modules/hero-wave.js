@@ -125,24 +125,35 @@ export function initHeroWave(root = document.querySelector('#heroLens')) {
       return;
     }
 
-    // Neighbor influence spans ~2.5-3.5 letters cleanly so the 3D wave ripples visibly beyond the lens rim
-    const sigmaX = Math.max(54, avgSpacing * 2.15);
-    const sigmaY = Math.max(108, titleHeight * 1.45);
+    const isNarrow = rootRect && rootRect.width <= 680;
+
+    // Match the live obsidian orb radius so the wave crest rides visibly OUTSIDE
+    // the orb's perimeter instead of getting hidden directly underneath the black circle.
+    const liveOrbRadius = rootRect
+      ? clamp(rootRect.width * 0.105, 112, 162)
+      : 150;
+    const rimPlateau = isNarrow ? liveOrbRadius * 0.45 : liveOrbRadius * 0.86;
+
+    // Wide smooth rim-coupled bow wave: 3-4 visible letters outside the black orb ripple cleanly
+    const sigmaRim = Math.max(72, avgSpacing * 2.45);
+    const sigmaY = Math.max(128, titleHeight * 1.75);
     const dyGlobal = pointerLocalY - titleCenterY;
     const verticalEnvelope = Math.exp(-(dyGlobal * dyGlobal) / (2 * sigmaY * sigmaY));
 
-    // Scale gently on narrow viewports so mobile touch-drag stays proportional
-    const isNarrow = rootRect && rootRect.width <= 680;
-    const peakY = isNarrow ? 12 : 20;      // Brief spec: 16-22px desktop
-    const peakZ = isNarrow ? 18 : 34;      // Brief spec: 24-38px desktop
-    const peakRx = isNarrow ? 5.5 : 8;     // Brief spec: ±8°
-    const peakRy = isNarrow ? 8 : 12;      // Brief spec: ±12°
+    // Keep restrained individual glyph amplitudes (no exaggerated displacement)
+    const peakY = isNarrow ? 12 : 20;      // Max Y lift: 20px
+    const peakZ = isNarrow ? 18 : 34;      // Max Z pop: 34px
+    const peakRx = isNarrow ? 5.5 : 8;     // Max X rotation: ±8°
+    const peakRy = isNarrow ? 8 : 12;      // Max Y rotation: ±12°
 
-    const normPitchY = clamp(-dyGlobal / (titleHeight * 0.95), -1, 1);
+    const normPitchY = clamp(-dyGlobal / (titleHeight * 1.05), -1, 1);
 
     items.forEach((item) => {
       const dx = pointerLocalX - item.restX;
-      const horizontalWeight = Math.exp(-(dx * dx) / (2 * sigmaX * sigmaX));
+      const absDx = Math.abs(dx);
+      // Distance measured from the orb's rim plateau so letters flanking the orb receive the full crest
+      const rimDist = Math.max(0, absDx - rimPlateau);
+      const horizontalWeight = Math.exp(-(rimDist * rimDist) / (2 * sigmaRim * sigmaRim));
       const weight = horizontalWeight * verticalEnvelope;
 
       if (weight < 0.008) {
@@ -154,15 +165,15 @@ export function initHeroWave(root = document.querySelector('#heroLens')) {
         return;
       }
 
-      // Smooth directional vector u in [-1, 1] for sculpted 3D yaw ripple
-      const u = clamp(dx / (avgSpacing * 2.1), -1, 1);
+      // Smooth directional vector u in [-1, 1] scaled across the wider rim bow-wave
+      const u = clamp(dx / (rimPlateau + avgSpacing * 2.2), -1, 1);
 
-      // Subtle lateral breathing spread keeps elevated glyphs crisp without collisions
-      item.tx = clamp(-dx * 0.045 * weight, -5.5, 5.5);
-      // Wave crest lifts upward cleanly along Y while popping toward viewer along Z
+      // Subtle outward breathing push around the black orb keeps elevated glyphs crisp
+      item.tx = clamp(-u * 6.5 * weight, -6.5, 6.5);
+      // Wave crest rises smoothly right outside the orb perimeter and tapers across 3-4 visible letters
       item.ty = -peakY * weight;
       item.tz = peakZ * weight;
-      // 3D pitch & yaw follow pointer smoothly for tactile spatial relief
+      // 3D pitch & yaw follow pointer smoothly for sculptural bow-wave relief
       item.trx = normPitchY * peakRx * weight;
       item.try_ = u * peakRy * weight;
     });

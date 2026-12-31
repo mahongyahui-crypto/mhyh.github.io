@@ -363,6 +363,11 @@ html {
   margin-bottom: clamp(92px, 13.5vh, 148px);
 }
 
+#home #heroLens .hero-mobile-flip-btn {
+  position: relative;
+  z-index: 6;
+}
+
 #home #heroLens .hero-lens-actions a:first-child {
   min-width: 200px;
   height: 48px;
@@ -1135,6 +1140,7 @@ html {
   grid-area: toolkit;
   display: flex;
   flex-direction: column;
+  flex-wrap: nowrap;
   align-items: stretch;
   gap: 12px;
   padding: 18px 0 24px;
@@ -1150,6 +1156,9 @@ html {
 
 #home #heroLens .about-v48-toolkit ul {
   display: grid;
+  flex: 0 0 auto;
+  flex-basis: auto;
+  width: 100%;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   max-width: none;
   gap: 10px 16px;
@@ -1321,7 +1330,12 @@ html {
     margin-bottom: clamp(68px, 10vh, 110px);
   }
 
-  #home #heroLens .hero-lens-actions a:first-child {
+  #home #heroLens .hero-mobile-flip-btn {
+  position: relative;
+  z-index: 6;
+}
+
+#home #heroLens .hero-lens-actions a:first-child {
     min-width: 192px;
     height: 46px;
     padding: 0 24px;
@@ -1341,7 +1355,30 @@ html {
   }
 
   #home #heroLens .about-v48-discipline {
-    padding: 14px 16px;
+    padding: 16px 18px;
+  }
+
+  #home #heroLens .about-v48-discipline-body {
+    column-gap: 14px;
+  }
+
+  #home #heroLens .about-v48-discipline ul {
+    font-size: 12px;
+    letter-spacing: 0.01em;
+  }
+
+  #home #heroLens .about-v48-discipline li + li::before {
+    margin-inline: 6px;
+  }
+
+  #home #heroLens .about-v48-path {
+    gap: 7px;
+    font-size: 11px;
+  }
+
+  #home #heroLens .about-v48-toolkit ul {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px 16px;
   }
 
   #home #heroLens .about-v48-domain {
