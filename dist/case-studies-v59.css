@@ -3466,7 +3466,7 @@ html.case-reader-open {
 }
 
 @media (max-width: 1024px) {
-  /* Mobile & portrait tablet: full-viewport THINK. MAKE. fade-in reveal so the
+  /* Portrait tablet: full-viewport THINK. MAKE. fade-in reveal so the
      dissolve transition stays silky while keeping Archive cleanly below the fold. */
   .case-studies-content {
     --story-travel: clamp(220px, 34svh, 340px);
@@ -3494,6 +3494,38 @@ html.case-reader-open {
 }
 
 @media (max-width: 760px) {
+  /* Phones: let card + controls determine stage height instead of forcing 100svh,
+     eliminating the oversized blank void between carousel controls and Project Archive. */
+  .case-studies-content {
+    --story-travel: clamp(88px, 12svh, 120px);
+    --browse-hold: clamp(12px, 2svh, 24px);
+  }
+
+  .case-studies-content .sticky-stage {
+    min-height: 0;
+    justify-content: flex-start;
+  }
+
+  .case-studies-content .stage-content {
+    min-height: 0;
+    flex: 0 0 auto;
+  }
+
+  .case-studies-content .showcase-stack {
+    flex: 0 0 auto;
+    padding: 10px 0 12px;
+  }
+
+  .case-studies-content .archive-section {
+    margin-top: 8px;
+    padding-top: 24px;
+    border-top: 1px solid #ecebe6;
+  }
+
+  .case-studies-content .archive-collapsed {
+    min-height: 0;
+  }
+
   .case-studies-content .carousel-window {
     --poster-width: min(78vw, calc(var(--page-width) * .78), 310px, calc((100svh - var(--stage-top) - 210px) * .8));
   }
