@@ -24,11 +24,14 @@
     <title>马弘雅卉 / Product Designer</title>
     <link rel="stylesheet" href="styles.css?v=20261230-v71.2" />
     <link rel="stylesheet" href="hero-about.css?v=20261230-v71.4" />
+    <link rel="preload" href="assets/fonts/Montserrat-ExtraBold.otf" as="font" type="font/otf" crossorigin />
+    <link rel="preload" href="assets/fonts/AlimamaShuHeiTi-Bold.otf" as="font" type="font/otf" crossorigin />
+    <link rel="stylesheet" href="hero-refine.css?v=20261231-v80.0" />
     <link rel="stylesheet" href="assistant.css?v=20261229-v67.1" />
     <link rel="preload" href="case-studies-v59.css?v=20261230-v72.6" as="style" onload="this.onload=null;this.rel='stylesheet'" />
     <noscript><link rel="stylesheet" href="case-studies-v59.css?v=20261230-v72.6" /></noscript>
-    <link rel="modulepreload" href="script.js?v=20261230-v72.7" />
-    <link rel="modulepreload" href="modules/hero-lens.js?v=20261225-mobile-peek-4" />
+    <link rel="modulepreload" href="script.js?v=20261231-v80.0" />
+    <link rel="modulepreload" href="modules/hero-lens.js?v=20261231-v80.0" />
     <link rel="modulepreload" href="modules/assistant.js?v=20261230-v72.5" />
     <link rel="modulepreload" href="modules/chevron-icon.js?v=arrow-icons-20261130-1" />
     <link rel="modulepreload" href="modules/reveal.js" />
@@ -84,8 +87,8 @@
 
                   <div class="hero-name-lockup hero-content" id="heroContent">
                     <span class="hero-name-english">MA HONG YAHUI</span>
-                    <h1 id="hero-title" class="hero-title">
-                      <span class="title-base">HELLO, </span><span class="title-middle">I'M</span><span class="title-signature"> YAHUI</span>
+                    <h1 id="hero-title" class="hero-title" aria-label="HELLO, I'M YAHUI">
+                      <span class="title-base">HELL<span class="hero-eye-o" aria-hidden="true"><svg viewBox="0 0 100 100" focusable="false"><g class="hero-eye-lid"><circle class="hero-eye-sclera" cx="50" cy="50" r="41" /><g class="hero-eye-pupil-group"><circle class="hero-eye-pupil" cx="50" cy="50" r="18.5" /><circle class="hero-eye-glint" cx="56.5" cy="43.5" r="5" /></g></g></svg></span><span class="sr-only">O</span>, </span><span class="title-middle">I'M</span><span class="title-signature"> YAHUI</span>
                     </h1>
                     <p class="hero-role">B 端产品设计 <span aria-hidden="true">·</span> 设计系统 <span aria-hidden="true">·</span> 让复杂变简单</p>
                   </div>
@@ -108,7 +111,7 @@
                   <div class="hero-name-lockup hero-content inverted-content">
                     <span class="hero-name-english">MA HONG YAHUI</span>
                     <h2 class="hero-title inverted-title">
-                      <span class="title-base">你好，</span><span class="title-middle">我是</span><span class="title-signature">雅卉</span>
+                      <span class="title-base">你好，</span><span class="hero-lens-greet" aria-hidden="true"><img src="assets/harper/hover.webp?v=20261228-v63.0" alt="" width="320" height="286" decoding="async" draggable="false" /></span><span class="title-middle">我是</span><span class="title-signature">雅卉</span>
                     </h2>
                     <p class="hero-role">翻转查看</p>
                   </div>
@@ -548,7 +551,8 @@
       </div>
     </dialog>
     <script type="module" src="modules/assistant.js?v=20261230-v72.5"></script>
-    <script type="module" src="script.js?v=20261230-v72.7"></script>
+    <script type="module" src="script.js?v=20261231-v80.0"></script>
     <script type="module" src="modules/hero-about-layout.js?v=20261201-v48-2"></script>
+    <script type="module" src="modules/hero-eye.js?v=20261231-v78.0"></script>
   </body>
 </html>

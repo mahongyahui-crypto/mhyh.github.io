@@ -1,4 +1,4 @@
-import { initHeroLens } from './modules/hero-lens.js?v=20261225-mobile-peek-4';
+import { initHeroLens } from './modules/hero-lens.js?v=20261231-v80.0';
 import { initExperience } from './modules/experience.js?v=experience-hover-20261117-1';
 import { initReveal } from './modules/reveal.js';
 import { trackEvent } from './modules/analytics.js?v=analytics-contract-20261119-1';

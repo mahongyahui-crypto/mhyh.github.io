@@ -1,0 +1,265 @@
+/* ============================================================================
+   Hero Focused Refinement (On Top of 1:1 Original Live Baseline) — v80.0
+   1. Self-hosted geometric Montserrat display font for HELLO, I'M YAHUI
+   2. Sculptural monochrome cursor-following Eye "O" (with subtle blink)
+   3. AlimamaShuHeiTi Chinese display typography + waving Harper cutout
+   4. Liquid Obsidian / Mercury Physics Orb:
+      - Pure jet-obsidian inversion (#0B0C0E) for crisp Swiss contrast
+      - Velocity-coupled incompressible liquid stretch + elastic spring rebound
+      - Synchronized live floating shadow & razor-thin metallic mercury rim
+   ============================================================================ */
+
+@font-face {
+  font-family: 'MontserratDisplay';
+  src: url('assets/fonts/Montserrat-Bold.otf') format('opentype');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'MontserratDisplay';
+  src: url('assets/fonts/Montserrat-ExtraBold.otf') format('opentype');
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'AlimamaShuHeiTi';
+  src: url('assets/fonts/AlimamaShuHeiTi-Bold.otf') format('opentype');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Global sr-only so the accessible text fallback "O" never renders visibly */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* 1. Upgraded Display Typography on HELLO, I'M YAHUI (preserving original scale & layout) */
+#home #heroLens .hero-front-face .hero-lens-base .hero-title {
+  font-family: 'MontserratDisplay', 'Helvetica Neue', 'PingFang SC', 'Hiragino Sans GB', sans-serif;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 0.98;
+}
+
+#home #heroLens .hero-front-face .hero-lens-base .hero-title .title-base {
+  display: inline-flex;
+  align-items: baseline;
+  margin-right: 0.22em;
+}
+
+#home #heroLens .hero-front-face .hero-lens-base .hero-title .title-signature {
+  margin-left: 0.22em;
+}
+
+/* 2. Monochrome Cursor-Tracking Eye "O" (matched to Montserrat cap-height & stroke) */
+.hero-eye-o {
+  --eye-px: 0px;
+  --eye-py: 0px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 0.77em;
+  height: 0.77em;
+  margin-inline: 0.015em 0.01em;
+  transform: translateY(0.03em);
+  vertical-align: baseline;
+  flex: none;
+}
+
+.hero-eye-o svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.hero-eye-lid {
+  transform-box: fill-box;
+  transform-origin: center center;
+  transition: transform 110ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+.hero-eye-o.is-blinking .hero-eye-lid {
+  transform: scaleY(0.08);
+}
+
+.hero-eye-sclera {
+  fill: #ffffff;
+  stroke: #111111;
+  stroke-width: 13.5;
+}
+
+.hero-eye-pupil-group {
+  transform: translate(var(--eye-px), var(--eye-py));
+  transition: transform 90ms ease-out;
+}
+
+.hero-eye-pupil {
+  fill: #111111;
+}
+
+.hero-eye-glint {
+  fill: #ffffff;
+}
+
+/* ============================================================================
+   3. Liquid Obsidian / Mercury Physics Orb (.hero-lens-reveal + SVG layers)
+   Pure obsidian black (#0B0C0E) with real-time dynamic SVG clipPath deformation
+   ============================================================================ */
+#home #heroLens .hero-lens-reveal {
+  z-index: 3;
+  color: #ffffff;
+  background: #0b0c0e;
+}
+
+#home #heroLens.has-mercury-clip .hero-lens-reveal {
+  clip-path: url(#heroLiquidClip);
+  -webkit-clip-path: url(#heroLiquidClip);
+}
+
+/* Synchronized live floating drop shadow underneath the liquid obsidian shape */
+#home #heroLens .hero-mercury-shadow-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: visible;
+  opacity: var(--lens-glass-opacity, 0);
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+}
+
+#home #heroLens .hero-mercury-shadow-path {
+  fill: #0b0c0e;
+  filter: drop-shadow(0 20px 36px rgb(8 10 16 / 24%)) drop-shadow(0 6px 14px rgb(8 10 16 / 16%));
+}
+
+/* Synchronized razor-thin metallic mercury specular rim right on the live contour */
+#home #heroLens .hero-mercury-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: visible;
+  opacity: var(--lens-glass-opacity, 0);
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+}
+
+/* ============================================================================
+   4. Crisp White AlimamaShuHeiTi Chinese Typography + Waving Harper Silhouette
+   ============================================================================ */
+#home #heroLens .hero-front-face .hero-lens-reveal .hero-name-english {
+  color: rgb(255 255 255 / 54%);
+}
+
+#home #heroLens .hero-front-face .hero-lens-reveal .hero-title {
+  font-family: 'AlimamaShuHeiTi', 'PingFang SC', 'Hiragino Sans GB', var(--sans);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  line-height: 1.06;
+  align-items: center;
+  color: #ffffff;
+}
+
+#home #heroLens .hero-front-face .hero-lens-reveal .hero-title .title-base {
+  display: inline-flex;
+  align-items: center;
+  margin-right: 0;
+  color: #ffffff;
+}
+
+#home #heroLens .hero-front-face .hero-lens-reveal .hero-title .title-middle {
+  color: rgb(255 255 255 / 88%);
+  margin-right: 0.05em;
+}
+
+#home #heroLens .hero-front-face .hero-lens-reveal .hero-title .title-signature {
+  margin-left: 0;
+  color: #ffffff;
+}
+
+#home #heroLens .hero-front-face .hero-lens-reveal .hero-role {
+  color: rgb(255 255 255 / 64%);
+  letter-spacing: 0.24em;
+  font-weight: 500;
+}
+
+/* Personal Waving Harper Cutout on Pure Obsidian (fine 1.1px silhouette contour) */
+.hero-lens-greet {
+  display: inline-flex;
+  align-items: flex-end;
+  justify-content: center;
+  width: 1.08em;
+  height: 0.98em;
+  margin-left: -0.22em;
+  margin-right: 0.08em;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  overflow: visible;
+  flex: none;
+  transform-origin: 50% 82%;
+  animation: heroGreetTilt 2.4s ease-in-out infinite;
+}
+
+.hero-lens-greet img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center bottom;
+  transform: translateY(3%);
+  filter:
+    drop-shadow(1.1px 0 0 rgb(255 255 255 / 86%))
+    drop-shadow(-1.1px 0 0 rgb(255 255 255 / 86%))
+    drop-shadow(0 1.1px 0 rgb(255 255 255 / 86%))
+    drop-shadow(0 -1.1px 0 rgb(255 255 255 / 86%));
+  pointer-events: none;
+  user-select: none;
+}
+
+@keyframes heroGreetTilt {
+  0%, 100% { transform: rotate(0deg) translateY(0); }
+  25% { transform: rotate(-5deg) translateY(-1.5px); }
+  55% { transform: rotate(4deg) translateY(0); }
+}
+
+@media (max-width: 680px) {
+  #home #heroLens .hero-front-face .hero-lens-base .hero-title {
+    letter-spacing: -0.03em;
+  }
+
+  #home #heroLens .hero-front-face .hero-lens-reveal .hero-title {
+    letter-spacing: 0.02em;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-eye-pupil-group,
+  .hero-eye-lid {
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .hero-lens-greet {
+    animation: none !important;
+  }
+}
